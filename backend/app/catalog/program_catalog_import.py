@@ -24,6 +24,7 @@ from app.catalog.program_catalog_models import (ProgramCatalogDocument as Docume
     ProgramCatalogFact as Fact, ProgramCatalogGroupFact as GroupFact, ProgramCatalogPublication as Publication,
     ProgramCatalogImportAttempt as Attempt)
 from app.catalog.program_catalog_review import canonical_hash, extract_reviewed, load_reviews
+from app.sources.fetcher import MAX_SOURCE_BYTES
 from app.sources.storage import StorageError
 from app.sources.table_profiles import PROFILES
 
@@ -79,7 +80,8 @@ def _validate(review, body):
         if record['seats'] is not None and (type(record['seats']) is not int or record['seats'] < 0):
             raise ValueError('catalog_invalid_places')
         totals = record['admission_totals']
-        allowed_totals = {'budget_total','paid_total','target_quota','special_quota','separate_quota','paid_foreign','online'}
+        allowed_totals = {'budget_total','paid_total','target_quota','special_quota','separate_quota',
+                          'combined_quota','paid_foreign','online'}
         if totals is not None and (not set(totals) <= allowed_totals or any(
                 (type(v) is not bool if key == 'online' else v is not None and (type(v) is not int or v < 0))
                 for key, v in totals.items())):
@@ -196,7 +198,7 @@ def _rejected(engine, review, body, document_id, now, stage, error):
             document.last_checked_at = now
             document.last_error_code = code
         db.add(Attempt(document_id=document_id, attempted_at=now, stage=stage, outcome='rejected', error_code=code,
-            original_sha256=hashlib.sha256(body).hexdigest() if isinstance(body, bytes) and len(body) <= 5*1024*1024 else None))
+            original_sha256=hashlib.sha256(body).hexdigest() if isinstance(body, bytes) and len(body) <= MAX_SOURCE_BYTES else None))
         db.commit()
     return dict(documentId=document_id, outcome='rejected', stage=stage, error=code)
 
@@ -300,7 +302,7 @@ def read_original(raw_directory, review):
     try:
         if path.is_file() and not path.is_symlink():
             with path.open('rb') as file:
-                return file.read(5*1024*1024+1)
+                return file.read(MAX_SOURCE_BYTES+1)
     except OSError:
         # The caller journals an unavailable document and continues the batch.
         pass
@@ -337,7 +339,7 @@ def main(argv=None):
         except ValueError as error:
             print(json.dumps({'error':str(error)}))
             return 1
-        result = import_sources(engine, args.raw_directory, RawStore(args.raw_store), keys=args.keys)
+        result = import_sources(engine, args.raw_directory, RawStore(args.raw_store, max_bytes=MAX_SOURCE_BYTES), keys=args.keys)
         print(json.dumps(result))
         return 0 if result['allSourcesSucceeded'] else 1
     finally:

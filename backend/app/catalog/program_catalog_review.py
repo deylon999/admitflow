@@ -3,6 +3,7 @@
 Original bytes must match a versioned review. Extractors preserve the scope of
 the official document; aggregate places never become general-competition seats.
 """
+from collections import Counter
 import hashlib
 from io import BytesIO
 import json
@@ -13,6 +14,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 from app.catalog.catalog_identity import campaign_id, competition_group_id
+from app.sources.fetcher import MAX_SOURCE_BYTES
 
 REVIEWS = Path(__file__).resolve().parents[1] / 'data' / 'program-catalog-reviews.json'
 
@@ -270,13 +272,107 @@ def hse_seat_plan(doc, review):
 
 
 EXTRACTORS['hse-seat-plan-2026-v1'] = hse_seat_plan
+
+
+RUDN_2026_FORMS = {'Очная (дневная)': 'full-time', 'Очно-заочная (вечерняя)': 'part-time', 'Заочная': 'extramural'}
+RUDN_2026_SEATS = {'бюджетные места': 'budget_total', 'платные места': 'paid_total',
+                   'Особая квота': 'special_quota', 'Отдельная квота': 'separate_quota',
+                   'Целевая квота': 'target_quota',
+                   'Совмещенная квота (отдельная, целевая)': 'combined_quota'}
+
+
+def rudn_directions_2026(doc, review):
+    """RUDN's 2026 bachelor/specialist direction page, one reviewed row per programme.
+
+    The page duplicates some rows without a distinguishing official attribute;
+    those keys stay unconfirmed and are excluded instead of being merged. Branch
+    faculties are excluded from the head organisation.
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-222' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    if not doc.select(f'a[href*="/pk/examprogs/{review["year"]}/"]'):
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    for block in doc.select('div.program_top_line_inner'):
+        accordeon = block.find_parent('div', class_='accordeon_search_item')
+        if accordeon is None:
+            continue
+        direction = accordeon.select_one('.accordeon_header .title')
+        match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$', clean(direction.get_text(' ', strip=True)) if direction else '')
+        if not match:
+            continue
+        code, direction_title = match.groups()
+        if code.split('.')[1] != levels[review['level']]:
+            continue
+        faculty = block.find_parent('div', class_='sub_accordeon_item')
+        faculty_header = faculty.select_one('.sub_accordeon_header .title') if faculty else None
+        faculty_text = clean(faculty_header.get_text(' ', strip=True)) if faculty_header else ''
+        if 'филиал' in faculty_text.casefold():
+            continue
+        area = block.find_parent('div', class_='sub_accordeon_area')
+        type_id = area.get('data-type') if area else None
+        type_item = accordeon.select_one(f'.type_item[data-type="{type_id}"]') if type_id else None
+        form_text = clean(type_item.get_text(' ', strip=True)) if type_item else ''
+        form = RUDN_2026_FORMS.get(form_text)
+        if form is None:
+            raise ValueError('catalog_source_structure_changed')
+        data_id = block.get('data-id')
+        select = accordeon.select_one(f'.program_select_item_data[data-id="{data_id}"]') if data_id else None
+        title_node = select.select_one('.title') if select else block.select_one('.program_top_line .program_header')
+        lang_node = select.select_one('.lang_title') if select else block.select_one('.lang_type')
+        programme = clean(title_node.get_text(' ', strip=True)) if title_node else direction_title
+        language = clean(lang_node.get_text(' ', strip=True)) if lang_node else ''
+        seats = {}
+        for item in block.select('.filter-drawer-info .drawer-info'):
+            label = item.select_one('.filter-small-title')
+            value = item.select_one('.filter-big-text')
+            if not label or not value:
+                continue
+            key = RUDN_2026_SEATS.get(clean(label.get_text(' ', strip=True)))
+            text = clean(value.get_text(' ', strip=True)).removesuffix('*')
+            if key is None or text in ('', '-', '—', '–'):
+                continue
+            if not re.fullmatch(r'\d{1,7}', text):
+                raise ValueError('catalog_invalid_places')
+            seats[key] = int(text)
+        key = f'{code}:{programme}:{language}:{form}'
+        totals = {name: seats.get(name) for name in
+                  ('budget_total', 'paid_total', 'special_quota', 'separate_quota', 'target_quota', 'combined_quota')}
+        record = _record(key, programme, code, form, totals)
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        for category, label, funding, seat_key in (
+                ('special-quota', 'особая квота', 'budget', 'special_quota'),
+                ('separate-quota', 'отдельная квота', 'budget', 'separate_quota'),
+                ('target-quota', 'целевая квота', 'budget', 'target_quota'),
+                ('combined-quota', 'совмещенная квота (отдельная, целевая)', 'budget', 'combined_quota'),
+                ('general', 'платные места', 'paid', 'paid_total')):
+            count = totals[seat_key]
+            if count is None:
+                continue
+            token = hashlib.sha256(f'{programme}:{language}'.encode('utf-8')).hexdigest()[:16]
+            official_id = f'{code}:{form}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{programme} · {label}', study_form=form,
+                funding=funding, category=category, seats=count))
+        records.append(record)
+    counts = Counter(record['source_key'] for record in records)
+    records = [record for record in records if counts[record['source_key']] == 1]
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['rudn-directions-2026-v1'] = rudn_directions_2026
 PDF_EXTRACTORS = {'nntu-metallurgy-brochure-v1': nntu_department_brochure}
 
 
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
-    if not isinstance(body, bytes) or not 1 <= len(body) <= 5 * 1024 * 1024:
+    if not isinstance(body, bytes) or not 1 <= len(body) <= MAX_SOURCE_BYTES:
         raise ValueError('catalog_invalid_document_size')
     if hashlib.sha256(body).hexdigest() != review['original_sha256']:
         raise ValueError('catalog_original_hash_mismatch')

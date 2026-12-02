@@ -30,6 +30,7 @@ from app.catalog.national_coverage import national_coverage, with_checksum
 from app.catalog.program_catalog_import import import_sources
 from app.catalog.program_catalog_models import ProgramCatalogFact, ProgramCatalogPublication, ProgramCatalogRevision
 from app.catalog.program_catalog_review import load_reviews
+from app.sources.fetcher import MAX_SOURCE_BYTES
 from app.sources.storage import RawStore
 from pg_support import isolated_postgres
 from scripts.ops.postgres_runtime import disposable_postgres
@@ -75,7 +76,7 @@ def main(argv=None):
             before = {p['id']:p for p in request(path)['items']}
             assert set(before) == {'sgu-2026-4588', 'sgu-2026-4576'}
             assert request(path+'?year=2027')['total'] == 0
-            store=RawStore(Path(directory)/'raw')
+            store=RawStore(Path(directory)/'raw',max_bytes=MAX_SOURCE_BYTES)
             first=import_sources(engine,args.raw_directory,store)
             if not first['allSourcesSucceeded']:
                 raise RuntimeError(json.dumps(first))
@@ -105,9 +106,9 @@ def main(argv=None):
             assert request('/api/v1/catalog/universities?q=22.03.02')['total'] == 1
             default_coverage = request('/api/v1/coverage/national')['programCoverage']
             assert default_coverage['targetCampaign']['year'] == 2026
-            assert default_coverage['targetCampaign']['coveredHeads'] == 2
-            assert default_coverage['targetCampaign']['programs'] == request(path+'?year=2026')['total'] == 77
-            assert default_coverage['targetCampaign']['competitionGroups'] == 277
+            assert default_coverage['targetCampaign']['coveredHeads'] == 3
+            assert default_coverage['targetCampaign']['programs'] == request(path+'?year=2026')['total'] == 224
+            assert default_coverage['targetCampaign']['competitionGroups'] == 642
             actual_coverage = request('/api/v1/coverage/national?targetYear=2027')['programCoverage']
             assert actual_coverage['targetCampaign']['coveredHeads'] == 2
             assert actual_coverage['targetCampaign']['programs'] == request(path+'?year=2027')['total'] == 4

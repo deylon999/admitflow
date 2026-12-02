@@ -9860,6 +9860,7 @@
         "backend/app/catalog/program_coverage.py",
         "backend/app/catalog/program_catalog_review.py",
         "backend/app/catalog/program_catalog_import.py",
+        "backend/app/catalog/program_catalog_sources.py",
         "backend/app/data/program-catalog-reviews.json"
       ],
       "steps": [
@@ -9884,9 +9885,13 @@
         {
           "path": "backend/app/data/program-catalog-reviews.json",
           "note": "Added the official HSE 2026 Moscow bachelor seat plan (https://ba.hse.ru/kolmest, original SHA-256 6586805d0d56e08680d02d8b68c3594075e2f00f67985288dfa76fabc050632d). The reviews pin 71 bachelor programmes and 2 specialist programmes with 275 explicit special-right, target, separate-quota, paid and foreign-paid groups. The subtotals reconcile with the published page totals: budget 2762+45=2807, paid 5150+65=5215, special right 286+5=291, target 94+1=95, separate 316+5=321, foreign paid 206+3=209. A local pipeline replay published both documents, returned unchanged on repeat, exposed 73 public HSE 2026 programmes with group seats, reached 77 public 2026 programmes together with the SGU archive, and raised the replayed 2026 coverage from 1/785 to 2/785. This is one head's partial Moscow plan, not a national catalogue; native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official RUDN 2026 directions page (https://admission.rudn.ru/undergraduate/directions/, original SHA-256 9a57f5976896cb09be005625b0f2bca26b60c6d5245474e63aaf1a2b6a3977ab, 7,721,189 bytes under an explicit 8 MiB bounded policy). The page has 187 rendered programme rows; 17 Sochi branch rows and 23 ambiguous rows (21 bachelor, 2 specialist) whose title/language/form key repeats were excluded instead of merged. The reviews pin 130 bachelor and 17 specialist programmes with 365 explicit special, separate, target, combined-quota and paid groups. A local replay published both documents, returned unchanged on repeat, and together with HSE plus the SGU archive and review reached 224 public 2026 programmes and 3/785 heads. This is two heads' partial Moscow plans, not a national catalogue; native PostgreSQL replay and CI remain required."
         }
       ],
-      "blockedReason": "Verified source coverage is 2/785 head organisations for the selected 2026 campaign when the HSE 2026 review is replayed; the working database remains at 1/785 until that import is run. The gate requires 471. 2027 remains a later, unpublished campaign and is not counted. Continue with official 2026 programme pages and independent source review; do not present 2026 facts as 2027 conditions."
+      "blockedReason": "Verified source coverage is 3/785 head organisations for the selected 2026 campaign when the HSE and RUDN 2026 reviews are replayed; the working database remains at 1/785 until those imports are run. The gate requires 471. 2027 remains a later, unpublished campaign and is not counted. Continue with official 2026 programme pages and independent source review; do not present 2026 facts as 2027 conditions."
     },
     {
       "id": "T321",
@@ -9920,10 +9925,10 @@
         },
         {
           "path": "backend/app/catalog/program_coverage.py",
-          "note": "With the owner-selected 2026 target, the reviewed source package covers 2/785 heads for 2026 after the HSE 2026 seat-plan replay (SGU legacy plus HSE; 73 HSE programmes and 275 groups, 77 public 2026 programmes with the SGU archive) and 2/785 for the later 2027 campaign. The target needs 471 heads, so acceptance stays blocked until 469 more head organisations publish verified 2026 programmes; the 2027 figures are not counted."
+          "note": "With the owner-selected 2026 target, the reviewed source package covers 3/785 heads for 2026 after the HSE and RUDN 2026 replays (SGU legacy, HSE and RUDN; 73 HSE and 147 RUDN programmes, 640 groups, 224 public 2026 programmes with the SGU archive and review) and 2/785 for the later 2027 campaign. The target needs 471 heads, so acceptance stays blocked until 468 more head organisations publish verified 2026 programmes; the 2027 figures are not counted."
         }
       ],
-      "blockedReason": "Reviewed source coverage is 2/785 head organisations for 2026 when the HSE 2026 seat plan is replayed; the working database must still run that import. The gate requires 471 and 469 are missing. 2027 is a later campaign and is not counted. Resume acceptance when 469 additional heads have at least one verified public 2026 programme; never present 2026 facts as 2027 conditions."
+      "blockedReason": "Reviewed source coverage is 3/785 head organisations for 2026 when the HSE and RUDN 2026 sources are replayed; the working database must still run those imports. The gate requires 471 and 468 are missing. 2027 is a later campaign and is not counted. Resume acceptance when 468 additional heads have at least one verified public 2026 programme; never present 2026 facts as 2027 conditions."
     },
     {
       "id": "T322",

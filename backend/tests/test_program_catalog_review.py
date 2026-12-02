@@ -92,6 +92,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'hse-urban-planning-2027': ('miccedu-1766', 2027), 'nntu-metallurgy-2027': ('miccedu-169', 2027),
         'hse-bachelor-seats-2026': ('miccedu-1766', 2026),
         'hse-specialist-seats-2026': ('miccedu-1766', 2026),
+        'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
+        'rudn-specialist-directions-2026': ('miccedu-222', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -124,6 +126,22 @@ def test_hse_2026_specialist_review_package_matches_the_published_specialist_row
             for key in ('budget_total', 'paid_total', 'special_quota', 'target_quota', 'separate_quota', 'paid_foreign')}
     assert sums == dict(budget_total=45, paid_total=65, special_quota=5,
                         target_quota=1, separate_quota=5, paid_foreign=3)
+
+
+def test_rudn_2026_review_packages_keep_unique_confirmed_programmes():
+    bachelor = next(r for r in load_reviews() if r['key'] == 'rudn-bachelor-directions-2026')
+    specialist = next(r for r in load_reviews() if r['key'] == 'rudn-specialist-directions-2026')
+    assert (bachelor['level'], len(bachelor['programs'])) == ('bachelor', 130)
+    assert (specialist['level'], len(specialist['programs'])) == ('specialist', 17)
+    assert len({p['source_key'] for p in bachelor['programs']}) == 130
+    assert len({p['source_key'] for p in specialist['programs']}) == 17
+    assert all(p['code'].split('.')[1] == '03' for p in bachelor['programs'])
+    assert all(p['code'].split('.')[1] == '05' for p in specialist['programs'])
+    assert sum(len(p['groups']) for p in bachelor['programs']) == 317
+    assert sum(len(p['groups']) for p in specialist['programs']) == 48
+    groups = [g for p in bachelor['programs'] + specialist['programs'] for g in p['groups']]
+    assert len(groups) == len({g['id'] for g in groups})
+    assert all(g['seats'] is not None and g['seats'] >= 0 for g in groups)
 
 
 HSE_SEATS = '''<html><head><title>Количество бюджетных и платных мест в 2026 году</title></head><body>

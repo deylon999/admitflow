@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 
 from app.catalog.national_catalog import load_catalog
 from app.catalog.program_catalog_review import load_reviews
-from app.sources.fetcher import valid_domains
+from app.sources.fetcher import DEFAULT_SOURCE_BYTES, MAX_SOURCE_BYTES, valid_domains
 
 
 @dataclass(frozen=True)
@@ -16,6 +16,7 @@ class ProgrammeSource:
     url: str
     review: dict | None = None
     content_type: str = 'text/html'
+    max_bytes: int = DEFAULT_SOURCE_BYTES
 
     @property
     def host(self):
@@ -57,8 +58,8 @@ CANDIDATES = (
 
 
 def load_sources():
-    reviews = tuple(ProgrammeSource(r['key'], r['university_id'], r['year'], r['url'], r, r['content_type'])
-                    for r in load_reviews())
+    reviews = tuple(ProgrammeSource(r['key'], r['university_id'], r['year'], r['url'], r, r['content_type'],
+                                    r.get('max_bytes', DEFAULT_SOURCE_BYTES)) for r in load_reviews())
     sources = reviews + CANDIDATES
     known_heads = {row.id for row in load_catalog().institutions if not row.is_branch}
     if len({source.key for source in sources}) != len(sources):
@@ -69,6 +70,7 @@ def load_sources():
                 or type(source.year) is not int or not 2000 <= source.year <= 2100
                 or url.scheme != 'https' or not valid_domains(frozenset({url.hostname}))
                 or source.content_type not in {'text/html', 'application/pdf'}
+                or type(source.max_bytes) is not int or not 1 <= source.max_bytes <= MAX_SOURCE_BYTES
                 or url.port is not None or url.username or url.password or url.fragment or not url.path
                 or (source.review is not None and source.review['final_url'] != source.url)):
             raise ValueError('catalog_invalid_source_registry')
