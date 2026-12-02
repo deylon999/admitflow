@@ -258,7 +258,7 @@ def test_populated_0014_upgrade_and_downgrade_keep_source_history(postgres_engin
         _,_,result=publish(engine,RawStore(tmp_path/'migration-raw'))
         with engine.connect() as connection:
             config.attributes['connection']=connection
-            command.upgrade(config,'0016')
+            command.upgrade(config,'head')
             command.check(config)
         assert len(values(engine))==2 and all(r[3] for r in values(engine))
         with engine.connect() as connection:
@@ -266,7 +266,7 @@ def test_populated_0014_upgrade_and_downgrade_keep_source_history(postgres_engin
             command.downgrade(config,'0014')
             assert connection.scalar(select(Publication.revision_id))==result['revisionId']
             connection.rollback()
-            command.upgrade(config,'0016')
+            command.upgrade(config,'head')
         assert len(values(engine))==2 and all(r[3] for r in values(engine))
 
 
