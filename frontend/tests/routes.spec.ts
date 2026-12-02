@@ -14,7 +14,7 @@ for(const route of runtimeRoutes)test(`route ${route}: React loads with the appr
   await expect(page.locator('#root h1, #root h2').first()).toBeVisible();
   await expect(page.locator('#root')).not.toBeEmpty();
   if(route.startsWith('/universities')||route.startsWith('/programs')) await expect(page.locator('.af-program-card, .af-catalog-detail h1').first()).toBeVisible();
-  expect(errors).toEqual([]);if(route.startsWith('/universities')||route.startsWith('/programs')||['/app','/app/watchlist','/app/watchlist/add','/app/history','/app/notifications','/app/sources','/app/competitions/mtuci-se'].includes(route))expect(backend.length).toBeGreaterThan(0);else expect(backend).toEqual([]);
+  expect(errors).toEqual([]);if(route.startsWith('/universities')||route.startsWith('/programs')||['/app','/app/forecast','/app/watchlist','/app/watchlist/add','/app/history','/app/notifications','/app/sources','/app/competitions/mtuci-se'].includes(route))expect(backend.length).toBeGreaterThan(0);else expect(backend).toEqual([]);
   await page.reload();
   await expect(page.locator('#root h1, #root h2').first()).toBeVisible();
   await page.evaluate(() => {

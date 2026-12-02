@@ -78,7 +78,7 @@ export function ProgramDetail({ id }: { id: string }) {
             </div>)}
           </Surface>
         </div>
-        <div className="af-section-heading"><h2>Какие экзамены учитывать</h2></div>
+        <div className="af-section-heading"><h2>Какие экзамены учитывать</h2><Action to={`/app/forecast?program=${encodeURIComponent(item.id)}`} variant="outline">Проверить мои баллы ↗</Action></div>
         {item.examRequirements ? <ExamRequirementsView exams={item.examRequirements} /> : <div className="af-card-grid-3"><MissingExams /></div>}
         <Surface title="Источник данных">
           <SourceNote source={item.provenance} />
