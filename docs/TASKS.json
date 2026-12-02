@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-02",
   "owner": "maintainer",
   "statusLegend": {
     "todo": "Запланировано",
@@ -10448,6 +10448,43 @@
         {
           "path": "docs/BACKEND_ORGANIZATION_FINAL_REPORT.md",
           "note": "PR #42 ready for review. Linux PostgreSQL 1278 passed, one inherited skip. Both Checks events passed at 1c7a9f1f753e."
+        }
+      ],
+      "blockedReason": null
+    },
+    {
+      "id": "T341",
+      "title": "Account profile: EGE scores, settings, privacy and owner isolation",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "review",
+      "dependsOn": [],
+      "deliverables": [
+        "backend/alembic/versions/0017_account_profile.py",
+        "backend/app/auth/account_profile_models.py",
+        "backend/app/auth/account_profile_dto.py",
+        "backend/app/auth/account_profile_api.py",
+        "backend/tests/test_account_profile.py",
+        "frontend/src/features/profile",
+        "frontend/src/shared/profile.ts",
+        "frontend/src/shared/profileDto.ts",
+        "frontend/tests/auth-live.spec.ts"
+      ],
+      "steps": [
+        "Persist owner-bound profile, EGE scores, preferences and consents with a compatible additive migration. Expose authenticated read/replace/delete API and CSRF-protected writes. Connect /app/profile, /app/settings and the dashboard summary. Keep demo routes opt-in. Add validation, owner-isolation, consent, deletion, decoder and browser E2E coverage."
+      ],
+      "acceptance": [
+        "Profile and EGE CRUD persists after a new login and on another device; another account cannot read or mutate the owner records; empty profiles return explicit defaults; personal-data and notification consents are stored and revocable; deletion removes profile and scores without deleting the account; browser E2E covers the live pages."
+      ],
+      "evidence": [
+        {
+          "path": "backend/tests/test_account_profile.py",
+          "note": "PostgreSQL-marked cases cover empty state, round trip, second-device login, EGE edit/delete, owner isolation, validation, consent revocation, CSRF and data deletion."
+        },
+        {
+          "path": "frontend/tests/auth-live.spec.ts",
+          "note": "Browser journey covers profile and EGE save/reload, dashboard summary, second device, second owner isolation, settings persistence and deletion; 1/1 Chromium passed locally on an owned SQLite runtime because Docker/PostgreSQL is unavailable here."
         }
       ],
       "blockedReason": null

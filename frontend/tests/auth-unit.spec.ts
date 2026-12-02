@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test';
 let api: typeof import('../src/shared/api');
 let dto: typeof import('../src/shared/authDto');
+let profileDto: typeof import('../src/shared/profileDto');
 test.beforeAll(async () => {
     Object.defineProperty(globalThis, 'window', { value: new EventTarget(), configurable: true });
     api = await import('../src/shared/api');
     dto = await import('../src/shared/authDto');
+    profileDto = await import('../src/shared/profileDto');
 });
 const session = { account: { id: 'user-a', email: 'a@example.org', emailVerified: true, passwordHash: 'secret' }, accessExpiresAt: '2026-11-13T12:15:00Z', absoluteExpiresAt: '2026-12-13T12:00:00Z', refreshToken: 'secret' };
 
@@ -91,4 +93,36 @@ test('owner change during retry cannot expire the newly selected account', async
         await expect(api.request('account/example', v => v)).rejects.toMatchObject({ code: 'account_changed' });
         expect(expired).toBe(0);
     } finally { globalThis.fetch = original; }
+});
+test('profile DTO keeps only bounded owner data and explicit empty defaults', () => {
+    const value = {
+        displayName: 'Анна', city: 'Москва', targetYear: 2027,
+        exams: [{ subject: 'math', score: 90 }, { subject: 'russian', score: 88 }],
+        preferences: { theme: 'dark', notifications: true },
+        consents: { personalData: true, notifications: true },
+        updatedAt: '2026-11-13T12:00:00Z', secret: 'never-render',
+    };
+    expect(profileDto.accountProfile(value)).toEqual({
+        displayName: 'Анна', city: 'Москва', targetYear: 2027,
+        exams: [{ subject: 'math', score: 90 }, { subject: 'russian', score: 88 }],
+        preferences: { theme: 'dark', notifications: true },
+        consents: { personalData: true, notifications: true },
+        updatedAt: '2026-11-13T12:00:00Z',
+    });
+    expect(profileDto.accountProfile({
+        displayName: null, city: null, targetYear: null, exams: [],
+        preferences: { theme: 'system', notifications: false },
+        consents: { personalData: false, notifications: false }, updatedAt: null,
+    })).toEqual(profileDto.emptyAccountProfile());
+    for (const bad of [
+        { ...value, displayName: 'x'.repeat(81) },
+        { ...value, displayName: ' trailing' },
+        { ...value, targetYear: 2101 },
+        { ...value, exams: [{ subject: 'astronomy', score: 90 }] },
+        { ...value, exams: [{ subject: 'math', score: 101 }] },
+        { ...value, exams: [{ subject: 'math', score: 90 }, { subject: 'math', score: 80 }] },
+        { ...value, preferences: { theme: 'neon', notifications: true } },
+        { ...value, consents: { personalData: 'yes', notifications: true } },
+        { ...value, updatedAt: '2026-02-30T00:00:00Z' },
+    ]) expect(() => profileDto.accountProfile(bad)).toThrow();
 });

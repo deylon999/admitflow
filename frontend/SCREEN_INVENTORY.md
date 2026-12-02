@@ -13,8 +13,8 @@
 | Вход | `/auth/login` | Live API, серверная проверка account session; opt-in Demo отдельно |
 | Регистрация | `/auth/register` | Live API, подтверждение email обязательно; SMTP external gate |
 | Восстановление | `/auth/recovery` | Live API, одноразовая ссылка; SMTP external gate |
-| Обзор кабинета | `/app` | Live subscriptions; явный гостевой доступ |
-| Профиль | `/app/profile` | Минимальный account guard, email/logout; полный профиль KAN-215, Demo сохранён |
+| Обзор кабинета | `/app` | Live subscriptions; профиль аккаунта читается только после входа, гостевой доступ явный |
+| Профиль | `/app/profile` | Live API: аккаунт, профиль, баллы ЕГЭ, согласие; demo сохранён |
 | Подбор по ЕГЭ | `/app/forecast` | Live API: опубликованные требования, состояния «подходит / не подходит / недостаточно данных»; demo отдельно |
 | Результат прогноза | `/app/forecast/example` | Нет feature API; opt-in demo, без серверного успеха |
 | Объяснение прогноза | `/app/forecast/method` | Нет feature API; opt-in demo, без серверного успеха |
@@ -25,7 +25,7 @@
 | Сравнение | `/app/compare` | Нет feature API; opt-in demo, без серверного успеха |
 | История | `/app/history` | Live private changes; loading/empty/error/retry |
 | Уведомления | `/app/notifications` | Live private changes, без вымышленных событий |
-| Настройки | `/app/settings` | Нет feature API; opt-in demo, без серверного успеха |
+| Настройки | `/app/settings` | Live API: тема, уведомления, согласия и удаление данных; demo отдельно |
 | Источники данных | `/app/sources` | Live coverage, архив отдельно от свежего импорта |
 | Пустое состояние | `/app/states/empty` | Нет feature API; opt-in demo, без серверного успеха |
 | Ошибка данных | `/app/states/error` | Нет feature API; opt-in demo, без серверного успеха |
@@ -40,6 +40,8 @@
 
 Дополнительный алиас списка конкурсов — /app/competitions. Страница
 /app/competitions/{id} использует group ID, /app/watchlist/{id} — subscription ID.
+Профиль, баллы ЕГЭ, предпочтения и согласия хранятся в PostgreSQL отдельно для
+каждого аккаунта; другой владелец не может прочитать или изменить эти записи.
 Текущие маршруты определены в [App.tsx](src/App.tsx).
 
 Технические маршруты /auth/verify и /auth/reset читают токен из fragment

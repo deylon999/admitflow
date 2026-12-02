@@ -137,6 +137,67 @@ test('PostgreSQL account lifecycle, strict refresh across tabs, guest preservati
     clock(0);
 });
 
+test('PostgreSQL profile CRUD, EGE scores, settings, privacy consent and owner isolation', async ({ page, context }) => {
+    test.setTimeout(150000); clock(0);
+    const email = 'profile-owner@example.org', otherEmail = 'profile-other@example.org';
+    await register(page, email);
+    await login(page, email);
+    await expect(page.getByRole('heading', { name: 'Мой аккаунт', exact: true })).toBeVisible();
+
+    await page.getByLabel('ИМЯ', { exact: true }).fill('Анна Тестова');
+    await page.getByLabel('ГОРОД', { exact: true }).fill('Москва');
+    await page.getByLabel('ГОД ПОСТУПЛЕНИЯ', { exact: true }).fill('2027');
+    await page.getByLabel('Согласен на обработку персональных данных').check();
+    await page.getByRole('button', { name: '+ Добавить предмет' }).click();
+    await page.getByLabel('Балл: Русский язык').fill('88');
+    await page.getByRole('button', { name: '+ Добавить предмет' }).click();
+    await page.getByLabel('Балл: Математика (профильная)').fill('90');
+    await page.getByRole('button', { name: 'Сохранить профиль' }).click();
+    await expect(page.getByRole('status')).toContainText('Профиль сохранён на сервере');
+    await page.reload();
+    await expect(page.getByLabel('ИМЯ', { exact: true })).toHaveValue('Анна Тестова');
+    await expect(page.getByLabel('Балл: Русский язык')).toHaveValue('88');
+    await expect(page.getByLabel('Балл: Математика (профильная)')).toHaveValue('90');
+
+    await page.goto('/app');
+    await expect(page.getByRole('heading', { name: 'Мой профиль', exact: true })).toBeVisible();
+    await expect(page.locator('#root')).toContainText('Анна Тестова');
+    await expect(page.locator('#root')).toContainText('Баллы ЕГЭ');
+
+    const secondDevice = await context.browser()!.newContext();
+    const second = await secondDevice.newPage();
+    await login(second, email);
+    await expect(second.getByLabel('ИМЯ', { exact: true })).toHaveValue('Анна Тестова');
+    await expect(second.getByLabel('Балл: Математика (профильная)')).toHaveValue('90');
+
+    const otherContext = await context.browser()!.newContext();
+    const other = await otherContext.newPage();
+    await register(other, otherEmail);
+    await login(other, otherEmail);
+    await expect(other.getByLabel('ИМЯ', { exact: true })).toHaveValue('');
+    await expect(other.locator('#root')).not.toContainText('Анна Тестова');
+
+    await page.goto('/app/settings');
+    await page.getByLabel('ТЕМА ИНТЕРФЕЙСА').selectOption('dark');
+    await page.getByLabel('Согласен получать уведомления по email').check();
+    await page.getByRole('button', { name: 'Сохранить настройки' }).click();
+    await expect(page.getByRole('status')).toContainText('Настройки сохранены на сервере');
+    await page.reload();
+    await expect(page.getByLabel('ТЕМА ИНТЕРФЕЙСА')).toHaveValue('dark');
+    await expect(page.getByLabel('Согласен получать уведомления по email')).toBeChecked();
+
+    await page.getByRole('button', { name: 'Очистить мои данные' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.getByRole('button', { name: 'Удалить данные', exact: true }).click();
+    await expect(page.getByRole('status')).toContainText('Данные профиля, баллы и согласия удалены');
+    await page.goto('/app/profile');
+    await expect(page.getByLabel('ИМЯ', { exact: true })).toHaveValue('');
+    await expect(page.getByText('Баллы пока не добавлены.')).toBeVisible();
+    await expect(page.getByLabel('Согласен на обработку персональных данных')).not.toBeChecked();
+    await expect(page.locator('#root')).not.toContainText('Анна Тестова');
+    await otherContext.close(); await secondDevice.close();
+});
+
 test('PostgreSQL account switch, other-account recovery isolation, wrong password and CSRF', async ({ page, context }) => {
     clock(0);
     const alice = 'switch-alice@example.org', bob = 'switch-bob@example.org';
