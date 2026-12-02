@@ -36,7 +36,7 @@ function ProgrammeCampaignSection({ coverage, target }: { coverage: ProgrammeCov
   const width = Math.round((campaign.share ?? 0) * 1000) / 10;
   const documents = coverage.sources.documents;
   return <Surface tone="soft" title={`Программы: кампания ${campaign.year}`} className="af-coverage-programmes"
-    description="Целевая кампания считается отдельно от архивных лет и от справочника вузов. Одна подтверждённая программа не означает, что программы вуза собраны полностью.">
+    description="Целевая кампания — последняя опубликованная. Архивные и более поздние кампании считаются отдельно и не смешиваются с ней. Одна подтверждённая программа не означает, что программы вуза собраны полностью.">
     <div className="af-coverage-layer__head">
       <div>
         <strong className="af-big-number">{percent(campaign.share)}</strong>
@@ -71,8 +71,8 @@ function ProgrammeCampaignSection({ coverage, target }: { coverage: ProgrammeCov
       </tr>)}</tbody>
     </table></div>
     <p className="af-caption">Филиалы отдельно: {campaign.branches.coveredBranches} с программами, {campaign.branches.programs} программ, {campaign.branches.competitionGroups} групп. Не сопоставлено с реестром программ: {campaign.unmappedPrograms}.</p>
-    {coverage.historicalCampaigns.length > 0 && <>
-      <h3 className="af-coverage-programmes__sub">Архивные кампании</h3>
+    <h3 className="af-coverage-programmes__sub">Архивные кампании</h3>
+    {coverage.historicalCampaigns.length > 0 ? <>
       <div className="af-table-scroll"><table className="af-table af-coverage-programmes__history">
         <thead><tr><th>Кампания</th><th>Вузов</th><th>Программ</th><th>Групп</th><th>Доля</th></tr></thead>
         <tbody>{coverage.historicalCampaigns.map(row => <tr key={row.year}>
@@ -81,7 +81,18 @@ function ProgrammeCampaignSection({ coverage, target }: { coverage: ProgrammeCov
         </tr>)}</tbody>
       </table></div>
       <p className="af-caption">Историческая кампания засчитывается только своему году и не увеличивает покрытие {campaign.year}.</p>
-    </>}
+    </> : <p className="af-caption">Более ранних проверенных кампаний нет.</p>}
+    <h3 className="af-coverage-programmes__sub">Более поздние кампании</h3>
+    {coverage.laterCampaigns.length > 0 ? <>
+      <div className="af-table-scroll"><table className="af-table af-coverage-programmes__later">
+        <thead><tr><th>Кампания</th><th>Вузов</th><th>Программ</th><th>Групп</th><th>Доля</th></tr></thead>
+        <tbody>{coverage.laterCampaigns.map(row => <tr key={row.year}>
+          <td>{row.year}</td><td>{row.coveredHeads} из {row.totalHeads}</td><td>{row.programs}</td>
+          <td>{row.competitionGroups}</td><td>{percent(row.share)}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <p className="af-caption">Более поздние кампании не засчитываются в целевую и не наследуют её факты. Данные {campaign.year} года не являются условиями приёма следующего года.</p>
+    </> : <p className="af-caption">Более поздних проверенных кампаний нет. Данные {campaign.year} года не переносятся на следующий год.</p>}
     {documents.length > 0 && <>
       <h3 className="af-coverage-programmes__sub">Подтверждённые оригиналы</h3>
       <div className="af-table-scroll"><table className="af-table af-coverage-programmes__sources">

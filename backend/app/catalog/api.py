@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.catalog import search_universities
 from app.catalog.coverage import coverage
 from app.catalog.national_coverage import national_coverage, with_checksum
+from app.catalog.program_coverage import DEFAULT_TARGET_YEAR
 from app.catalog.source_catalog import GroupCatalog, groups as search_groups
 from app.schemas import CatalogRead, CoverageRead, SourceStatus
 from app.sources.status import source_status
@@ -34,8 +35,10 @@ def install_legacy_catalog(app, database, source_registry):
         return coverage(db,registry=source_registry)
 
     @app.get('/api/v1/coverage/national')
-    def get_national_coverage(db: Session = Depends(database)):
+    def get_national_coverage(target_year: int|None=Query(None,alias='targetYear',ge=2000,le=2100),
+                              db: Session = Depends(database)):
         # Only programme provenance and aggregates; no applicant or session data.
         if db.get_bind().dialect.name == 'postgresql':
             db.connection(execution_options={'isolation_level': 'REPEATABLE READ'})
-        return with_checksum(national_coverage(db,registry_rules=source_registry))
+        return with_checksum(national_coverage(db,registry_rules=source_registry,
+            target_year=target_year if target_year is not None else DEFAULT_TARGET_YEAR))

@@ -15,7 +15,10 @@ from app.catalog.program_catalog_models import (
 from app.catalog.program_catalog_sources import OBSERVATIONS, load_sources
 from app.catalog.product_catalog import legacy_programs, program_index, source_program_index
 
-DEFAULT_TARGET_YEAR = 2027
+# Owner decision 2026-12-02: the target campaign is 2026, the latest campaign
+# with published official programme pages. 2027 stays in laterCampaigns and is
+# never populated with 2026 facts.
+DEFAULT_TARGET_YEAR = 2026
 
 
 def coverage_numbers(covered, total):

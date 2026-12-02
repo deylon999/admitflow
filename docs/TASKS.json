@@ -9860,22 +9860,26 @@
         "backend/app/catalog/program_coverage.py"
       ],
       "steps": [
-        "2027 coverage >=60% of dated official head denominator (471/785 until reviewed update); regions/levels/branches, partial university sets, historical years, errors/conflicts and source versions separate; independent original-source audit."
+        "2026 coverage >=60% of dated official head denominator (471/785 until reviewed update); 2026 is the owner-selected target because it is the latest campaign with published official pages. 2027 stays in laterCampaigns and never receives 2026 facts. Regions/levels/branches, partial university sets, historical years, errors/conflicts and source versions separate; independent original-source audit."
       ],
       "acceptance": [
-        "2027 coverage >=60% of dated official head denominator (471/785 until reviewed update); regions/levels/branches, partial university sets, historical years, errors/conflicts and source versions separate; independent original-source audit."
+        "2026 coverage >=60% of dated official head denominator (471/785 until reviewed update); 2026 is the owner-selected target because it is the latest campaign with published official pages. 2027 stays in laterCampaigns and never receives 2026 facts. Regions/levels/branches, partial university sets, historical years, errors/conflicts and source versions separate; independent original-source audit."
       ],
       "evidence": [
         {
           "path": "scripts/qa/verify_program_catalog.py",
-          "note": "On 2026-11-22, replayed four reviewed originals on isolated PostgreSQL 17.11 at Alembic 0016. Campaign 2027 reached 2/785 heads with 4 programmes and zero confirmed competition groups. Campaign 2026 had 1/785 heads with 4 programme entries and 2 groups. Re-import preserved all publication IDs. The real Chromium journey passed and 82 focused Linux tests passed."
+          "note": "On 2026-11-22, replayed four reviewed originals on isolated PostgreSQL 17.11 at Alembic 0016. Campaign 2027 reached 2/785 heads with 4 programmes and zero confirmed competition groups. Campaign 2026 had 1/785 heads with 4 programme entries and 2 groups. Re-import preserved all publication IDs. The real Chromium journey passed and 82 focused Linux tests passed. The 2026 figure is now the target; the 2027 figure is kept in laterCampaigns."
         },
         {
           "path": "backend/app/catalog/program_catalog_sources.py",
           "note": "Dated original hashes and dispositions for the SFU, RUDN and ITMO pages. SFU states that admission information is forthcoming. The other sampled pages give insufficient evidence for programme publication in 2027."
+        },
+        {
+          "path": "backend/app/catalog/program_coverage.py",
+          "note": "Owner decision 2026-12-02: the target campaign changed from 2027 to 2026 because official 2027 programme pages are not published. The report keeps 2027 in laterCampaigns, exposes targetYear for explicit checks and never presents 2026 facts as 2027 conditions. KAN-227 identities are unchanged."
         }
       ],
-      "blockedReason": "Verified coverage is 2/785 for 2027, short of the required 471. Continue in batches as official 2027 programme documents are confirmed and resume acceptance when 469 additional head organisations have at least one verified public programme."
+      "blockedReason": "Verified coverage is 1/785 head organisations for the selected 2026 campaign; the gate requires 471 and 470 are missing. 2027 remains a later, unpublished campaign and is not counted. Continue with official 2026 programme pages and independent source review; do not present 2026 facts as 2027 conditions."
     },
     {
       "id": "T321",
@@ -9905,14 +9909,14 @@
         },
         {
           "path": "frontend/src/features/coverage/CoveragePage.tsx",
-          "note": "The v3 coverage page renders the target-year programme gate, partial sets, branches, levels, conflicts, source errors and archived campaigns from programCoverage. The browser check asserts 0/785 for 2027, the 471-head requirement and the separate 2026 archive row."
+          "note": "The v3 coverage page renders the target-year programme gate, partial sets, branches, levels, conflicts, source errors and archived or later campaigns from programCoverage. The browser check asserts 1/785 for the selected 2026 target, the 470-head gap and the separate later-campaign note."
         },
         {
           "path": "backend/app/catalog/program_coverage.py",
-          "note": "PR #47 head c104106 reports 2027 coverage of 2/785 heads with 4 programmes and no confirmed groups; the 2026 archive has 1/785 heads. The target needs 471 heads, so acceptance stays blocked until 469 more head organisations publish verified 2027 programmes."
+          "note": "With the owner-selected 2026 target, the verified catalogue covers 1/785 heads for 2026 and 2/785 for the later 2027 campaign. The target needs 471 heads, so acceptance stays blocked until 470 more head organisations publish verified 2026 programmes; the 2027 figures are not counted."
         }
       ],
-      "blockedReason": "Target coverage is 2/785 verified head organisations for 2027; the gate requires 471. Official 2027 programme documents are not published for most heads (SFU promises them by 20 January 2027). Resume acceptance when 469 additional heads have at least one verified public 2027 programme; do not substitute 2026 facts."
+      "blockedReason": "Target coverage is 1/785 verified head organisations for 2026; the gate requires 471 and 470 are missing. 2027 is a later campaign and is not counted. Resume acceptance when 470 additional heads have at least one verified public 2026 programme; never present 2026 facts as 2027 conditions."
     },
     {
       "id": "T322",

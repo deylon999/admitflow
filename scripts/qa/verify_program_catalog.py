@@ -103,21 +103,31 @@ def main(argv=None):
             assert request('/api/v1/catalog/universities/miccedu-1766')['knownProgramCount'] == 3
             assert request('/api/v1/catalog/universities/miccedu-169')['knownProgramCount'] == 1
             assert request('/api/v1/catalog/universities?q=22.03.02')['total'] == 1
-            actual_coverage = request('/api/v1/coverage/national')['programCoverage']
+            default_coverage = request('/api/v1/coverage/national')['programCoverage']
+            assert default_coverage['targetCampaign']['year'] == 2026
+            assert default_coverage['targetCampaign']['coveredHeads'] == 1
+            assert default_coverage['targetCampaign']['programs'] == request(path+'?year=2026')['total'] == 4
+            assert default_coverage['targetCampaign']['competitionGroups'] == 2
+            actual_coverage = request('/api/v1/coverage/national?targetYear=2027')['programCoverage']
             assert actual_coverage['targetCampaign']['coveredHeads'] == 2
             assert actual_coverage['targetCampaign']['programs'] == request(path+'?year=2027')['total'] == 4
             assert actual_coverage['targetCampaign']['competitionGroups'] == 0
+            assert actual_coverage['historicalCampaigns'][0]['year'] == 2026
             report['apiExamples'] = {'legacySgu':before['sgu-2026-4588'], 'target2027':target, 'metallurgy2027':metallurgy}
         with Session(engine) as db:
             coverage = with_checksum(national_coverage(db))
-            assert coverage['programCoverage'] == actual_coverage
+            assert coverage['programCoverage'] == default_coverage
+            coverage_2027 = with_checksum(national_coverage(db, target_year=2027))
+            assert coverage_2027['programCoverage'] == actual_coverage
             report['coverage'] = {key:coverage[key] for key in ('generatedAt','denominator','byYear','inputs','programCoverage')}
+            report['coverage2027'] = {key:coverage_2027[key] for key in ('generatedAt','denominator','byYear','inputs','programCoverage')}
             report.update(postgresVersion=db.scalar(text('SHOW server_version')), schemaRevision=db.scalar(text('SELECT version_num FROM alembic_version')),
                 internalDocumentPublications=db.scalar(select(func.count()).select_from(ProgramCatalogPublication)),
                 canonicalPrograms=db.scalar(select(func.count()).select_from(Program)),
                 programmeFacts=db.scalar(select(func.count()).select_from(ProgramCatalogFact)),
                 legacyCompetitionGroups=db.scalar(select(func.count()).select_from(CompetitionGroup)),
-                existingPublicPrograms=len(before), target2027PublicPrograms=actual_coverage['targetCampaign']['programs'])
+                existingPublicPrograms=len(before), target2026PublicPrograms=default_coverage['targetCampaign']['programs'],
+                target2027PublicPrograms=actual_coverage['targetCampaign']['programs'])
             sources=[]
             for review,result in zip(load_reviews(),first['items']):
                 revision=db.get(ProgramCatalogRevision,result['revisionId'])
