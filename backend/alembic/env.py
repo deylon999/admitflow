@@ -1,4 +1,5 @@
 from app.auth import accounts  # Register independent account metadata.
+from app.auth import account_profile_models  # Register owner-bound profile metadata.
 from alembic import context
 
 from app import admissions  # Register the complete target schema.

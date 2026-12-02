@@ -101,7 +101,9 @@ def create_app(settings: Settings | None = None, *, registration_mailer=None):
             yield session
 
     from .auth.account_api import install as install_accounts
-    install_accounts(app, database, config, engine, mailer=registration_mailer)
+    auth_clock = install_accounts(app, database, config, engine, mailer=registration_mailer)
+    from .auth.account_profile_api import install as install_account_profiles
+    install_account_profiles(app, database, auth_clock)
 
     def clock():
         return utcnow()

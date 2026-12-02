@@ -1,4 +1,5 @@
 from app.auth import accounts  # Register account tables for non-HTTP migration callers.
+from app.auth import account_profile_models  # Register owner-bound profile tables.
 from app.catalog import program_catalog_models  # Register programme evidence without HTTP imports.
 from pathlib import Path
 from functools import lru_cache

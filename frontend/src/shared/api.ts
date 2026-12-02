@@ -47,6 +47,8 @@ const authMessages: Record<string, string> = {
     invalid_input: 'Проверьте email и пароль. Новый пароль: от 15 до 128 символов.',
     auth_unavailable: 'Авторизация временно недоступна. Повторите позже.',
     rate_limited: 'Слишком много запросов. Повторите позже.',
+    consent_required: 'Для хранения профиля и баллов нужно согласие на обработку персональных данных.',
+    not_found: 'Запись не найдена.',
 };
 export class ApiError extends Error {
     constructor(public status: number, message?: string, public requiresSession = status === 401, public code?: string, public retryAfter?: number) {

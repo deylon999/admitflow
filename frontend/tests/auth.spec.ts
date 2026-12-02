@@ -1,9 +1,17 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
 type Server = { user: string | null; expired: boolean; refreshes: number; posts: string[]; failure?: number; delay?: number };
+const emptyProfile = () => ({ displayName: null, city: null, targetYear: null, exams: [], preferences: { theme: 'system', notifications: false }, consents: { personalData: false, notifications: false }, updatedAt: null });
 async function mockAuth(context: BrowserContext) {
     const server: Server = { user: null, expired: false, refreshes: 0, posts: [] };
     const dto = () => ({ account: { id: server.user, email: `${server.user}@example.org`, emailVerified: true }, accessExpiresAt: '2026-11-13T12:15:00Z', absoluteExpiresAt: '2026-12-13T12:00:00Z' });
+    await context.route('**/api/v1/account/profile**', async route => {
+        const method = route.request().method();
+        if (method === 'GET') return route.fulfill({ json: emptyProfile() });
+        if (method === 'PUT') return route.fulfill({ json: { ...route.request().postDataJSON(), updatedAt: '2026-11-13T12:00:00Z' } });
+        if (method === 'DELETE') return route.fulfill({ status: 204 });
+        return route.fulfill({ status: 405, json: {} });
+    });
     await context.route('**/api/v1/auth/**', async route => {
         const path = new URL(route.request().url()).pathname.split('/auth/')[1];
         const post = route.request().method() === 'POST';

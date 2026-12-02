@@ -489,3 +489,4 @@ def install(app, database, config, engine, *, mailer=None, clock=None):
         return response
 
     app.include_router(router)
+    return clock
