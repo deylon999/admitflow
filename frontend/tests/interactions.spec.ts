@@ -51,6 +51,6 @@ for(const mode of ['login','register','recovery'])test(`auth ${mode}: original f
 });
 
 test('SPA links, back/forward and source mobile navigation work',async({page})=>{
-  await page.goto('/');await page.locator('.header-actions .button-primary').click();await expect(page).toHaveURL(/\/app\/forecast$/);await page.goBack();await expect(page.locator('.hero h1')).toBeVisible();await page.goForward();await expect(page.getByRole('heading',{name:'Функция пока не подключена'})).toBeVisible();
+  await page.goto('/');await page.locator('.header-actions .button-primary').click();await expect(page).toHaveURL(/\/app\/forecast$/);await page.goBack();await expect(page.locator('.hero h1')).toBeVisible();await page.goForward();await expect(page.getByRole('heading',{name:'Какие направления подходят по твоим баллам?'})).toBeVisible();
   await page.setViewportSize({width:390,height:844});await expect(page.locator('.af-mobile-nav')).toBeVisible();await page.locator('.af-mobile-nav a[href="/universities"]').click();await expect(page).toHaveURL(/\/universities$/);
 });

@@ -1,5 +1,6 @@
 import { LiveDirections, LiveEvents, LiveSources, LiveAdd, Unsupported } from '../pages/LivePages';
 import { CoveragePage } from '../pages/CoveragePage';
+import { ExamMatchPage } from '../features/matching/ExamMatchPage';
 import { CompetitionPage, CompetitionsIndex, CompetitorsPage } from '../pages/CompetitionPages';
 import { AccountPage } from '../pages/AccountPages';
 import {
@@ -33,7 +34,7 @@ export function PrivateRoute({ path, tracked, onToggle }: {
     case '/app': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><Dashboard tracked={tracked}/></Unsupported> : <LiveDirections />;
     case '/app/competitions': return <CompetitionsIndex />;
     case '/app/profile': return new URLSearchParams(location.search).get('mode') === 'demo' ? <Unsupported><ProfilePage /></Unsupported> : <AccountPage />;
-    case '/app/forecast': return <Unsupported><ForecastForm /></Unsupported>;
+    case '/app/forecast': return new URLSearchParams(location.search).get('mode') === 'demo' ? <Unsupported><ForecastForm /></Unsupported> : <ExamMatchPage />;
     case '/app/forecast/example': return <Unsupported><ForecastResult /></Unsupported>;
     case '/app/forecast/method': return <Unsupported><ForecastMethod /></Unsupported>;
     case '/app/watchlist': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><Watchlist tracked={tracked} onToggle={onToggle} /></Unsupported> : <LiveDirections />;

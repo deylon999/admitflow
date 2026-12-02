@@ -65,3 +65,52 @@
   .af-university-catalog .af-university-card > .af-program-card__stats small { flex-basis: 100%; }
   .af-university-catalog .af-university-card > .af-program-card__actions { grid-row: 5; }
 }
+
+/* EGE eligibility form and honest three-state results. Reuses v3 surfaces,
+   fields, pills and metrics; no probability UI is introduced. */
+.af-match-page .af-page-heading__action .af-action { white-space: normal; }
+.af-match-form .af-form-grid { align-items: start; }
+.af-score-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 44px; gap: 10px; align-items: end; grid-column: 1 / -1; }
+.af-score-row .af-field { min-width: 0; }
+.af-score-remove { width: 44px; height: 51px; border: 1px solid var(--af-stroke); border-radius: 12px; background: white; color: var(--af-muted); font-size: 22px; cursor: pointer; }
+.af-score-remove:disabled { opacity: .35; cursor: default; }
+.af-add-score { margin-top: 14px; }
+.af-form-error { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #ffede8; color: #a5221f; font-size: 13px; }
+.af-match-side.af-surface h2 { margin: 18px 0 12px; font-size: 28px; }
+.af-match-side__state { padding: 10px 0; border-top: 1px solid #ffffff33; }
+.af-match-side__state b, .af-match-side__state span { display: block; }
+.af-match-side__state b { font-size: 14px; }
+.af-match-side__state span { font-size: 12px; color: #edf0ff; }
+.af-match-side.af-surface .af-caption { margin-top: 12px; color: #edf0ff; }
+.af-match-results { margin-top: 30px; scroll-margin-top: 96px; }
+.af-grid-metrics.af-match-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.af-match-list { display: grid; gap: 18px; }
+.af-match-card .af-match-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.af-match-card .af-match-card__head h2 { font-size: 24px; line-height: 1.2; margin: 6px 0 8px; }
+.af-match-card .af-match-card__head h2 a { color: inherit; text-decoration: none; }
+.af-match-card .af-match-card__head p { color: var(--af-muted); font-size: 12.5px; }
+.af-match-card .af-match-verdict { margin: 16px 0 10px; color: #2b5e12; background: #f2ffd6; border-radius: 12px; padding: 12px 14px; font-size: 13px; }
+.af-match-card .af-match-reasons { margin: 16px 0 10px; padding-left: 20px; color: #a5221f; font-size: 13px; display: grid; gap: 6px; }
+.af-match-card .af-match-note { margin: 14px 0; color: var(--af-muted); font-size: 13px; }
+.af-match-card .af-match-tests { margin: 12px 0; border-top: 1px solid var(--af-stroke); padding-top: 12px; }
+.af-match-card .af-match-tests summary { cursor: pointer; font-weight: 800; font-size: 13px; color: var(--af-muted); }
+.af-match-card .af-match-test { padding: 12px 0 4px; }
+.af-match-card .af-match-test + .af-match-test { border-top: 1px dashed var(--af-stroke); }
+.af-match-card .af-match-test__title { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .04em; color: var(--af-muted); }
+.af-match-card .af-match-test.is-passed .af-match-test__title b { color: #2b5e12; }
+.af-match-card .af-match-test.is-failed .af-match-test__title b { color: #a5221f; }
+.af-match-card .af-match-option { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; font-size: 13px; }
+.af-match-card .af-match-option small { color: var(--af-muted); text-align: right; }
+.af-match-card .af-match-option.is-passed small { color: #2b5e12; }
+.af-match-card .af-match-option.is-failed small { color: #a5221f; }
+.af-match-card .af-match-card__actions { display: flex; flex-wrap: wrap; gap: 14px; border-top: 1px solid var(--af-stroke); margin-top: 12px; padding-top: 12px; }
+.af-match-card .af-match-card__actions .af-small-link { min-height: 44px; display: inline-flex; align-items: center; }
+.af-match-results .af-match-assumptions { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 13px; color: var(--af-muted); }
+@media (max-width: 650px) {
+  .af-match-results { scroll-margin-top: 84px; }
+  .af-match-card .af-match-card__head { flex-direction: column; }
+  .af-grid-metrics.af-match-summary { grid-template-columns: 1fr; }
+  .af-score-row { grid-template-columns: minmax(0, 1fr) 100px 40px; }
+  .af-match-card .af-match-option { flex-direction: column; gap: 2px; }
+  .af-match-card .af-match-option small { text-align: left; }
+}
