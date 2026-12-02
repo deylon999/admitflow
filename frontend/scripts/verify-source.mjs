@@ -1,6 +1,13 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { verifyAppPageModules, verifyDemoProgramCard } from './verify-app-page-modules.mjs';
+const sourceRoot='../../admitflow-frontend-v3-main/';
+try {
+  await access(sourceRoot+'index.html');
+} catch {
+  console.error('Original sibling React project is required at ../admitflow-frontend-v3-main.');
+  process.exit(1);
+}
 const manifest=JSON.parse(await readFile('../docs/evidence/frontend-v3-exact/source-manifest.json','utf8'));
 const compared=[];
 // Explicitly scoped functional integration; all other original UI remains frozen.
