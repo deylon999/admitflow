@@ -13,6 +13,7 @@ from ..admissions import Campaign, CompetitionGroup, CompetitionGroupProgram, Un
 from .catalog_import import REVIEWED_IDS, expected_fields, reviewed_profiles
 from .accreditation_registry import SOURCE_URL as ACCREDITATION_URL, load_registry
 from .national_catalog import load_catalog
+from .exam_matching import ASSUMPTIONS, DISCLAIMER, STATUS_ORDER, MatchRequest, MatchResponse, assess, to_item
 from .exam_requirements import SUBJECTS, for_group
 from .product_catalog_schemas import (
     Accreditation, CatalogCompetitionGroup, CatalogProgram, CatalogUniversity, ExamOption, ExamRequirements, ExamSource, ExamTest, ProgramPage,
@@ -569,3 +570,20 @@ def install(app, database):
         if not keys:
             raise HTTPException(404, 'Направление не найдено.')
         return hydrate_programs(db, keys, legacy)[0]
+
+    @app.post('/api/v1/catalog/match', response_model=MatchResponse)
+    def match_exams(payload: MatchRequest, db: Session = Depends(catalog_database)):
+        # A read-only comparison: no applicant data is stored and no forecast is produced.
+        index, legacy = program_index(db)
+        keys = db.execute(select(index).where(index.c.id.in_(payload.program_ids))).all()
+        by_id = {program.id: program for program in hydrate_programs(db, keys, legacy)}
+        if any(program_id not in by_id for program_id in payload.program_ids):
+            raise HTTPException(404, 'Направление не найдено.')
+        if any(by_id[program_id].year != payload.year for program_id in payload.program_ids):
+            raise HTTPException(422, 'Направление относится к другой приёмной кампании.')
+        scores = {exam.subject: exam.score for exam in payload.exams}
+        items = [to_item(assess(by_id[program_id].exam_requirements, scores), by_id[program_id])
+                 for program_id in payload.program_ids]
+        items.sort(key=lambda item: (STATUS_ORDER[item.status], item.program.title.casefold(), item.program.id))
+        return MatchResponse(year=payload.year, items=items, total=len(items),
+                             assumptions=list(ASSUMPTIONS), disclaimer=DISCLAIMER)
