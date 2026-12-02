@@ -10484,7 +10484,7 @@
         },
         {
           "path": "frontend/tests/auth-live.spec.ts",
-          "note": "Browser journey covers profile and EGE save/reload, dashboard summary, second device, second owner isolation, settings persistence and deletion; 1/1 Chromium passed locally on an owned SQLite runtime because Docker/PostgreSQL is unavailable here."
+          "note": "Browser journey covers profile and EGE save/reload, dashboard summary, second device, second owner isolation, settings persistence and deletion; 1/1 Chromium passed locally on an owned SQLite runtime because Docker/PostgreSQL is unavailable here. PR #51: https://github.com/deylon999/admitflow/pull/51"
         }
       ],
       "blockedReason": null
