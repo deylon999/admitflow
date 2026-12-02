@@ -10522,7 +10522,7 @@
         },
         {
           "path": "frontend/tests/auth-live.spec.ts",
-          "note": "7/7 live account journeys passed in Chromium on an owned SQLite runtime because PostgreSQL/Docker is unavailable locally; the same file remains the native-PostgreSQL three-browser CI suite."
+          "note": "7/7 live account journeys passed in Chromium on an owned SQLite runtime because PostgreSQL/Docker is unavailable locally; the same file remains the native-PostgreSQL three-browser CI suite. PR #52 (stacked on #51): https://github.com/deylon999/admitflow/pull/52"
         },
         {
           "path": "frontend/tests/auth-unit.spec.ts",
