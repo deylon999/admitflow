@@ -3,7 +3,7 @@ import { RouteLink } from './RouteLink';
 
 const navigation = [
   { to: '/app', icon: '▦', label: 'Обзор' },
-  { to: '/app/forecast', icon: '◇', label: 'Мой прогноз' },
+  { to: '/app/forecast', icon: '◇', label: 'Подбор по ЕГЭ' },
   { to: '/universities', icon: '▥', label: 'Вузы' },
   { to: '/programs', icon: '▤', label: 'Направления' },
   { to: '/app/watchlist', icon: '♡', label: 'Мои направления' },

@@ -15,7 +15,7 @@
 | Восстановление | `/auth/recovery` | Live API, одноразовая ссылка; SMTP external gate |
 | Обзор кабинета | `/app` | Live subscriptions; явный гостевой доступ |
 | Профиль | `/app/profile` | Минимальный account guard, email/logout; полный профиль KAN-215, Demo сохранён |
-| Ввод баллов/прогноз | `/app/forecast` | Нет feature API; opt-in demo, без серверного успеха |
+| Подбор по ЕГЭ | `/app/forecast` | Live API: опубликованные требования, состояния «подходит / не подходит / недостаточно данных»; demo отдельно |
 | Результат прогноза | `/app/forecast/example` | Нет feature API; opt-in demo, без серверного успеха |
 | Объяснение прогноза | `/app/forecast/method` | Нет feature API; opt-in demo, без серверного успеха |
 | Трекер направлений | `/app/watchlist` | Live subscriptions; localStorage только в opt-in demo |
