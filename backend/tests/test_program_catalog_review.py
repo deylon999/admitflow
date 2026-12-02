@@ -90,9 +90,74 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
     assert {r['key']: (r['university_id'], r['year']) for r in reviews} == {
         'hse-design-2027': ('miccedu-1766', 2027), 'sgu-seats-2026': ('sgu-saratov', 2026),
         'hse-urban-planning-2027': ('miccedu-1766', 2027), 'nntu-metallurgy-2027': ('miccedu-169', 2027),
+        'hse-bachelor-seats-2026': ('miccedu-1766', 2026),
+        'hse-specialist-seats-2026': ('miccedu-1766', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
+
+
+def test_hse_2026_review_package_keeps_ids_groups_and_selection_consistent():
+    review = next(r for r in load_reviews() if r['key'] == 'hse-bachelor-seats-2026')
+    assert review['year'] == 2026 and review['university_id'] == 'miccedu-1766'
+    assert len(review['programs']) == 71 == len({p['source_key'] for p in review['programs']})
+    assert [item['source_key'] for item in review['selection']] == [p['source_key'] for p in review['programs']]
+    assert all(p['code'].split('.')[1] == '03' for p in review['programs'])
+    assert all(p['study_form'] in ('full-time', 'part-time') for p in review['programs'])
+    groups = [g for p in review['programs'] for g in p['groups']]
+    assert len(groups) == 268 == len({g['id'] for g in groups})
+    assert all(g['seats'] is not None and g['seats'] >= 0 for g in groups)
+    assert all(g['funding'] in ('budget', 'paid') and g['category'] and g['study_form'] for g in groups)
+    sums = {key: sum(p['admission_totals'][key] or 0 for p in review['programs'])
+            for key in ('budget_total', 'paid_total', 'special_quota', 'target_quota', 'separate_quota', 'paid_foreign')}
+    assert sums == dict(budget_total=2762, paid_total=5150, special_quota=286,
+                        target_quota=94, separate_quota=316, paid_foreign=206)
+
+
+def test_hse_2026_specialist_review_package_matches_the_published_specialist_rows():
+    review = next(r for r in load_reviews() if r['key'] == 'hse-specialist-seats-2026')
+    assert review['level'] == 'specialist' and len(review['programs']) == 2
+    assert [p['code'] for p in review['programs']] == ['10.05.01', '52.05.01']
+    groups = [g for p in review['programs'] for g in p['groups']]
+    assert len(groups) == 7 == len({g['id'] for g in groups})
+    sums = {key: sum(p['admission_totals'][key] or 0 for p in review['programs'])
+            for key in ('budget_total', 'paid_total', 'special_quota', 'target_quota', 'separate_quota', 'paid_foreign')}
+    assert sums == dict(budget_total=45, paid_total=65, special_quota=5,
+                        target_quota=1, separate_quota=5, paid_foreign=3)
+
+
+HSE_SEATS = '''<html><head><title>Количество бюджетных и платных мест в 2026 году</title></head><body>
+<table>
+<tr><th>Направление подготовки</th><th>Онлайн</th><th>Бюджетные места</th><th>Особое право</th>
+<th>Целевая квота</th><th>Отдельная квота</th><th>Места по договорам об оказании платных образовательных услуг</th><th>Места для иностранных граждан, платные места</th></tr>
+<tr><td>очная форма обучения</td></tr>
+<tr><td>НАПРАВЛЕНИЕ ПОДГОТОВКИ 01.03.01 МАТЕМАТИКА</td></tr>
+<tr><td>Математика</td><td></td><td>60</td><td>6</td><td>12 1</td><td>6</td><td>25</td><td>2</td></tr>
+<tr><td>СПЕЦИАЛЬНОСТЬ 10.05.01 КОМПЬЮТЕРНАЯ БЕЗОПАСНОСТЬ</td></tr>
+<tr><td>Компьютерная безопасность</td><td></td><td>45</td><td>5</td><td>-</td><td>5</td><td>40</td><td>1</td></tr>
+<tr><td>очно-заочная форма обучения</td></tr>
+<tr><td>НАПРАВЛЕНИЕ ПОДГОТОВКИ 40.03.01 ЮРИСПРУДЕНЦИЯ</td></tr>
+<tr><td>Правовое регулирование бизнеса</td><td></td><td>-</td><td>-</td><td>-</td><td>-</td><td>38</td><td>-</td></tr>
+</table></body></html>'''
+
+
+def test_hse_2026_seat_plan_keeps_budget_quotas_and_paid_groups_apart():
+    review = dict(university_id='miccedu-1766', year=2026, level='bachelor',
+                  source_namespace='hse-bachelor-seats-2026')
+    records = EXTRACTORS['hse-seat-plan-2026-v1'](BeautifulSoup(HSE_SEATS, 'html.parser'), review)
+    assert [(r['code'], r['title'], r['study_form']) for r in records] == [
+        ('01.03.01', 'Математика', 'full-time'),
+        ('40.03.01', 'Правовое регулирование бизнеса', 'part-time'),
+    ]
+    assert records[0]['admission_totals'] == dict(budget_total=60, special_quota=6, target_quota=12,
+        separate_quota=6, paid_total=25, paid_foreign=2, online=False)
+    assert [(g['category'], g['funding'], g['seats']) for g in records[0]['groups']] == [
+        ('special-right', 'budget', 6), ('target-quota', 'budget', 12), ('separate-quota', 'budget', 6),
+        ('general', 'paid', 25), ('foreign-paid', 'paid', 2)]
+    assert all(len(g['id']) == 36 for r in records for g in r['groups'])
+    changed = dict(review, year=2027)
+    with pytest.raises(ValueError, match='campaign_mismatch'):
+        EXTRACTORS['hse-seat-plan-2026-v1'](BeautifulSoup(HSE_SEATS, 'html.parser'), changed)
 
 
 @pytest.mark.parametrize(('change', 'error'), [

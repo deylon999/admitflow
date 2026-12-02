@@ -12,6 +12,8 @@ from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
+from app.catalog.catalog_identity import campaign_id, competition_group_id
+
 REVIEWS = Path(__file__).resolve().parents[1] / 'data' / 'program-catalog-reviews.json'
 
 
@@ -171,6 +173,103 @@ def nntu_department_brochure(body, review):
     return [_record(key, profile, code, 'full-time')]
 
 
+HSE_2026_FORMS = {'очная форма обучения': 'full-time', 'очно-заочная форма обучения': 'part-time',
+                  'заочная форма обучения': 'extramural'}
+HSE_2026_HEADER = re.compile(
+    r'^(?:НАПРАВЛЕНИЕ ПОДГОТОВКИ|СПЕЦИАЛЬНОСТЬ|Направление подготовки|Специальность)\s+'
+    r'(\d{2}\.\d{2}\.\d{2})\s+(.+)$', re.I)
+HSE_2026_NUMBER = re.compile(r'^(\d{1,7})(?:\s+(\d{1,3}))?\*?$')
+
+
+def hse_seat_plan(doc, review):
+    """HSE's official 2026 bachelor/specialist seat plan, one row per programme and form.
+
+    The published table has one budget total plus explicit special-right,
+    target, separate-quota, paid and foreign-paid columns. Aggregate budget is
+    never relabelled as a general-competition group; only explicit columns
+    become groups.
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-1766' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    title_text = clean(doc.title.get_text(' ', strip=True)) if doc.title else ''
+    if f'в {review["year"]} году' not in title_text or 'Количество бюджетных и платных мест' not in title_text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    table = tables[0]
+    headers = table.find('tr').find_all(['th', 'td'], recursive=False)
+    header_text = [clean(cell.get_text(' ', strip=True)) for cell in headers]
+    if (len(headers) != 8 or 'Бюджетные' not in header_text[2] or 'платных' not in header_text[6]
+            or 'иностранных' not in header_text[7]):
+        raise ValueError('catalog_source_structure_changed')
+
+    def number(cell):
+        value = clean(cell.get_text(' ', strip=True))
+        if value in ('', '-', '—', '–'):
+            return None
+        match = HSE_2026_NUMBER.fullmatch(value)
+        if not match:
+            raise ValueError('catalog_invalid_places')
+        return int(match.group(1))
+
+    form = code = programme = None
+    records = []
+    for row in table.find_all('tr')[1:]:
+        cells = row.find_all(['th', 'td'], recursive=False)
+        if len(cells) == 1:
+            value = clean(cells[0].get_text(' ', strip=True))
+            if value in HSE_2026_FORMS:
+                form, code, programme = HSE_2026_FORMS[value], None, None
+                continue
+            match = HSE_2026_HEADER.match(value)
+            if match:
+                code, programme = match.group(1), match.group(2).strip()
+                continue
+            if value.startswith('Итого') or value == 'Всего:':
+                continue
+            raise ValueError('catalog_source_structure_changed')
+        if len(cells) != 8 or form is None or code is None or programme is None:
+            raise ValueError('catalog_source_structure_changed')
+        name = clean(cells[0].get_text(' ', strip=True))
+        if name.startswith('Итого') or name == 'Всего:':
+            continue
+        if code.split('.')[1] != levels[review['level']]:
+            continue
+        key = f'{code}:{name}'
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=number(cells[2]), special_quota=number(cells[3]),
+                      target_quota=number(cells[4]), separate_quota=number(cells[5]),
+                      paid_total=number(cells[6]), paid_foreign=number(cells[7]),
+                      online=clean(cells[1].get_text(' ', strip=True)) == 'Да')
+        record = _record(key, name, code, form, totals)
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        for category, label, funding, seats in (
+                ('special-right', 'особое право', 'budget', totals['special_quota']),
+                ('target-quota', 'целевая квота', 'budget', totals['target_quota']),
+                ('separate-quota', 'отдельная квота', 'budget', totals['separate_quota']),
+                ('general', 'платные места', 'paid', totals['paid_total']),
+                ('foreign-paid', 'иностранные граждане, платные места', 'paid', totals['paid_foreign'])):
+            if seats is None:
+                continue
+            # The programme title can exceed the group ID limit; hash it into a
+            # stable, reproducible discriminator instead of truncating names.
+            token = hashlib.sha256(name.encode('utf-8')).hexdigest()[:16]
+            official_id = f'{code}:{form}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{name} · {label}', study_form=form,
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['hse-seat-plan-2026-v1'] = hse_seat_plan
 PDF_EXTRACTORS = {'nntu-metallurgy-brochure-v1': nntu_department_brochure}
 
 

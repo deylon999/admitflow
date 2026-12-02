@@ -7,11 +7,12 @@ from datetime import datetime, timedelta
 import hashlib
 
 import pytest
+from bs4 import BeautifulSoup
 from sqlalchemy import func, insert, select
 from sqlalchemy.orm import Session
 
 from app.admissions import Campaign, CompetitionGroup, CompetitionGroupProgram, Program, Source, University
-from app.catalog_identity import campaign_id, program_id
+from app.catalog_identity import campaign_id, competition_group_id, program_id
 from app.catalog_import import import_reviewed
 from app.program_catalog_models import (ProgramCatalogDocument as Document, ProgramCatalogRevision as Revision,
     ProgramCatalogFact as Fact, ProgramCatalogGroupFact as GroupFact, ProgramCatalogPublication as Publication,
@@ -21,7 +22,7 @@ from app.program_catalog_review import EXTRACTORS, load_reviews
 from app.sources.storage import RawStore, StorageError
 from app.sources.retention import cleanup_raw
 from native_support import postgres_engine  # noqa: F401
-from test_program_catalog_review import package
+from test_program_catalog_review import HSE_SEATS, package
 
 pytestmark = pytest.mark.postgres
 
@@ -206,6 +207,96 @@ def test_one_confirmed_group_can_link_multiple_programmes_without_new_identity(p
         assert db.scalar(select(func.count()).select_from(GroupFact))==2
         assert db.scalar(select(func.count()).select_from(CompetitionGroupProgram))==2
         assert db.scalar(select(func.count()).select_from(CompetitionGroup))==1
+
+
+def test_reviewed_group_is_created_with_scoped_identity(postgres_engine, store, monkeypatch):
+    body, review = source()
+    cid = campaign_id(review['university_id'], review['year'], review['level'])
+    official_id = 'official-group-1'
+    expected = competition_group_id(cid, review['source_namespace'], official_id,
+        study_form='full-time', funding='budget', category='general')
+    group = dict(id=expected, official_id=official_id, title='Synthetic confirmed competition',
+                 study_form='full-time', funding='budget', category='general', seats=10)
+
+    def with_group(doc, scope):
+        values = EXTRACTORS['hse-moscow-announcement-v1'](doc, scope)
+        for record in values:
+            record['groups'] = [group]
+        return values
+
+    monkeypatch.setitem(EXTRACTORS, review['extractor_version'], with_group)
+    for record in review['programs']:
+        record['groups'] = [group]
+    first = import_document(postgres_engine, review, body, store)
+    assert first['outcome'] == 'published'
+    with Session(postgres_engine) as db:
+        created = db.get(CompetitionGroup, expected)
+        assert (created.campaign_id, created.official_id, created.title, created.seats, created.coverage) == (
+            cid, official_id, 'Synthetic confirmed competition', 10, 'candidate')
+        assert db.scalar(select(func.count()).select_from(CompetitionGroupProgram)) == 2
+        assert db.scalar(select(func.count()).select_from(GroupFact)) == 2
+    assert import_document(postgres_engine, review, body, store)['outcome'] == 'unchanged'
+    with Session(postgres_engine) as db:
+        assert db.scalar(select(func.count()).select_from(CompetitionGroup)) == 1
+
+
+def test_conflicting_group_with_same_official_id_is_rejected(postgres_engine, store, monkeypatch):
+    body, review = source()
+    cid = campaign_id(review['university_id'], review['year'], review['level'])
+    official_id = 'official-group-1'
+    with postgres_engine.begin() as db:
+        db.execute(insert(University).values(id=review['university_id'], name=review['university_name'],
+            official_url=review['university_url'], provenance_url=review['url'],
+            verified_at=datetime.fromisoformat(review['checked_at'])))
+        db.execute(insert(Campaign).values(id=cid, university_id=review['university_id'],
+            year=review['year'], level=review['level']))
+        db.execute(insert(CompetitionGroup).values(id='legacy-group', official_id=official_id,
+            campaign_id=cid, title='Synthetic confirmed competition', study_form='full-time',
+            funding='budget', category='general', seats=11, coverage='candidate'))
+    group = dict(id='ignored-review-id', official_id=official_id, title='Synthetic confirmed competition',
+                 study_form='full-time', funding='budget', category='general', seats=10)
+
+    def with_group(doc, scope):
+        values = EXTRACTORS['hse-moscow-announcement-v1'](doc, scope)
+        for record in values:
+            record['groups'] = [group]
+        return values
+
+    monkeypatch.setitem(EXTRACTORS, review['extractor_version'], with_group)
+    for record in review['programs']:
+        record['groups'] = [group]
+    result = import_document(postgres_engine, review, body, store)
+    assert result['outcome'] == 'rejected' and result['error'] == 'catalog_group_identity_conflict'
+    with Session(postgres_engine) as db:
+        assert db.scalar(select(func.count()).select_from(Fact)) == 0
+        assert db.scalar(select(func.count()).select_from(Publication)) == 0
+        assert db.scalar(select(func.count()).select_from(Program)) == 0
+
+
+def test_hse_2026_seat_plan_imports_programmes_and_groups_on_postgres(postgres_engine, store):
+    body = HSE_SEATS.encode()
+    base = deepcopy(next(review for review in load_reviews() if review['key'] == 'hse-design-2027'))
+    skeleton = dict(university_id='miccedu-1766', year=2026, level='bachelor',
+                    source_namespace='synthetic-hse-seats-2026')
+    records = EXTRACTORS['hse-seat-plan-2026-v1'](BeautifulSoup(body, 'html.parser'), skeleton)
+    review = base | dict(key='synthetic-hse-seats-2026', year=2026, level='bachelor',
+        source_namespace='synthetic-hse-seats-2026', url='https://ba.hse.ru/kolmest',
+        final_url='https://ba.hse.ru/kolmest', original_sha256=hashlib.sha256(body).hexdigest(),
+        fetched_at='2026-12-02T19:00:00+00:00', checked_at='2026-12-02T19:05:00+00:00',
+        extractor_version='hse-seat-plan-2026-v1', completeness='partial',
+        selection=[{'source_key': record['source_key']} for record in records],
+        programs=records, document_type='seat-plan', verification_status='verified',
+        review_method='Synthetic HSE 2026 seat-plan fixture, not real source evidence')
+    first = import_document(postgres_engine, review, body, store)
+    assert first['outcome'] == 'published' and first['programs'] == 2
+    with Session(postgres_engine) as db:
+        assert db.get(Revision, first['revisionId']).group_count == 6
+        assert db.scalar(select(func.count()).select_from(CompetitionGroup)) == 6
+        assert db.scalar(select(func.count()).select_from(CompetitionGroupProgram)) == 6
+        assert db.scalar(select(func.count()).select_from(GroupFact)) == 6
+    assert import_document(postgres_engine, review, body, store)['outcome'] == 'unchanged'
+    with Session(postgres_engine) as db:
+        assert db.scalar(select(func.count()).select_from(CompetitionGroup)) == 6
 
 
 def test_retention_preserves_programme_originals_and_old_revisions(postgres_engine,store):

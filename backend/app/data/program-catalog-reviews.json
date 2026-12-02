@@ -192,6 +192,4212 @@
       ],
       "document_type": "department-admission-brochure",
       "verification_status": "verified"
+    },
+    {
+      "key": "hse-bachelor-seats-2026",
+      "university_id": "miccedu-1766",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "hse-bachelor-seats-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет «Высшая школа экономики»",
+      "university_url": "http://www.hse.ru",
+      "region": "г.Москва",
+      "url": "https://ba.hse.ru/kolmest",
+      "final_url": "https://ba.hse.ru/kolmest",
+      "original_sha256": "6586805d0d56e08680d02d8b68c3594075e2f00f67985288dfa76fabc050632d",
+      "fetched_at": "2026-12-02T19:01:45.726523+00:00",
+      "checked_at": "2026-12-02T19:20:00+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "hse-seat-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.01:Математика"
+        },
+        {
+          "source_key": "01.03.01:Совместный бакалавриат НИУ ВШЭ и Центра педагогического мастерства"
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика"
+        },
+        {
+          "source_key": "01.03.02:Прикладной анализ данных"
+        },
+        {
+          "source_key": "01.03.02:Компьютерные науки и анализ данных"
+        },
+        {
+          "source_key": "01.03.04:Прикладная математика"
+        },
+        {
+          "source_key": "03.03.02:Физика"
+        },
+        {
+          "source_key": "04.03.01:Химия"
+        },
+        {
+          "source_key": "04.03.02:Химия новых материалов"
+        },
+        {
+          "source_key": "05.03.02:География глобальных изменений и геоинформационные технологии"
+        },
+        {
+          "source_key": "06.03.01:Клеточная и молекулярная биотехнология"
+        },
+        {
+          "source_key": "06.03.01:Когнитивная нейробиология"
+        },
+        {
+          "source_key": "07.03.04:Девелопмент и городское планирование"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия"
+        },
+        {
+          "source_key": "09.03.04:Дизайн и разработка информационных продуктов"
+        },
+        {
+          "source_key": "09.03.04:Разработка игр и цифровых продуктов"
+        },
+        {
+          "source_key": "09.03.04:Проектирование интеллектуальных робототехнических систем"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность"
+        },
+        {
+          "source_key": "11.03.02:Цифровые технологии и телекоммуникации"
+        },
+        {
+          "source_key": "27.03.05:Управление технологическими инновациями"
+        },
+        {
+          "source_key": "37.03.01:Психология"
+        },
+        {
+          "source_key": "38.03.01:Экономика"
+        },
+        {
+          "source_key": "38.03.01:Совместная программа по экономике НИУ ВШЭ и РЭШ"
+        },
+        {
+          "source_key": "38.03.01:Экономика и анализ данных"
+        },
+        {
+          "source_key": "38.03.01:Экономика и статистика"
+        },
+        {
+          "source_key": "38.03.01:Экономический анализ"
+        },
+        {
+          "source_key": "38.03.01:Мировая экономика"
+        },
+        {
+          "source_key": "38.03.01:Международная программа по экономике и финансам"
+        },
+        {
+          "source_key": "38.03.02:Управление бизнесом"
+        },
+        {
+          "source_key": "38.03.02:Маркетинг и рыночная аналитика"
+        },
+        {
+          "source_key": "38.03.02:Международный бизнес (реализуется на английском языке)"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление"
+        },
+        {
+          "source_key": "38.03.05:Бизнес-информатика"
+        },
+        {
+          "source_key": "38.03.05:Технологии анализа данных в бизнесе"
+        },
+        {
+          "source_key": "38.03.05:Управление цифровым продуктом"
+        },
+        {
+          "source_key": "39.03.01:Социология"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция: цифровой юрист"
+        },
+        {
+          "source_key": "41.03.01:Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia"
+        },
+        {
+          "source_key": "41.03.04:Политология"
+        },
+        {
+          "source_key": "41.03.05:Международные отношения"
+        },
+        {
+          "source_key": "41.03.05:Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies »"
+        },
+        {
+          "source_key": "41.03.06:Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies »"
+        },
+        {
+          "source_key": "41.03.06:Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью"
+        },
+        {
+          "source_key": "42.03.01:Стратегия и продюсирование в коммуникациях"
+        },
+        {
+          "source_key": "42.03.01:Глобальные цифровые коммуникации"
+        },
+        {
+          "source_key": "42.03.02:Журналистика"
+        },
+        {
+          "source_key": "42.03.05:Медиакоммуникации"
+        },
+        {
+          "source_key": "42.03.05:Кинопроизводство"
+        },
+        {
+          "source_key": "42.03.05:Управление в креативных индустриях"
+        },
+        {
+          "source_key": "42.03.05:Глобальные цифровые коммуникации"
+        },
+        {
+          "source_key": "42.03.05:Реклама и связи с общественностью"
+        },
+        {
+          "source_key": "45.03.01:Современная филология"
+        },
+        {
+          "source_key": "45.03.01:Классическая филология"
+        },
+        {
+          "source_key": "45.03.02:Иностранные языки и межкультурная коммуникация"
+        },
+        {
+          "source_key": "45.03.03:Фундаментальная и компьютерная лингвистика"
+        },
+        {
+          "source_key": "46.03.01:История"
+        },
+        {
+          "source_key": "47.03.01:Практическая философия"
+        },
+        {
+          "source_key": "50.03.02:Современное искусство"
+        },
+        {
+          "source_key": "50.03.03:История искусств"
+        },
+        {
+          "source_key": "51.03.01:Культурология"
+        },
+        {
+          "source_key": "54.03.01:Дизайн"
+        },
+        {
+          "source_key": "54.03.01:Мода"
+        },
+        {
+          "source_key": "54.03.01:Разработка игр и цифровых продуктов"
+        },
+        {
+          "source_key": "58.03.01:Востоковедение"
+        },
+        {
+          "source_key": "58.03.01:Арабский мир и Христианский Восток"
+        },
+        {
+          "source_key": "58.03.01:Иран и Центральная Азия"
+        },
+        {
+          "source_key": "58.03.01:Китай: язык, культура, общество"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция: правовое регулирование бизнеса"
+        }
+      ],
+      "review_method": "Official HSE 2026 Moscow bachelor seat plan. Checked the page title, eight-column header, form sections, programme codes and every row. The bachelor subtotals reconcile with the published totals after excluding the two specialist rows: budget 2762+45=2807, paid 5150+65=5215, special right 286+5=291, target 94+1=95, separate 316+5=321, foreign paid 206+3=209. Aggregate budget was kept in admission_totals and never turned into a general-competition group; quota and paid groups use only explicit published columns.",
+      "programs": [
+        {
+          "source_key": "01.03.01:Математика",
+          "title": "Математика",
+          "code": "01.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 60,
+            "special_quota": 6,
+            "target_quota": null,
+            "separate_quota": 6,
+            "paid_total": 25,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "3ad53063-0a88-5ae4-a51d-d2108f35fe2b",
+              "official_id": "01.03.01:full-time:special-right:a5cd0f3dd54df28a",
+              "title": "Математика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 6
+            },
+            {
+              "id": "9cb6407c-aed0-5c27-8f8d-b9b22aebc431",
+              "official_id": "01.03.01:full-time:separate-quota:a5cd0f3dd54df28a",
+              "title": "Математика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "fac12d48-20da-5880-a5c9-b8fa10f45c37",
+              "official_id": "01.03.01:full-time:general:a5cd0f3dd54df28a",
+              "title": "Математика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "01.03.01:Совместный бакалавриат НИУ ВШЭ и Центра педагогического мастерства",
+          "title": "Совместный бакалавриат НИУ ВШЭ и Центра педагогического мастерства",
+          "code": "01.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "target_quota": null,
+            "separate_quota": 3,
+            "paid_total": 15,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "8715fbe1-243d-5d8c-ac19-a7e3faed1e62",
+              "official_id": "01.03.01:full-time:special-right:19d0ef9426e512ec",
+              "title": "Совместный бакалавриат НИУ ВШЭ и Центра педагогического мастерства · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 3
+            },
+            {
+              "id": "855d2c50-ed5c-5fb0-81fd-7590b3c6f6ad",
+              "official_id": "01.03.01:full-time:separate-quota:19d0ef9426e512ec",
+              "title": "Совместный бакалавриат НИУ ВШЭ и Центра педагогического мастерства · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "86ccd366-58ff-5541-94b1-47d75e5390cd",
+              "official_id": "01.03.01:full-time:general:19d0ef9426e512ec",
+              "title": "Совместный бакалавриат НИУ ВШЭ и Центра педагогического мастерства · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика",
+          "title": "Прикладная математика и информатика",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 195,
+            "special_quota": 20,
+            "target_quota": 12,
+            "separate_quota": 20,
+            "paid_total": 220,
+            "paid_foreign": 10,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "0dbd7ee4-1f9e-5a43-b130-fc144ceca1aa",
+              "official_id": "01.03.02:full-time:special-right:6138b4d3abe1528e",
+              "title": "Прикладная математика и информатика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 20
+            },
+            {
+              "id": "8a651906-0a34-5c64-ab35-ad223b57c0e4",
+              "official_id": "01.03.02:full-time:target-quota:6138b4d3abe1528e",
+              "title": "Прикладная математика и информатика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 12
+            },
+            {
+              "id": "530c5097-1bfa-5a1b-91e0-0aacd3660454",
+              "official_id": "01.03.02:full-time:separate-quota:6138b4d3abe1528e",
+              "title": "Прикладная математика и информатика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 20
+            },
+            {
+              "id": "72b2ae00-e3a6-5122-8311-bdf6e2353dda",
+              "official_id": "01.03.02:full-time:general:6138b4d3abe1528e",
+              "title": "Прикладная математика и информатика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 220
+            },
+            {
+              "id": "01cdd473-26a5-5021-b9e8-7ffb7463ca74",
+              "official_id": "01.03.02:full-time:foreign-paid:6138b4d3abe1528e",
+              "title": "Прикладная математика и информатика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "01.03.02:Прикладной анализ данных",
+          "title": "Прикладной анализ данных",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 220,
+            "paid_foreign": 10,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "61b8b965-768b-56ff-bca1-eff0a6ce794f",
+              "official_id": "01.03.02:full-time:general:4ef1f9103d7fae13",
+              "title": "Прикладной анализ данных · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 220
+            },
+            {
+              "id": "2d24c76b-30ff-546b-a211-b56529d23552",
+              "official_id": "01.03.02:full-time:foreign-paid:4ef1f9103d7fae13",
+              "title": "Прикладной анализ данных · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "01.03.02:Компьютерные науки и анализ данных",
+          "title": "Компьютерные науки и анализ данных",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 1,
+            "target_quota": null,
+            "separate_quota": 8,
+            "paid_total": 150,
+            "paid_foreign": 10,
+            "online": true
+          },
+          "groups": [
+            {
+              "id": "e85f1550-00c7-52e1-9990-09c736e78383",
+              "official_id": "01.03.02:full-time:special-right:a70e5693a8288dcb",
+              "title": "Компьютерные науки и анализ данных · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 1
+            },
+            {
+              "id": "f9a14b73-30d7-5217-bab5-70284f36d28c",
+              "official_id": "01.03.02:full-time:separate-quota:a70e5693a8288dcb",
+              "title": "Компьютерные науки и анализ данных · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "d407b794-deee-5b8b-80c7-cc58bf778e5f",
+              "official_id": "01.03.02:full-time:general:a70e5693a8288dcb",
+              "title": "Компьютерные науки и анализ данных · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 150
+            },
+            {
+              "id": "d5a540b2-dce2-528a-9f04-c3e5fa83f71b",
+              "official_id": "01.03.02:full-time:foreign-paid:a70e5693a8288dcb",
+              "title": "Компьютерные науки и анализ данных · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "01.03.04:Прикладная математика",
+          "title": "Прикладная математика",
+          "code": "01.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 80,
+            "special_quota": 8,
+            "target_quota": 2,
+            "separate_quota": 8,
+            "paid_total": 70,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "453f8aa8-636c-5bc8-bab4-536dc8ddbb26",
+              "official_id": "01.03.04:full-time:special-right:6beabe3f1ea297f9",
+              "title": "Прикладная математика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 8
+            },
+            {
+              "id": "7b01e7eb-2d49-5adb-930b-c280c159478d",
+              "official_id": "01.03.04:full-time:target-quota:6beabe3f1ea297f9",
+              "title": "Прикладная математика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "236c6e0e-90b0-5d8c-b3c4-7a11dacd3c47",
+              "official_id": "01.03.04:full-time:separate-quota:6beabe3f1ea297f9",
+              "title": "Прикладная математика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "2cbdf405-3af7-58d8-9839-6b9058182692",
+              "official_id": "01.03.04:full-time:general:6beabe3f1ea297f9",
+              "title": "Прикладная математика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 70
+            },
+            {
+              "id": "a34f5040-a59c-55e5-9224-5442b1b779cd",
+              "official_id": "01.03.04:full-time:foreign-paid:6beabe3f1ea297f9",
+              "title": "Прикладная математика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "03.03.02:Физика",
+          "title": "Физика",
+          "code": "03.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 40,
+            "special_quota": 4,
+            "target_quota": null,
+            "separate_quota": 4,
+            "paid_total": 30,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "f72ec086-30db-5002-811e-3e6fcd6ac2de",
+              "official_id": "03.03.02:full-time:special-right:ced1575cb231027b",
+              "title": "Физика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "f371fced-25a1-5412-a506-076b02572e34",
+              "official_id": "03.03.02:full-time:separate-quota:ced1575cb231027b",
+              "title": "Физика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "2d275a90-c5c5-5524-8df2-991a9aea1ea9",
+              "official_id": "03.03.02:full-time:general:ced1575cb231027b",
+              "title": "Физика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            },
+            {
+              "id": "e462cd32-7e10-5742-bcae-aa251aae7af3",
+              "official_id": "03.03.02:full-time:foreign-paid:ced1575cb231027b",
+              "title": "Физика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "04.03.01:Химия",
+          "title": "Химия",
+          "code": "04.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 35,
+            "special_quota": 4,
+            "target_quota": null,
+            "separate_quota": 4,
+            "paid_total": 10,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "e7cfb9be-0c85-5882-82bd-f1ad0f5a6fd0",
+              "official_id": "04.03.01:full-time:special-right:bd77539a283be154",
+              "title": "Химия · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "e0910f30-7ad1-5b4e-94e9-8f6777098ab7",
+              "official_id": "04.03.01:full-time:separate-quota:bd77539a283be154",
+              "title": "Химия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "266bdf6a-d11d-5bd4-808a-e90ed99eb812",
+              "official_id": "04.03.01:full-time:general:bd77539a283be154",
+              "title": "Химия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "9630f347-0903-5751-b14f-cdb9952fcec7",
+              "official_id": "04.03.01:full-time:foreign-paid:bd77539a283be154",
+              "title": "Химия · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "04.03.02:Химия новых материалов",
+          "title": "Химия новых материалов",
+          "code": "04.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 15,
+            "special_quota": 2,
+            "target_quota": null,
+            "separate_quota": 2,
+            "paid_total": 5,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "6e64ea24-cfd0-58f8-9ff5-105cf2d33e3d",
+              "official_id": "04.03.02:full-time:special-right:ecb1b0a9acd9e45d",
+              "title": "Химия новых материалов · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 2
+            },
+            {
+              "id": "28e94f2d-017d-501e-afd4-c8a27f3cd947",
+              "official_id": "04.03.02:full-time:separate-quota:ecb1b0a9acd9e45d",
+              "title": "Химия новых материалов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "a14f78a7-72f7-5496-a2ed-14f8c4522799",
+              "official_id": "04.03.02:full-time:general:ecb1b0a9acd9e45d",
+              "title": "Химия новых материалов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "d50c5aff-d0f6-5728-afc1-30e1ade14865",
+              "official_id": "04.03.02:full-time:foreign-paid:ecb1b0a9acd9e45d",
+              "title": "Химия новых материалов · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "05.03.02:География глобальных изменений и геоинформационные технологии",
+          "title": "География глобальных изменений и геоинформационные технологии",
+          "code": "05.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 40,
+            "special_quota": 4,
+            "target_quota": null,
+            "separate_quota": 4,
+            "paid_total": 20,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "06aed796-c88b-58c8-9dea-97ad73533aa0",
+              "official_id": "05.03.02:full-time:special-right:68fbd717afbdb7ba",
+              "title": "География глобальных изменений и геоинформационные технологии · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "463085da-efbe-57d3-a340-0aedc0ee965e",
+              "official_id": "05.03.02:full-time:separate-quota:68fbd717afbdb7ba",
+              "title": "География глобальных изменений и геоинформационные технологии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "a458861e-bb54-5c54-864d-19c7a8082374",
+              "official_id": "05.03.02:full-time:general:68fbd717afbdb7ba",
+              "title": "География глобальных изменений и геоинформационные технологии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            },
+            {
+              "id": "b0c0dc37-fb3a-59e5-bdce-b5f4528e4463",
+              "official_id": "05.03.02:full-time:foreign-paid:68fbd717afbdb7ba",
+              "title": "География глобальных изменений и геоинформационные технологии · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "06.03.01:Клеточная и молекулярная биотехнология",
+          "title": "Клеточная и молекулярная биотехнология",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "target_quota": 2,
+            "separate_quota": 3,
+            "paid_total": 15,
+            "paid_foreign": 2,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "3c75bf06-9f69-549c-b527-3d99be7daa9d",
+              "official_id": "06.03.01:full-time:special-right:4ee27789353d01dd",
+              "title": "Клеточная и молекулярная биотехнология · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 3
+            },
+            {
+              "id": "34ecfd18-95c7-5621-94bd-dba23b8abd70",
+              "official_id": "06.03.01:full-time:target-quota:4ee27789353d01dd",
+              "title": "Клеточная и молекулярная биотехнология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "3e47ddda-2a63-54f3-92ea-c37de6e14ced",
+              "official_id": "06.03.01:full-time:separate-quota:4ee27789353d01dd",
+              "title": "Клеточная и молекулярная биотехнология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "c47a9411-3afc-5267-b60f-9c22f8cbfbc5",
+              "official_id": "06.03.01:full-time:general:4ee27789353d01dd",
+              "title": "Клеточная и молекулярная биотехнология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "4dce07f0-b8ab-5b9e-b57e-849e681b397e",
+              "official_id": "06.03.01:full-time:foreign-paid:4ee27789353d01dd",
+              "title": "Клеточная и молекулярная биотехнология · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "06.03.01:Когнитивная нейробиология",
+          "title": "Когнитивная нейробиология",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 15,
+            "special_quota": 2,
+            "target_quota": null,
+            "separate_quota": 2,
+            "paid_total": 10,
+            "paid_foreign": 2,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "302b6164-522b-51c5-8ce4-597a1157591a",
+              "official_id": "06.03.01:full-time:special-right:ab28790d904de53e",
+              "title": "Когнитивная нейробиология · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 2
+            },
+            {
+              "id": "dc88b544-32ed-58af-931d-f399bea99f50",
+              "official_id": "06.03.01:full-time:separate-quota:ab28790d904de53e",
+              "title": "Когнитивная нейробиология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "6e57c0cf-eedb-5034-86c1-604b898ff1af",
+              "official_id": "06.03.01:full-time:general:ab28790d904de53e",
+              "title": "Когнитивная нейробиология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "f5438d1b-56d9-52cf-8f53-a54525f66fcd",
+              "official_id": "06.03.01:full-time:foreign-paid:ab28790d904de53e",
+              "title": "Когнитивная нейробиология · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "07.03.04:Девелопмент и городское планирование",
+          "title": "Девелопмент и городское планирование",
+          "code": "07.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "target_quota": null,
+            "separate_quota": 5,
+            "paid_total": 50,
+            "paid_foreign": 2,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "de04f5ed-a44d-5653-b498-e4ee3a998add",
+              "official_id": "07.03.04:full-time:special-right:0f1e1e32cf56f696",
+              "title": "Девелопмент и городское планирование · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 5
+            },
+            {
+              "id": "eed76b9e-50c8-5d04-a181-136a4f6bfa25",
+              "official_id": "07.03.04:full-time:separate-quota:0f1e1e32cf56f696",
+              "title": "Девелопмент и городское планирование · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "5f846440-5f9c-505a-91a7-559a23916d59",
+              "official_id": "07.03.04:full-time:general:0f1e1e32cf56f696",
+              "title": "Девелопмент и городское планирование · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            },
+            {
+              "id": "c2cbd73b-1dce-571b-a6cd-84e67aa9e9c5",
+              "official_id": "07.03.04:full-time:foreign-paid:0f1e1e32cf56f696",
+              "title": "Девелопмент и городское планирование · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 125,
+            "special_quota": 13,
+            "target_quota": null,
+            "separate_quota": 13,
+            "paid_total": 90,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "f7c6cad5-2108-5820-863c-c05d16c5ee8c",
+              "official_id": "09.03.01:full-time:special-right:b883c5a68650f29e",
+              "title": "Информатика и вычислительная техника · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 13
+            },
+            {
+              "id": "873df95f-37c3-5c2c-8030-a54991247c03",
+              "official_id": "09.03.01:full-time:separate-quota:b883c5a68650f29e",
+              "title": "Информатика и вычислительная техника · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 13
+            },
+            {
+              "id": "ce707b47-6a5f-5743-95d7-1326aa8364f9",
+              "official_id": "09.03.01:full-time:general:b883c5a68650f29e",
+              "title": "Информатика и вычислительная техника · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 90
+            },
+            {
+              "id": "1a80fc35-784f-5efd-8d6f-4de671a0efaa",
+              "official_id": "09.03.01:full-time:foreign-paid:b883c5a68650f29e",
+              "title": "Информатика и вычислительная техника · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 160,
+            "special_quota": 16,
+            "target_quota": 10,
+            "separate_quota": 16,
+            "paid_total": 125,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "40a8638f-1c11-594e-b120-a7c68bbba9a8",
+              "official_id": "09.03.04:full-time:special-right:c8f31c85ed8320fe",
+              "title": "Программная инженерия · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 16
+            },
+            {
+              "id": "542e0a0c-368e-5b92-8dce-b7c1b71ca7e0",
+              "official_id": "09.03.04:full-time:target-quota:c8f31c85ed8320fe",
+              "title": "Программная инженерия · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 10
+            },
+            {
+              "id": "212197b2-c0d2-5dcf-9bae-d4c96ea6baf7",
+              "official_id": "09.03.04:full-time:separate-quota:c8f31c85ed8320fe",
+              "title": "Программная инженерия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 16
+            },
+            {
+              "id": "743e8df6-6ee5-5d44-b255-4592de7b144a",
+              "official_id": "09.03.04:full-time:general:c8f31c85ed8320fe",
+              "title": "Программная инженерия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 125
+            },
+            {
+              "id": "490589b9-8bc4-5770-8312-6b41569a8554",
+              "official_id": "09.03.04:full-time:foreign-paid:c8f31c85ed8320fe",
+              "title": "Программная инженерия · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.04:Дизайн и разработка информационных продуктов",
+          "title": "Дизайн и разработка информационных продуктов",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 90,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "b8030e3b-4692-5b36-bd4e-0f55eb683d53",
+              "official_id": "09.03.04:full-time:general:448d6c2e4800307f",
+              "title": "Дизайн и разработка информационных продуктов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 90
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.04:Разработка игр и цифровых продуктов",
+          "title": "Разработка игр и цифровых продуктов",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 50,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "a49aeea3-be91-5ab1-b2b6-375fe6ac8fe4",
+              "official_id": "09.03.04:full-time:general:4bb5c39111a43218",
+              "title": "Разработка игр и цифровых продуктов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.04:Проектирование интеллектуальных робототехнических систем",
+          "title": "Проектирование интеллектуальных робототехнических систем",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "target_quota": null,
+            "separate_quota": 3,
+            "paid_total": 35,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "ed0e159c-0d5d-59f8-b1f9-cb88df277311",
+              "official_id": "09.03.04:full-time:special-right:3d2d268641255df5",
+              "title": "Проектирование интеллектуальных робототехнических систем · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 3
+            },
+            {
+              "id": "6d15a9ed-e9f6-5349-ad6b-850705c2526f",
+              "official_id": "09.03.04:full-time:separate-quota:3d2d268641255df5",
+              "title": "Проектирование интеллектуальных робототехнических систем · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "82ccc9d0-9a05-5a6e-ae16-0f7a20eb626c",
+              "official_id": "09.03.04:full-time:general:3d2d268641255df5",
+              "title": "Проектирование интеллектуальных робототехнических систем · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 35
+            }
+          ]
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность",
+          "title": "Информационная безопасность",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 80,
+            "special_quota": 8,
+            "target_quota": 3,
+            "separate_quota": 8,
+            "paid_total": 70,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "7dd2e5e1-0915-5721-8679-6cfc477eb89f",
+              "official_id": "10.03.01:full-time:special-right:f93b4a8e87292d3c",
+              "title": "Информационная безопасность · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 8
+            },
+            {
+              "id": "6d444803-6792-5d68-a3a6-7b93863407bf",
+              "official_id": "10.03.01:full-time:target-quota:f93b4a8e87292d3c",
+              "title": "Информационная безопасность · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "f263f68c-9696-5bf9-9019-9e162a15041f",
+              "official_id": "10.03.01:full-time:separate-quota:f93b4a8e87292d3c",
+              "title": "Информационная безопасность · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "4c4e5e92-999c-503b-8b5d-c9204892b72d",
+              "official_id": "10.03.01:full-time:general:f93b4a8e87292d3c",
+              "title": "Информационная безопасность · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 70
+            },
+            {
+              "id": "250b54d2-fd0d-59e8-bd98-e1418cb65055",
+              "official_id": "10.03.01:full-time:foreign-paid:f93b4a8e87292d3c",
+              "title": "Информационная безопасность · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "11.03.02:Цифровые технологии и телекоммуникации",
+          "title": "Цифровые технологии и телекоммуникации",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 80,
+            "special_quota": 8,
+            "target_quota": 3,
+            "separate_quota": 8,
+            "paid_total": 15,
+            "paid_foreign": 2,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "1df45bdd-1708-5946-b40f-1a04727505d5",
+              "official_id": "11.03.02:full-time:special-right:f10125c27dd64ff9",
+              "title": "Цифровые технологии и телекоммуникации · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 8
+            },
+            {
+              "id": "433f8b42-e1f8-58fb-b988-da40e52dcda8",
+              "official_id": "11.03.02:full-time:target-quota:f10125c27dd64ff9",
+              "title": "Цифровые технологии и телекоммуникации · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "33926ad9-644b-5070-a5d9-6ab375fd2342",
+              "official_id": "11.03.02:full-time:separate-quota:f10125c27dd64ff9",
+              "title": "Цифровые технологии и телекоммуникации · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "627ee630-b091-52f4-8dce-42f98c39732e",
+              "official_id": "11.03.02:full-time:general:f10125c27dd64ff9",
+              "title": "Цифровые технологии и телекоммуникации · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "306d58bd-3da2-5c1e-84e0-4ae02dd79b71",
+              "official_id": "11.03.02:full-time:foreign-paid:f10125c27dd64ff9",
+              "title": "Цифровые технологии и телекоммуникации · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.05:Управление технологическими инновациями",
+          "title": "Управление технологическими инновациями",
+          "code": "27.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 5,
+            "special_quota": 1,
+            "target_quota": null,
+            "separate_quota": 3,
+            "paid_total": 90,
+            "paid_foreign": 2,
+            "online": true
+          },
+          "groups": [
+            {
+              "id": "341bd21b-d910-537b-a0a6-e2e924e9b4aa",
+              "official_id": "27.03.05:full-time:special-right:42eb75560cdcd682",
+              "title": "Управление технологическими инновациями · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 1
+            },
+            {
+              "id": "4153791e-04bb-567d-8cb7-2ff096632061",
+              "official_id": "27.03.05:full-time:separate-quota:42eb75560cdcd682",
+              "title": "Управление технологическими инновациями · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "b4382dd9-4be5-5284-9b24-857afaf8c885",
+              "official_id": "27.03.05:full-time:general:42eb75560cdcd682",
+              "title": "Управление технологическими инновациями · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 90
+            },
+            {
+              "id": "8398dcf0-e3f1-5b16-afbd-869f14f4846b",
+              "official_id": "27.03.05:full-time:foreign-paid:42eb75560cdcd682",
+              "title": "Управление технологическими инновациями · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "37.03.01:Психология",
+          "title": "Психология",
+          "code": "37.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 80,
+            "special_quota": 8,
+            "target_quota": 4,
+            "separate_quota": 8,
+            "paid_total": 29,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "4898a979-6ff3-5c7a-afdb-defc614853cc",
+              "official_id": "37.03.01:full-time:special-right:027b0eb364ea2c61",
+              "title": "Психология · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 8
+            },
+            {
+              "id": "90e1e057-9d5f-53db-bda1-db2d8eab301a",
+              "official_id": "37.03.01:full-time:target-quota:027b0eb364ea2c61",
+              "title": "Психология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            },
+            {
+              "id": "84ffb5fe-f8d6-5ea7-a9d7-456fe3800c63",
+              "official_id": "37.03.01:full-time:separate-quota:027b0eb364ea2c61",
+              "title": "Психология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "fc2f4e66-5274-5673-aedc-8f8559773bc1",
+              "official_id": "37.03.01:full-time:general:027b0eb364ea2c61",
+              "title": "Психология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 29
+            },
+            {
+              "id": "a201d31d-d9ba-54e5-8762-a107c7274201",
+              "official_id": "37.03.01:full-time:foreign-paid:027b0eb364ea2c61",
+              "title": "Психология · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономика",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 100,
+            "special_quota": 10,
+            "target_quota": 9,
+            "separate_quota": 10,
+            "paid_total": 165,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "e8e06808-7932-5358-8d7a-a3bede6affd2",
+              "official_id": "38.03.01:full-time:special-right:c8ad1d110dec706d",
+              "title": "Экономика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 10
+            },
+            {
+              "id": "49d32197-1f62-5138-8134-3bde45f4224b",
+              "official_id": "38.03.01:full-time:target-quota:c8ad1d110dec706d",
+              "title": "Экономика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 9
+            },
+            {
+              "id": "6e21b133-429e-5196-8222-9dcc01eb5af4",
+              "official_id": "38.03.01:full-time:separate-quota:c8ad1d110dec706d",
+              "title": "Экономика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 10
+            },
+            {
+              "id": "4071ca2a-1d5d-54e5-9827-2000340fc70e",
+              "official_id": "38.03.01:full-time:general:c8ad1d110dec706d",
+              "title": "Экономика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 165
+            },
+            {
+              "id": "8db81666-1e92-5c0d-9be2-cbad767f2704",
+              "official_id": "38.03.01:full-time:foreign-paid:c8ad1d110dec706d",
+              "title": "Экономика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Совместная программа по экономике НИУ ВШЭ и РЭШ",
+          "title": "Совместная программа по экономике НИУ ВШЭ и РЭШ",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 60,
+            "special_quota": 6,
+            "target_quota": 1,
+            "separate_quota": 6,
+            "paid_total": 45,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "b7662fef-e609-5b92-ab0e-24058eb81fe8",
+              "official_id": "38.03.01:full-time:special-right:e3020d8f9eaaa897",
+              "title": "Совместная программа по экономике НИУ ВШЭ и РЭШ · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 6
+            },
+            {
+              "id": "5bac332d-7f8d-5003-b725-178091219304",
+              "official_id": "38.03.01:full-time:target-quota:e3020d8f9eaaa897",
+              "title": "Совместная программа по экономике НИУ ВШЭ и РЭШ · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "b405cb94-acd7-516b-9849-1f9bd852e91e",
+              "official_id": "38.03.01:full-time:separate-quota:e3020d8f9eaaa897",
+              "title": "Совместная программа по экономике НИУ ВШЭ и РЭШ · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "3b1dea05-84e5-53e4-b3c6-6ad69a3dbeb7",
+              "official_id": "38.03.01:full-time:general:e3020d8f9eaaa897",
+              "title": "Совместная программа по экономике НИУ ВШЭ и РЭШ · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 45
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономика и анализ данных",
+          "title": "Экономика и анализ данных",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 60,
+            "special_quota": 6,
+            "target_quota": 9,
+            "separate_quota": 6,
+            "paid_total": 110,
+            "paid_foreign": 4,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "fa853044-49e9-58e5-b16f-58187c15fec6",
+              "official_id": "38.03.01:full-time:special-right:6aba892e02217ffb",
+              "title": "Экономика и анализ данных · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 6
+            },
+            {
+              "id": "02d0fd91-0b17-5a97-ad58-8c4880016f38",
+              "official_id": "38.03.01:full-time:target-quota:6aba892e02217ffb",
+              "title": "Экономика и анализ данных · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 9
+            },
+            {
+              "id": "7548322c-af65-5a5d-b449-a5da2f8343d5",
+              "official_id": "38.03.01:full-time:separate-quota:6aba892e02217ffb",
+              "title": "Экономика и анализ данных · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "70d8e8c8-9293-52c9-8137-77e8b37d5605",
+              "official_id": "38.03.01:full-time:general:6aba892e02217ffb",
+              "title": "Экономика и анализ данных · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 110
+            },
+            {
+              "id": "04799a12-2507-53f1-a1b6-67db33aae868",
+              "official_id": "38.03.01:full-time:foreign-paid:6aba892e02217ffb",
+              "title": "Экономика и анализ данных · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономика и статистика",
+          "title": "Экономика и статистика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 35,
+            "special_quota": 4,
+            "target_quota": 3,
+            "separate_quota": 4,
+            "paid_total": 120,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "77665e6d-e90b-5178-8160-1d3a5fcd4aed",
+              "official_id": "38.03.01:full-time:special-right:48dd6164df5c10a2",
+              "title": "Экономика и статистика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "56ebc964-213f-5e31-b67d-aa01467d9f87",
+              "official_id": "38.03.01:full-time:target-quota:48dd6164df5c10a2",
+              "title": "Экономика и статистика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "e29d99b7-0fdf-58ae-9508-6c8cf5da7687",
+              "official_id": "38.03.01:full-time:separate-quota:48dd6164df5c10a2",
+              "title": "Экономика и статистика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "47c60de7-0d07-5f3a-8e61-5e8f0554d5e4",
+              "official_id": "38.03.01:full-time:general:48dd6164df5c10a2",
+              "title": "Экономика и статистика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 120
+            },
+            {
+              "id": "2b3699ae-15e1-56ed-90a1-bbd73a05f451",
+              "official_id": "38.03.01:full-time:foreign-paid:48dd6164df5c10a2",
+              "title": "Экономика и статистика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономический анализ",
+          "title": "Экономический анализ",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 1,
+            "target_quota": null,
+            "separate_quota": 8,
+            "paid_total": 76,
+            "paid_foreign": 4,
+            "online": true
+          },
+          "groups": [
+            {
+              "id": "0cc3e994-ed5b-5e30-9cf0-944ebcee2142",
+              "official_id": "38.03.01:full-time:special-right:ef596f26f80876ec",
+              "title": "Экономический анализ · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 1
+            },
+            {
+              "id": "2647b786-09f8-52ad-993e-aac94fa71d69",
+              "official_id": "38.03.01:full-time:separate-quota:ef596f26f80876ec",
+              "title": "Экономический анализ · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "5a126f71-5106-5702-ae48-31d31d1271a2",
+              "official_id": "38.03.01:full-time:general:ef596f26f80876ec",
+              "title": "Экономический анализ · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 76
+            },
+            {
+              "id": "3e13f60a-bb8d-5ea4-a68b-78262ef22aa4",
+              "official_id": "38.03.01:full-time:foreign-paid:ef596f26f80876ec",
+              "title": "Экономический анализ · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Мировая экономика",
+          "title": "Мировая экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 60,
+            "special_quota": 6,
+            "target_quota": 3,
+            "separate_quota": 6,
+            "paid_total": 103,
+            "paid_foreign": 2,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "a65d4883-a69f-5f65-a482-e79285ce4d92",
+              "official_id": "38.03.01:full-time:special-right:c21f48a154ae7f93",
+              "title": "Мировая экономика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 6
+            },
+            {
+              "id": "23a92233-f2f3-5107-afc1-6045e9e85bd7",
+              "official_id": "38.03.01:full-time:target-quota:c21f48a154ae7f93",
+              "title": "Мировая экономика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "48ca91fe-9f01-50ab-839a-648b45e6c959",
+              "official_id": "38.03.01:full-time:separate-quota:c21f48a154ae7f93",
+              "title": "Мировая экономика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "3448e297-1cae-5f12-99a6-7b611a835166",
+              "official_id": "38.03.01:full-time:general:c21f48a154ae7f93",
+              "title": "Мировая экономика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 103
+            },
+            {
+              "id": "1b22a0d3-bd61-5ce4-93dc-1906de7f6e39",
+              "official_id": "38.03.01:full-time:foreign-paid:c21f48a154ae7f93",
+              "title": "Мировая экономика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Международная программа по экономике и финансам",
+          "title": "Международная программа по экономике и финансам",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 278,
+            "paid_foreign": 6,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "2ef3e60f-788f-5f50-8fe8-9dbb2bc59360",
+              "official_id": "38.03.01:full-time:general:3542eca78dced773",
+              "title": "Международная программа по экономике и финансам · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 278
+            },
+            {
+              "id": "81bc2f36-ca21-54c8-9c28-c04557f1dd88",
+              "official_id": "38.03.01:full-time:foreign-paid:3542eca78dced773",
+              "title": "Международная программа по экономике и финансам · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Управление бизнесом",
+          "title": "Управление бизнесом",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "target_quota": 4,
+            "separate_quota": 5,
+            "paid_total": 160,
+            "paid_foreign": 17,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "ea48a5d4-fd54-5f55-9f57-2637caf0175d",
+              "official_id": "38.03.02:full-time:special-right:1d275790b9293ea4",
+              "title": "Управление бизнесом · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 5
+            },
+            {
+              "id": "5060fcba-d433-5835-9260-5e310b5f94a3",
+              "official_id": "38.03.02:full-time:target-quota:1d275790b9293ea4",
+              "title": "Управление бизнесом · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            },
+            {
+              "id": "12f0161f-8616-56a8-b206-a3b0e820cc20",
+              "official_id": "38.03.02:full-time:separate-quota:1d275790b9293ea4",
+              "title": "Управление бизнесом · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "47880b86-ee3b-5cbc-aa2a-3a7db40224ee",
+              "official_id": "38.03.02:full-time:general:1d275790b9293ea4",
+              "title": "Управление бизнесом · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 160
+            },
+            {
+              "id": "b665be05-263a-5742-980d-9fbceae097f3",
+              "official_id": "38.03.02:full-time:foreign-paid:1d275790b9293ea4",
+              "title": "Управление бизнесом · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 17
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Маркетинг и рыночная аналитика",
+          "title": "Маркетинг и рыночная аналитика",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "special_quota": 3,
+            "target_quota": 2,
+            "separate_quota": 3,
+            "paid_total": 100,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "e78891ec-b59e-54ac-af37-5c5be422dcad",
+              "official_id": "38.03.02:full-time:special-right:a611cf474c2e1459",
+              "title": "Маркетинг и рыночная аналитика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 3
+            },
+            {
+              "id": "78ea99b7-b230-5fbf-8f48-666ceaa85282",
+              "official_id": "38.03.02:full-time:target-quota:a611cf474c2e1459",
+              "title": "Маркетинг и рыночная аналитика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "ddfa1bc8-952c-54aa-9b1f-54fd6fd684da",
+              "official_id": "38.03.02:full-time:separate-quota:a611cf474c2e1459",
+              "title": "Маркетинг и рыночная аналитика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "378c6329-b2ca-52ea-9dfb-ee3630af0b26",
+              "official_id": "38.03.02:full-time:general:a611cf474c2e1459",
+              "title": "Маркетинг и рыночная аналитика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            },
+            {
+              "id": "90f71852-d19c-502d-b614-bf5f756da586",
+              "official_id": "38.03.02:full-time:foreign-paid:a611cf474c2e1459",
+              "title": "Маркетинг и рыночная аналитика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Международный бизнес (реализуется на английском языке)",
+          "title": "Международный бизнес (реализуется на английском языке)",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 90,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "35fed0e4-4eb1-5f2f-9895-a5e2a2ec20e1",
+              "official_id": "38.03.02:full-time:general:4d548692388a1030",
+              "title": "Международный бизнес (реализуется на английском языке) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 90
+            },
+            {
+              "id": "d0d040cd-26ca-5c78-884a-83767b11c5d5",
+              "official_id": "38.03.02:full-time:foreign-paid:4d548692388a1030",
+              "title": "Международный бизнес (реализуется на английском языке) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 75,
+            "special_quota": 8,
+            "target_quota": 1,
+            "separate_quota": 8,
+            "paid_total": 51,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "2c79c677-aabe-5136-855e-d5ff89f2a16f",
+              "official_id": "38.03.04:full-time:special-right:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 8
+            },
+            {
+              "id": "fb71a65a-e3ec-59d5-ac2c-2574957e7293",
+              "official_id": "38.03.04:full-time:target-quota:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "1d6a0fd5-a914-5d93-b3c7-79e7727589a7",
+              "official_id": "38.03.04:full-time:separate-quota:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "8e83a013-d602-5b3a-84cf-6c1c512f1c16",
+              "official_id": "38.03.04:full-time:general:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 51
+            },
+            {
+              "id": "23ca61a7-2a8c-51c0-9368-203c41ea32fe",
+              "official_id": "38.03.04:full-time:foreign-paid:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.05:Бизнес-информатика",
+          "title": "Бизнес-информатика",
+          "code": "38.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 100,
+            "special_quota": 10,
+            "target_quota": 4,
+            "separate_quota": 10,
+            "paid_total": 110,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "84363dcc-8c01-5658-b204-a9ec507d48cd",
+              "official_id": "38.03.05:full-time:special-right:089a5451768141d1",
+              "title": "Бизнес-информатика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 10
+            },
+            {
+              "id": "807628e7-e3a3-5295-abe2-6254333e9799",
+              "official_id": "38.03.05:full-time:target-quota:089a5451768141d1",
+              "title": "Бизнес-информатика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            },
+            {
+              "id": "10d6699b-43c0-5101-a4e7-c59e1e6c9fa5",
+              "official_id": "38.03.05:full-time:separate-quota:089a5451768141d1",
+              "title": "Бизнес-информатика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 10
+            },
+            {
+              "id": "931b4f52-b64c-5fbd-81f8-569dd241e966",
+              "official_id": "38.03.05:full-time:general:089a5451768141d1",
+              "title": "Бизнес-информатика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 110
+            },
+            {
+              "id": "ec384c69-6681-57ca-9d2a-415f5fee5f57",
+              "official_id": "38.03.05:full-time:foreign-paid:089a5451768141d1",
+              "title": "Бизнес-информатика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.05:Технологии анализа данных в бизнесе",
+          "title": "Технологии анализа данных в бизнесе",
+          "code": "38.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "special_quota": 3,
+            "target_quota": null,
+            "separate_quota": 3,
+            "paid_total": 35,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "cc7c17ee-81dc-5035-971a-daf07d48fc09",
+              "official_id": "38.03.05:full-time:special-right:b24b01fa2967df54",
+              "title": "Технологии анализа данных в бизнесе · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 3
+            },
+            {
+              "id": "8fa773a7-b7bf-51f4-8e55-722d5121304a",
+              "official_id": "38.03.05:full-time:separate-quota:b24b01fa2967df54",
+              "title": "Технологии анализа данных в бизнесе · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "b5a518b7-8914-5767-bfb7-33ec0340af54",
+              "official_id": "38.03.05:full-time:general:b24b01fa2967df54",
+              "title": "Технологии анализа данных в бизнесе · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 35
+            },
+            {
+              "id": "cbeb559f-6313-5bb2-8727-516d35e3157b",
+              "official_id": "38.03.05:full-time:foreign-paid:b24b01fa2967df54",
+              "title": "Технологии анализа данных в бизнесе · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.05:Управление цифровым продуктом",
+          "title": "Управление цифровым продуктом",
+          "code": "38.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 65,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "e8a978fc-320e-5b70-a8f0-ef962820cc85",
+              "official_id": "38.03.05:full-time:general:a9ed735ebbda4cbf",
+              "title": "Управление цифровым продуктом · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 65
+            },
+            {
+              "id": "9eeb9b51-1c82-5bb0-93fb-da134591eb0c",
+              "official_id": "38.03.05:full-time:foreign-paid:a9ed735ebbda4cbf",
+              "title": "Управление цифровым продуктом · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "39.03.01:Социология",
+          "title": "Социология",
+          "code": "39.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 115,
+            "special_quota": 12,
+            "target_quota": null,
+            "separate_quota": 12,
+            "paid_total": 50,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "8c6462b9-849b-5561-b8c0-89c9b7c59633",
+              "official_id": "39.03.01:full-time:special-right:4c706e8733d3a196",
+              "title": "Социология · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 12
+            },
+            {
+              "id": "650b2d78-a027-5e09-ab37-da662d89c21e",
+              "official_id": "39.03.01:full-time:separate-quota:4c706e8733d3a196",
+              "title": "Социология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 12
+            },
+            {
+              "id": "cf430af2-9122-506e-9960-ed3ca7d18d2c",
+              "official_id": "39.03.01:full-time:general:4c706e8733d3a196",
+              "title": "Социология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            },
+            {
+              "id": "ae938421-c410-5795-bdb6-46c8b616f57d",
+              "official_id": "39.03.01:full-time:foreign-paid:4c706e8733d3a196",
+              "title": "Социология · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 150,
+            "special_quota": 15,
+            "target_quota": 4,
+            "separate_quota": 15,
+            "paid_total": 111,
+            "paid_foreign": 4,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "18952be1-7df7-5c35-8f78-0a1a55d8cd37",
+              "official_id": "40.03.01:full-time:special-right:328766ae4df49515",
+              "title": "Юриспруденция · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 15
+            },
+            {
+              "id": "91045145-5225-5ff0-a9ec-8d94111f608e",
+              "official_id": "40.03.01:full-time:target-quota:328766ae4df49515",
+              "title": "Юриспруденция · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            },
+            {
+              "id": "26a33206-4049-58a2-bbf1-d09ef9519001",
+              "official_id": "40.03.01:full-time:separate-quota:328766ae4df49515",
+              "title": "Юриспруденция · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 15
+            },
+            {
+              "id": "f5653d7c-3422-5766-95b6-bb6233e4bf47",
+              "official_id": "40.03.01:full-time:general:328766ae4df49515",
+              "title": "Юриспруденция · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 111
+            },
+            {
+              "id": "b83a9210-0342-5469-8957-b87160c9cca4",
+              "official_id": "40.03.01:full-time:foreign-paid:328766ae4df49515",
+              "title": "Юриспруденция · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция: цифровой юрист",
+          "title": "Юриспруденция: цифровой юрист",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "special_quota": 3,
+            "target_quota": 2,
+            "separate_quota": 3,
+            "paid_total": 38,
+            "paid_foreign": 2,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "54f13efe-f0ef-5660-a9ce-9152094eae46",
+              "official_id": "40.03.01:full-time:special-right:cd8379e71dee6bee",
+              "title": "Юриспруденция: цифровой юрист · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 3
+            },
+            {
+              "id": "6165cbc6-9194-5500-ac20-28d080a4ecef",
+              "official_id": "40.03.01:full-time:target-quota:cd8379e71dee6bee",
+              "title": "Юриспруденция: цифровой юрист · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "2dc75449-631b-53fe-a294-6b4cc7c25f30",
+              "official_id": "40.03.01:full-time:separate-quota:cd8379e71dee6bee",
+              "title": "Юриспруденция: цифровой юрист · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "f250a6f5-039b-5ab4-9c3a-34adf457cac9",
+              "official_id": "40.03.01:full-time:general:cd8379e71dee6bee",
+              "title": "Юриспруденция: цифровой юрист · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 38
+            },
+            {
+              "id": "26f5b53a-8d89-59d0-b506-ad139920503a",
+              "official_id": "40.03.01:full-time:foreign-paid:cd8379e71dee6bee",
+              "title": "Юриспруденция: цифровой юрист · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.01:Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia",
+          "title": "Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia",
+          "code": "41.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 24,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "fbc45204-7306-5849-8dba-edabf9ed3e2f",
+              "official_id": "41.03.01:full-time:general:6d1c5f314fe58fcd",
+              "title": "Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "1ddb1c40-267d-5d81-92a9-c6a31d87de0c",
+              "official_id": "41.03.01:full-time:foreign-paid:6d1c5f314fe58fcd",
+              "title": "Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.04:Политология",
+          "title": "Политология",
+          "code": "41.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 40,
+            "special_quota": 4,
+            "target_quota": null,
+            "separate_quota": 4,
+            "paid_total": 50,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "c5548116-2a9d-5165-a8d5-1fb6815e6963",
+              "official_id": "41.03.04:full-time:special-right:889778c722066b0b",
+              "title": "Политология · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "549efc97-3486-5e6f-bfd2-d1c9eb0a13de",
+              "official_id": "41.03.04:full-time:separate-quota:889778c722066b0b",
+              "title": "Политология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "dba1e57b-26e8-5e50-9292-4544576a25e5",
+              "official_id": "41.03.04:full-time:general:889778c722066b0b",
+              "title": "Политология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            },
+            {
+              "id": "d2717fe3-f07d-530a-b369-6285009bbd2e",
+              "official_id": "41.03.04:full-time:foreign-paid:889778c722066b0b",
+              "title": "Политология · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.05:Международные отношения",
+          "title": "Международные отношения",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 45,
+            "special_quota": 5,
+            "target_quota": 3,
+            "separate_quota": 5,
+            "paid_total": 14,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "6fd59613-9d66-54bb-bd15-b916aed62c8e",
+              "official_id": "41.03.05:full-time:special-right:bc98aaa3b2ef9751",
+              "title": "Международные отношения · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 5
+            },
+            {
+              "id": "200081b1-4d86-5ff2-bfc5-66e5281a62ff",
+              "official_id": "41.03.05:full-time:target-quota:bc98aaa3b2ef9751",
+              "title": "Международные отношения · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "b34f9067-69a6-5dc4-bc7b-a62a6d64a630",
+              "official_id": "41.03.05:full-time:separate-quota:bc98aaa3b2ef9751",
+              "title": "Международные отношения · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "9d7c02d9-10f4-510b-bb23-68685bcded41",
+              "official_id": "41.03.05:full-time:general:bc98aaa3b2ef9751",
+              "title": "Международные отношения · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "4a7e0b39-c318-5979-b99b-f6b5c7bbc960",
+              "official_id": "41.03.05:full-time:foreign-paid:bc98aaa3b2ef9751",
+              "title": "Международные отношения · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.05:Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies »",
+          "title": "Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies »",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 33,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "2af3a475-7476-51ea-8846-088b54af6987",
+              "official_id": "41.03.05:full-time:general:ad6cff446060b170",
+              "title": "Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies » · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 33
+            },
+            {
+              "id": "a9b684e2-ca94-59b6-8426-770f821d1862",
+              "official_id": "41.03.05:full-time:foreign-paid:ad6cff446060b170",
+              "title": "Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies » · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.06:Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies »",
+          "title": "Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies »",
+          "code": "41.03.06",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 76,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "68e6c3d9-f3fd-5a99-a5aa-5fcea551d0ef",
+              "official_id": "41.03.06:full-time:general:ad6cff446060b170",
+              "title": "Международная программа «Международные отношения и глобальные исследования»/ International Program «International Relations and Global Studies » · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 76
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.06:Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia",
+          "title": "Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia",
+          "code": "41.03.06",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 94,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "3ab731db-42d8-586a-9012-acf4901a68f7",
+              "official_id": "41.03.06:full-time:general:6d1c5f314fe58fcd",
+              "title": "Программа двух дипломов НИУ ВШЭ и Университета Кёнхи «Экономика и политика в Азии»/KHU-HSE Double Degree Program Economics and Politics in Asia · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 94
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью",
+          "title": "Реклама и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 20,
+            "special_quota": 2,
+            "target_quota": 2,
+            "separate_quota": 2,
+            "paid_total": 137,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "cf285a61-06bb-54e4-aaca-a502a0ecf248",
+              "official_id": "42.03.01:full-time:special-right:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 2
+            },
+            {
+              "id": "8cb112ab-94cb-5fa8-a7ae-d764aeba0520",
+              "official_id": "42.03.01:full-time:target-quota:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "1031bdf9-6ede-53c5-9ef1-675004fdbfad",
+              "official_id": "42.03.01:full-time:separate-quota:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "9339f975-2b44-597e-b635-cc261c999170",
+              "official_id": "42.03.01:full-time:general:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 137
+            },
+            {
+              "id": "98a5231b-ea74-522e-984d-cc4fe47ce998",
+              "official_id": "42.03.01:full-time:foreign-paid:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:Стратегия и продюсирование в коммуникациях",
+          "title": "Стратегия и продюсирование в коммуникациях",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 1,
+            "target_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 60,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "215287a8-c683-5f4a-b1ae-926d042f3cc7",
+              "official_id": "42.03.01:full-time:special-right:1bea096d257a9299",
+              "title": "Стратегия и продюсирование в коммуникациях · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 1
+            },
+            {
+              "id": "53c18150-a1be-5230-87ef-4a266a7d5aaa",
+              "official_id": "42.03.01:full-time:target-quota:1bea096d257a9299",
+              "title": "Стратегия и продюсирование в коммуникациях · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "5ce936b1-c6f4-5c13-915f-55f300ac8556",
+              "official_id": "42.03.01:full-time:separate-quota:1bea096d257a9299",
+              "title": "Стратегия и продюсирование в коммуникациях · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "413880bb-7c35-512f-a454-d4e7e986bba9",
+              "official_id": "42.03.01:full-time:general:1bea096d257a9299",
+              "title": "Стратегия и продюсирование в коммуникациях · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 60
+            },
+            {
+              "id": "2437fcfe-140b-5417-8693-0ebd7a927f9e",
+              "official_id": "42.03.01:full-time:foreign-paid:1bea096d257a9299",
+              "title": "Стратегия и продюсирование в коммуникациях · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:Глобальные цифровые коммуникации",
+          "title": "Глобальные цифровые коммуникации",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 1,
+            "target_quota": null,
+            "separate_quota": 8,
+            "paid_total": 42,
+            "paid_foreign": 2,
+            "online": true
+          },
+          "groups": [
+            {
+              "id": "38c25d38-ea3e-5489-bdcd-201e2d6a8f61",
+              "official_id": "42.03.01:full-time:special-right:4ca22c3e673ebcdd",
+              "title": "Глобальные цифровые коммуникации · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 1
+            },
+            {
+              "id": "fc0f3cf2-e1f8-5af6-9bc5-bfa5710f0021",
+              "official_id": "42.03.01:full-time:separate-quota:4ca22c3e673ebcdd",
+              "title": "Глобальные цифровые коммуникации · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "a4456254-878f-5d68-918b-a99d8456370d",
+              "official_id": "42.03.01:full-time:general:4ca22c3e673ebcdd",
+              "title": "Глобальные цифровые коммуникации · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 42
+            },
+            {
+              "id": "423437a9-da38-5705-a98f-dad1a09088fa",
+              "official_id": "42.03.01:full-time:foreign-paid:4ca22c3e673ebcdd",
+              "title": "Глобальные цифровые коммуникации · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.02:Журналистика",
+          "title": "Журналистика",
+          "code": "42.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 60,
+            "special_quota": 6,
+            "target_quota": null,
+            "separate_quota": 6,
+            "paid_total": 57,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "735d1912-b608-542b-a975-0344c9fd662f",
+              "official_id": "42.03.02:full-time:special-right:fe8589f24ac6dc97",
+              "title": "Журналистика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 6
+            },
+            {
+              "id": "2a53e107-7372-5dad-8324-39d55eea9df1",
+              "official_id": "42.03.02:full-time:separate-quota:fe8589f24ac6dc97",
+              "title": "Журналистика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "31429cc8-1bb3-5888-baa1-23d6bf34c10c",
+              "official_id": "42.03.02:full-time:general:fe8589f24ac6dc97",
+              "title": "Журналистика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 57
+            },
+            {
+              "id": "75e2d191-3622-5ebb-baba-888ffc010f3e",
+              "official_id": "42.03.02:full-time:foreign-paid:fe8589f24ac6dc97",
+              "title": "Журналистика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.05:Медиакоммуникации",
+          "title": "Медиакоммуникации",
+          "code": "42.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 40,
+            "special_quota": 4,
+            "target_quota": null,
+            "separate_quota": 4,
+            "paid_total": 127,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "7feae679-0ebe-526a-9be9-fc87291a2277",
+              "official_id": "42.03.05:full-time:special-right:66a06c076f2dd84d",
+              "title": "Медиакоммуникации · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "8e4035a5-f823-580f-9b08-184d53072f35",
+              "official_id": "42.03.05:full-time:separate-quota:66a06c076f2dd84d",
+              "title": "Медиакоммуникации · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "cd2422bd-56a6-5572-b4eb-332ebb453826",
+              "official_id": "42.03.05:full-time:general:66a06c076f2dd84d",
+              "title": "Медиакоммуникации · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 127
+            },
+            {
+              "id": "8a310d3f-5218-59df-a757-4b484eed7672",
+              "official_id": "42.03.05:full-time:foreign-paid:66a06c076f2dd84d",
+              "title": "Медиакоммуникации · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.05:Кинопроизводство",
+          "title": "Кинопроизводство",
+          "code": "42.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 27,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "9512b865-2b4d-55b5-9c1a-1562d52e3b70",
+              "official_id": "42.03.05:full-time:general:64bf2fa0020f4f0b",
+              "title": "Кинопроизводство · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 27
+            },
+            {
+              "id": "ccc937bc-074b-5c2c-a65e-9de7ac82c268",
+              "official_id": "42.03.05:full-time:foreign-paid:64bf2fa0020f4f0b",
+              "title": "Кинопроизводство · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.05:Управление в креативных индустриях",
+          "title": "Управление в креативных индустриях",
+          "code": "42.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 77,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "73e70d62-c55a-5007-b6ec-36e1f6bbc4a6",
+              "official_id": "42.03.05:full-time:general:f7ba55242714870b",
+              "title": "Управление в креативных индустриях · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 77
+            },
+            {
+              "id": "353a7b25-628d-558d-a0c4-40a8679fd240",
+              "official_id": "42.03.05:full-time:foreign-paid:f7ba55242714870b",
+              "title": "Управление в креативных индустриях · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.05:Глобальные цифровые коммуникации",
+          "title": "Глобальные цифровые коммуникации",
+          "code": "42.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 1,
+            "target_quota": null,
+            "separate_quota": 8,
+            "paid_total": 25,
+            "paid_foreign": 3,
+            "online": true
+          },
+          "groups": [
+            {
+              "id": "2bb5e5e1-524e-529e-a9a8-178ab1ba1a25",
+              "official_id": "42.03.05:full-time:special-right:4ca22c3e673ebcdd",
+              "title": "Глобальные цифровые коммуникации · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 1
+            },
+            {
+              "id": "98f291cd-2e51-529e-ac10-c1398359df0a",
+              "official_id": "42.03.05:full-time:separate-quota:4ca22c3e673ebcdd",
+              "title": "Глобальные цифровые коммуникации · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "59f0e3c7-c93e-5531-9acc-f99b3479e337",
+              "official_id": "42.03.05:full-time:general:4ca22c3e673ebcdd",
+              "title": "Глобальные цифровые коммуникации · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "760985c8-6ae3-5be2-a1bc-9c32ee35f7e3",
+              "official_id": "42.03.05:full-time:foreign-paid:4ca22c3e673ebcdd",
+              "title": "Глобальные цифровые коммуникации · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.05:Реклама и связи с общественностью",
+          "title": "Реклама и связи с общественностью",
+          "code": "42.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 5,
+            "special_quota": 1,
+            "target_quota": null,
+            "separate_quota": 1,
+            "paid_total": 25,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "d785c00c-bf0f-5d8e-96c5-e247291d7cf0",
+              "official_id": "42.03.05:full-time:special-right:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 1
+            },
+            {
+              "id": "6506c64f-07fd-5f1e-8e92-1891794a8fe2",
+              "official_id": "42.03.05:full-time:separate-quota:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "dea68d5a-b1c9-5964-8b82-73926d7f21e0",
+              "official_id": "42.03.05:full-time:general:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "45.03.01:Современная филология",
+          "title": "Современная филология",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 45,
+            "special_quota": 5,
+            "target_quota": null,
+            "separate_quota": 5,
+            "paid_total": 21,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "7a05bb43-1bcf-5d1c-af89-4b6818136844",
+              "official_id": "45.03.01:full-time:special-right:51213ac905b19212",
+              "title": "Современная филология · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 5
+            },
+            {
+              "id": "3e5203f1-1f21-57fa-a55d-9a2c96d53e0d",
+              "official_id": "45.03.01:full-time:separate-quota:51213ac905b19212",
+              "title": "Современная филология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "be3f6f14-d4ff-5117-a7f7-c1be8056d2c4",
+              "official_id": "45.03.01:full-time:general:51213ac905b19212",
+              "title": "Современная филология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 21
+            },
+            {
+              "id": "c8b24a2a-a2e8-5c6b-b298-ddfe7509a7f5",
+              "official_id": "45.03.01:full-time:foreign-paid:51213ac905b19212",
+              "title": "Современная филология · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "45.03.01:Классическая филология",
+          "title": "Классическая филология",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 20,
+            "special_quota": 2,
+            "target_quota": null,
+            "separate_quota": 2,
+            "paid_total": 3,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "08d597f4-2f76-5c02-ba60-d6edca2305ac",
+              "official_id": "45.03.01:full-time:special-right:80a5b1b42a966a7e",
+              "title": "Классическая филология · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 2
+            },
+            {
+              "id": "3c8e1797-487e-548b-bb68-682a3b3067f4",
+              "official_id": "45.03.01:full-time:separate-quota:80a5b1b42a966a7e",
+              "title": "Классическая филология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "56515d83-37bd-5550-97dd-c66743ab3c9f",
+              "official_id": "45.03.01:full-time:general:80a5b1b42a966a7e",
+              "title": "Классическая филология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "45.03.02:Иностранные языки и межкультурная коммуникация",
+          "title": "Иностранные языки и межкультурная коммуникация",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 35,
+            "special_quota": 4,
+            "target_quota": 3,
+            "separate_quota": 4,
+            "paid_total": 137,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "b09c72d2-a187-5066-8791-a45978a9f4b7",
+              "official_id": "45.03.02:full-time:special-right:c26e8a45a6b4026e",
+              "title": "Иностранные языки и межкультурная коммуникация · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "44546618-df12-5109-9b69-b9b58b499a54",
+              "official_id": "45.03.02:full-time:target-quota:c26e8a45a6b4026e",
+              "title": "Иностранные языки и межкультурная коммуникация · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "7f2eba50-c837-55d1-9e80-007577b25925",
+              "official_id": "45.03.02:full-time:separate-quota:c26e8a45a6b4026e",
+              "title": "Иностранные языки и межкультурная коммуникация · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "00fe582b-8151-5135-b0e1-2d7e7623fa12",
+              "official_id": "45.03.02:full-time:general:c26e8a45a6b4026e",
+              "title": "Иностранные языки и межкультурная коммуникация · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 137
+            },
+            {
+              "id": "56cfb93a-5158-5d1f-b373-f02406f93a59",
+              "official_id": "45.03.02:full-time:foreign-paid:c26e8a45a6b4026e",
+              "title": "Иностранные языки и межкультурная коммуникация · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "45.03.03:Фундаментальная и компьютерная лингвистика",
+          "title": "Фундаментальная и компьютерная лингвистика",
+          "code": "45.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "target_quota": null,
+            "separate_quota": 5,
+            "paid_total": 39,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "8cd72888-0332-5146-b278-61466501ab60",
+              "official_id": "45.03.03:full-time:special-right:eeb5043ee4ae570f",
+              "title": "Фундаментальная и компьютерная лингвистика · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 5
+            },
+            {
+              "id": "38f1b57b-be76-53b2-a613-11c3dbcce8ef",
+              "official_id": "45.03.03:full-time:separate-quota:eeb5043ee4ae570f",
+              "title": "Фундаментальная и компьютерная лингвистика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "26225a0e-f99d-5e91-b820-3e17f94bbb63",
+              "official_id": "45.03.03:full-time:general:eeb5043ee4ae570f",
+              "title": "Фундаментальная и компьютерная лингвистика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 39
+            },
+            {
+              "id": "3e78c3b0-4001-590f-85e4-dc7999620d09",
+              "official_id": "45.03.03:full-time:foreign-paid:eeb5043ee4ae570f",
+              "title": "Фундаментальная и компьютерная лингвистика · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "46.03.01:История",
+          "title": "История",
+          "code": "46.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "target_quota": null,
+            "separate_quota": 5,
+            "paid_total": 50,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "d339193d-127c-5cce-96e9-9fdd8cb89bb1",
+              "official_id": "46.03.01:full-time:special-right:1417b7792d57bbb7",
+              "title": "История · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 5
+            },
+            {
+              "id": "47985cc2-c2be-53d8-bc46-0a82e850b42c",
+              "official_id": "46.03.01:full-time:separate-quota:1417b7792d57bbb7",
+              "title": "История · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "6934f026-780c-51a6-ae1c-b69775ae1b1c",
+              "official_id": "46.03.01:full-time:general:1417b7792d57bbb7",
+              "title": "История · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            },
+            {
+              "id": "cb59a468-2198-5849-93d1-b1987942ba2b",
+              "official_id": "46.03.01:full-time:foreign-paid:1417b7792d57bbb7",
+              "title": "История · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "47.03.01:Практическая философия",
+          "title": "Практическая философия",
+          "code": "47.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 40,
+            "special_quota": 4,
+            "target_quota": null,
+            "separate_quota": 4,
+            "paid_total": 40,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "88a3527d-2a31-57b5-b0e1-ab25080001ed",
+              "official_id": "47.03.01:full-time:special-right:1cb14039872cd318",
+              "title": "Практическая философия · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "b48cc7dc-4c8d-5184-ad5c-252d2f45a5b9",
+              "official_id": "47.03.01:full-time:separate-quota:1cb14039872cd318",
+              "title": "Практическая философия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "1eb31cc9-c864-5898-9b38-a6b316bfa74e",
+              "official_id": "47.03.01:full-time:general:1cb14039872cd318",
+              "title": "Практическая философия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            },
+            {
+              "id": "d1a63457-ab40-569f-8ec5-54cb06202125",
+              "official_id": "47.03.01:full-time:foreign-paid:1cb14039872cd318",
+              "title": "Практическая философия · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "50.03.02:Современное искусство",
+          "title": "Современное искусство",
+          "code": "50.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 60,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "75058ff0-deda-5a11-8f26-c8ebeba1119e",
+              "official_id": "50.03.02:full-time:general:5a0bd70dce239766",
+              "title": "Современное искусство · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 60
+            },
+            {
+              "id": "3603079b-be56-52bc-a0d3-0180c094ffac",
+              "official_id": "50.03.02:full-time:foreign-paid:5a0bd70dce239766",
+              "title": "Современное искусство · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "50.03.03:История искусств",
+          "title": "История искусств",
+          "code": "50.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "special_quota": 3,
+            "target_quota": 1,
+            "separate_quota": 3,
+            "paid_total": 40,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "c5475435-341c-5f3e-bb28-f9a92fc786e1",
+              "official_id": "50.03.03:full-time:special-right:8de77b541d0776cf",
+              "title": "История искусств · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 3
+            },
+            {
+              "id": "23208620-c684-5afe-8d39-b964ef0d0cd0",
+              "official_id": "50.03.03:full-time:target-quota:8de77b541d0776cf",
+              "title": "История искусств · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "672d3664-af3f-5402-93ed-2e3aad832fa6",
+              "official_id": "50.03.03:full-time:separate-quota:8de77b541d0776cf",
+              "title": "История искусств · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "1174a771-df1b-56f2-8c0d-cea9a5e89861",
+              "official_id": "50.03.03:full-time:general:8de77b541d0776cf",
+              "title": "История искусств · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            },
+            {
+              "id": "964f7e5f-27d9-5dde-a23f-1f040e31136a",
+              "official_id": "50.03.03:full-time:foreign-paid:8de77b541d0776cf",
+              "title": "История искусств · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "51.03.01:Культурология",
+          "title": "Культурология",
+          "code": "51.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 40,
+            "special_quota": 4,
+            "target_quota": 1,
+            "separate_quota": 4,
+            "paid_total": 40,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "31323144-274b-56c7-b8b7-36afcd62b770",
+              "official_id": "51.03.01:full-time:special-right:156f72407f7aa3a1",
+              "title": "Культурология · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 4
+            },
+            {
+              "id": "cae8a5fd-2356-55db-8cb3-d088e546fad3",
+              "official_id": "51.03.01:full-time:target-quota:156f72407f7aa3a1",
+              "title": "Культурология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "7e4af9c8-2fb4-5bda-a00b-160134b0367e",
+              "official_id": "51.03.01:full-time:separate-quota:156f72407f7aa3a1",
+              "title": "Культурология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "07a2727f-e9ec-5f96-8d1b-8fb2e2f83424",
+              "official_id": "51.03.01:full-time:general:156f72407f7aa3a1",
+              "title": "Культурология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            },
+            {
+              "id": "b4607ddf-1e00-54f1-8c8b-71db0dcd8546",
+              "official_id": "51.03.01:full-time:foreign-paid:156f72407f7aa3a1",
+              "title": "Культурология · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "54.03.01:Дизайн",
+          "title": "Дизайн",
+          "code": "54.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 65,
+            "special_quota": 7,
+            "target_quota": 1,
+            "separate_quota": 7,
+            "paid_total": 375,
+            "paid_foreign": 10,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "62d6e02c-8105-51ef-8306-aa496f655c6f",
+              "official_id": "54.03.01:full-time:special-right:d50b4715e854904a",
+              "title": "Дизайн · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 7
+            },
+            {
+              "id": "68f79bad-812d-5fd1-9dbb-4a50c74147df",
+              "official_id": "54.03.01:full-time:target-quota:d50b4715e854904a",
+              "title": "Дизайн · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "3f6ad350-5f2e-5a67-b9e5-8652edb21131",
+              "official_id": "54.03.01:full-time:separate-quota:d50b4715e854904a",
+              "title": "Дизайн · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 7
+            },
+            {
+              "id": "d236ebed-57ce-527a-94dd-d95c517ba7bd",
+              "official_id": "54.03.01:full-time:general:d50b4715e854904a",
+              "title": "Дизайн · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 375
+            },
+            {
+              "id": "8565d68c-f0e4-551e-beb9-e1507693588b",
+              "official_id": "54.03.01:full-time:foreign-paid:d50b4715e854904a",
+              "title": "Дизайн · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "54.03.01:Мода",
+          "title": "Мода",
+          "code": "54.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 90,
+            "paid_foreign": 3,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "a63e41c3-044d-5359-9f26-6963370f47a1",
+              "official_id": "54.03.01:full-time:general:ca43f9bb10b25803",
+              "title": "Мода · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 90
+            },
+            {
+              "id": "a4615dbd-815a-5557-b8c7-43e103568a01",
+              "official_id": "54.03.01:full-time:foreign-paid:ca43f9bb10b25803",
+              "title": "Мода · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "54.03.01:Разработка игр и цифровых продуктов",
+          "title": "Разработка игр и цифровых продуктов",
+          "code": "54.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 50,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "5585a33a-ece7-59cb-994f-383c65faff02",
+              "official_id": "54.03.01:full-time:general:4bb5c39111a43218",
+              "title": "Разработка игр и цифровых продуктов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "58.03.01:Востоковедение",
+          "title": "Востоковедение",
+          "code": "58.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "target_quota": 1,
+            "separate_quota": 5,
+            "paid_total": 110,
+            "paid_foreign": 5,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "ce6dd880-97ba-5011-8ab6-a1337c4ac4e5",
+              "official_id": "58.03.01:full-time:special-right:3c1324245b44c553",
+              "title": "Востоковедение · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 5
+            },
+            {
+              "id": "63ab0602-2ee4-50d1-b505-08ebb1209ba7",
+              "official_id": "58.03.01:full-time:target-quota:3c1324245b44c553",
+              "title": "Востоковедение · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "c22abe6a-56ab-5f75-b263-2e2d8af02eac",
+              "official_id": "58.03.01:full-time:separate-quota:3c1324245b44c553",
+              "title": "Востоковедение · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "26ddec9f-f05a-527f-a0cc-8369e26ee90b",
+              "official_id": "58.03.01:full-time:general:3c1324245b44c553",
+              "title": "Востоковедение · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 110
+            },
+            {
+              "id": "37d9c054-4372-5aad-9625-9727e5458988",
+              "official_id": "58.03.01:full-time:foreign-paid:3c1324245b44c553",
+              "title": "Востоковедение · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "58.03.01:Арабский мир и Христианский Восток",
+          "title": "Арабский мир и Христианский Восток",
+          "code": "58.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 16,
+            "special_quota": 2,
+            "target_quota": 1,
+            "separate_quota": 2,
+            "paid_total": 14,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "3ef62a90-37f7-59b5-b651-17c705df7947",
+              "official_id": "58.03.01:full-time:special-right:ec60a4e5eaaad1e7",
+              "title": "Арабский мир и Христианский Восток · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 2
+            },
+            {
+              "id": "6f85f5aa-b6ef-5579-8ea0-ae82a3f86e49",
+              "official_id": "58.03.01:full-time:target-quota:ec60a4e5eaaad1e7",
+              "title": "Арабский мир и Христианский Восток · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "36ef2ccb-c45d-5b9c-8519-d4d733f27421",
+              "official_id": "58.03.01:full-time:separate-quota:ec60a4e5eaaad1e7",
+              "title": "Арабский мир и Христианский Восток · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "0361d69f-e8fe-59ac-89cc-a16b3f13c3d7",
+              "official_id": "58.03.01:full-time:general:ec60a4e5eaaad1e7",
+              "title": "Арабский мир и Христианский Восток · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "e275e948-5a24-50eb-8684-118c8f6b0bd7",
+              "official_id": "58.03.01:full-time:foreign-paid:ec60a4e5eaaad1e7",
+              "title": "Арабский мир и Христианский Восток · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "58.03.01:Иран и Центральная Азия",
+          "title": "Иран и Центральная Азия",
+          "code": "58.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 15,
+            "special_quota": 2,
+            "target_quota": 1,
+            "separate_quota": 2,
+            "paid_total": 14,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "6a8e1db2-be2c-50d7-b948-594fe95d368c",
+              "official_id": "58.03.01:full-time:special-right:964c860b26408ae4",
+              "title": "Иран и Центральная Азия · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 2
+            },
+            {
+              "id": "fd63dde5-f90a-5b57-878e-28d9e8664710",
+              "official_id": "58.03.01:full-time:target-quota:964c860b26408ae4",
+              "title": "Иран и Центральная Азия · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "a1a13496-672c-5ec7-9b47-b13908822a5f",
+              "official_id": "58.03.01:full-time:separate-quota:964c860b26408ae4",
+              "title": "Иран и Центральная Азия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "efbfea50-cdd0-56c3-87f5-4c94cf4f6b15",
+              "official_id": "58.03.01:full-time:general:964c860b26408ae4",
+              "title": "Иран и Центральная Азия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "ed628dfb-bba6-5e9f-8b20-c7d858f8d127",
+              "official_id": "58.03.01:full-time:foreign-paid:964c860b26408ae4",
+              "title": "Иран и Центральная Азия · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "58.03.01:Китай: язык, культура, общество",
+          "title": "Китай: язык, культура, общество",
+          "code": "58.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 16,
+            "special_quota": 2,
+            "target_quota": 1,
+            "separate_quota": 2,
+            "paid_total": 20,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "760e62d9-ba0e-525d-86ee-92b0e4f10fdd",
+              "official_id": "58.03.01:full-time:special-right:7230e7ceb90f5da6",
+              "title": "Китай: язык, культура, общество · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 2
+            },
+            {
+              "id": "07ae0c71-9c08-518e-8678-ea7b716f9411",
+              "official_id": "58.03.01:full-time:target-quota:7230e7ceb90f5da6",
+              "title": "Китай: язык, культура, общество · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "5e9c1f1f-4a72-56e0-b461-96de767726fd",
+              "official_id": "58.03.01:full-time:separate-quota:7230e7ceb90f5da6",
+              "title": "Китай: язык, культура, общество · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "32945e5c-a58d-54df-b771-ce503f01a174",
+              "official_id": "58.03.01:full-time:general:7230e7ceb90f5da6",
+              "title": "Китай: язык, культура, общество · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция: правовое регулирование бизнеса",
+          "title": "Юриспруденция: правовое регулирование бизнеса",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 38,
+            "paid_foreign": null,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "a4e44384-60ad-538f-97a7-66e7ff1cb1fb",
+              "official_id": "40.03.01:part-time:general:4ce13b1b7078ed19",
+              "title": "Юриспруденция: правовое регулирование бизнеса · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 38
+            }
+          ]
+        }
+      ],
+      "document_type": "seat-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "hse-specialist-seats-2026",
+      "university_id": "miccedu-1766",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "hse-specialist-seats-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет «Высшая школа экономики»",
+      "university_url": "http://www.hse.ru",
+      "region": "г.Москва",
+      "url": "https://ba.hse.ru/kolmest",
+      "final_url": "https://ba.hse.ru/kolmest",
+      "original_sha256": "6586805d0d56e08680d02d8b68c3594075e2f00f67985288dfa76fabc050632d",
+      "fetched_at": "2026-12-02T19:01:45.726523+00:00",
+      "checked_at": "2026-12-02T19:25:00+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "hse-seat-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "10.05.01:Компьютерная безопасность"
+        },
+        {
+          "source_key": "52.05.01:Актёр"
+        }
+      ],
+      "review_method": "Official HSE 2026 Moscow specialist seat plan, the two specialist rows of the same eight-column page. Checked codes 10.05.01 and 52.05.01 and every published column; specialist subtotals are the difference between the page totals and the reviewed bachelor rows: budget 45, paid 65, special right 5, target 1, separate 5, foreign paid 3. Aggregate budget was not turned into a general-competition group.",
+      "programs": [
+        {
+          "source_key": "10.05.01:Компьютерная безопасность",
+          "title": "Компьютерная безопасность",
+          "code": "10.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 45,
+            "special_quota": 5,
+            "target_quota": 1,
+            "separate_quota": 5,
+            "paid_total": 40,
+            "paid_foreign": 1,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "c930788e-e1ea-5cb7-86ef-c2baaa604807",
+              "official_id": "10.05.01:full-time:special-right:a55b7c556f4fe547",
+              "title": "Компьютерная безопасность · особое право",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-right",
+              "seats": 5
+            },
+            {
+              "id": "694e7179-0a36-5971-af3f-6f2d3e336be3",
+              "official_id": "10.05.01:full-time:target-quota:a55b7c556f4fe547",
+              "title": "Компьютерная безопасность · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "0be646b6-91d2-5e7c-84ef-debc21aa1236",
+              "official_id": "10.05.01:full-time:separate-quota:a55b7c556f4fe547",
+              "title": "Компьютерная безопасность · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "36de8004-152e-5ed4-9e69-2a96113b7380",
+              "official_id": "10.05.01:full-time:general:a55b7c556f4fe547",
+              "title": "Компьютерная безопасность · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            },
+            {
+              "id": "083c9da5-5ffb-5ff8-bc0c-573e17adf22d",
+              "official_id": "10.05.01:full-time:foreign-paid:a55b7c556f4fe547",
+              "title": "Компьютерная безопасность · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Актёр",
+          "title": "Актёр",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "special_quota": null,
+            "target_quota": null,
+            "separate_quota": null,
+            "paid_total": 25,
+            "paid_foreign": 2,
+            "online": false
+          },
+          "groups": [
+            {
+              "id": "76994359-744e-5399-8845-dbd7b36e692c",
+              "official_id": "52.05.01:full-time:general:bd75248118265e02",
+              "title": "Актёр · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "02ed6456-ff16-539f-81f6-d81d9873f1cb",
+              "official_id": "52.05.01:full-time:foreign-paid:bd75248118265e02",
+              "title": "Актёр · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 2
+            }
+          ]
+        }
+      ],
+      "document_type": "seat-plan",
+      "verification_status": "verified"
     }
   ]
 }
