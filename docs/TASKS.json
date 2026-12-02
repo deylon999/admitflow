@@ -9883,12 +9883,14 @@
       "phase": "E5",
       "priority": "P0",
       "size": "L",
-      "status": "todo",
+      "status": "blocked",
       "dependsOn": [
         "T320"
       ],
       "deliverables": [
-        "docs/KAN-218-ARCHITECTURE.md"
+        "backend/app/catalog/kan227_handoff.py",
+        "frontend/src/features/coverage/CoveragePage.tsx",
+        "docs/RUNBOOK.md"
       ],
       "steps": [
         "All KAN-218 user acceptance and DoD including actual target-year coverage, native PG, API/frontend states, exact SHA CI, reviewed PRs and owner acceptance; complete reproducible report and stable KAN-227 linkage."
@@ -9896,8 +9898,21 @@
       "acceptance": [
         "All KAN-218 user acceptance and DoD including actual target-year coverage, native PG, API/frontend states, exact SHA CI, reviewed PRs and owner acceptance; complete reproducible report and stable KAN-227 linkage."
       ],
-      "evidence": [],
-      "blockedReason": null
+      "evidence": [
+        {
+          "path": "backend/app/catalog/kan227_handoff.py",
+          "note": "Read-only KAN-227 contract report: stable campaign, programme and competition-group IDs, same-campaign programme links, confirmed form/funding/category/seats, source and snapshot bindings. Tests pass for the legacy archive and refuse readiness when a group loses a confirmed discriminator."
+        },
+        {
+          "path": "frontend/src/features/coverage/CoveragePage.tsx",
+          "note": "The v3 coverage page renders the target-year programme gate, partial sets, branches, levels, conflicts, source errors and archived campaigns from programCoverage. The browser check asserts 0/785 for 2027, the 471-head requirement and the separate 2026 archive row."
+        },
+        {
+          "path": "backend/app/catalog/program_coverage.py",
+          "note": "PR #47 head c104106 reports 2027 coverage of 2/785 heads with 4 programmes and no confirmed groups; the 2026 archive has 1/785 heads. The target needs 471 heads, so acceptance stays blocked until 469 more head organisations publish verified 2027 programmes."
+        }
+      ],
+      "blockedReason": "Target coverage is 2/785 verified head organisations for 2027; the gate requires 471. Official 2027 programme documents are not published for most heads (SFU promises them by 20 January 2027). Resume acceptance when 469 additional heads have at least one verified public 2027 programme; do not substitute 2026 facts."
     },
     {
       "id": "T322",

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { nationalCoverage, type CoverageLayer, type NationalCoverage } from './decode';
+import { nationalCoverage, type CoverageLayer, type NationalCoverage, type ProgrammeCoverage } from './decode';
 import { useResource } from '../../shared/resource';
 import { ResourceState } from '../../shared/ResourceState';
 import { PageTitle, Pill, Surface } from '../../shared/UI';
@@ -11,6 +11,8 @@ const stateName: Record<string, string> = {
   fresh: 'Свежие', archived: 'Архив', stale: 'Устарели', source_error: 'Ошибка источника', quarantined: 'Карантин',
   never_checked: 'Не проверялись', disabled: 'Отключены', unsupported: 'Без адаптера', unknown: 'Неизвестно',
 };
+const levelName: Record<string, string> = { bachelor: 'Бакалавриат', specialist: 'Специалитет' };
+const programmeStatus: Record<string, string> = { verified: 'Проверен', unverified: 'Не подтверждён', conflict: 'Конфликт' };
 
 function LayerCard({ layer, target }: { layer: CoverageLayer; target: number }) {
   const width = Math.round((layer.share ?? 0) * 1000) / 10;
@@ -26,6 +28,80 @@ function LayerCard({ layer, target }: { layer: CoverageLayer; target: number }) 
       <i style={{ left: `${target * 100}%` }} />
     </div>
     <p className="af-caption">{layer.note}</p>
+  </Surface>;
+}
+
+function ProgrammeCampaignSection({ coverage, target }: { coverage: ProgrammeCoverage; target: number }) {
+  const campaign = coverage.targetCampaign;
+  const width = Math.round((campaign.share ?? 0) * 1000) / 10;
+  const documents = coverage.sources.documents;
+  return <Surface tone="soft" title={`Программы: кампания ${campaign.year}`} className="af-coverage-programmes"
+    description="Целевая кампания считается отдельно от архивных лет и от справочника вузов. Одна подтверждённая программа не означает, что программы вуза собраны полностью.">
+    <div className="af-coverage-layer__head">
+      <div>
+        <strong className="af-big-number">{percent(campaign.share)}</strong>
+        <p className="af-coverage-layer__count">{campaign.coveredHeads} из {campaign.totalHeads} головных вузов</p>
+      </div>
+      <Pill tone={campaign.targetMet ? 'lime' : 'gray'}>{campaign.targetMet ? 'Порог достигнут' : 'Ниже порога'}</Pill>
+    </div>
+    <div className="af-coverage-bar" role="img" aria-label={`${percent(campaign.share)} при пороге ${percent(target)}`}>
+      <span style={{ width: `${width}%` }} />
+      <i style={{ left: `${target * 100}%` }} />
+    </div>
+    <p className="af-caption">Для порога {percent(target)} нужны {campaign.requiredHeads} вузов; не хватает {campaign.headsNeeded}. Подтверждённых программ: {campaign.programs}, конкурсных групп: {campaign.competitionGroups}.</p>
+    <div className="af-split-grid">
+      <div>
+        <div className="af-info-row"><span>Вузов с частичным набором программ</span><b>{campaign.headsWithPartialProgrammes}</b></div>
+        <div className="af-info-row"><span>Вузов без подтверждённых программ</span><b>{campaign.headsWithoutVerifiedProgrammes}</b></div>
+        <div className="af-info-row"><span>Вузов с ожидаемой публикацией источника</span><b>{campaign.headsWithObservedPendingPublication}</b></div>
+      </div>
+      <div>
+        <div className="af-info-row"><span>Источников с ошибкой за {campaign.year}</span><b>{campaign.sourceErrors}</b></div>
+        <div className="af-info-row"><span>Конфликтных записей</span><b>{campaign.conflictingRecords}</b></div>
+        <div className="af-info-row"><span>Неподтверждённых записей</span><b>{campaign.unverifiedRecords}</b></div>
+        <div className="af-info-row"><span>Источников ожидают сверки</span><b>{campaign.unreviewedSources}</b></div>
+      </div>
+    </div>
+    <h3 className="af-coverage-programmes__sub">Уровни и филиалы</h3>
+    <div className="af-table-scroll"><table className="af-table af-coverage-programmes__levels">
+      <thead><tr><th>Уровень</th><th>Вузов</th><th>С программами</th><th>Программ</th><th>Конкурсных групп</th></tr></thead>
+      <tbody>{campaign.levels.map(level => <tr key={level.level}>
+        <td>{levelName[level.level] ?? level.level}</td><td>{level.totalHeads}</td><td>{level.coveredHeads}</td>
+        <td>{level.programs}</td><td>{level.competitionGroups}</td>
+      </tr>)}</tbody>
+    </table></div>
+    <p className="af-caption">Филиалы отдельно: {campaign.branches.coveredBranches} с программами, {campaign.branches.programs} программ, {campaign.branches.competitionGroups} групп. Не сопоставлено с реестром программ: {campaign.unmappedPrograms}.</p>
+    {coverage.historicalCampaigns.length > 0 && <>
+      <h3 className="af-coverage-programmes__sub">Архивные кампании</h3>
+      <div className="af-table-scroll"><table className="af-table af-coverage-programmes__history">
+        <thead><tr><th>Кампания</th><th>Вузов</th><th>Программ</th><th>Групп</th><th>Доля</th></tr></thead>
+        <tbody>{coverage.historicalCampaigns.map(row => <tr key={row.year}>
+          <td>{row.year}</td><td>{row.coveredHeads} из {row.totalHeads}</td><td>{row.programs}</td>
+          <td>{row.competitionGroups}</td><td>{percent(row.share)}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <p className="af-caption">Историческая кампания засчитывается только своему году и не увеличивает покрытие {campaign.year}.</p>
+    </>}
+    {documents.length > 0 && <>
+      <h3 className="af-coverage-programmes__sub">Подтверждённые оригиналы</h3>
+      <div className="af-table-scroll"><table className="af-table af-coverage-programmes__sources">
+        <thead><tr><th>Вуз</th><th>Год</th><th>Источник</th><th>Проверено</th><th>SHA-256</th><th>Статус</th></tr></thead>
+        <tbody>{documents.map(document => <tr key={document.documentId}>
+          <td>{document.universityId}</td><td>{document.year}</td>
+          <td><a href={document.url} target="_blank" rel="noreferrer">{document.namespace} ↗</a></td>
+          <td><time dateTime={document.checkedAt}>{day(document.checkedAt)}</time></td>
+          <td><code>{document.originalSha256.slice(0, 12)}</code></td>
+          <td>{programmeStatus[document.verificationStatus] ?? document.verificationStatus}</td>
+        </tr>)}</tbody>
+      </table></div>
+    </>}
+    {coverage.sources.failedSources.length > 0 && <div className="af-coverage-problems" role="alert">
+      <b>Источники с ошибкой</b>
+      {coverage.sources.failedSources.map(source => <p key={`${source.documentId}-${source.stage}`}>
+        {source.universityId ?? 'Вуз неизвестен'} · {source.error ?? source.stage} · {source.diagnostic}
+        {source.url && <> · <a href={source.url} target="_blank" rel="noreferrer">оригинал ↗</a></>}
+      </p>)}
+    </div>}
   </Surface>;
 }
 
@@ -53,6 +129,7 @@ export function CoveragePage() {
           <p className="af-caption">{report.denominator.rule} <a href={report.denominator.sourceUrl} target="_blank" rel="noreferrer">Реестр Рособрнадзора ↗</a> · данные на <time dateTime={report.denominator.datasetDate}>{day(report.denominator.datasetDate)}</time> · порог {percent(report.target)}</p>
         </Surface>
         <div className="af-coverage-layers">{report.layers.map(layer => <LayerCard key={layer.id} layer={layer} target={report.target} />)}</div>
+        {report.programCoverage && <ProgrammeCampaignSection coverage={report.programCoverage} target={report.target} />}
         <div className="af-split-grid">
           <Surface title="По годам кампании">
             {report.byYear.length ? report.byYear.map(row => <div className="af-info-row" key={row.year}><span>{row.year}</span><b>программы у {row.programs} · ЕГЭ у {row.examRequirements}</b></div>)
