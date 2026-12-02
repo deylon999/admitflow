@@ -33,7 +33,7 @@ python scripts/roadmap.py --check
 python scripts/audit_evidence.py
 ```
 
-`test_postgres.py` поднимает выделенную PostgreSQL. Полный backend-набор рассчитан на Linux, поскольку worker использует POSIX `resource`. [Workflow](../.github/workflows/ci.yml) отдельно проверяет frontend, backend и auth в трёх браузерах, миграции и ETL. При сбое используйте лог шага и артефакты соответствующего job.
+`test_postgres.py` поднимает выделенную PostgreSQL. Backend-набор запускается и на Windows: worker применяет POSIX-лимит памяти через `resource` только там, где модуль доступен, а тесты PostgreSQL требуют `TEST_DATABASE_URL`. [Workflow](../.github/workflows/ci.yml) отдельно проверяет frontend, backend и auth в трёх браузерах, миграции и ETL. При сбое используйте лог шага и артефакты соответствующего job.
 
 Для существующей задачи `python scripts/roadmap.py --task Tnnn` выводит карточку, зависимости и ссылки на доказательства. `--render` обновляет `CHECKLIST.md` после смены статуса. В shallow clone загрузите закреплённые снимки:
 
