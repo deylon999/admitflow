@@ -40,10 +40,13 @@ test('exam analytics switches subject without inventing new behavior',async({pag
   await page.getByRole('button',{name:'Математика',exact:true}).click();await expect(page.getByRole('button',{name:'Математика',exact:true})).toHaveClass(/is-active/);expect(await page.locator('.af-distribution-layout').innerHTML()).not.toBe(before);
 });
 
-test('profile form, theme selector, checkbox and confirmation preserve source interactions',async({page})=>{
-  await page.goto('/app/profile?mode=demo');await page.getByLabel('ИМЯ',{exact:true}).fill('Тест');await page.getByRole('button',{name:'Сохранить изменения',exact:true}).click();await expect(page.locator('.af-inline-success')).toHaveText('Демо: изменения не сохраняются на сервере.');
-  await page.goto('/app/settings?mode=demo');await page.locator('.af-field select').selectOption('Тёмная');await expect(page.locator('.af-field select')).toHaveValue('Тёмная');
-  await page.locator('.af-check input').uncheck();await expect(page.locator('.af-check input')).not.toBeChecked();await page.getByRole('button',{name:'Очистить мои данные',exact:true}).click();await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Отмена',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
+test('account demo mode no longer bypasses the account guard',async({page})=>{
+  await page.goto('/app/profile?mode=demo');
+  await expect(page.getByLabel('ИМЯ',{exact:true})).toHaveCount(0);
+  await expect(page.getByText('Демо: изменения не сохраняются на сервере.')).toHaveCount(0);
+  await page.goto('/app/settings?mode=demo');
+  await expect(page.getByRole('button',{name:'Очистить мои данные',exact:true})).toHaveCount(0);
+  await expect(page.locator('.af-field select')).toHaveCount(0);
 });
 
 for(const mode of ['login','register','recovery'])test(`auth ${mode}: original form shows its client-only response`,async({page})=>{

@@ -9,6 +9,7 @@ import { LandingPage } from './features/public/LandingPage';
 import { AuthPage, EmailActionPage } from './pages/AccountPages';
 import { DemoAuthPage } from './pages/AuthPages';
 import { enableAccount } from './shared/account';
+import { accountSessionEnabled } from './app/access';
 import './catalog/catalog.css';
 import './styles.css';
 import './internal.css';
@@ -19,8 +20,8 @@ export default function App() {
   const pathname = routeKey.split('?')[0];
   const [tracked, onToggle] = useTracked();
   const demo = new URLSearchParams(routeKey.split('?')[1]).get('mode') === 'demo';
-  const accountRoute = pathname === '/app' || pathname.startsWith('/app/') || pathname.startsWith('/auth/');
-  useEffect(() => { enableAccount(!demo && accountRoute); }, [demo, accountRoute]);
+  const accountEnabled = accountSessionEnabled(pathname, demo);
+  useEffect(() => { enableAccount(accountEnabled); }, [accountEnabled]);
 
   if (pathname === '/') return <LandingPage />;
   if (pathname === '/auth/login' || pathname === '/auth/register' || pathname === '/auth/recovery') {

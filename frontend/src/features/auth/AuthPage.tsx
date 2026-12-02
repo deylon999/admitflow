@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { RouteLink } from '../../app/RouteLink';
+import { safeReturnPath } from '../../app/access';
 import { navigate } from '../../app/navigation';
 import { login, sendAccountEmail } from '../../shared/account';
 import { ApiError } from '../../shared/api';
 import { AuthLayout, authDescriptions } from '../../shared/AuthLayout';
+import { useAccount } from '../../shared/useAccount';
 import { PasswordFields, passwordProblem } from './PasswordFields';
 import { useSubmission, type SubmissionNotice } from './useSubmission';
 
@@ -15,9 +17,19 @@ const cooldownLabel = 'Повторная отправка доступна че
 export function AuthPage({ mode }: { mode: 'login' | 'register' | 'recovery' }) {
     const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [confirmation, setConfirmation] = useState('');
     const submission = useSubmission();
+    const account = useAccount();
+    const nextParam = new URLSearchParams(window.location.search).get('next');
+    const target = safeReturnPath(nextParam, window.location.origin);
+    const next = nextParam ? `?next=${encodeURIComponent(target)}` : '';
+    const returnAfterGuard = nextParam !== null;
     const [mailStage, setMailStage] = useState<{ email: string; notBefore: number } | null>(null);
     const [now, setNow] = useState(Date.now);
     const remaining = mailStage ? Math.max(0, Math.ceil((mailStage.notBefore - now) / 1000)) : 0;
+    useEffect(() => {
+        // A direct /auth/login stays usable for switching accounts; only a guarded
+        // visit follows the account state restored in another tab.
+        if (mode === 'login' && returnAfterGuard && account.status === 'authenticated') navigate(target, { replace: true });
+    }, [mode, returnAfterGuard, account.status, target]);
     useEffect(() => {
         if (!mailStage) return;
         const timer = setInterval(() => setNow(Date.now()), 1000);
@@ -48,7 +60,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' | 'recovery' }) 
             if (problem) { submission.fail(problem); return; }
             setMailStage(null);
             void submission.run(async signal => {
-                if (mode === 'login') { await login(email, password, signal); signal.throwIfAborted(); navigate('/app/profile'); }
+                if (mode === 'login') { await login(email, password, signal); signal.throwIfAborted(); navigate(target, { replace: true }); }
                 else return requestEmail(mode === 'register' ? 'register' : 'recovery/request', signal);
             }, mode === 'login' ? '' : genericNotice, clear);
         }}>
@@ -71,6 +83,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' | 'recovery' }) 
             }}>{resendLabel}</button>
             {remaining > 0 && <p className="af-auth-resend__hint">{cooldownLabel} {remaining} сек.</p>}
         </div>}
-        <div className="af-auth-links">{mode !== 'login' && <RouteLink to="/auth/login">Войти</RouteLink>}{mode !== 'register' && <RouteLink to="/auth/register">Зарегистрироваться</RouteLink>}{mode !== 'recovery' && <RouteLink to="/auth/recovery">Забыли пароль?</RouteLink>}</div>
+        <div className="af-auth-links">{mode !== 'login' && <RouteLink to={'/auth/login' + next}>Войти</RouteLink>}{mode !== 'register' && <RouteLink to={'/auth/register' + next}>Зарегистрироваться</RouteLink>}{mode !== 'recovery' && <RouteLink to={'/auth/recovery' + next}>Забыли пароль?</RouteLink>}</div>
     </AuthLayout>;
 }

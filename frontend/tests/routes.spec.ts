@@ -1,8 +1,21 @@
 import { test, expect } from '@playwright/test';
+import { routeAccess } from '../src/app/access';
 import { routes } from './routes';
 
 test('the source inventory contains exactly 29 unique routes',()=>{
   expect(routes).toHaveLength(29);expect(new Set(routes).size).toBe(29);
+});
+test('all 29 routes have an explicit access class and account routes are closed',()=>{
+  const classes = routes.map(route => routeAccess(new URL(route, 'https://admitflow.example').pathname));
+  expect(classes).toHaveLength(29);
+  expect(classes.every(value => ['public', 'guest', 'account', 'auth'].includes(value))).toBe(true);
+  for (const route of ['/app/profile', '/app/settings'])
+    expect(routeAccess(route)).toBe('account');
+  for (const route of ['/auth/login', '/auth/register', '/auth/recovery', '/auth/verify', '/auth/reset'])
+    expect(routeAccess(route)).toBe('auth');
+  for (const route of ['/', '/universities', '/universities/sgu-saratov', '/programs', '/programs/sgu-2026-4588'])
+    expect(routeAccess(route)).toBe('public');
+  expect(classes.filter(value => value === 'guest').length).toBeGreaterThan(0);
 });
 const runtimeRoutes=routes;
 for(const route of runtimeRoutes)test(`route ${route}: React loads with the appropriate data boundary`,async({page})=>{

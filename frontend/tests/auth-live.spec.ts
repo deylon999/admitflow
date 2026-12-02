@@ -102,7 +102,8 @@ test('PostgreSQL account lifecycle, strict refresh across tabs, guest preservati
     await expect(page.locator('#root')).toContainText(email); await expect(other.locator('#root')).toContainText(email);
     expect(rotations).toBe(1);
     await page.getByRole('button', { name: 'Выйти из аккаунта' }).click();
-    await expect(other.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await expect(other.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
+    await expect(other).toHaveURL(/\/auth\/login\?next=%2Fapp%2Fprofile$/);
     expect((await context.cookies()).find(cookie => cookie.name === 'abiturient_session')?.value === guest.value).toBe(true);
     // Replaying old credentials must fail against the real backend.
     const replay = await context.browser()!.newContext();
@@ -120,7 +121,7 @@ test('PostgreSQL account lifecycle, strict refresh across tabs, guest preservati
     await page.getByLabel('ПОДТВЕРЖДЕНИЕ ПАРОЛЯ').fill(replacement);
     await page.getByRole('button', { name: 'Сохранить пароль ↗' }).click();
     await expect(page.getByRole('status')).toContainText('Войдите с новым паролем');
-    await expect(other.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await expect(other.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
     const revoked = await context.browser()!.newContext(); await revoked.addCookies(activeCookies);
     expect((await revoked.request.get('http://127.0.0.1:5301/api/v1/auth/session', { headers: { 'X-Requested-With': 'abiturient' } })).status()).toBe(401); await revoked.close();
     await login(page, email, replacement);
@@ -133,7 +134,7 @@ test('PostgreSQL account lifecycle, strict refresh across tabs, guest preservati
     await expect(page.getByRole('button', { name: 'Начать гостевую сессию' })).toHaveCount(0);
     expect((await context.cookies()).find(cookie => cookie.name === 'abiturient_session')?.value === guest.value).toBe(true);
     clock(31 * 86400);
-    await other.reload(); await expect(other.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await other.reload(); await expect(other.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
     clock(0);
 });
 
@@ -318,7 +319,7 @@ test('PostgreSQL CSRF and cookie isolation, refresh replay revocation and no bro
         expect((await replay.request.post(api + 'auth/refresh', { headers, data: {} })).status()).toBe(401);
         expect((await context.request.get(api + 'auth/session')).status()).toBe(401);
     } finally { await replay.close(); }
-    await page.reload(); await expect(page.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await page.reload(); await expect(page.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
     expect((await context.request.post(api + 'session', { headers: base })).status()).toBe(204);
     const guest = (await context.cookies()).find(cookie => cookie.name === 'abiturient_session');
     if (!guest) throw Error('Guest cookie missing.');
