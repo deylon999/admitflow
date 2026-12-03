@@ -141,6 +141,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'bmstu-45-03-02-bachelor-2026': ('miccedu-147', 2026),
         'bmstu-45-03-03-bachelor-2026': ('miccedu-147', 2026),
         'bmstu-54-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'mirea-fulltime-bachelor-2026': ('miccedu-134', 2026),
+        'mirea-fulltime-specialist-2026': ('miccedu-134', 2026),
+        'mirea-parttime-bachelor-2026': ('miccedu-134', 2026),
         'hse-design-2027': ('miccedu-1766', 2027), 'sgu-seats-2026': ('sgu-saratov', 2026),
         'hse-urban-planning-2027': ('miccedu-1766', 2027), 'nntu-metallurgy-2027': ('miccedu-169', 2027),
         'hse-bachelor-seats-2026': ('miccedu-1766', 2026),
@@ -666,3 +669,28 @@ def test_json_source_requires_pinned_bytes_and_exact_reviewed_facts():
     no_2026['additional']['oldPoints'] = {'2025': {'budget': 1}}
     with pytest.raises(ValueError, match='catalog_campaign_mismatch'):
         bmstu_major_2026(no_2026, review)
+
+
+def test_mirea_2026_reviews_split_budget_quotas_and_paid_places():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-134'}
+    assert set(reviews) == {'mirea-fulltime-bachelor-2026', 'mirea-fulltime-specialist-2026',
+                            'mirea-parttime-bachelor-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'mirea-fulltime-bachelor-2026': (81, 321),
+        'mirea-fulltime-specialist-2026': (16, 51),
+        'mirea-parttime-bachelor-2026': (2, 2),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    groups = [g for p in programmes for g in p['groups']]
+    assert len(programmes) == 99 and len(groups) == 374 == len({g['id'] for g in groups})
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 2963
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 7780
+    assert sum(g['seats'] for g in groups) == 10742
+    assert sum(g['seats'] for g in groups if g['funding'] == 'budget') == 2962
+    assert sum(g['seats'] for g in groups if g['funding'] == 'paid') == 7780
+    conflicts = [p for p in programmes if set(p['admission_totals']) == {'budget_total', 'paid_total'}]
+    assert len(conflicts) == 3
+    assert all(p['groups'] and all(g['funding'] == 'paid' for g in p['groups']) for p in conflicts)
+    assert all(g['category'] in {'general', 'special-quota', 'separate-quota', 'target-quota'} for g in groups)
+    assert all(g['study_form'] in {'full-time', 'part-time'} for g in groups)

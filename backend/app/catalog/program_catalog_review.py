@@ -2041,6 +2041,124 @@ def bmstu_major_2026(payload, review):
 JSON_EXTRACTORS = {'bmstu-major-2026-v1': bmstu_major_2026}
 
 
+MIREA_FORMS = {'full-time', 'part-time'}
+
+
+def mirea_places_2026(payload, review):
+    """MIREA's official 2026/27 head-university place table from its public API.
+
+    ``places_budget`` is the published budget total and the quota columns are
+    explicitly "в т.ч." parts of it. Three rows publish quotas larger than the
+    budget total; they keep their confirmed paid places but no quota split or
+    budget group is invented for them.
+    """
+    if review['university_id'] != 'miccedu-134' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026 or review.get('campaign_label') != '2026/2027':
+        raise ValueError('catalog_campaign_mismatch')
+    if review.get('study_form') not in MIREA_FORMS:
+        raise ValueError('catalog_source_structure_changed')
+    form = review['study_form']
+    if not isinstance(payload, list):
+        raise ValueError('catalog_source_structure_changed')
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    records = []
+    for item in payload:
+        if not isinstance(item, dict) or not isinstance(item.get('guide_direction'), dict):
+            raise ValueError('catalog_source_structure_changed')
+        direction = item['guide_direction']
+        code = direction.get('code')
+        programme = clean(direction.get('program') or '')
+        profile = clean(item.get('name') or '')
+        if not isinstance(code, str) or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            raise ValueError('catalog_program_identity_ambiguous')
+        if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+            continue
+        if not programme:
+            raise ValueError('catalog_source_structure_changed')
+        title = programme if not profile or profile == programme else f'{programme} ({profile})'
+        key = f'{code}:{title}:{form}'
+        if len(title) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        budget = item.get('places_budget')
+        paid = item.get('places_paid')
+        if type(budget) is not int or budget < 0 or type(paid) is not int or paid < 0:
+            raise ValueError('catalog_source_structure_changed')
+        combined = item.get('guide_combined_places') or []
+        if not isinstance(combined, list):
+            raise ValueError('catalog_source_structure_changed')
+        if combined:
+            special = separate = target = 0
+            for part in combined:
+                if not isinstance(part, dict) or type(part.get('places_num')) is not int or part['places_num'] < 0:
+                    raise ValueError('catalog_source_structure_changed')
+                flags = [part.get('is_quota') is True, part.get('is_special') is True, part.get('target_quota') is True]
+                if sum(flags) != 1:
+                    raise ValueError('catalog_source_structure_changed')
+                if flags[0]:
+                    special += part['places_num']
+                elif flags[1]:
+                    separate += part['places_num']
+                else:
+                    target += part['places_num']
+        else:
+            special = item.get('places_exclusive') or 0
+            separate = item.get('places_special') or 0
+            if type(special) is not int or special < 0 or type(separate) is not int or separate < 0:
+                raise ValueError('catalog_source_structure_changed')
+            target_items = item.get('guide_target_places') or []
+            if not isinstance(target_items, list):
+                raise ValueError('catalog_source_structure_changed')
+            target = 0
+            for part in target_items:
+                if not isinstance(part, dict) or type(part.get('places')) is not int or part['places'] < 0:
+                    raise ValueError('catalog_source_structure_changed')
+                target += part['places']
+        main = budget - special - separate - target
+        if main < 0:
+            totals = dict(budget_total=budget, paid_total=paid)
+            seats = (('budget', budget) if budget > 0 else ('paid', paid) if paid > 0 else (None, None))
+        else:
+            totals = dict(budget_total=budget, special_quota=special, separate_quota=separate,
+                          target_quota=target, paid_total=paid)
+            seats = (('budget', budget) if budget > 0 else ('paid', paid) if paid > 0 else (None, None))
+        record = _record(key, title, code, form, totals)
+        record['funding'], record['seats'] = seats
+        if main >= 0:
+            token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+            for category, label, funding, value in (
+                    ('general', 'основные бюджетные места', 'budget', main),
+                    ('special-quota', 'особая квота', 'budget', special),
+                    ('separate-quota', 'отдельная квота', 'budget', separate),
+                    ('target-quota', 'целевая квота', 'budget', target),
+                    ('general', 'платные места', 'paid', paid)):
+                if value == 0:
+                    continue
+                official_id = f'{code}:{form}:{funding}:{category}:{token}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                            study_form=form, funding=funding, category=category),
+                    official_id=official_id, title=f'{title} · {label}', study_form=form,
+                    funding=funding, category=category, seats=value))
+        elif paid > 0:
+            token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+            official_id = f'{code}:{form}:paid:general:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding='paid', category='general'),
+                official_id=official_id, title=f'{title} · платные места', study_form=form,
+                funding='paid', category='general', seats=paid))
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+JSON_EXTRACTORS['mirea-places-2026-v1'] = mirea_places_2026
+
+
 MTUCI_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time', 'Заочная': 'extramural'}
 
 
