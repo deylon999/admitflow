@@ -44,7 +44,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'itmo-announcements-2027', 'rudn-admission-2027', 'sfu-admission-2027'}
     assert [s.key for s in select_sources(2026)] == [
         'hse-bachelor-seats-2026', 'hse-specialist-seats-2026',
-        'rudn-bachelor-directions-2026', 'rudn-specialist-directions-2026', 'sgu-seats-2026']
+        'rudn-bachelor-directions-2026', 'rudn-specialist-directions-2026',
+        'sfu-bachelor-guide-2026', 'sfu-specialist-guide-2026', 'sgu-seats-2026']
     for keys in (['sgu-seats-2026'], ['hse-design-2027']*2, []):
         with pytest.raises(ValueError):
             select_sources(2027, keys)

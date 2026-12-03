@@ -94,6 +94,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'hse-specialist-seats-2026': ('miccedu-1766', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
+        'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
+        'sfu-specialist-guide-2026': ('miccedu-1507', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -142,6 +144,25 @@ def test_rudn_2026_review_packages_keep_unique_confirmed_programmes():
     groups = [g for p in bachelor['programs'] + specialist['programs'] for g in p['groups']]
     assert len(groups) == len({g['id'] for g in groups})
     assert all(g['seats'] is not None and g['seats'] >= 0 for g in groups)
+
+
+def test_sfu_2026_review_packages_keep_forms_and_explicit_seat_totals():
+    bachelor = next(r for r in load_reviews() if r['key'] == 'sfu-bachelor-guide-2026')
+    specialist = next(r for r in load_reviews() if r['key'] == 'sfu-specialist-guide-2026')
+    assert (bachelor['level'], len(bachelor['programs'])) == ('bachelor', 115)
+    assert (specialist['level'], len(specialist['programs'])) == ('specialist', 25)
+    assert len({p['source_key'] for p in bachelor['programs']}) == 115
+    assert len({p['source_key'] for p in specialist['programs']}) == 25
+    assert all(len(p['title']) <= 300 and len(p['source_key']) <= 300 for p in bachelor['programs'] + specialist['programs'])
+    assert all(p['code'].split('.')[1] == '03' for p in bachelor['programs'])
+    assert all(p['code'].split('.')[1] == '05' for p in specialist['programs'])
+    assert all(p['study_form'] in ('full-time', 'part-time', 'extramural') for p in bachelor['programs'] + specialist['programs'])
+    assert sum(len(p['groups']) for p in bachelor['programs'] + specialist['programs']) == 140
+    for programme in bachelor['programs'] + specialist['programs']:
+        totals = programme['admission_totals']
+        assert programme['seats'] == (totals['budget_total'] if totals['budget_total'] else totals['paid_total'])
+        group, = programme['groups']
+        assert (group['funding'], group['category'], group['seats']) == ('paid', 'general', totals['paid_total'])
 
 
 HSE_SEATS = '''<html><head><title>Количество бюджетных и платных мест в 2026 году</title></head><body>

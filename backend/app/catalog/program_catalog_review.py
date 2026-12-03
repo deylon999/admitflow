@@ -366,7 +366,98 @@ def rudn_directions_2026(doc, review):
 
 
 EXTRACTORS['rudn-directions-2026-v1'] = rudn_directions_2026
-PDF_EXTRACTORS = {'nntu-metallurgy-brochure-v1': nntu_department_brochure}
+
+
+def sfu_guide_2026(body, review):
+    """SFU's official 2026 bachelor/specialist guide: head-university seat table.
+
+    The guide publishes one budget total and one paid total per programme row.
+    The budget total includes quotas, so it stays a programme total and is not
+    relabelled as a general-competition group; only the explicit paid column
+    becomes a group. Branch sections are excluded from the head organisation.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-1507' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) < 21:
+        raise ValueError('catalog_source_structure_changed')
+    texts = [(page.extract_text() or '') for page in pdf.pages]
+    front = ' '.join(clean(text) for text in texts[4:7])
+    if f'В {review["year"]} году действительны результаты ЕГЭ' not in front or f'{review["year"]}/27' not in front:
+        raise ValueError('catalog_campaign_mismatch')
+    if ('ОЧНАЯ ФОРМА ОБУЧЕНИЯ' not in texts[6] or 'ОЧНО-ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ' not in texts[17]
+            or 'ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ' not in texts[19]):
+        raise ValueError('catalog_source_structure_changed')
+    pattern = re.compile(
+        r'(\d{2}\.\d{2}\.\d{2})\s+(.+?)\s+(\d{1,4}|[—–-])\s+(\d{1,4}|[—–-])\s+'
+        r'(\d{1,3}(?:\s?\d{3})+)', re.S)
+    levels = {'bachelor': '03', 'specialist': '05'}
+    page_forms = {page: ('full-time' if page <= 17 else 'part-time' if page <= 19 else 'extramural')
+                  for page in range(7, 22)}
+    records = []
+    for page in range(7, 22):
+        text = texts[page - 1]
+        starts = [0] + [match.end() for match in re.finditer('\n', text)]
+        states = []
+        branch, form = False, page_forms[page]
+        for start in starts:
+            end = text.find('\n', start)
+            line = text[start:end if end >= 0 else len(text)].strip()
+            if 'филиал' in line.casefold():
+                branch = True
+            if 'Направления подготовки и специальности головного вуза' in line:
+                branch = False
+            if line == 'ОЧНАЯ ФОРМА ОБУЧЕНИЯ':
+                form, branch = 'full-time', False
+            if line == 'ОЧНО-ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ':
+                form, branch = 'part-time', False
+            if line == 'ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ':
+                form, branch = 'extramural', False
+            states.append((start, branch, form))
+        for match in pattern.finditer(text):
+            state = max((item for item in states if item[0] <= match.start()), key=lambda item: item[0])
+            if state[1]:
+                continue
+            code, title, budget, paid, price = match.groups()
+            if code.split('.')[1] != levels[review['level']]:
+                continue
+            title = re.sub(r'\s+', ' ', title).strip()
+            key = f'{code}:{title}:{state[2]}'
+            if len(title) > 300 or len(key) > 300:
+                # The single 08.03.01 row with seven profiles exceeds the
+                # shipped title/source-key limit; it stays unconfirmed.
+                continue
+            if any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            budget = None if budget in '—–-' else int(budget)
+            paid = None if paid in '—–-' else int(paid)
+            totals = dict(budget_total=budget, paid_total=paid)
+            record = _record(key, title, code, state[2], totals)
+            record['funding'] = 'budget' if budget is not None and budget > 0 else 'paid'
+            record['seats'] = budget if budget is not None and budget > 0 else paid
+            campaign = campaign_id(review['university_id'], review['year'], review['level'])
+            if paid is not None:
+                token = hashlib.sha256(f'{title}:{state[2]}'.encode('utf-8')).hexdigest()[:16]
+                official_id = f'{code}:{state[2]}:general:{token}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                            study_form=state[2], funding='paid', category='general'),
+                    official_id=official_id, title=f'{title} · платные места', study_form=state[2],
+                    funding='paid', category='general', seats=paid))
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS = {'nntu-metallurgy-brochure-v1': nntu_department_brochure,
+                  'sfu-guide-2026-v1': sfu_guide_2026}
 
 
 def extract_reviewed(body, review):
