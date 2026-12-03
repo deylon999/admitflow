@@ -111,6 +111,15 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'isu-specialist-places-2026': ('miccedu-83', 2026),
         'mari-bachelor-places-2026': ('miccedu-124', 2026),
         'mari-specialist-places-2026': ('miccedu-124', 2026),
+        'guap-bachelor-places-2026': ('guap-spb', 2026),
+        'guap-specialist-places-2026': ('guap-spb', 2026),
+        'guu-bachelor-places-2026': ('miccedu-60', 2026),
+        'kemsu-bachelor-places-2026': ('miccedu-99', 2026),
+        'kemsu-specialist-places-2026': ('miccedu-99', 2026),
+        'udsu-bachelor-places-2026': ('miccedu-303', 2026),
+        'udsu-specialist-places-2026': ('miccedu-303', 2026),
+        'vstu-bachelor-places-2026': ('miccedu-35', 2026),
+        'vstu-specialist-places-2026': ('miccedu-35', 2026),
         'narfu-bachelor-places-2026': ('miccedu-1544', 2026),
         'narfu-specialist-places-2026': ('miccedu-1544', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
@@ -333,6 +342,39 @@ def test_narfu_2026_places_recover_target_gaps_and_campus_duplicates():
     assert len(campuses) == 2
     assert len({p['title'] for p in campuses}) == 2
     assert all('кампус:' in p['title'] for p in campuses)
+
+
+def test_five_added_2026_sources_keep_explicit_places_and_forms():
+    reviews = {r['key']: r for r in load_reviews()}
+    expected = {
+        'kemsu-bachelor-places-2026': (78, 196),
+        'kemsu-specialist-places-2026': (12, 26),
+        'vstu-bachelor-places-2026': (34, 123),
+        'vstu-specialist-places-2026': (7, 26),
+        'udsu-bachelor-places-2026': (65, 209),
+        'udsu-specialist-places-2026': (8, 24),
+        'guap-bachelor-places-2026': (41, 143),
+        'guap-specialist-places-2026': (9, 26),
+        'guu-bachelor-places-2026': (23, 48),
+    }
+    for key, (programs, groups) in expected.items():
+        review = reviews[key]
+        assert len(review['programs']) == programs
+        assert sum(len(p['groups']) for p in review['programs']) == groups
+        for program in review['programs']:
+            totals = program['admission_totals']
+            assert all(group['seats'] > 0 for group in program['groups'])
+            assert sum(g['seats'] for g in program['groups'] if g['funding'] == 'budget') == totals['budget_total']
+            if totals.get('paid_total') is not None:
+                assert sum(g['seats'] for g in program['groups'] if g['funding'] == 'paid') == totals['paid_total']
+    assert {p['study_form'] for p in reviews['kemsu-bachelor-places-2026']['programs']} == {
+        'full-time', 'extramural', 'part-time'}
+    assert {p['study_form'] for p in reviews['vstu-bachelor-places-2026']['programs']} == {'full-time'}
+    assert {p['study_form'] for p in reviews['guap-bachelor-places-2026']['programs']} == {'full-time'}
+    assert {p['study_form'] for p in reviews['guu-bachelor-places-2026']['programs']} == {'full-time', 'part-time'}
+    assert all(p['admission_totals'].get('paid_total') is None
+               for p in reviews['udsu-bachelor-places-2026']['programs'])
+    assert all(len(p['title']) <= 300 for p in reviews['guap-bachelor-places-2026']['programs'])
 
 
 ITMO_SEAT = '''<html><body>
