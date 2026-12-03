@@ -109,6 +109,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'nsu-specialist-places-2026': ('miccedu-174', 2026),
         'isu-bachelor-places-2026': ('miccedu-83', 2026),
         'isu-specialist-places-2026': ('miccedu-83', 2026),
+        'mari-bachelor-places-2026': ('miccedu-124', 2026),
+        'mari-specialist-places-2026': ('miccedu-124', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
@@ -268,6 +270,37 @@ def test_isu_2026_places_expand_explicit_forms_and_quota_groups():
     language = next(p for p in bachelor['programs'] if 'иностранный язык' in p['title'].casefold())
     assert language['title'].startswith('Лингвистика')
     assert all(g['study_form'] == language['study_form'] for g in language['groups'])
+
+
+def test_mari_2026_places_keep_quota_order_continuations_and_paid_conditions():
+    bachelor = next(r for r in load_reviews() if r['key'] == 'mari-bachelor-places-2026')
+    specialist = next(r for r in load_reviews() if r['key'] == 'mari-specialist-places-2026')
+    assert (bachelor['level'], len(bachelor['programs'])) == ('bachelor', 79)
+    assert (specialist['level'], len(specialist['programs'])) == ('specialist', 7)
+    assert len({p['source_key'] for p in bachelor['programs']}) == 79
+    assert len({p['source_key'] for p in specialist['programs']}) == 7
+    assert all(p['code'].split('.')[1] == '03' for p in bachelor['programs'])
+    assert all(p['code'].split('.')[1] == '05' for p in specialist['programs'])
+    assert {p['study_form'] for p in bachelor['programs']} == {'full-time', 'extramural', 'part-time'}
+    assert sum(len(p['groups']) for p in bachelor['programs'] + specialist['programs']) == 350
+    for program in bachelor['programs'] + specialist['programs']:
+        totals = program['admission_totals']
+        assert all(group['seats'] > 0 for group in program['groups'])
+        assert sum(g['seats'] for g in program['groups'] if g['funding'] == 'budget') == totals['budget_total']
+        assert sum(g['seats'] for g in program['groups'] if g['funding'] == 'paid') == totals['paid_total']
+    first = next(p for p in bachelor['programs'] if p['code'] == '01.03.01')
+    assert first['admission_totals'] == dict(
+        budget_total=14, paid_total=26, special_quota=1, separate_quota=2, target_quota=0)
+    assert [(g['funding'], g['category'], g['seats']) for g in first['groups']] == [
+        ('budget', 'general', 11), ('budget', 'special-quota', 1),
+        ('budget', 'separate-quota', 2), ('paid', 'general', 26)]
+    continuing = [p for p in bachelor['programs'] if p['code'] == '49.03.02']
+    assert {p['study_form'] for p in continuing} == {'full-time', 'extramural'}
+    assert len({p['title'] for p in continuing}) == 1
+    paid_condition = next(p for p in specialist['programs']
+                          if p['code'] == '36.05.01' and p['study_form'] == 'full-time')
+    assert paid_condition['admission_totals']['paid_total'] == 30
+    assert next(g['seats'] for g in paid_condition['groups'] if g['funding'] == 'paid') == 30
 
 
 ITMO_SEAT = '''<html><body>

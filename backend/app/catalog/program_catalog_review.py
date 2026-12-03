@@ -744,6 +744,110 @@ def isu_places_2026(doc, review):
 EXTRACTORS['isu-places-2026-v1'] = isu_places_2026
 
 
+MARI_FORMS = {'очная': 'full-time', 'заочная': 'extramural', 'очно-заочная': 'part-time'}
+
+
+def mari_places_2026(doc, review):
+    """Mari State University's official 2026 bachelor/specialist plan.
+
+    The plan publishes, per form, the budget total and the special-rights,
+    target and separate quotas, plus paid places. The budget total includes the
+    quotas, so the main budget places are the exact remainder. The title cell
+    can span several form rows; a continuation row without a code reuses the
+    previous programme identity. Paid cells may carry a condition after the
+    number; the published count is the leading integer.
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-124' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'План приема 2026' not in text or '2026-2027' not in text or 'Марийский государственный университет' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    selected = None
+    for table in doc.find_all('table'):
+        header = clean(' '.join(cell.get_text(' ', strip=True) for row in table.find_all('tr')[:3]
+                                 for cell in row.find_all(['th', 'td'])))
+        context = clean(' '.join(cell.get_text(' ', strip=True) for cell in
+                                 table.find_all_previous(['p', 'h1', 'h2', 'h3'], limit=3)))
+        if ('План приема 2026' in header and 'Бюджетные места' in header
+                and 'бакалавриат' in context.casefold() and 'специалитет' in context.casefold()
+                and 'магистратура' not in context.casefold()):
+            selected = table
+            break
+    if selected is None:
+        raise ValueError('catalog_source_structure_changed')
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    records = []
+    last = None
+    for row in selected.find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) == 7 and re.match(r'^\d{2}\.\d{2}\.\d{2}\b', cells[0]):
+            code, title = cells[0].split(' ', 1)
+            form_text, values = cells[1], cells[2:]
+        elif len(cells) == 6 and re.match(r'^(Очная|Заочная|Очно-заочная)\b', cells[0], re.I):
+            if last is None:
+                raise ValueError('catalog_source_structure_changed')
+            code, title = last
+            form_text, values = cells[0], cells[1:]
+        else:
+            continue
+        if code.split('.')[1] != levels[review['level']]:
+            last = (code, title)
+            continue
+        form = MARI_FORMS.get(form_text.split(',')[0].strip().split()[0].casefold())
+        if form is None:
+            raise ValueError('catalog_source_structure_changed')
+        numbers = []
+        for value in values[:4]:
+            if not re.fullmatch(r'\d{1,5}', value):
+                raise ValueError('catalog_source_structure_changed')
+            numbers.append(int(value))
+        paid_match = re.match(r'^(\d{1,5})', values[4].replace(' ', ''))
+        if not paid_match:
+            raise ValueError('catalog_source_structure_changed')
+        total, special, target, separate = numbers
+        paid = int(paid_match.group(1))
+        main = total - special - target - separate
+        if main < 0:
+            raise ValueError('catalog_source_structure_changed')
+        title = clean(title)
+        key = f'{code}:{title}:{form}'
+        if len(title) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total, paid_total=paid, special_quota=special,
+                      separate_quota=separate, target_quota=target)
+        record = _record(key, title, code, form, totals)
+        if total > 0:
+            record['funding'], record['seats'] = 'budget', total
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+        for category, label, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', main),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('general', 'платные места', 'paid', paid)):
+            if seats == 0:
+                continue
+            official_id = f'{code}:{form}:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label}', study_form=form,
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+        last = (code, title)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['mari-places-2026-v1'] = mari_places_2026
+
+
 def sfu_guide_2026(body, review):
     """SFU's official 2026 bachelor/specialist guide: head-university seat table.
 

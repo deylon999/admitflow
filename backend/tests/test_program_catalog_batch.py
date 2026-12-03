@@ -52,6 +52,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'itmo-laser-2026', 'itmo-neurotechnologies-2026', 'itmo-programming-2026',
         'itmo-robotics-ai-2026', 'itmo-software-engineering-2026',
         'itmo-theoretical-physics-2026', 'itmo-urbanistics-2026', 'itmo-wireless-2026',
+        'mari-bachelor-places-2026', 'mari-specialist-places-2026',
         'nntu-bachelor-places-2026', 'nntu-specialist-places-2026',
         'nsu-bachelor-places-2026', 'nsu-specialist-places-2026',
         'rudn-bachelor-directions-2026', 'rudn-specialist-directions-2026',
