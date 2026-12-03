@@ -120,6 +120,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'magtu-specialist-places-2026': ('miccedu-120', 2026),
         'muctr-bachelor-places-2026': ('miccedu-223', 2026),
         'muctr-specialist-places-2026': ('miccedu-223', 2026),
+        'mephi-bachelor-places-2026': ('miccedu-165', 2026),
+        'mephi-specialist-places-2026': ('miccedu-165', 2026),
         'udsu-bachelor-places-2026': ('miccedu-303', 2026),
         'udsu-specialist-places-2026': ('miccedu-303', 2026),
         'vstu-bachelor-places-2026': ('miccedu-35', 2026),
@@ -405,6 +407,17 @@ def test_magtu_and_muctr_2026_sources_keep_explicit_forms_and_paid_columns():
         'full-time', 'part-time', 'extramural'}
     assert {p['study_form'] for p in reviews['muctr-bachelor-places-2026']['programs']} == {
         'full-time', 'extramural'}
+
+
+def test_mephi_2026_keeps_only_single_direction_group_totals():
+    bachelor = next(r for r in load_reviews() if r['key'] == 'mephi-bachelor-places-2026')
+    specialist = next(r for r in load_reviews() if r['key'] == 'mephi-specialist-places-2026')
+    assert (len(bachelor['programs']), len(specialist['programs'])) == (8, 2)
+    assert all(p['groups'] == [] and p['study_form'] is None for p in bachelor['programs'] + specialist['programs'])
+    assert all(p['funding'] == 'budget' and p['seats'] == p['admission_totals']['budget_total']
+               for p in bachelor['programs'] + specialist['programs'])
+    assert all(set(p['admission_totals']) == {'budget_total'}
+               for p in bachelor['programs'] + specialist['programs'])
 
 
 ITMO_SEAT = '''<html><body>

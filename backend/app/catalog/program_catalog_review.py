@@ -1467,6 +1467,72 @@ def muctr_places_2026(doc, review):
 EXTRACTORS['muctr-places-2026-v1'] = muctr_places_2026
 
 
+def mephi_places_2026(doc, review):
+    """MEPhI's official 2026 Moscow bachelor/specialist place table.
+
+    The table publishes enlarged-group totals, not per-direction seats. Only a
+    group with exactly one published direction has an unambiguous programme
+    total; multi-direction groups are left unconfirmed. The page does not state a
+    study form, so no form or competition group is invented.
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-165' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест' not in text or '2026' not in text or 'МИФИ' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    selected = None
+    for table in doc.find_all('table'):
+        header = clean(' '.join(cell.get_text(' ', strip=True) for row in table.find_all('tr')[:2]
+                                 for cell in row.find_all(['th', 'td'])))
+        if 'Код и наименование' in header and 'Код' in header:
+            selected = table
+            break
+    if selected is None:
+        raise ValueError('catalog_source_structure_changed')
+    groups = []
+    current = None
+    for row in selected.find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) == 4 and re.match(r'^\d{2}\.00\.00\b', cells[0]):
+            if current is not None:
+                groups.append(current)
+            current = dict(directions=[], seats=None)
+            if re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[2]):
+                current['directions'].append((cells[2], cells[1]))
+            if re.fullmatch(r'\d{1,5}', cells[3]):
+                current['seats'] = int(cells[3])
+        elif current is not None and 2 <= len(cells) <= 3 and re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[1]):
+            current['directions'].append((cells[1], cells[0]))
+            if len(cells) == 3 and re.fullmatch(r'\d{1,5}', cells[2]):
+                current['seats'] = int(cells[2])
+    if current is not None:
+        groups.append(current)
+    records = []
+    for group in groups:
+        if len(group['directions']) != 1 or group['seats'] is None:
+            continue
+        code, title = group['directions'][0]
+        if code.split('.')[1] != levels[review['level']]:
+            continue
+        title = clean(title)
+        key = f'{code}:{title}'
+        if len(title) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=group['seats'])
+        record = _record(key, title, code, None, totals)
+        record['funding'], record['seats'] = 'budget', group['seats']
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['mephi-places-2026-v1'] = mephi_places_2026
+
+
 VSTU_LEVELS = {'bachelor': '03', 'specialist': '05'}
 
 

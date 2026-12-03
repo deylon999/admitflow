@@ -57,6 +57,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'kemsu-bachelor-places-2026', 'kemsu-specialist-places-2026',
         'magtu-bachelor-places-2026', 'magtu-specialist-places-2026',
         'mari-bachelor-places-2026', 'mari-specialist-places-2026',
+        'mephi-bachelor-places-2026', 'mephi-specialist-places-2026',
         'muctr-bachelor-places-2026', 'muctr-specialist-places-2026',
         'narfu-bachelor-places-2026', 'narfu-specialist-places-2026',
         'nntu-bachelor-places-2026', 'nntu-specialist-places-2026',

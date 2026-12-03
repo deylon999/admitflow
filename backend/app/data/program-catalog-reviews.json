@@ -51147,6 +51147,218 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "mephi-bachelor-places-2026",
+      "university_id": "miccedu-165",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mephi-bachelor-places-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский ядерный университет «МИФИ»",
+      "university_url": "http://www.mephi.ru",
+      "region": "г.Москва",
+      "url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/moscow",
+      "final_url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/moscow",
+      "original_sha256": "7466d31ef7238d5929df95ebad032b010d6b40529ed28158e7708e220933729f",
+      "fetched_at": "2026-12-03T12:49:46.321804+00:00",
+      "checked_at": "2026-12-03T12:49:53.228642+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mephi-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность"
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника"
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов"
+        },
+        {
+          "source_key": "27.03.03:Системный анализ и управление"
+        },
+        {
+          "source_key": "41.03.05:Международные отношения"
+        }
+      ],
+      "review_method": "Official MEPhI 2026 Moscow bachelor/specialist place table. The table publishes enlarged-group totals, not per-direction seats. Only a group with exactly one published direction has an unambiguous programme total; multi-direction groups stay unconfirmed. The page does not state a study form, so no form or competition group is invented.",
+      "programs": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика",
+          "title": "Прикладная математика и информатика",
+          "code": "01.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 52,
+          "admission_totals": {
+            "budget_total": 52
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность",
+          "title": "Информационная безопасность",
+          "code": "10.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 95,
+          "admission_totals": {
+            "budget_total": 95
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника",
+          "title": "Электроника и наноэлектроника",
+          "code": "11.03.04",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 38,
+          "admission_totals": {
+            "budget_total": 38
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника",
+          "title": "Мехатроника и робототехника",
+          "code": "15.03.06",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 45,
+          "admission_totals": {
+            "budget_total": 45
+          },
+          "groups": []
+        },
+        {
+          "source_key": "18.03.01:Химическая технология",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов",
+          "title": "Материаловедение и технологии материалов",
+          "code": "22.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.03:Системный анализ и управление",
+          "title": "Системный анализ и управление",
+          "code": "27.03.03",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.05:Международные отношения",
+          "title": "Международные отношения",
+          "code": "41.03.05",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mephi-specialist-places-2026",
+      "university_id": "miccedu-165",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "mephi-specialist-places-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский ядерный университет «МИФИ»",
+      "university_url": "http://www.mephi.ru",
+      "region": "г.Москва",
+      "url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/moscow",
+      "final_url": "https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/moscow",
+      "original_sha256": "7466d31ef7238d5929df95ebad032b010d6b40529ed28158e7708e220933729f",
+      "fetched_at": "2026-12-03T12:49:46.321804+00:00",
+      "checked_at": "2026-12-03T12:49:53.277677+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mephi-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "10.05.04:Информационно-аналитические системы безопасности"
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность"
+        }
+      ],
+      "review_method": "Official MEPhI 2026 Moscow bachelor/specialist place table. The table publishes enlarged-group totals, not per-direction seats. Only a group with exactly one published direction has an unambiguous programme total; multi-direction groups stay unconfirmed. The page does not state a study form, so no form or competition group is invented.",
+      "programs": [
+        {
+          "source_key": "10.05.04:Информационно-аналитические системы безопасности",
+          "title": "Информационно-аналитические системы безопасности",
+          "code": "10.05.04",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 45,
+          "admission_totals": {
+            "budget_total": 45
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность",
+          "title": "Экономическая безопасность",
+          "code": "38.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
