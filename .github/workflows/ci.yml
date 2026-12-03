@@ -1,6 +1,7 @@
 name: Checks
 on:
   push:
+    branches: [main]  # Feature branches are covered by pull_request checks.
   pull_request:
 permissions:
   contents: read
