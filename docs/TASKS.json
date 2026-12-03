@@ -9897,9 +9897,13 @@
         {
           "path": "backend/app/data/program-catalog-reviews.json",
           "note": "Replaced the ITMO programme list placeholder with 20 reviewed programme-page documents. Three pages expose a 2026 seat table: AI360 36 budget; Programming 144 budget, 140 paid and 18+18+5 special/target/separate; Software Engineering 175 budget. The other 17 pages expose no seat table or only null competitive-group fields, so their seats, form and groups remain null rather than inferred. The 20 programme titles/codes came from the official list https://abit.itmo.ru/programs/bachelor and each page is pinned by its own SHA-256. A local replay published all 20, returned unchanged on repeat, and together with HSE, RUDN, SFU and the SGU archive reached 382 public 2026 programmes, 786 groups and 5/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official NNTU 2026 KCP place page (https://www.nntu.ru/content/abiturientam/kolichestvo-mest-dlya-priema, original SHA-256 20fbe1c561bde7f6e43c96996cdd3ccd315cf7f1f0d050eeba7dd4a3d8d8057a, 421,960 bytes). The head-university tables confirm 35 bachelor and 8 specialist programme/form rows with explicit 2026 budget totals: bachelor full-time/part-time columns and the specialist table. Branch institute tables (API/DPI), master and paid/unknown fields are excluded; KCP is a budget total without a quota breakdown, so no paid seat or competition group is invented. A local replay published both documents, returned unchanged on repeat, and together with HSE, RUDN, SFU, ITMO and the SGU archive reached 425 public 2026 programmes, 786 groups and 6/785 heads. Native PostgreSQL replay and CI remain required."
         }
       ],
-      "blockedReason": "Verified source coverage is 5/785 head organisations for the selected 2026 campaign when the HSE, RUDN, SFU and ITMO 2026 reviews are replayed; the working database remains at 1/785 until those imports are run. The gate requires 471. 2027 remains a later, unpublished campaign and is not counted. Continue with official 2026 programme pages and independent source review; do not present 2026 facts as 2027 conditions."
+      "blockedReason": "Verified source coverage is 6/785 head organisations for the selected 2026 campaign when the HSE, RUDN, SFU, ITMO and NNTU 2026 reviews are replayed; the working database remains at 1/785 until those imports are run. The gate requires 471. 2027 remains a later, unpublished campaign and is not counted. Continue with official 2026 programme pages and independent source review; do not present 2026 facts as 2027 conditions."
     },
     {
       "id": "T321",
@@ -9933,10 +9937,10 @@
         },
         {
           "path": "backend/app/catalog/program_coverage.py",
-          "note": "With the owner-selected 2026 target, the reviewed source package covers 5/785 heads for 2026 after the HSE, RUDN, SFU and ITMO 2026 replays (SGU legacy, HSE, RUDN, SFU and ITMO; 73 HSE, 147 RUDN, 140 SFU and 20 ITMO programmes, 786 groups, 384 public 2026 programmes with the SGU archive and review) and 2/785 for the later 2027 campaign. ITMO contributes 20 programme pages; three publish seats and 17 publish no seat table or only null fields, which stay unknown. The target needs 471 heads, so acceptance stays blocked until 466 more head organisations publish verified 2026 programmes; the 2027 figures are not counted."
+          "note": "With the owner-selected 2026 target, the reviewed source package covers 6/785 heads for 2026 after the HSE, RUDN, SFU, ITMO and NNTU 2026 replays (SGU legacy, HSE, RUDN, SFU, ITMO and NNTU; 73 HSE, 147 RUDN, 140 SFU, 20 ITMO and 43 NNTU programmes, 786 groups, 427 public 2026 programmes with the SGU archive and review) and 2/785 for the later 2027 campaign. NNTU contributes head KCP budget totals only; branch, master, paid and quota splits remain unconfirmed. The target needs 471 heads, so acceptance stays blocked until 465 more head organisations publish verified 2026 programmes; the 2027 figures are not counted."
         }
       ],
-      "blockedReason": "Reviewed source coverage is 5/785 head organisations for 2026 when the HSE, RUDN, SFU and ITMO 2026 sources are replayed; the working database must still run those imports. The gate requires 471 and 466 are missing. 2027 is a later campaign and is not counted. Resume acceptance when 466 additional heads have at least one verified public 2026 programme; never present 2026 facts as 2027 conditions."
+      "blockedReason": "Reviewed source coverage is 6/785 head organisations for 2026 when the HSE, RUDN, SFU, ITMO and NNTU 2026 sources are replayed; the working database must still run those imports. The gate requires 471 and 465 are missing. 2027 is a later campaign and is not counted. Resume acceptance when 465 additional heads have at least one verified public 2026 programme; never present 2026 facts as 2027 conditions."
     },
     {
       "id": "T322",

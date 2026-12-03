@@ -15726,6 +15726,746 @@
       ],
       "document_type": "program-page",
       "verification_status": "verified"
+    },
+    {
+      "key": "nntu-bachelor-places-2026",
+      "university_id": "miccedu-169",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "nntu-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Нижегородский государственный технический университет им. Р.Е. Алексеева»",
+      "university_url": "https://api.nntu.ru/",
+      "region": "Нижегородская область",
+      "url": "https://www.nntu.ru/content/abiturientam/kolichestvo-mest-dlya-priema",
+      "final_url": "https://www.nntu.ru/content/abiturientam/kolichestvo-mest-dlya-priema",
+      "original_sha256": "20fbe1c561bde7f6e43c96996cdd3ccd315cf7f1f0d050eeba7dd4a3d8d8057a",
+      "fetched_at": "2026-12-03T11:06:41.658541+00:00",
+      "checked_at": "2026-12-03T11:06:51.123121+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "nntu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:part-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:full-time"
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:part-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:full-time"
+        },
+        {
+          "source_key": "11.03.03:Конструирование и технология электронных средств:full-time"
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника:full-time"
+        },
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии:full-time"
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:full-time"
+        },
+        {
+          "source_key": "13.03.03:Энергетическое машиностроение:full-time"
+        },
+        {
+          "source_key": "14.03.01:Ядерная энергетика и теплофизика:full-time"
+        },
+        {
+          "source_key": "14.03.02:Ядерные физика и технологии:full-time"
+        },
+        {
+          "source_key": "15.03.01:Машиностроение:full-time"
+        },
+        {
+          "source_key": "15.03.03:Прикладная механика:full-time"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:full-time"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств:full-time"
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника:full-time"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:full-time"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология:full-time"
+        },
+        {
+          "source_key": "21.03.01:Нефтегазовое дело:full-time"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов:full-time"
+        },
+        {
+          "source_key": "22.03.02:Металлургия:full-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:full-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:part-time"
+        },
+        {
+          "source_key": "23.03.02:Наземные транспортно-технологические комплексы:full-time"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов.:full-time"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов.:part-time"
+        },
+        {
+          "source_key": "26.03.02:Кораблестроение, океанотехника и системотехника объектов морской инфраструктуры:full-time"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:full-time"
+        },
+        {
+          "source_key": "27.03.03:Системный анализ и управление:full-time"
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time"
+        }
+      ],
+      "review_method": "Official NNTU 2026 KCP place page. Only head-university bachelor/specialist tables are used; the full-time/part-time bachelor columns and the specialist table are kept separate. Branch institute tables are excluded. KCP is a budget total without a quota breakdown, so the budget total stays a programme seat total; no paid seat or competition group is inferred.",
+      "programs": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика:full-time",
+          "title": "Прикладная математика и информатика",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 110,
+          "admission_totals": {
+            "budget_total": 110
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:part-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 125,
+          "admission_totals": {
+            "budget_total": 125
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:full-time",
+          "title": "Радиотехника",
+          "code": "11.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:part-time",
+          "title": "Радиотехника",
+          "code": "11.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:full-time",
+          "title": "Инфокоммуникационные технологии и системы связи",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.03:Конструирование и технология электронных средств:full-time",
+          "title": "Конструирование и технология электронных средств",
+          "code": "11.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника:full-time",
+          "title": "Электроника и наноэлектроника",
+          "code": "11.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии:full-time",
+          "title": "Биотехнические системы и технологии",
+          "code": "12.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника:full-time",
+          "title": "Теплоэнергетика и теплотехника",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:full-time",
+          "title": "Электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 130,
+          "admission_totals": {
+            "budget_total": 130
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.03:Энергетическое машиностроение:full-time",
+          "title": "Энергетическое машиностроение",
+          "code": "13.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "14.03.01:Ядерная энергетика и теплофизика:full-time",
+          "title": "Ядерная энергетика и теплофизика",
+          "code": "14.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23
+          },
+          "groups": []
+        },
+        {
+          "source_key": "14.03.02:Ядерные физика и технологии:full-time",
+          "title": "Ядерные физика и технологии",
+          "code": "14.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.01:Машиностроение:full-time",
+          "title": "Машиностроение",
+          "code": "15.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.03:Прикладная механика:full-time",
+          "title": "Прикладная механика",
+          "code": "15.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:full-time",
+          "title": "Автоматизация технологических процессов и производств",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств:full-time",
+          "title": "Конструкторско-технологическое обеспечение машиностроительных производств",
+          "code": "15.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника:full-time",
+          "title": "Мехатроника и робототехника",
+          "code": "15.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:full-time",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 32,
+          "admission_totals": {
+            "budget_total": 32
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.01:Биотехнология:full-time",
+          "title": "Биотехнология",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.01:Нефтегазовое дело:full-time",
+          "title": "Нефтегазовое дело",
+          "code": "21.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов:full-time",
+          "title": "Материаловедение и технологии материалов",
+          "code": "22.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "22.03.02:Металлургия:full-time",
+          "title": "Металлургия",
+          "code": "22.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:full-time",
+          "title": "Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:part-time",
+          "title": "Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.02:Наземные транспортно-технологические комплексы:full-time",
+          "title": "Наземные транспортно-технологические комплексы",
+          "code": "23.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов.:full-time",
+          "title": "Эксплуатация транспортно-технологических машин и комплексов.",
+          "code": "23.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов.:part-time",
+          "title": "Эксплуатация транспортно-технологических машин и комплексов.",
+          "code": "23.03.03",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "26.03.02:Кораблестроение, океанотехника и системотехника объектов морской инфраструктуры:full-time",
+          "title": "Кораблестроение, океанотехника и системотехника объектов морской инфраструктуры",
+          "code": "26.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 61,
+          "admission_totals": {
+            "budget_total": 61
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:full-time",
+          "title": "Управление качеством",
+          "code": "27.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.03:Системный анализ и управление:full-time",
+          "title": "Системный анализ и управление",
+          "code": "27.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time",
+          "title": "Инноватика",
+          "code": "27.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "nntu-specialist-places-2026",
+      "university_id": "miccedu-169",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "nntu-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Нижегородский государственный технический университет им. Р.Е. Алексеева»",
+      "university_url": "https://api.nntu.ru/",
+      "region": "Нижегородская область",
+      "url": "https://www.nntu.ru/content/abiturientam/kolichestvo-mest-dlya-priema",
+      "final_url": "https://www.nntu.ru/content/abiturientam/kolichestvo-mest-dlya-priema",
+      "original_sha256": "20fbe1c561bde7f6e43c96996cdd3ccd315cf7f1f0d050eeba7dd4a3d8d8057a",
+      "fetched_at": "2026-12-03T11:06:41.658541+00:00",
+      "checked_at": "2026-12-03T11:06:51.195644+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "nntu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "10.05.03:Информационная безопасность автоматизированных систем"
+        },
+        {
+          "source_key": "11.05.01:Радиоэлектронные системы и комплексы"
+        },
+        {
+          "source_key": "14.05.01:Ядерные реакторы и материалы"
+        },
+        {
+          "source_key": "14.05.02:Атомные станции: проектирование эксплуатация и инжиниринг"
+        },
+        {
+          "source_key": "15.05.01:Проектирование технологических машин и комплексов"
+        },
+        {
+          "source_key": "17.05.02:Стрелково-пушечное, артиллерийское и ракетное оружие"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно- технологические средства"
+        },
+        {
+          "source_key": "24.05.07:Самолето - и вертолетостроение"
+        }
+      ],
+      "review_method": "Official NNTU 2026 KCP place page. Only head-university bachelor/specialist tables are used; the full-time/part-time bachelor columns and the specialist table are kept separate. Branch institute tables are excluded. KCP is a budget total without a quota breakdown, so the budget total stays a programme seat total; no paid seat or competition group is inferred.",
+      "programs": [
+        {
+          "source_key": "10.05.03:Информационная безопасность автоматизированных систем",
+          "title": "Информационная безопасность автоматизированных систем",
+          "code": "10.05.03",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.05.01:Радиоэлектронные системы и комплексы",
+          "title": "Радиоэлектронные системы и комплексы",
+          "code": "11.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "14.05.01:Ядерные реакторы и материалы",
+          "title": "Ядерные реакторы и материалы",
+          "code": "14.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23
+          },
+          "groups": []
+        },
+        {
+          "source_key": "14.05.02:Атомные станции: проектирование эксплуатация и инжиниринг",
+          "title": "Атомные станции: проектирование эксплуатация и инжиниринг",
+          "code": "14.05.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.05.01:Проектирование технологических машин и комплексов",
+          "title": "Проектирование технологических машин и комплексов",
+          "code": "15.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "17.05.02:Стрелково-пушечное, артиллерийское и ракетное оружие",
+          "title": "Стрелково-пушечное, артиллерийское и ракетное оружие",
+          "code": "17.05.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно- технологические средства",
+          "title": "Наземные транспортно- технологические средства",
+          "code": "23.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19
+          },
+          "groups": []
+        },
+        {
+          "source_key": "24.05.07:Самолето - и вертолетостроение",
+          "title": "Самолето - и вертолетостроение",
+          "code": "24.05.07",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 36,
+          "admission_totals": {
+            "budget_total": 36
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

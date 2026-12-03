@@ -491,6 +491,60 @@ def itmo_program_seat_2026(doc, review):
 EXTRACTORS['itmo-program-seat-2026-v1'] = itmo_program_seat_2026
 
 
+def nntu_places_2026(doc, review):
+    """NNTU's official 2026 KCP bachelor/specialist place tables.
+
+    Only the head-university KCP tables are used; branch tables are skipped.
+    KCP is a budget total without a quota breakdown, so it stays a programme
+    seat total and no competition group or paid seat is invented.
+    """
+    if review['university_id'] != 'miccedu-169' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Контрольные цифры приема на 2026 год' not in text or 'НГТУ' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    for table in doc.find_all('table'):
+        context = ' '.join(clean(item.get_text(' ', strip=True))
+                           for item in table.find_all_previous(['h1', 'h2', 'h3', 'h4', 'p'], limit=8))
+        if review['level'] == 'bachelor' and 'бакалавриата в НГТУ' not in context:
+            continue
+        if review['level'] == 'specialist' and 'специалитета НГТУ' not in context:
+            continue
+        for row in table.find_all('tr'):
+            cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+            if len(cells) < 3 or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[0]):
+                continue
+            code, title = cells[0], cells[1]
+            if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+                continue
+            if review['level'] == 'bachelor':
+                for form, value in (('full-time', cells[2]), ('part-time', cells[3] if len(cells) > 3 else '')):
+                    if not value or not re.fullmatch(r'\d{1,5}', value):
+                        continue
+                    key = f'{code}:{title}:{form}'
+                    if any(record['source_key'] == key for record in records):
+                        raise ValueError('catalog_program_identity_ambiguous')
+                    record = _record(key, title, code, form, dict(budget_total=int(value)))
+                    record['funding'], record['seats'] = 'budget', int(value)
+                    records.append(record)
+            else:
+                if not re.fullmatch(r'\d{1,5}', cells[2]):
+                    continue
+                key = f'{code}:{title}'
+                if any(record['source_key'] == key for record in records):
+                    raise ValueError('catalog_program_identity_ambiguous')
+                record = _record(key, title, code, None, dict(budget_total=int(cells[2])))
+                record['funding'], record['seats'] = 'budget', int(cells[2])
+                records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['nntu-places-2026-v1'] = nntu_places_2026
+
+
 def sfu_guide_2026(body, review):
     """SFU's official 2026 bachelor/specialist guide: head-university seat table.
 

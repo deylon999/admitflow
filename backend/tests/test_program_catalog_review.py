@@ -103,6 +103,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'itmo-software-engineering-2026': ('miccedu-234', 2026),
         'itmo-theoretical-physics-2026': ('miccedu-234', 2026), 'itmo-urbanistics-2026': ('miccedu-234', 2026),
         'itmo-wireless-2026': ('miccedu-234', 2026),
+        'nntu-bachelor-places-2026': ('miccedu-169', 2026),
+        'nntu-specialist-places-2026': ('miccedu-169', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
@@ -194,6 +196,20 @@ def test_itmo_2026_program_pages_keep_confirmed_seats_and_unknowns():
     assert all(p['admission_totals'] is not None or p['groups'] == [] for p in programs)
     groups = [g for p in programs for g in p['groups']]
     assert len(groups) == len({g['id'] for g in groups})
+
+
+def test_nntu_2026_places_keep_head_budget_and_forms():
+    bachelor = next(r for r in load_reviews() if r['key'] == 'nntu-bachelor-places-2026')
+    specialist = next(r for r in load_reviews() if r['key'] == 'nntu-specialist-places-2026')
+    assert (bachelor['level'], len(bachelor['programs'])) == ('bachelor', 35)
+    assert (specialist['level'], len(specialist['programs'])) == ('specialist', 8)
+    assert len({p['source_key'] for p in bachelor['programs']}) == 35
+    assert len({p['source_key'] for p in specialist['programs']}) == 8
+    assert all(p['code'].split('.')[1] == '03' for p in bachelor['programs'])
+    assert all(p['code'].split('.')[1] == '05' for p in specialist['programs'])
+    assert all(p['funding'] == 'budget' and p['seats'] and p['groups'] == [] for p in bachelor['programs'] + specialist['programs'])
+    assert {p['study_form'] for p in bachelor['programs']} == {'full-time', 'part-time'}
+    assert all(p['study_form'] is None for p in specialist['programs'])
 
 
 ITMO_SEAT = '''<html><body>
