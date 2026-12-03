@@ -218,8 +218,10 @@ def test_reviewed_group_is_created_with_scoped_identity(postgres_engine, store, 
     group = dict(id=expected, official_id=official_id, title='Synthetic confirmed competition',
                  study_form='full-time', funding='budget', category='general', seats=10)
 
+    extract = EXTRACTORS[review['extractor_version']]
+
     def with_group(doc, scope):
-        values = EXTRACTORS['hse-moscow-announcement-v1'](doc, scope)
+        values = extract(doc, scope)
         for record in values:
             record['groups'] = [group]
         return values
@@ -256,8 +258,10 @@ def test_conflicting_group_with_same_official_id_is_rejected(postgres_engine, st
     group = dict(id='ignored-review-id', official_id=official_id, title='Synthetic confirmed competition',
                  study_form='full-time', funding='budget', category='general', seats=10)
 
+    extract = EXTRACTORS[review['extractor_version']]
+
     def with_group(doc, scope):
-        values = EXTRACTORS['hse-moscow-announcement-v1'](doc, scope)
+        values = extract(doc, scope)
         for record in values:
             record['groups'] = [group]
         return values
