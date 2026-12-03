@@ -848,6 +848,113 @@ def mari_places_2026(doc, review):
 EXTRACTORS['mari-places-2026-v1'] = mari_places_2026
 
 
+NARFU_FORMS = {'ОФО': 'full-time', 'ЗФО': 'extramural', 'ОЗФО': 'part-time'}
+
+
+def narfu_places_2026(doc, review):
+    """NARFU's official 2026 bachelor/specialist place table.
+
+    Each aggregate row publishes the budget total, separate, special and target
+    quotas, main budget places, paid places and grand total. The target cell can
+    be a dash while the immediately following profile rows publish the target
+    counts; their exact sum must equal the row's unaccounted remainder before it
+    is used. A duplicate code/title/form is disambiguated by the published
+    campus, not silently dropped.
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-1544' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест для приема' not in text or '2026' not in text or 'Северный (Арктический) федеральный университет' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    parsed = []
+    for row in tables[0].find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) != 10 or not re.match(r'^\d{2}\.\d{2}\.\d{2}\b', cells[0]):
+            continue
+        code, title = cells[0].split(' ', 1)
+        form = NARFU_FORMS.get(cells[1])
+        if form is None:
+            raise ValueError('catalog_source_structure_changed')
+        numbers = []
+        for value in cells[2:8]:
+            raw = value.strip()
+            if raw in ('-', '—', '–', ''):
+                numbers.append(0)
+            elif re.fullmatch(r'\d{1,5}', raw):
+                numbers.append(int(raw))
+            else:
+                raise ValueError('catalog_source_structure_changed')
+        parsed.append(dict(code=code, title=clean(title), form=form, numbers=numbers,
+                           has_budget=bool(re.fullmatch(r'\d{1,5}', cells[2].strip())),
+                           grand=cells[8], campus=cells[9]))
+    records = []
+    for position, item in enumerate(parsed):
+        if not item['has_budget'] or item['code'].endswith('.00'):
+            continue
+        if item['code'].split('.')[1] != levels[review['level']]:
+            continue
+        total, separate, special, target, main, paid = item['numbers']
+        local_target = 0
+        for following in parsed[position + 1:]:
+            if following['has_budget'] or following['code'] != item['code'] or following['form'] != item['form']:
+                break
+            local_target += following['numbers'][3]
+        gap = total - (separate + special + target + main)
+        if gap != local_target:
+            raise ValueError('catalog_source_structure_changed')
+        target = gap
+        if total + paid != int(item['grand']):
+            raise ValueError('catalog_source_structure_changed')
+        key = f'{item["code"]}:{item["title"]}:{item["form"]}'
+        if len(item['title']) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        records.append(dict(code=item['code'], title=item['title'], form=item['form'], campus=item['campus'],
+                            totals=dict(budget_total=total, paid_total=paid, special_quota=special,
+                                        separate_quota=separate, target_quota=target),
+                            main=main))
+    counts = Counter(f'{r["code"]}:{r["title"]}:{r["form"]}' for r in records)
+    output = []
+    for item in records:
+        title = item['title']
+        if counts[f'{item["code"]}:{title}:{item["form"]}'] > 1:
+            title = clean(f'{title} (кампус: {item["campus"]})')
+        key = f'{item["code"]}:{title}:{item["form"]}'
+        if len(title) > 300 or len(key) > 300 or any(record['source_key'] == key for record in output):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, title, item['code'], item['form'], item['totals'])
+        if item['totals']['budget_total'] > 0:
+            record['funding'], record['seats'] = 'budget', item['totals']['budget_total']
+        elif item['totals']['paid_total'] > 0:
+            record['funding'], record['seats'] = 'paid', item['totals']['paid_total']
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        token = hashlib.sha256(f'{title}:{item["form"]}'.encode('utf-8')).hexdigest()[:16]
+        for category, label, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', item['main']),
+                ('special-quota', 'особая квота', 'budget', item['totals']['special_quota']),
+                ('separate-quota', 'отдельная квота', 'budget', item['totals']['separate_quota']),
+                ('target-quota', 'целевая квота', 'budget', item['totals']['target_quota']),
+                ('general', 'платные места', 'paid', item['totals']['paid_total'])):
+            if seats == 0:
+                continue
+            official_id = f'{item["code"]}:{item["form"]}:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=item['form'], funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label}', study_form=item['form'],
+                funding=funding, category=category, seats=seats))
+        output.append(record)
+    if not output:
+        raise ValueError('catalog_incomplete_document')
+    return output
+
+
+EXTRACTORS['narfu-places-2026-v1'] = narfu_places_2026
+
+
 def sfu_guide_2026(body, review):
     """SFU's official 2026 bachelor/specialist guide: head-university seat table.
 
