@@ -16466,6 +16466,660 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "nsu-bachelor-places-2026",
+      "university_id": "miccedu-174",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "nsu-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Новосибирский государственный университет архитектуры, дизайна и искусств имени А.Д. Крячкова\"",
+      "university_url": "http://nsuada.ru/",
+      "region": "Новосибирская область",
+      "url": "https://www.nsu.ru/n/education/apply-info/scholarship-places/",
+      "final_url": "https://www.nsu.ru/n/education/apply-info/scholarship-places/",
+      "original_sha256": "d739e25dbc871c25f58c1268d4d05a5e5e91e00f37da7720dda6736a96e07539",
+      "fetched_at": "2026-12-03T11:15:44.340727+00:00",
+      "checked_at": "2026-12-03T11:16:50.436472+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "nsu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "37.03.01:Психология:None"
+        },
+        {
+          "source_key": "58.03.01:Востоковедение и африканистика:None"
+        },
+        {
+          "source_key": "42.03.02:Журналистика:None"
+        },
+        {
+          "source_key": "45.03.01:Филология:None"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика:None"
+        },
+        {
+          "source_key": "45.03.03:Фундаментальная и прикладная лингвистика:None"
+        },
+        {
+          "source_key": "46.03.01:История:None"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:None"
+        },
+        {
+          "source_key": "47.03.01:Философия:None"
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки:None"
+        },
+        {
+          "source_key": "03.03.02:Физика. Фундаментальная и экспериментальная физика:None"
+        },
+        {
+          "source_key": "03.03.01:Прикладные математика и физика. Физика и информационные технологии:None"
+        },
+        {
+          "source_key": "03.03.01:Прикладные математика и физика. Прикладная физика и инженерия:None"
+        },
+        {
+          "source_key": "04.03.01:Химия. Фундаментальная наука и прорывные технологии:None"
+        },
+        {
+          "source_key": "06.03.01:Биология. Передовые исследования и технологии:None"
+        },
+        {
+          "source_key": "38.03.01:Экономика:None"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:None"
+        },
+        {
+          "source_key": "38.03.05:Бизнес-информатика:None"
+        },
+        {
+          "source_key": "39.03.01:Социология. Общая социология: социологические исследования и проекты:None"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция. Юрист в сфере экономической деятельности:None"
+        },
+        {
+          "source_key": "05.03.01:Геология:None"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника. Программная инженерия и компьютерные науки:None"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника. Компьютерные науки и системотехника:None"
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника. Искусственный интеллект:None"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика. Прикладной искусственный интеллект:None"
+        },
+        {
+          "source_key": "37.03.01:Психология:part-time"
+        }
+      ],
+      "review_method": "Official NSU 2026-2027 first-year budget and paid place page. The budget table publishes a total with separate, special-rights and target quotas; the paid table publishes a paid total. Both are merged into one head-university record per published programme identity. The page does not label a study form for the unmarked rows, so no competition group is created for them and the quota split stays evidence-only in admission_totals; only the explicitly marked part-time Psychology row becomes a paid group. Enlarged-group rows (xx.xx.00) and programme rows whose total is aggregated above them are excluded instead of receiving a copied or inferred seat count.",
+      "programs": [
+        {
+          "source_key": "37.03.01:Психология:None",
+          "title": "Психология",
+          "code": "37.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "separate_quota": 2,
+            "special_quota": 2,
+            "target_quota": 0,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "58.03.01:Востоковедение и африканистика:None",
+          "title": "Востоковедение и африканистика",
+          "code": "58.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.02:Журналистика:None",
+          "title": "Журналистика",
+          "code": "42.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "separate_quota": 2,
+            "special_quota": 2,
+            "target_quota": 0,
+            "paid_total": 22
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.01:Филология:None",
+          "title": "Филология",
+          "code": "45.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "separate_quota": 2,
+            "special_quota": 2,
+            "target_quota": 2,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.02:Лингвистика:None",
+          "title": "Лингвистика",
+          "code": "45.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "separate_quota": 2,
+            "special_quota": 2,
+            "target_quota": 1,
+            "paid_total": 52
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.03:Фундаментальная и прикладная лингвистика:None",
+          "title": "Фундаментальная и прикладная лингвистика",
+          "code": "45.03.03",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "separate_quota": 2,
+            "special_quota": 2,
+            "target_quota": 0,
+            "paid_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "46.03.01:История:None",
+          "title": "История",
+          "code": "46.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:None",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 49
+          },
+          "groups": []
+        },
+        {
+          "source_key": "47.03.01:Философия:None",
+          "title": "Философия",
+          "code": "47.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "separate_quota": 1,
+            "special_quota": 1,
+            "target_quota": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки:None",
+          "title": "Математика и компьютерные науки",
+          "code": "02.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "separate_quota": 6,
+            "special_quota": 6,
+            "target_quota": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "03.03.02:Физика. Фундаментальная и экспериментальная физика:None",
+          "title": "Физика. Фундаментальная и экспериментальная физика",
+          "code": "03.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 119,
+          "admission_totals": {
+            "budget_total": 119,
+            "separate_quota": 12,
+            "special_quota": 12,
+            "target_quota": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "03.03.01:Прикладные математика и физика. Физика и информационные технологии:None",
+          "title": "Прикладные математика и физика. Физика и информационные технологии",
+          "code": "03.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "03.03.01:Прикладные математика и физика. Прикладная физика и инженерия:None",
+          "title": "Прикладные математика и физика. Прикладная физика и инженерия",
+          "code": "03.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.03.01:Химия. Фундаментальная наука и прорывные технологии:None",
+          "title": "Химия. Фундаментальная наука и прорывные технологии",
+          "code": "04.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 55,
+          "admission_totals": {
+            "budget_total": 55,
+            "separate_quota": 6,
+            "special_quota": 6,
+            "target_quota": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология. Передовые исследования и технологии:None",
+          "title": "Биология. Передовые исследования и технологии",
+          "code": "06.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 105,
+          "admission_totals": {
+            "budget_total": 105,
+            "separate_quota": 11,
+            "special_quota": 11,
+            "target_quota": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика:None",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 47,
+          "admission_totals": {
+            "budget_total": 47,
+            "separate_quota": 5,
+            "special_quota": 5,
+            "target_quota": 1,
+            "paid_total": 42
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:None",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 38,
+          "admission_totals": {
+            "budget_total": 38,
+            "separate_quota": 4,
+            "special_quota": 4,
+            "target_quota": 0,
+            "paid_total": 43
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.05:Бизнес-информатика:None",
+          "title": "Бизнес-информатика",
+          "code": "38.03.05",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 19
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.01:Социология. Общая социология: социологические исследования и проекты:None",
+          "title": "Социология. Общая социология: социологические исследования и проекты",
+          "code": "39.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция. Юрист в сфере экономической деятельности:None",
+          "title": "Юриспруденция. Юрист в сфере экономической деятельности",
+          "code": "40.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 29,
+          "admission_totals": {
+            "budget_total": 29,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 17
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.01:Геология:None",
+          "title": "Геология",
+          "code": "05.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 85,
+          "admission_totals": {
+            "budget_total": 85,
+            "separate_quota": 9,
+            "special_quota": 9,
+            "target_quota": 1,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника. Программная инженерия и компьютерные науки:None",
+          "title": "Информатика и вычислительная техника. Программная инженерия и компьютерные науки",
+          "code": "09.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 125,
+          "admission_totals": {
+            "budget_total": 125,
+            "separate_quota": 13,
+            "special_quota": 13,
+            "target_quota": 0,
+            "paid_total": 65
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника. Компьютерные науки и системотехника:None",
+          "title": "Информатика и вычислительная техника. Компьютерные науки и системотехника",
+          "code": "09.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "separate_quota": 6,
+            "special_quota": 6,
+            "target_quota": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника. Искусственный интеллект:None",
+          "title": "Мехатроника и робототехника. Искусственный интеллект",
+          "code": "15.03.06",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика. Прикладной искусственный интеллект:None",
+          "title": "Прикладная информатика. Прикладной искусственный интеллект",
+          "code": "09.03.03",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 0,
+            "paid_total": 140
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.03.01:Психология:part-time",
+          "title": "Психология",
+          "code": "37.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "paid_total": 40
+          },
+          "groups": [
+            {
+              "id": "589050b1-ac24-5836-ba11-10c81cc863de",
+              "official_id": "37.03.01:part-time:general:2a83295e45fc0096",
+              "title": "Психология · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "nsu-specialist-places-2026",
+      "university_id": "miccedu-174",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "nsu-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Новосибирский государственный университет архитектуры, дизайна и искусств имени А.Д. Крячкова\"",
+      "university_url": "http://nsuada.ru/",
+      "region": "Новосибирская область",
+      "url": "https://www.nsu.ru/n/education/apply-info/scholarship-places/",
+      "final_url": "https://www.nsu.ru/n/education/apply-info/scholarship-places/",
+      "original_sha256": "d739e25dbc871c25f58c1268d4d05a5e5e91e00f37da7720dda6736a96e07539",
+      "fetched_at": "2026-12-03T11:15:44.340727+00:00",
+      "checked_at": "2026-12-03T11:16:50.473994+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "nsu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "30.05.03:Медицинская кибернетика:None"
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело:None"
+        },
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия:None"
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело/General medicine англоязычная программа:None"
+        }
+      ],
+      "review_method": "Official NSU 2026-2027 first-year budget and paid place page. The budget table publishes a total with separate, special-rights and target quotas; the paid table publishes a paid total. Both are merged into one head-university record per published programme identity. The page does not label a study form for the unmarked rows, so no competition group is created for them and the quota split stays evidence-only in admission_totals; only the explicitly marked part-time Psychology row becomes a paid group. Enlarged-group rows (xx.xx.00) and programme rows whose total is aggregated above them are excluded instead of receiving a copied or inferred seat count.",
+      "programs": [
+        {
+          "source_key": "30.05.03:Медицинская кибернетика:None",
+          "title": "Медицинская кибернетика",
+          "code": "30.05.03",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "separate_quota": 2,
+            "special_quota": 2,
+            "target_quota": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело:None",
+          "title": "Лечебное дело",
+          "code": "31.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "separate_quota": 6,
+            "special_quota": 6,
+            "target_quota": 5,
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия:None",
+          "title": "Фундаментальная и прикладная химия",
+          "code": "04.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 68,
+          "admission_totals": {
+            "budget_total": 68,
+            "separate_quota": 7,
+            "special_quota": 7,
+            "target_quota": 0,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело/General medicine англоязычная программа:None",
+          "title": "Лечебное дело/General medicine англоязычная программа",
+          "code": "31.05.01",
+          "study_form": null,
+          "funding": "paid",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "paid_total": 60
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

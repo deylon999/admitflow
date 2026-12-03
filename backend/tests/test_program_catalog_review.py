@@ -105,6 +105,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'itmo-wireless-2026': ('miccedu-234', 2026),
         'nntu-bachelor-places-2026': ('miccedu-169', 2026),
         'nntu-specialist-places-2026': ('miccedu-169', 2026),
+        'nsu-bachelor-places-2026': ('miccedu-174', 2026),
+        'nsu-specialist-places-2026': ('miccedu-174', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
@@ -210,6 +212,31 @@ def test_nntu_2026_places_keep_head_budget_and_forms():
     assert all(p['funding'] == 'budget' and p['seats'] and p['groups'] == [] for p in bachelor['programs'] + specialist['programs'])
     assert {p['study_form'] for p in bachelor['programs']} == {'full-time', 'part-time'}
     assert all(p['study_form'] is None for p in specialist['programs'])
+
+
+def test_nsu_2026_places_merge_budget_and_paid_without_inventing_forms():
+    bachelor = next(r for r in load_reviews() if r['key'] == 'nsu-bachelor-places-2026')
+    specialist = next(r for r in load_reviews() if r['key'] == 'nsu-specialist-places-2026')
+    assert (bachelor['level'], len(bachelor['programs'])) == ('bachelor', 26)
+    assert (specialist['level'], len(specialist['programs'])) == ('specialist', 4)
+    assert len({p['source_key'] for p in bachelor['programs']}) == 26
+    assert len({p['source_key'] for p in specialist['programs']}) == 4
+    assert all(p['code'].split('.')[1] == '03' for p in bachelor['programs'])
+    assert all(p['code'].split('.')[1] == '05' for p in specialist['programs'])
+    assert all(p['code'].rsplit('.', 1)[1] != '00' for p in bachelor['programs'] + specialist['programs'])
+    by_title = {p['title']: p for p in bachelor['programs'] + specialist['programs']}
+    assert by_title['Математика и компьютерные науки']['admission_totals'] == dict(
+        budget_total=60, separate_quota=6, special_quota=6, target_quota=0, paid_total=15)
+    assert by_title['Лечебное дело']['admission_totals'] == dict(
+        budget_total=60, separate_quota=6, special_quota=6, target_quota=5, paid_total=40)
+    part_time = next(p for p in bachelor['programs'] if p['study_form'] == 'part-time')
+    assert (part_time['title'], part_time['funding'], part_time['seats']) == ('Психология', 'paid', 40)
+    assert [(g['funding'], g['category'], g['seats']) for g in part_time['groups']] == [('paid', 'general', 40)]
+    assert all(p['study_form'] is None and p['groups'] == []
+               for p in bachelor['programs'] + specialist['programs'] if p is not part_time)
+    general_medicine = next(p for p in specialist['programs'] if 'General medicine' in p['title'])
+    assert general_medicine['admission_totals'] == dict(paid_total=60)
+    assert (general_medicine['funding'], general_medicine['seats']) == ('paid', 60)
 
 
 ITMO_SEAT = '''<html><body>

@@ -545,6 +545,118 @@ def nntu_places_2026(doc, review):
 EXTRACTORS['nntu-places-2026-v1'] = nntu_places_2026
 
 
+NSU_PROGRAMME = re.compile(
+    r'^(.+?)\s*\((\d{2}\.\d{2}\.\d{2}),\s*(бакалавр|специалист)\)\s*(.*)$')
+
+
+def nsu_places_2026(doc, review):
+    """NSU's official 2026-2027 first-year budget and paid place tables.
+
+    The budget table publishes a total with the separate, special-rights and
+    target quotas; the paid table publishes a total. Both are merged into one
+    record per published programme identity. Enlarged-group rows (``xx.xx.00``)
+    and programme rows whose total is aggregated above them stay excluded rather
+    than receiving a copied or invented seat count. Study form is only set when
+    the table states it (the part-time paid Psychology row).
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-174' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Бюджетные места' not in text or 'Платные места' not in text or '2026' not in text or 'НГУ' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 2:
+        raise ValueError('catalog_source_structure_changed')
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+
+    def identity(title, code, form):
+        return (code, title, form)
+
+    def add_group(record, title, code, form, category, label, funding, seats):
+        token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+        official_id = f'{code}:{form or "unstated"}:{category}:{token}'
+        record['groups'].append(dict(
+            id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                    study_form=form, funding=funding, category=category),
+            official_id=official_id, title=f'{title} · {label}', study_form=form,
+            funding=funding, category=category, seats=seats))
+
+    records = {}
+    for table in tables:
+        header = clean(' '.join(cell.get_text(' ', strip=True) for cell in table.find_all('th')))
+        is_budget = 'отдельная квота' in header and 'целевое обучение' in header
+        is_paid = 'Количество мест' in header and not is_budget
+        if not is_budget and not is_paid:
+            raise ValueError('catalog_source_structure_changed')
+        for row in table.find_all('tr'):
+            cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+            if not cells or cells[0] in ('Направления подготовки', 'Итого'):
+                continue
+            match = NSU_PROGRAMME.match(cells[0])
+            if not match:
+                continue
+            title, code, level_word, rest = match.groups()
+            if code.split('.')[1] != levels[review['level']]:
+                continue
+            if code.endswith('.00') or re.search(r'\d{2}\.\d{2}\.\d{2}', rest):
+                continue
+            title = clean(title)
+            if level_word == 'бакалавр' and code.split('.')[1] != '03':
+                raise ValueError('catalog_source_structure_changed')
+            if level_word == 'специалист' and code.split('.')[1] != '05':
+                raise ValueError('catalog_source_structure_changed')
+            form = 'part-time' if 'очно-заочная' in rest else None
+            if 'англоязычная' in rest:
+                title = clean(f'{title} {rest}')
+            if is_budget:
+                if len(cells) < 5 or not re.fullmatch(r'\d{1,5}', cells[1]):
+                    continue
+                totals = dict(
+                    budget_total=int(cells[1]),
+                    separate_quota=int(cells[2]) if re.fullmatch(r'\d{1,5}', cells[2]) else None,
+                    special_quota=int(cells[3]) if re.fullmatch(r'\d{1,5}', cells[3]) else None,
+                    target_quota=int(cells[4]) if re.fullmatch(r'\d{1,5}', cells[4]) else None)
+                record = _record(f'{code}:{title}:{form}', title, code, form, totals)
+                record['funding'], record['seats'] = 'budget', totals['budget_total']
+                for category, label, key in (
+                        ('separate-quota', 'отдельная квота', 'separate_quota'),
+                        ('special-quota', 'особая квота', 'special_quota'),
+                        ('target-quota', 'целевая квота', 'target_quota')):
+                    count = totals[key]
+                    if count is None or form is None:
+                        continue
+                    add_group(record, title, code, form, category, label, 'budget', count)
+                identity_key = identity(title, code, form)
+                if identity_key in records:
+                    raise ValueError('catalog_program_identity_ambiguous')
+                records[identity_key] = record
+            else:
+                if len(cells) < 2 or not re.fullmatch(r'\d{1,5}', cells[1]):
+                    continue
+                seats = int(cells[1])
+                identity_key = identity(title, code, form)
+                record = records.get(identity_key)
+                if record is None:
+                    record = _record(f'{code}:{title}:{form}', title, code, form, dict(paid_total=seats))
+                    record['funding'], record['seats'] = 'paid', seats
+                    records[identity_key] = record
+                else:
+                    totals = record['admission_totals'] or {}
+                    if totals.get('paid_total') is not None:
+                        raise ValueError('catalog_program_identity_ambiguous')
+                    totals['paid_total'] = seats
+                    record['admission_totals'] = totals
+                if form is not None:
+                    add_group(record, title, code, form, 'general', 'платные места', 'paid', seats)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return list(records.values())
+
+
+EXTRACTORS['nsu-places-2026-v1'] = nsu_places_2026
+
+
 def sfu_guide_2026(body, review):
     """SFU's official 2026 bachelor/specialist guide: head-university seat table.
 
