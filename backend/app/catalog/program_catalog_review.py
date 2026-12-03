@@ -1922,6 +1922,61 @@ def unecon_places_2026(body, review):
 PDF_EXTRACTORS['unecon-places-2026-v1'] = unecon_places_2026
 
 
+GSTOU_FORMS = ('full-time', 'part-time', 'extramural')
+
+
+def gstou_places_2026(body, review):
+    """GSTOU's official 2026 bachelor/specialist place PDF.
+
+    Each row publishes full-time, part-time and extramural budget totals. Only
+    non-zero form totals become programmes; no quota or paid split is invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-61' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 3:
+        raise ValueError('catalog_source_structure_changed')
+    text = '\n'.join(page.extract_text(extraction_mode='layout') or '' for page in pdf.pages)
+    if '2026' not in text or 'Количество мест' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    for line in text.splitlines():
+        match = re.match(r'^\s*(\d{2}\.\d{2}\.\d{2})\s+(.+?)\s+(Бакалавр|Специалист|Магистр)\s+(\d+)\s+(\d+)\s+(\d+)\s*$', line, re.I)
+        if not match:
+            continue
+        code, title, _qualification, full_time, part_time, extramural = match.groups()
+        if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+            continue
+        title = clean(title)
+        if len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        for form, value in zip(GSTOU_FORMS, (full_time, part_time, extramural)):
+            seats = int(value)
+            if seats == 0:
+                continue
+            key = f'{code}:{title}:{form}'
+            if len(key) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            if any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=seats)
+            record = _record(key, title, code, form, totals)
+            record['funding'], record['seats'] = 'budget', seats
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['gstou-places-2026-v1'] = gstou_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

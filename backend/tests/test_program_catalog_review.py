@@ -114,6 +114,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'guap-bachelor-places-2026': ('guap-spb', 2026),
         'guap-specialist-places-2026': ('guap-spb', 2026),
         'guu-bachelor-places-2026': ('miccedu-60', 2026),
+        'gstou-bachelor-places-2026': ('miccedu-61', 2026),
+        'gstou-specialist-places-2026': ('miccedu-61', 2026),
         'kemsu-bachelor-places-2026': ('miccedu-99', 2026),
         'kemsu-specialist-places-2026': ('miccedu-99', 2026),
         'magtu-bachelor-places-2026': ('miccedu-120', 2026),

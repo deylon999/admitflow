@@ -53827,6 +53827,922 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "gstou-bachelor-places-2026",
+      "university_id": "miccedu-61",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "gstou-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Грозненский государственный нефтяной технический университет имени академика М.Д. Миллионщикова»",
+      "university_url": "http://www.gstou.ru",
+      "region": "Чеченская Республика",
+      "url": "https://gstou.ru/files/priemnaya_kampaniya_2026/kcp_bak_spec_2026.pdf",
+      "final_url": "https://gstou.ru/files/priemnaya_kampaniya_2026/kcp_bak_spec_2026.pdf",
+      "original_sha256": "4b82bb5a3cdd821d245dba6b9adfff209fbe58f58eca132b161f0ea198596fbb",
+      "fetched_at": "2026-12-03T13:10:47.251703+00:00",
+      "checked_at": "2026-12-03T13:10:55.238582+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "gstou-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.03:Прикладная информатика Разработка мобильных и Web-приложений:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика Разработка мобильных и Web-приложений:extramural"
+        },
+        {
+          "source_key": "38.03.01:Экономика Банковское дело и рынок ценных бумаг:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика Банковское дело и рынок ценных бумаг:part-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Управление малым бизнесом:full-time"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное Государственная и муниципальная служба:full-time"
+        },
+        {
+          "source_key": "38.03.05:Бизнес-информатика Управление ИТ-проектами:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Юриспруденция:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Юриспруденция:part-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и образовании:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и образовании:extramural"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Программная инженерия:full-time"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Программная инженерия:extramural"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность Организация и технологии защиты:full-time"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность Организация и технологии защиты:part-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и:full-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и:part-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и:extramural"
+        },
+        {
+          "source_key": "05.03.03:Картография и геоинформатика Картография:full-time"
+        },
+        {
+          "source_key": "05.03.03:Картография и геоинформатика Картография:extramural"
+        },
+        {
+          "source_key": "07.03.01:Архитектура Архитектурное проектирование:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство изделий и конструкций:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство изделий и конструкций:part-time"
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры Кадастр недвижимости:full-time"
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры Кадастр недвижимости:extramural"
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование Рациональное природопользование и:full-time"
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и Оборудование нефтегазопереработки:full-time"
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и Оборудование нефтегазопереработки:extramural"
+        },
+        {
+          "source_key": "19.03.02:Продукты питания из растительного макаронных изделий:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность Пожарная безопасность:full-time"
+        },
+        {
+          "source_key": "21.03.01:Нефтегазовое дело добычи газа, газоконденсата и подземных:full-time"
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура Садово-парковое строительство и:full-time"
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника Тепловые электрические станции:full-time"
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника Тепловые электрические станции:extramural"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника Электропривод и автоматика:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника Электропривод и автоматика:part-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника Электропривод и автоматика:extramural"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических Автоматизация технологических процессов:full-time"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических Автоматизация технологических процессов:extramural"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое Технология машиностроения:full-time"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое Технология машиностроения:extramural"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов Организация и безопасность движения:full-time"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно- Автомобили и автомобильное хозяйство:full-time"
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах Управление и информатика в технических:full-time"
+        }
+      ],
+      "review_method": "Official GSTOU 2026 bachelor/specialist place PDF. Each row publishes full-time, part-time and extramural budget totals. Only non-zero form totals become programmes; no quota or paid split is invented.",
+      "programs": [
+        {
+          "source_key": "09.03.03:Прикладная информатика Разработка мобильных и Web-приложений:full-time",
+          "title": "Прикладная информатика Разработка мобильных и Web-приложений",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 37,
+          "admission_totals": {
+            "budget_total": 37
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика Разработка мобильных и Web-приложений:extramural",
+          "title": "Прикладная информатика Разработка мобильных и Web-приложений",
+          "code": "09.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика Банковское дело и рынок ценных бумаг:full-time",
+          "title": "Экономика Банковское дело и рынок ценных бумаг",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 31,
+          "admission_totals": {
+            "budget_total": 31
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика Банковское дело и рынок ценных бумаг:part-time",
+          "title": "Экономика Банковское дело и рынок ценных бумаг",
+          "code": "38.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Управление малым бизнесом:full-time",
+          "title": "Менеджмент Управление малым бизнесом",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное Государственная и муниципальная служба:full-time",
+          "title": "Государственное и муниципальное Государственная и муниципальная служба",
+          "code": "38.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.05:Бизнес-информатика Управление ИТ-проектами:full-time",
+          "title": "Бизнес-информатика Управление ИТ-проектами",
+          "code": "38.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Юриспруденция:full-time",
+          "title": "Юриспруденция Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Юриспруденция:part-time",
+          "title": "Юриспруденция Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и образовании:full-time",
+          "title": "Информационные системы и образовании",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и образовании:extramural",
+          "title": "Информационные системы и образовании",
+          "code": "09.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Программная инженерия:full-time",
+          "title": "Программная инженерия Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Программная инженерия:extramural",
+          "title": "Программная инженерия Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность Организация и технологии защиты:full-time",
+          "title": "Информационная безопасность Организация и технологии защиты",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность Организация и технологии защиты:part-time",
+          "title": "Информационная безопасность Организация и технологии защиты",
+          "code": "10.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и:full-time",
+          "title": "Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 193,
+          "admission_totals": {
+            "budget_total": 193
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и:part-time",
+          "title": "Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и",
+          "code": "11.03.02",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и:extramural",
+          "title": "Инфокоммуникационные технологии и Системы радиосвязи, мобильной связи и",
+          "code": "11.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.03:Картография и геоинформатика Картография:full-time",
+          "title": "Картография и геоинформатика Картография",
+          "code": "05.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.03:Картография и геоинформатика Картография:extramural",
+          "title": "Картография и геоинформатика Картография",
+          "code": "05.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "07.03.01:Архитектура Архитектурное проектирование:full-time",
+          "title": "Архитектура Архитектурное проектирование",
+          "code": "07.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:Строительство изделий и конструкций:full-time",
+          "title": "Строительство изделий и конструкций",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 79,
+          "admission_totals": {
+            "budget_total": 79
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:Строительство изделий и конструкций:part-time",
+          "title": "Строительство изделий и конструкций",
+          "code": "08.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры Кадастр недвижимости:full-time",
+          "title": "Землеустройство и кадастры Кадастр недвижимости",
+          "code": "21.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры Кадастр недвижимости:extramural",
+          "title": "Землеустройство и кадастры Кадастр недвижимости",
+          "code": "21.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование Рациональное природопользование и:full-time",
+          "title": "Экология и природопользование Рациональное природопользование и",
+          "code": "05.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и Оборудование нефтегазопереработки:full-time",
+          "title": "Технологические машины и Оборудование нефтегазопереработки",
+          "code": "15.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и Оборудование нефтегазопереработки:extramural",
+          "title": "Технологические машины и Оборудование нефтегазопереработки",
+          "code": "15.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.02:Продукты питания из растительного макаронных изделий:full-time",
+          "title": "Продукты питания из растительного макаронных изделий",
+          "code": "19.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность Пожарная безопасность:full-time",
+          "title": "Техносферная безопасность Пожарная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.01:Нефтегазовое дело добычи газа, газоконденсата и подземных:full-time",
+          "title": "Нефтегазовое дело добычи газа, газоконденсата и подземных",
+          "code": "21.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура Садово-парковое строительство и:full-time",
+          "title": "Ландшафтная архитектура Садово-парковое строительство и",
+          "code": "35.03.10",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника Тепловые электрические станции:full-time",
+          "title": "Теплоэнергетика и теплотехника Тепловые электрические станции",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника Тепловые электрические станции:extramural",
+          "title": "Теплоэнергетика и теплотехника Тепловые электрические станции",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника Электропривод и автоматика:full-time",
+          "title": "Электроэнергетика и электротехника Электропривод и автоматика",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника Электропривод и автоматика:part-time",
+          "title": "Электроэнергетика и электротехника Электропривод и автоматика",
+          "code": "13.03.02",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника Электропривод и автоматика:extramural",
+          "title": "Электроэнергетика и электротехника Электропривод и автоматика",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических Автоматизация технологических процессов:full-time",
+          "title": "Автоматизация технологических Автоматизация технологических процессов",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических Автоматизация технологических процессов:extramural",
+          "title": "Автоматизация технологических Автоматизация технологических процессов",
+          "code": "15.03.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое Технология машиностроения:full-time",
+          "title": "Конструкторско-технологическое Технология машиностроения",
+          "code": "15.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое Технология машиностроения:extramural",
+          "title": "Конструкторско-технологическое Технология машиностроения",
+          "code": "15.03.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов Организация и безопасность движения:full-time",
+          "title": "Технология транспортных процессов Организация и безопасность движения",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно- Автомобили и автомобильное хозяйство:full-time",
+          "title": "Эксплуатация транспортно- Автомобили и автомобильное хозяйство",
+          "code": "23.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах Управление и информатика в технических:full-time",
+          "title": "Управление в технических системах Управление и информатика в технических",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "gstou-specialist-places-2026",
+      "university_id": "miccedu-61",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "gstou-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Грозненский государственный нефтяной технический университет имени академика М.Д. Миллионщикова»",
+      "university_url": "http://www.gstou.ru",
+      "region": "Чеченская Республика",
+      "url": "https://gstou.ru/files/priemnaya_kampaniya_2026/kcp_bak_spec_2026.pdf",
+      "final_url": "https://gstou.ru/files/priemnaya_kampaniya_2026/kcp_bak_spec_2026.pdf",
+      "original_sha256": "4b82bb5a3cdd821d245dba6b9adfff209fbe58f58eca132b161f0ea198596fbb",
+      "fetched_at": "2026-12-03T13:10:47.251703+00:00",
+      "checked_at": "2026-12-03T13:10:55.336133+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "gstou-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "38.05.01:Экономическая безопасность Экономическая безопасность организации:part-time"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело Таможенное дело:full-time"
+        },
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и аэродромов и специальных сооружений:full-time"
+        },
+        {
+          "source_key": "21.05.01:Прикладная геодезия Инженерная геодезия:full-time"
+        },
+        {
+          "source_key": "21.05.01:Прикладная геодезия Инженерная геодезия:extramural"
+        },
+        {
+          "source_key": "21.05.02:Прикладная геология инженерно-геологические изыскания:full-time"
+        },
+        {
+          "source_key": "21.05.03:Технология геологической разведки месторождений полезных ископаемых:full-time"
+        },
+        {
+          "source_key": "21.05.06:Нефтегазовые техника и технологии нефти при высоких температурах и:full-time"
+        },
+        {
+          "source_key": "21.05.06:Нефтегазовые техника и технологии нефти при высоких температурах и:extramural"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно- технологиях:full-time"
+        }
+      ],
+      "review_method": "Official GSTOU 2026 bachelor/specialist place PDF. Each row publishes full-time, part-time and extramural budget totals. Only non-zero form totals become programmes; no quota or paid split is invented.",
+      "programs": [
+        {
+          "source_key": "38.05.01:Экономическая безопасность Экономическая безопасность организации:part-time",
+          "title": "Экономическая безопасность Экономическая безопасность организации",
+          "code": "38.05.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело Таможенное дело:full-time",
+          "title": "Таможенное дело Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и аэродромов и специальных сооружений:full-time",
+          "title": "Строительство уникальных зданий и аэродромов и специальных сооружений",
+          "code": "08.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.01:Прикладная геодезия Инженерная геодезия:full-time",
+          "title": "Прикладная геодезия Инженерная геодезия",
+          "code": "21.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.01:Прикладная геодезия Инженерная геодезия:extramural",
+          "title": "Прикладная геодезия Инженерная геодезия",
+          "code": "21.05.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.02:Прикладная геология инженерно-геологические изыскания:full-time",
+          "title": "Прикладная геология инженерно-геологические изыскания",
+          "code": "21.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.03:Технология геологической разведки месторождений полезных ископаемых:full-time",
+          "title": "Технология геологической разведки месторождений полезных ископаемых",
+          "code": "21.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.06:Нефтегазовые техника и технологии нефти при высоких температурах и:full-time",
+          "title": "Нефтегазовые техника и технологии нефти при высоких температурах и",
+          "code": "21.05.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.06:Нефтегазовые техника и технологии нефти при высоких температурах и:extramural",
+          "title": "Нефтегазовые техника и технологии нефти при высоких температурах и",
+          "code": "21.05.06",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно- технологиях:full-time",
+          "title": "Наземные транспортно- технологиях",
+          "code": "23.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
