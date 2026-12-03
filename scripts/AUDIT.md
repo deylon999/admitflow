@@ -72,6 +72,7 @@ CI запускает валидатор Markdown. Остальные коман
 | Имя .py | Назначение | Основные зависимости | Тесты и Docker | Документы | Пути |
 | --- | --- | --- | --- | --- | --- |
 | `check_doc_links` | Локальные Markdown-ссылки и якоря | stdlib, Git | `test_check_doc_links` и CLI включены в CI | AGENTS, operations/ci | ROOT и отслеживаемые пути Git |
+| `audit_kan227` | Read-only baseline source pipeline: 785 головных организаций, reviewed profiles, покрытие, пробелы | backend registry/catalog/profiles, stdlib | ручной аудит KAN-227, сеть/БД не нужны | KAN-227-AUDIT | ROOT, `--output` cwd |
 | `audit_private_artifacts` | Проверка артефактов на приватные данные | Git, bs4, оригинал и приватный ключ | — | b11-progress, privacy scan | ROOT, Git и frontend/dist, аргументы cwd |
 | `load_profile` | Синтетическая нагрузка на HTTP/PG | httpx, SQLAlchemy, backend, load_server | ручной нагрузочный прогон, выделенный PG | t044-load, QUALITY | ROOT, дочерний процесс, отчёт cwd |
 | `load_server` | Uvicorn API только для стенда | Uvicorn, backend, load_support, LOAD_PORT | дочерний процесс load_profile | t044-load | ROOT, именованный импорт Uvicorn |
