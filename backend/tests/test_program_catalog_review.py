@@ -116,6 +116,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'guu-bachelor-places-2026': ('miccedu-60', 2026),
         'kemsu-bachelor-places-2026': ('miccedu-99', 2026),
         'kemsu-specialist-places-2026': ('miccedu-99', 2026),
+        'magtu-bachelor-places-2026': ('miccedu-120', 2026),
+        'magtu-specialist-places-2026': ('miccedu-120', 2026),
+        'muctr-bachelor-places-2026': ('miccedu-223', 2026),
+        'muctr-specialist-places-2026': ('miccedu-223', 2026),
         'udsu-bachelor-places-2026': ('miccedu-303', 2026),
         'udsu-specialist-places-2026': ('miccedu-303', 2026),
         'vstu-bachelor-places-2026': ('miccedu-35', 2026),
@@ -375,6 +379,32 @@ def test_five_added_2026_sources_keep_explicit_places_and_forms():
     assert all(p['admission_totals'].get('paid_total') is None
                for p in reviews['udsu-bachelor-places-2026']['programs'])
     assert all(len(p['title']) <= 300 for p in reviews['guap-bachelor-places-2026']['programs'])
+
+
+def test_magtu_and_muctr_2026_sources_keep_explicit_forms_and_paid_columns():
+    reviews = {r['key']: r for r in load_reviews()}
+    expected = {
+        'magtu-bachelor-places-2026': (67, 134),
+        'magtu-specialist-places-2026': (14, 22),
+        'muctr-bachelor-places-2026': (20, 71),
+        'muctr-specialist-places-2026': (4, 20),
+    }
+    for key, (programs, groups) in expected.items():
+        review = reviews[key]
+        assert len(review['programs']) == programs
+        assert sum(len(p['groups']) for p in review['programs']) == groups
+        for program in review['programs']:
+            totals = program['admission_totals']
+            assert all(group['seats'] > 0 for group in program['groups'])
+            assert sum(g['seats'] for g in program['groups'] if g['funding'] == 'budget') == totals['budget_total']
+            assert sum(g['seats'] for g in program['groups']
+                       if g['funding'] == 'paid' and g['category'] == 'general') == totals['paid_total']
+            assert sum(g['seats'] for g in program['groups']
+                       if g['category'] == 'foreign-paid') == totals.get('paid_foreign', 0)
+    assert {p['study_form'] for p in reviews['magtu-bachelor-places-2026']['programs']} == {
+        'full-time', 'part-time', 'extramural'}
+    assert {p['study_form'] for p in reviews['muctr-bachelor-places-2026']['programs']} == {
+        'full-time', 'extramural'}
 
 
 ITMO_SEAT = '''<html><body>

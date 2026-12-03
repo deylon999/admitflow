@@ -46777,6 +46777,4376 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "magtu-bachelor-places-2026",
+      "university_id": "miccedu-120",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "magtu-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Магнитогорский государственный технический университет им. Г.И. Носова\"",
+      "university_url": "https://www.magtu.ru",
+      "region": "Челябинская область",
+      "url": "https://www.magtu.ru/abit/17764-kolichestvo-mest-2025-bs.html",
+      "final_url": "https://www.magtu.ru/abit/17764-kolichestvo-mest-2025-bs.html",
+      "original_sha256": "443cb261b0a32c4db07e06dde9aa122b4f4d69686133b661dfd489a67d6e020a",
+      "fetched_at": "2026-12-03T12:43:50.629131+00:00",
+      "checked_at": "2026-12-03T12:43:59.828296+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "magtu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика (Большие и открытые данные):full-time"
+        },
+        {
+          "source_key": "07.03.01:Архитектура (Архитектура):full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство (Промышленное и гражданское строительство):full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство (Промышленное и гражданское строительство):part-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство (Строительство и эксплуатация зданий и сооружений):full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство (Проектирование, строительство и эксплуатация инженерных систем теплогазоснабжения и вентиляции):full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем):full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем):extramural"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника (Проектирование и разработка Web-приложений):full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника (Логика и дизайн пользовательских интерфейсов):full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика (Управление проектами разработки бизнес-приложений для цифровой экономики):full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика (Разработка компьютерных игр и AR/VR-приложений (виртуальной/дополненной реальности)):full-time"
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника (Интернет вещей в промышленной электронике):full-time"
+        },
+        {
+          "source_key": "12.03.01:Приборостроение (Приборы и оборудование медицинского назначения):full-time"
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника (Энергообеспечение предприятий):full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электроснабжение):full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электроснабжение):extramural"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электропривод и автоматика):full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электропривод и автоматика):extramural"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электроэнергетика):full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (ФИЛИАЛ) (Электропривод и автоматика):full-time"
+        },
+        {
+          "source_key": "15.03.01:Машиностроение (Машины и технологии обработки металлов давлением):extramural"
+        },
+        {
+          "source_key": "15.03.01:Машиностроение (Оборудование и технология сварочного производства):full-time"
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование (Компьютерное моделирование и проектирование в машиностроении):full-time"
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование (Металлургические машины и оборудование):extramural"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств (Системная инженерия машиностроительных технологий):full-time"
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника (Мехатронные системы в автоматизированном производстве):full-time"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология (Химическая технология природных энергоносителей и углеродных материалов):full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность (Управление экологической и промышленной безопасностью):full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность (Управление экологической и промышленной безопасностью):extramural"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов (Материаловедение и технологии материалов (в машиностроении)):full-time"
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Информационные технологии в современных литейных процессах):full-time"
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Технология литейных процессов):extramural"
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Металлургия черных металлов):full-time"
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Металлургия черных металлов):extramural"
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Технологии производства и обработки черных металлов и сплавов):full-time"
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Обработка металлов давлением):full-time"
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Обработка металлов давлением):extramural"
+        },
+        {
+          "source_key": "22.03.02:Металлургия (ФИЛИАЛ) (Обработка металлов и сплавов давлением (метизное производство)):full-time"
+        },
+        {
+          "source_key": "27.03.01:Стандартизация и метрология (Стандартизация, менеджмент и контроль качества):full-time"
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах (Системы и средства автоматизации технологических процессов):full-time"
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах (Системы и средства автоматизации технологических процессов):extramural"
+        },
+        {
+          "source_key": "29.03.03:Технология полиграфического и упаковочного производства (Промышленный дизайн и принтмедиа технологии):full-time"
+        },
+        {
+          "source_key": "37.03.01:Психология (Практическая психология):part-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика (Экономика и бизнес-аналитика):full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика (Экономика, финансы и учет в бизнесе):part-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент (Менеджмент организации):part-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент (Логистика и управление транспортными системами):full-time"
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом (Управление персоналом в организации):full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция (Юриспруденция):full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция (Юриспруденция):part-time"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование (Физическая культура):full-time"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование (Физическая культура):extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование (Русский язык в полиэтнической образовательной среде):full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование (Психолого-педагогическое сопровождение личности в непрерывном образовании):full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование (Психолого-педагогическое консультирование и медиации в образовании):full-time"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование (Дефектология):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Информатика и экономика):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Математика и физика):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Дошкольное образование и дополнительное образование):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (История и обществознание):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Начальное образование и организация воспитательной работы):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Английский язык и китайский язык):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Русский язык и литература):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Дополнительное образование. ИЗО и декоративно-прикладное искусство):full-time"
+        },
+        {
+          "source_key": "49.03.01:Физическая культура (Спортивный менеджмент и судейство спортивных соревнований):full-time"
+        },
+        {
+          "source_key": "54.03.01:Дизайн (Графический дизайн):part-time"
+        }
+      ],
+      "review_method": "Official MAGTU 2026 bachelor/specialist table. The table publishes budget, commercial and foreign-commercial places for full-time, part-time and extramural forms; quotas are not part of this document. Only non-zero columns become groups.",
+      "programs": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика (Большие и открытые данные):full-time",
+          "title": "Прикладная математика и информатика (Большие и открытые данные)",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "005b4ff2-7d81-5c53-9db7-c8aebf6c703f",
+              "official_id": "01.03.02:full-time:budget:general:0117d24ff8e94a5f",
+              "title": "Прикладная математика и информатика (Большие и открытые данные) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "21f4d2e6-6c73-5c36-a5fc-2d4e5ca10b7b",
+              "official_id": "01.03.02:full-time:paid:general:0117d24ff8e94a5f",
+              "title": "Прикладная математика и информатика (Большие и открытые данные) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "3413f474-cc0b-538b-9210-03cbb389afc7",
+              "official_id": "01.03.02:full-time:paid:foreign-paid:0117d24ff8e94a5f",
+              "title": "Прикладная математика и информатика (Большие и открытые данные) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "07.03.01:Архитектура (Архитектура):full-time",
+          "title": "Архитектура (Архитектура)",
+          "code": "07.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 32,
+          "admission_totals": {
+            "budget_total": 32,
+            "paid_total": 6,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "c66acce4-ee19-587e-8115-d9d9cf11564e",
+              "official_id": "07.03.01:full-time:budget:general:ce533d91e1685c5f",
+              "title": "Архитектура (Архитектура) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 32
+            },
+            {
+              "id": "aafcea0d-4e98-5ef9-957f-89a42e7afffd",
+              "official_id": "07.03.01:full-time:paid:general:ce533d91e1685c5f",
+              "title": "Архитектура (Архитектура) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "08.03.01:Строительство (Промышленное и гражданское строительство):full-time",
+          "title": "Строительство (Промышленное и гражданское строительство)",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 10,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "0260d374-3e6a-557f-b375-872bc5bda119",
+              "official_id": "08.03.01:full-time:budget:general:dea8d3a388bd7053",
+              "title": "Строительство (Промышленное и гражданское строительство) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "a009f9b2-f2f1-5e2a-be89-2a2cfbd597c8",
+              "official_id": "08.03.01:full-time:paid:general:dea8d3a388bd7053",
+              "title": "Строительство (Промышленное и гражданское строительство) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "fc265c3a-4e44-5215-9b09-b259b781738d",
+              "official_id": "08.03.01:full-time:paid:foreign-paid:dea8d3a388bd7053",
+              "title": "Строительство (Промышленное и гражданское строительство) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "08.03.01:Строительство (Промышленное и гражданское строительство):part-time",
+          "title": "Строительство (Промышленное и гражданское строительство)",
+          "code": "08.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "73df9043-db17-5193-a4f2-dc83a39ede57",
+              "official_id": "08.03.01:part-time:paid:general:dea8d3a388bd7053",
+              "title": "Строительство (Промышленное и гражданское строительство) · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "08.03.01:Строительство (Строительство и эксплуатация зданий и сооружений):full-time",
+          "title": "Строительство (Строительство и эксплуатация зданий и сооружений)",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "49c64f81-5953-5f8a-9049-07a60284404c",
+              "official_id": "08.03.01:full-time:budget:general:084144894b8281d3",
+              "title": "Строительство (Строительство и эксплуатация зданий и сооружений) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "14f3ac5d-8847-53ff-a1b7-95bc9d96f147",
+              "official_id": "08.03.01:full-time:paid:general:084144894b8281d3",
+              "title": "Строительство (Строительство и эксплуатация зданий и сооружений) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "08.03.01:Строительство (Проектирование, строительство и эксплуатация инженерных систем теплогазоснабжения и вентиляции):full-time",
+          "title": "Строительство (Проектирование, строительство и эксплуатация инженерных систем теплогазоснабжения и вентиляции)",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "95f7a549-fd76-5c70-bf0a-beef3e235876",
+              "official_id": "08.03.01:full-time:budget:general:aac50ac140743d8b",
+              "title": "Строительство (Проектирование, строительство и эксплуатация инженерных систем теплогазоснабжения и вентиляции) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "e662664d-0119-5ae8-a017-425060339faf",
+              "official_id": "08.03.01:full-time:paid:general:aac50ac140743d8b",
+              "title": "Строительство (Проектирование, строительство и эксплуатация инженерных систем теплогазоснабжения и вентиляции) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем):full-time",
+          "title": "Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем)",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 10,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "8f20b097-eba6-5459-9768-aa42a11522e1",
+              "official_id": "09.03.01:full-time:budget:general:f42161cc856c245e",
+              "title": "Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "054fbcb5-f082-5b50-8b73-465ea1bb035d",
+              "official_id": "09.03.01:full-time:paid:general:f42161cc856c245e",
+              "title": "Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "51cdfe9a-c6c7-53b0-88a5-5eadaa3050be",
+              "official_id": "09.03.01:full-time:paid:foreign-paid:f42161cc856c245e",
+              "title": "Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем):extramural",
+          "title": "Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем)",
+          "code": "09.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 40,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "870a2d86-d202-5166-b502-e53a6cb7c1e7",
+              "official_id": "09.03.01:extramural:paid:general:f42161cc856c245e",
+              "title": "Информатика и вычислительная техника (Программное обеспечение средств вычислительной техники и автоматизированных систем) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника (Проектирование и разработка Web-приложений):full-time",
+          "title": "Информатика и вычислительная техника (Проектирование и разработка Web-приложений)",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "61ebf641-74c8-51fe-9e19-97caade21f48",
+              "official_id": "09.03.01:full-time:budget:general:5ecbda27e944f26d",
+              "title": "Информатика и вычислительная техника (Проектирование и разработка Web-приложений) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "fea5c2d5-c178-51a8-b2b4-83db30170053",
+              "official_id": "09.03.01:full-time:paid:general:5ecbda27e944f26d",
+              "title": "Информатика и вычислительная техника (Проектирование и разработка Web-приложений) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника (Логика и дизайн пользовательских интерфейсов):full-time",
+          "title": "Информатика и вычислительная техника (Логика и дизайн пользовательских интерфейсов)",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "fde10e41-ca94-5524-bd54-25ddf6515cb8",
+              "official_id": "09.03.01:full-time:budget:general:09ab00e6bf05d692",
+              "title": "Информатика и вычислительная техника (Логика и дизайн пользовательских интерфейсов) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "d471e026-8a1a-51c2-88db-1d34e1e0ac3a",
+              "official_id": "09.03.01:full-time:paid:general:09ab00e6bf05d692",
+              "title": "Информатика и вычислительная техника (Логика и дизайн пользовательских интерфейсов) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика (Управление проектами разработки бизнес-приложений для цифровой экономики):full-time",
+          "title": "Прикладная информатика (Управление проектами разработки бизнес-приложений для цифровой экономики)",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "b1ab06d1-93c5-588d-8833-25ff18bf1d85",
+              "official_id": "09.03.03:full-time:budget:general:825a2b9732502218",
+              "title": "Прикладная информатика (Управление проектами разработки бизнес-приложений для цифровой экономики) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "dfd2188c-b6c5-50b3-b7e3-e7330ddb38a4",
+              "official_id": "09.03.03:full-time:paid:general:825a2b9732502218",
+              "title": "Прикладная информатика (Управление проектами разработки бизнес-приложений для цифровой экономики) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "f229500e-f32a-563a-9ca6-f305e1b65e38",
+              "official_id": "09.03.03:full-time:paid:foreign-paid:825a2b9732502218",
+              "title": "Прикладная информатика (Управление проектами разработки бизнес-приложений для цифровой экономики) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика (Разработка компьютерных игр и AR/VR-приложений (виртуальной/дополненной реальности)):full-time",
+          "title": "Прикладная информатика (Разработка компьютерных игр и AR/VR-приложений (виртуальной/дополненной реальности))",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "b1dffba1-0440-5b07-8925-dc537676fb7b",
+              "official_id": "09.03.03:full-time:budget:general:327f355c8c7240f0",
+              "title": "Прикладная информатика (Разработка компьютерных игр и AR/VR-приложений (виртуальной/дополненной реальности)) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "91748325-3aac-5d73-9b5d-e85931ae1e04",
+              "official_id": "09.03.03:full-time:paid:general:327f355c8c7240f0",
+              "title": "Прикладная информатика (Разработка компьютерных игр и AR/VR-приложений (виртуальной/дополненной реальности)) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника (Интернет вещей в промышленной электронике):full-time",
+          "title": "Электроника и наноэлектроника (Интернет вещей в промышленной электронике)",
+          "code": "11.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "8aebf17e-83d6-53af-b03d-7a9a56b338b9",
+              "official_id": "11.03.04:full-time:budget:general:256ea55244d6bc3b",
+              "title": "Электроника и наноэлектроника (Интернет вещей в промышленной электронике) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 27
+            },
+            {
+              "id": "34628df3-8326-5c29-9572-ca50d24992bf",
+              "official_id": "11.03.04:full-time:paid:general:256ea55244d6bc3b",
+              "title": "Электроника и наноэлектроника (Интернет вещей в промышленной электронике) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "d85a13bb-0e01-56a0-a2eb-64108ee54a27",
+              "official_id": "11.03.04:full-time:paid:foreign-paid:256ea55244d6bc3b",
+              "title": "Электроника и наноэлектроника (Интернет вещей в промышленной электронике) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "12.03.01:Приборостроение (Приборы и оборудование медицинского назначения):full-time",
+          "title": "Приборостроение (Приборы и оборудование медицинского назначения)",
+          "code": "12.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "dd185156-9316-5209-b23e-753273f7ad5c",
+              "official_id": "12.03.01:full-time:paid:general:15ce4f57efcd04d3",
+              "title": "Приборостроение (Приборы и оборудование медицинского назначения) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            },
+            {
+              "id": "fd894c1e-e408-5937-a72e-f60bad2f051f",
+              "official_id": "12.03.01:full-time:paid:foreign-paid:15ce4f57efcd04d3",
+              "title": "Приборостроение (Приборы и оборудование медицинского назначения) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника (Энергообеспечение предприятий):full-time",
+          "title": "Теплоэнергетика и теплотехника (Энергообеспечение предприятий)",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "7e58cf10-fb92-5bab-a388-3a854428e342",
+              "official_id": "13.03.01:full-time:budget:general:63c383ac685d5f47",
+              "title": "Теплоэнергетика и теплотехника (Энергообеспечение предприятий) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "78e433ff-b96e-50fb-bf9b-3ccf83af1996",
+              "official_id": "13.03.01:full-time:paid:general:63c383ac685d5f47",
+              "title": "Теплоэнергетика и теплотехника (Энергообеспечение предприятий) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "2259facb-b304-512b-8ea3-847fee3b962d",
+              "official_id": "13.03.01:full-time:paid:foreign-paid:63c383ac685d5f47",
+              "title": "Теплоэнергетика и теплотехника (Энергообеспечение предприятий) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электроснабжение):full-time",
+          "title": "Электроэнергетика и электротехника (Электроснабжение)",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "36bc7bb7-1a39-5845-ab49-e6bcbb0fd775",
+              "official_id": "13.03.02:full-time:budget:general:a83a76f596afd57c",
+              "title": "Электроэнергетика и электротехника (Электроснабжение) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "fdefea4b-94dc-5d22-ba84-8791aec71836",
+              "official_id": "13.03.02:full-time:paid:general:a83a76f596afd57c",
+              "title": "Электроэнергетика и электротехника (Электроснабжение) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "cf561067-bd7d-55e7-9d96-43b6a683c2a4",
+              "official_id": "13.03.02:full-time:paid:foreign-paid:a83a76f596afd57c",
+              "title": "Электроэнергетика и электротехника (Электроснабжение) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электроснабжение):extramural",
+          "title": "Электроэнергетика и электротехника (Электроснабжение)",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 40,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "c3e468c3-c8d9-5c92-99a8-2b895731abec",
+              "official_id": "13.03.02:extramural:paid:general:a83a76f596afd57c",
+              "title": "Электроэнергетика и электротехника (Электроснабжение) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электропривод и автоматика):full-time",
+          "title": "Электроэнергетика и электротехника (Электропривод и автоматика)",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "581bfd25-fc2b-5395-a2ea-16c3f588a52f",
+              "official_id": "13.03.02:full-time:budget:general:7d08d1b73f06fa21",
+              "title": "Электроэнергетика и электротехника (Электропривод и автоматика) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "e9a9c846-bff9-58e2-9870-d785f771b679",
+              "official_id": "13.03.02:full-time:paid:general:7d08d1b73f06fa21",
+              "title": "Электроэнергетика и электротехника (Электропривод и автоматика) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электропривод и автоматика):extramural",
+          "title": "Электроэнергетика и электротехника (Электропривод и автоматика)",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 30,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "b265d30c-f5e6-5b1d-8a8e-e74c490c5efd",
+              "official_id": "13.03.02:extramural:budget:general:7d08d1b73f06fa21",
+              "title": "Электроэнергетика и электротехника (Электропривод и автоматика) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "884cd836-8212-5c86-99d6-15a884118b1a",
+              "official_id": "13.03.02:extramural:paid:general:7d08d1b73f06fa21",
+              "title": "Электроэнергетика и электротехника (Электропривод и автоматика) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (Электроэнергетика):full-time",
+          "title": "Электроэнергетика и электротехника (Электроэнергетика)",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "d69303e1-3ce9-5560-b0f6-f0fdf6a9dc64",
+              "official_id": "13.03.02:full-time:paid:general:e9961b19e5a1ca31",
+              "title": "Электроэнергетика и электротехника (Электроэнергетика) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника (ФИЛИАЛ) (Электропривод и автоматика):full-time",
+          "title": "Электроэнергетика и электротехника (ФИЛИАЛ) (Электропривод и автоматика)",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "f9d917aa-4b0f-5098-84b6-945c914aba5e",
+              "official_id": "13.03.02:full-time:budget:general:cc6c8f07c7439fcb",
+              "title": "Электроэнергетика и электротехника (ФИЛИАЛ) (Электропривод и автоматика) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "876d40f9-4b25-5fd8-9afc-1cd2d0beb562",
+              "official_id": "13.03.02:full-time:paid:general:cc6c8f07c7439fcb",
+              "title": "Электроэнергетика и электротехника (ФИЛИАЛ) (Электропривод и автоматика) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "d019dbe0-8315-5a72-8d6e-e09c70849d08",
+              "official_id": "13.03.02:full-time:paid:foreign-paid:cc6c8f07c7439fcb",
+              "title": "Электроэнергетика и электротехника (ФИЛИАЛ) (Электропривод и автоматика) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.01:Машиностроение (Машины и технологии обработки металлов давлением):extramural",
+          "title": "Машиностроение (Машины и технологии обработки металлов давлением)",
+          "code": "15.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "07dedf8c-e40b-522a-a10c-fef9f2ad1d07",
+              "official_id": "15.03.01:extramural:paid:general:e3ba0fb704c77b8a",
+              "title": "Машиностроение (Машины и технологии обработки металлов давлением) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.01:Машиностроение (Оборудование и технология сварочного производства):full-time",
+          "title": "Машиностроение (Оборудование и технология сварочного производства)",
+          "code": "15.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "022a7854-611d-585b-8c97-50a29e579162",
+              "official_id": "15.03.01:full-time:budget:general:3400deff3543ad8c",
+              "title": "Машиностроение (Оборудование и технология сварочного производства) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "95b776b2-a886-566b-a387-6b2a9bf08df0",
+              "official_id": "15.03.01:full-time:paid:general:3400deff3543ad8c",
+              "title": "Машиностроение (Оборудование и технология сварочного производства) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "a4d6dc08-e98e-547b-bc92-19494bc29f29",
+              "official_id": "15.03.01:full-time:paid:foreign-paid:3400deff3543ad8c",
+              "title": "Машиностроение (Оборудование и технология сварочного производства) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование (Компьютерное моделирование и проектирование в машиностроении):full-time",
+          "title": "Технологические машины и оборудование (Компьютерное моделирование и проектирование в машиностроении)",
+          "code": "15.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "c3658caa-ae65-5c04-95d0-462fe3bad327",
+              "official_id": "15.03.02:full-time:budget:general:17a6c01162ee456d",
+              "title": "Технологические машины и оборудование (Компьютерное моделирование и проектирование в машиностроении) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 23
+            },
+            {
+              "id": "08ba1327-3497-5587-9837-7dd6abd858eb",
+              "official_id": "15.03.02:full-time:paid:general:17a6c01162ee456d",
+              "title": "Технологические машины и оборудование (Компьютерное моделирование и проектирование в машиностроении) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "271baf81-ef79-57ee-94c4-a245fffefde4",
+              "official_id": "15.03.02:full-time:paid:foreign-paid:17a6c01162ee456d",
+              "title": "Технологические машины и оборудование (Компьютерное моделирование и проектирование в машиностроении) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование (Металлургические машины и оборудование):extramural",
+          "title": "Технологические машины и оборудование (Металлургические машины и оборудование)",
+          "code": "15.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "3212d908-2f6a-5140-a3e9-966524d7265b",
+              "official_id": "15.03.02:extramural:paid:general:ec83d89c895469ae",
+              "title": "Технологические машины и оборудование (Металлургические машины и оборудование) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств (Системная инженерия машиностроительных технологий):full-time",
+          "title": "Конструкторско-технологическое обеспечение машиностроительных производств (Системная инженерия машиностроительных технологий)",
+          "code": "15.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 0,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "83bbb1ae-c040-5cda-a576-679a38b2f1d5",
+              "official_id": "15.03.05:full-time:budget:general:09beae49e2e0bf05",
+              "title": "Конструкторско-технологическое обеспечение машиностроительных производств (Системная инженерия машиностроительных технологий) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника (Мехатронные системы в автоматизированном производстве):full-time",
+          "title": "Мехатроника и робототехника (Мехатронные системы в автоматизированном производстве)",
+          "code": "15.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "bc044d25-776f-5554-bfdb-362c732269ea",
+              "official_id": "15.03.06:full-time:budget:general:3bb83c6b13223c53",
+              "title": "Мехатроника и робототехника (Мехатронные системы в автоматизированном производстве) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "754c8709-f383-5cb8-82bf-54b1d564d056",
+              "official_id": "15.03.06:full-time:paid:general:3bb83c6b13223c53",
+              "title": "Мехатроника и робототехника (Мехатронные системы в автоматизированном производстве) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "406af54a-8655-57b7-8de7-a8cc751c718f",
+              "official_id": "15.03.06:full-time:paid:foreign-paid:3bb83c6b13223c53",
+              "title": "Мехатроника и робототехника (Мехатронные системы в автоматизированном производстве) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "18.03.01:Химическая технология (Химическая технология природных энергоносителей и углеродных материалов):full-time",
+          "title": "Химическая технология (Химическая технология природных энергоносителей и углеродных материалов)",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "99e59809-01e5-5240-913f-68f535269d67",
+              "official_id": "18.03.01:full-time:budget:general:dd992c4abffc816e",
+              "title": "Химическая технология (Химическая технология природных энергоносителей и углеродных материалов) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "6092bf14-d6e3-5a66-8f69-19852d66f6ab",
+              "official_id": "18.03.01:full-time:paid:general:dd992c4abffc816e",
+              "title": "Химическая технология (Химическая технология природных энергоносителей и углеродных материалов) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "6bf14f28-8fc5-5e4b-ae31-93e5ee80a96a",
+              "official_id": "18.03.01:full-time:paid:foreign-paid:dd992c4abffc816e",
+              "title": "Химическая технология (Химическая технология природных энергоносителей и углеродных материалов) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность (Управление экологической и промышленной безопасностью):full-time",
+          "title": "Техносферная безопасность (Управление экологической и промышленной безопасностью)",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 10,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "b48ff2c9-961f-5823-bee5-83cd2b23c65f",
+              "official_id": "20.03.01:full-time:budget:general:429abf1c2bab5e64",
+              "title": "Техносферная безопасность (Управление экологической и промышленной безопасностью) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "236df685-1343-5312-8a06-33f21cd3f781",
+              "official_id": "20.03.01:full-time:paid:general:429abf1c2bab5e64",
+              "title": "Техносферная безопасность (Управление экологической и промышленной безопасностью) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "cdc5637c-fa64-5c07-92f4-f77f22d67cf2",
+              "official_id": "20.03.01:full-time:paid:foreign-paid:429abf1c2bab5e64",
+              "title": "Техносферная безопасность (Управление экологической и промышленной безопасностью) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность (Управление экологической и промышленной безопасностью):extramural",
+          "title": "Техносферная безопасность (Управление экологической и промышленной безопасностью)",
+          "code": "20.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "0f2b79e6-98b4-550c-b176-714749d4dcf6",
+              "official_id": "20.03.01:extramural:paid:general:429abf1c2bab5e64",
+              "title": "Техносферная безопасность (Управление экологической и промышленной безопасностью) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов (Материаловедение и технологии материалов (в машиностроении)):full-time",
+          "title": "Материаловедение и технологии материалов (Материаловедение и технологии материалов (в машиностроении))",
+          "code": "22.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "666df3e8-4d85-5e3f-b3b9-5f70508544a9",
+              "official_id": "22.03.01:full-time:budget:general:7a0167a316f6c269",
+              "title": "Материаловедение и технологии материалов (Материаловедение и технологии материалов (в машиностроении)) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "3b40a1aa-dfc8-58f9-8544-26e092715d46",
+              "official_id": "22.03.01:full-time:paid:general:7a0167a316f6c269",
+              "title": "Материаловедение и технологии материалов (Материаловедение и технологии материалов (в машиностроении)) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "666faf58-2df2-5b6c-8885-7a116d104ea4",
+              "official_id": "22.03.01:full-time:paid:foreign-paid:7a0167a316f6c269",
+              "title": "Материаловедение и технологии материалов (Материаловедение и технологии материалов (в машиностроении)) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Информационные технологии в современных литейных процессах):full-time",
+          "title": "Металлургия (Информационные технологии в современных литейных процессах)",
+          "code": "22.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "b3e99c22-ef3a-597b-89a0-1a2f92de4a57",
+              "official_id": "22.03.02:full-time:budget:general:3ae861de103d7d28",
+              "title": "Металлургия (Информационные технологии в современных литейных процессах) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "c5305194-a105-5a57-a4e4-2d58377af9ce",
+              "official_id": "22.03.02:full-time:paid:general:3ae861de103d7d28",
+              "title": "Металлургия (Информационные технологии в современных литейных процессах) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Технология литейных процессов):extramural",
+          "title": "Металлургия (Технология литейных процессов)",
+          "code": "22.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 20,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "14c63fd2-f567-5d8f-bf28-41a16d9bc234",
+              "official_id": "22.03.02:extramural:budget:general:9f0a9e55e729e3a0",
+              "title": "Металлургия (Технология литейных процессов) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "25aea3da-625f-55b7-9458-41ed27287378",
+              "official_id": "22.03.02:extramural:paid:general:9f0a9e55e729e3a0",
+              "title": "Металлургия (Технология литейных процессов) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Металлургия черных металлов):full-time",
+          "title": "Металлургия (Металлургия черных металлов)",
+          "code": "22.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "df0287da-c0d4-56d0-8ed7-205b1f89afde",
+              "official_id": "22.03.02:full-time:budget:general:78b3ee97f4841817",
+              "title": "Металлургия (Металлургия черных металлов) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "7b9b4eea-9e9b-528b-9da1-facb5874115a",
+              "official_id": "22.03.02:full-time:paid:general:78b3ee97f4841817",
+              "title": "Металлургия (Металлургия черных металлов) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "463d9622-d567-5cbd-b6da-ce95ce2eb381",
+              "official_id": "22.03.02:full-time:paid:foreign-paid:78b3ee97f4841817",
+              "title": "Металлургия (Металлургия черных металлов) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Металлургия черных металлов):extramural",
+          "title": "Металлургия (Металлургия черных металлов)",
+          "code": "22.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 30,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "0f958437-b9ee-5d52-aad5-d349624fbc79",
+              "official_id": "22.03.02:extramural:budget:general:78b3ee97f4841817",
+              "title": "Металлургия (Металлургия черных металлов) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "24383cac-7b6e-58bc-947b-362801e7549a",
+              "official_id": "22.03.02:extramural:paid:general:78b3ee97f4841817",
+              "title": "Металлургия (Металлургия черных металлов) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Технологии производства и обработки черных металлов и сплавов):full-time",
+          "title": "Металлургия (Технологии производства и обработки черных металлов и сплавов)",
+          "code": "22.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "3951a990-5bbc-536c-a960-f1855b4e12e6",
+              "official_id": "22.03.02:full-time:budget:general:ee3484d22723033f",
+              "title": "Металлургия (Технологии производства и обработки черных металлов и сплавов) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "03665247-5ce2-5570-b036-16cb4a5ccc7d",
+              "official_id": "22.03.02:full-time:paid:general:ee3484d22723033f",
+              "title": "Металлургия (Технологии производства и обработки черных металлов и сплавов) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Обработка металлов давлением):full-time",
+          "title": "Металлургия (Обработка металлов давлением)",
+          "code": "22.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "1614aa7b-4d35-5581-aa23-cbe4a9f34238",
+              "official_id": "22.03.02:full-time:budget:general:b706803f6150d866",
+              "title": "Металлургия (Обработка металлов давлением) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "7b763451-1f03-5d77-9ab0-fe6c176f7cfc",
+              "official_id": "22.03.02:full-time:paid:general:b706803f6150d866",
+              "title": "Металлургия (Обработка металлов давлением) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.02:Металлургия (Обработка металлов давлением):extramural",
+          "title": "Металлургия (Обработка металлов давлением)",
+          "code": "22.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "6090313e-8660-583c-804b-72d0cb72d9aa",
+              "official_id": "22.03.02:extramural:paid:general:b706803f6150d866",
+              "title": "Металлургия (Обработка металлов давлением) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.02:Металлургия (ФИЛИАЛ) (Обработка металлов и сплавов давлением (метизное производство)):full-time",
+          "title": "Металлургия (ФИЛИАЛ) (Обработка металлов и сплавов давлением (метизное производство))",
+          "code": "22.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "fe4f9b53-d16e-554d-a691-3a223aa66d68",
+              "official_id": "22.03.02:full-time:budget:general:c6d48df4f6cff294",
+              "title": "Металлургия (ФИЛИАЛ) (Обработка металлов и сплавов давлением (метизное производство)) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "356e812b-67c2-5bc0-88de-9144a8a7eec2",
+              "official_id": "22.03.02:full-time:paid:general:c6d48df4f6cff294",
+              "title": "Металлургия (ФИЛИАЛ) (Обработка металлов и сплавов давлением (метизное производство)) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "cc98e81b-4a70-592b-99c1-0b71c121e2e4",
+              "official_id": "22.03.02:full-time:paid:foreign-paid:c6d48df4f6cff294",
+              "title": "Металлургия (ФИЛИАЛ) (Обработка металлов и сплавов давлением (метизное производство)) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.01:Стандартизация и метрология (Стандартизация, менеджмент и контроль качества):full-time",
+          "title": "Стандартизация и метрология (Стандартизация, менеджмент и контроль качества)",
+          "code": "27.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "b22308d6-a51b-5e76-b942-f5fedbac35fc",
+              "official_id": "27.03.01:full-time:budget:general:0771d04cdb0af49d",
+              "title": "Стандартизация и метрология (Стандартизация, менеджмент и контроль качества) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 23
+            },
+            {
+              "id": "c787c627-596d-572a-b4f2-a83f2b0466ce",
+              "official_id": "27.03.01:full-time:paid:general:0771d04cdb0af49d",
+              "title": "Стандартизация и метрология (Стандартизация, менеджмент и контроль качества) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "c3c39970-bae5-52b8-b220-cf753c3afec1",
+              "official_id": "27.03.01:full-time:paid:foreign-paid:0771d04cdb0af49d",
+              "title": "Стандартизация и метрология (Стандартизация, менеджмент и контроль качества) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах (Системы и средства автоматизации технологических процессов):full-time",
+          "title": "Управление в технических системах (Системы и средства автоматизации технологических процессов)",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23,
+            "paid_total": 10,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "e7d692b9-252d-5303-80b5-28a26b853f5f",
+              "official_id": "27.03.04:full-time:budget:general:a229d03499ad237a",
+              "title": "Управление в технических системах (Системы и средства автоматизации технологических процессов) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 23
+            },
+            {
+              "id": "cb697e6b-9b9a-546f-beb4-792f762ea97f",
+              "official_id": "27.03.04:full-time:paid:general:a229d03499ad237a",
+              "title": "Управление в технических системах (Системы и средства автоматизации технологических процессов) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "b9151558-8b06-57a6-9032-13ba2b12f3fc",
+              "official_id": "27.03.04:full-time:paid:foreign-paid:a229d03499ad237a",
+              "title": "Управление в технических системах (Системы и средства автоматизации технологических процессов) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах (Системы и средства автоматизации технологических процессов):extramural",
+          "title": "Управление в технических системах (Системы и средства автоматизации технологических процессов)",
+          "code": "27.03.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "2d46b8d8-aba3-57d2-adf5-777c6415b71d",
+              "official_id": "27.03.04:extramural:paid:general:a229d03499ad237a",
+              "title": "Управление в технических системах (Системы и средства автоматизации технологических процессов) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "29.03.03:Технология полиграфического и упаковочного производства (Промышленный дизайн и принтмедиа технологии):full-time",
+          "title": "Технология полиграфического и упаковочного производства (Промышленный дизайн и принтмедиа технологии)",
+          "code": "29.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "56834a43-c91f-593f-96a4-ecfce8ff194e",
+              "official_id": "29.03.03:full-time:budget:general:1f009026da0b756f",
+              "title": "Технология полиграфического и упаковочного производства (Промышленный дизайн и принтмедиа технологии) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "3cf63a23-87b3-553e-809e-029e3c14d63c",
+              "official_id": "29.03.03:full-time:paid:general:1f009026da0b756f",
+              "title": "Технология полиграфического и упаковочного производства (Промышленный дизайн и принтмедиа технологии) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "6c0a1633-b8fa-5dea-99e7-b7a08da162eb",
+              "official_id": "29.03.03:full-time:paid:foreign-paid:1f009026da0b756f",
+              "title": "Технология полиграфического и упаковочного производства (Промышленный дизайн и принтмедиа технологии) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "37.03.01:Психология (Практическая психология):part-time",
+          "title": "Психология (Практическая психология)",
+          "code": "37.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "e183fc97-e625-59c3-b932-a19d7d0d29e0",
+              "official_id": "37.03.01:part-time:paid:general:99ed44528863e7b9",
+              "title": "Психология (Практическая психология) · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономика (Экономика и бизнес-аналитика):full-time",
+          "title": "Экономика (Экономика и бизнес-аналитика)",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 29,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 29,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "6b60e617-179d-590d-8d88-7180d7a2a381",
+              "official_id": "38.03.01:full-time:paid:general:d3e83e2364b1d8ac",
+              "title": "Экономика (Экономика и бизнес-аналитика) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 29
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономика (Экономика, финансы и учет в бизнесе):part-time",
+          "title": "Экономика (Экономика, финансы и учет в бизнесе)",
+          "code": "38.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 29,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 29,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "3f14d98a-af0d-52f3-be2a-0a5dcd4bbd2a",
+              "official_id": "38.03.01:part-time:paid:general:4eeea8fc827bcf77",
+              "title": "Экономика (Экономика, финансы и учет в бизнесе) · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 29
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент (Менеджмент организации):part-time",
+          "title": "Менеджмент (Менеджмент организации)",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "073801c0-3e7f-5719-ac9b-6a3d45430aee",
+              "official_id": "38.03.02:part-time:paid:general:48c183a0ec1f4148",
+              "title": "Менеджмент (Менеджмент организации) · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент (Логистика и управление транспортными системами):full-time",
+          "title": "Менеджмент (Логистика и управление транспортными системами)",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "9864de3b-1c13-553b-aa04-9e56dd5e491b",
+              "official_id": "38.03.02:full-time:paid:general:044345be1717298a",
+              "title": "Менеджмент (Логистика и управление транспортными системами) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом (Управление персоналом в организации):full-time",
+          "title": "Управление персоналом (Управление персоналом в организации)",
+          "code": "38.03.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "24405c43-271a-554c-9a41-191eb4fa11ea",
+              "official_id": "38.03.03:full-time:paid:general:103a4aa92f185db3",
+              "title": "Управление персоналом (Управление персоналом в организации) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция (Юриспруденция):full-time",
+          "title": "Юриспруденция (Юриспруденция)",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "58c93751-f46b-5dad-ad9f-e3d97c7e860d",
+              "official_id": "40.03.01:full-time:paid:general:490dfcdd420c4b57",
+              "title": "Юриспруденция (Юриспруденция) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция (Юриспруденция):part-time",
+          "title": "Юриспруденция (Юриспруденция)",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "53142f30-d729-5704-bf83-7dc58c581514",
+              "official_id": "40.03.01:part-time:paid:general:490dfcdd420c4b57",
+              "title": "Юриспруденция (Юриспруденция) · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование (Физическая культура):full-time",
+          "title": "Педагогическое образование (Физическая культура)",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "e35f2d8c-fbda-5adc-aac0-046c665cfcbe",
+              "official_id": "44.03.01:full-time:paid:general:97a4334120040857",
+              "title": "Педагогическое образование (Физическая культура) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование (Физическая культура):extramural",
+          "title": "Педагогическое образование (Физическая культура)",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "b7badabf-2257-51d2-a757-be49dae2e9d4",
+              "official_id": "44.03.01:extramural:paid:general:97a4334120040857",
+              "title": "Педагогическое образование (Физическая культура) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование (Русский язык в полиэтнической образовательной среде):full-time",
+          "title": "Педагогическое образование (Русский язык в полиэтнической образовательной среде)",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 10,
+            "paid_foreign": 25
+          },
+          "groups": [
+            {
+              "id": "dfa56a0b-278e-5e0f-85bf-851363a77ff9",
+              "official_id": "44.03.01:full-time:paid:general:8158fce2f3d22aeb",
+              "title": "Педагогическое образование (Русский язык в полиэтнической образовательной среде) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "a1d871b7-c0da-5933-821e-86d1a552c0f8",
+              "official_id": "44.03.01:full-time:paid:foreign-paid:8158fce2f3d22aeb",
+              "title": "Педагогическое образование (Русский язык в полиэтнической образовательной среде) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование (Психолого-педагогическое сопровождение личности в непрерывном образовании):full-time",
+          "title": "Психолого-педагогическое образование (Психолого-педагогическое сопровождение личности в непрерывном образовании)",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "2aa93805-0f42-531f-a253-744d18eea847",
+              "official_id": "44.03.02:full-time:budget:general:98b97c96a1e44339",
+              "title": "Психолого-педагогическое образование (Психолого-педагогическое сопровождение личности в непрерывном образовании) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "a9e677f6-151e-5401-b15e-46afd4340fb1",
+              "official_id": "44.03.02:full-time:paid:general:98b97c96a1e44339",
+              "title": "Психолого-педагогическое образование (Психолого-педагогическое сопровождение личности в непрерывном образовании) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "15158aa3-7c9e-5ac6-bc46-15b8782086b8",
+              "official_id": "44.03.02:full-time:paid:foreign-paid:98b97c96a1e44339",
+              "title": "Психолого-педагогическое образование (Психолого-педагогическое сопровождение личности в непрерывном образовании) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование (Психолого-педагогическое консультирование и медиации в образовании):full-time",
+          "title": "Психолого-педагогическое образование (Психолого-педагогическое консультирование и медиации в образовании)",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "c232fced-89ac-5508-b4c8-b6bb63524788",
+              "official_id": "44.03.02:full-time:budget:general:32583d9908ac4b79",
+              "title": "Психолого-педагогическое образование (Психолого-педагогическое консультирование и медиации в образовании) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "86dabd6c-62a9-5838-9769-c6263bcdf4e7",
+              "official_id": "44.03.02:full-time:paid:general:32583d9908ac4b79",
+              "title": "Психолого-педагогическое образование (Психолого-педагогическое консультирование и медиации в образовании) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование (Дефектология):full-time",
+          "title": "Специальное (дефектологическое) образование (Дефектология)",
+          "code": "44.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 7,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "640c9187-2b2e-517b-bf46-a9346e1ff7de",
+              "official_id": "44.03.03:full-time:budget:general:c11324921c655d4a",
+              "title": "Специальное (дефектологическое) образование (Дефектология) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "9652d8d1-6df2-5b3c-a1e8-1db1edce7c1b",
+              "official_id": "44.03.03:full-time:paid:general:c11324921c655d4a",
+              "title": "Специальное (дефектологическое) образование (Дефектология) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "5b4101d8-89f3-56f5-a92f-f1b9d896f40d",
+              "official_id": "44.03.03:full-time:paid:foreign-paid:c11324921c655d4a",
+              "title": "Специальное (дефектологическое) образование (Дефектология) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Информатика и экономика):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) (Информатика и экономика)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 6,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "34e57d38-d7cf-5a87-a252-8746926c6d1f",
+              "official_id": "44.03.05:full-time:budget:general:c9cfa41f74e652e0",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Информатика и экономика) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "98efc212-ded4-5383-bb78-511e1a1b25e8",
+              "official_id": "44.03.05:full-time:paid:general:c9cfa41f74e652e0",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Информатика и экономика) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Математика и физика):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) (Математика и физика)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "6ea7a2db-caac-5d38-8a71-d154c7d74d91",
+              "official_id": "44.03.05:full-time:budget:general:222b1b3da5bc3eb3",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Математика и физика) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 20
+            },
+            {
+              "id": "1b88d6d5-a810-5686-90b0-14299b21d38b",
+              "official_id": "44.03.05:full-time:paid:general:222b1b3da5bc3eb3",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Математика и физика) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Дошкольное образование и дополнительное образование):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) (Дошкольное образование и дополнительное образование)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 6,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "75d6cff2-4d02-5ed8-8f3b-92d9df1e8f5b",
+              "official_id": "44.03.05:full-time:budget:general:a20ef58abeb9bee5",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Дошкольное образование и дополнительное образование) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "0c25da21-d3a8-50dd-b8d2-05911fa66020",
+              "official_id": "44.03.05:full-time:paid:general:a20ef58abeb9bee5",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Дошкольное образование и дополнительное образование) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (История и обществознание):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) (История и обществознание)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 6,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "c2331aa3-4e21-51ae-81cb-054374d4f384",
+              "official_id": "44.03.05:full-time:budget:general:95c626f888d3316d",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (История и обществознание) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "0792b9f3-bbba-572b-9752-66648066cc88",
+              "official_id": "44.03.05:full-time:paid:general:95c626f888d3316d",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (История и обществознание) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Начальное образование и организация воспитательной работы):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) (Начальное образование и организация воспитательной работы)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "6f67ab79-4087-58d6-a16c-d9c3741ecd81",
+              "official_id": "44.03.05:full-time:budget:general:1701430e0e0c5e64",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Начальное образование и организация воспитательной работы) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 20
+            },
+            {
+              "id": "e2fa639a-47eb-538e-957c-f746882909ce",
+              "official_id": "44.03.05:full-time:paid:general:1701430e0e0c5e64",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Начальное образование и организация воспитательной работы) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Английский язык и китайский язык):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) (Английский язык и китайский язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 6,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "5ed9045a-628b-570b-8092-1a53e47d7315",
+              "official_id": "44.03.05:full-time:budget:general:fe97996b877628d6",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Английский язык и китайский язык) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "83c60428-e738-50fb-a4ef-28d9d3411f52",
+              "official_id": "44.03.05:full-time:paid:general:fe97996b877628d6",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Английский язык и китайский язык) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Русский язык и литература):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) (Русский язык и литература)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 6,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "1c30d9f2-b9c2-5f71-8d3a-387253789640",
+              "official_id": "44.03.05:full-time:budget:general:d5b31f142530a629",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Русский язык и литература) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "ddf9e495-3a50-5200-a540-e09faed77625",
+              "official_id": "44.03.05:full-time:paid:general:d5b31f142530a629",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Русский язык и литература) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) (Дополнительное образование. ИЗО и декоративно-прикладное искусство):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) (Дополнительное образование. ИЗО и декоративно-прикладное искусство)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 6,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "596ec757-b2a9-5bf7-b369-d09be8821967",
+              "official_id": "44.03.05:full-time:budget:general:94238c41a5941fac",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Дополнительное образование. ИЗО и декоративно-прикладное искусство) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "45e4fca1-3ea2-5002-87d9-d97ced7868e0",
+              "official_id": "44.03.05:full-time:paid:general:94238c41a5941fac",
+              "title": "Педагогическое образование (с двумя профилями подготовки) (Дополнительное образование. ИЗО и декоративно-прикладное искусство) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "49.03.01:Физическая культура (Спортивный менеджмент и судейство спортивных соревнований):full-time",
+          "title": "Физическая культура (Спортивный менеджмент и судейство спортивных соревнований)",
+          "code": "49.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "002b5455-d883-59cd-beec-09b17ed5db4b",
+              "official_id": "49.03.01:full-time:budget:general:6f3ea8ffd12d2a80",
+              "title": "Физическая культура (Спортивный менеджмент и судейство спортивных соревнований) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 20
+            },
+            {
+              "id": "0127865c-bd6d-5423-b9d9-60b9dfe44088",
+              "official_id": "49.03.01:full-time:paid:general:6f3ea8ffd12d2a80",
+              "title": "Физическая культура (Спортивный менеджмент и судейство спортивных соревнований) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "54.03.01:Дизайн (Графический дизайн):part-time",
+          "title": "Дизайн (Графический дизайн)",
+          "code": "54.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "15e9eb17-2b18-5b67-9ee9-2bdf8f5e50f4",
+              "official_id": "54.03.01:part-time:paid:general:f9ec8c4627c7ac72",
+              "title": "Дизайн (Графический дизайн) · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "magtu-specialist-places-2026",
+      "university_id": "miccedu-120",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "magtu-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Магнитогорский государственный технический университет им. Г.И. Носова\"",
+      "university_url": "https://www.magtu.ru",
+      "region": "Челябинская область",
+      "url": "https://www.magtu.ru/abit/17764-kolichestvo-mest-2025-bs.html",
+      "final_url": "https://www.magtu.ru/abit/17764-kolichestvo-mest-2025-bs.html",
+      "original_sha256": "443cb261b0a32c4db07e06dde9aa122b4f4d69686133b661dfd489a67d6e020a",
+      "fetched_at": "2026-12-03T12:43:50.629131+00:00",
+      "checked_at": "2026-12-03T12:43:59.858313+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "magtu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "10.05.03:Информационная безопасность автоматизированных систем (Разработка автоматизированных систем в защищенном исполнении):full-time"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Маркшейдерское дело):full-time"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Маркшейдерское дело):extramural"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Обогащение полезных ископаемых):full-time"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Обогащение полезных ископаемых):extramural"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Подземная разработка рудных месторождений):full-time"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Подземная разработка рудных месторождений):extramural"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Открытые горные работы):full-time"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Открытые горные работы):extramural"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Горные машины и оборудование):full-time"
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Горные машины и оборудование):extramural"
+        },
+        {
+          "source_key": "23.05.04:Эксплуатация железных дорог (Промышленный транспорт):full-time"
+        },
+        {
+          "source_key": "23.05.04:Эксплуатация железных дорог (Промышленный транспорт):extramural"
+        },
+        {
+          "source_key": "45.05.01:Перевод и переводоведение (Английский язык и немецкий язык):full-time"
+        }
+      ],
+      "review_method": "Official MAGTU 2026 bachelor/specialist table. The table publishes budget, commercial and foreign-commercial places for full-time, part-time and extramural forms; quotas are not part of this document. Only non-zero columns become groups.",
+      "programs": [
+        {
+          "source_key": "10.05.03:Информационная безопасность автоматизированных систем (Разработка автоматизированных систем в защищенном исполнении):full-time",
+          "title": "Информационная безопасность автоматизированных систем (Разработка автоматизированных систем в защищенном исполнении)",
+          "code": "10.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "paid_total": 10,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "8210af2f-acc3-56a5-812d-7ce7da64da6f",
+              "official_id": "10.05.03:full-time:budget:general:f75ceb44f8291d71",
+              "title": "Информационная безопасность автоматизированных систем (Разработка автоматизированных систем в защищенном исполнении) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 50
+            },
+            {
+              "id": "2595be61-283f-5880-a76f-39f29698e62b",
+              "official_id": "10.05.03:full-time:paid:general:f75ceb44f8291d71",
+              "title": "Информационная безопасность автоматизированных систем (Разработка автоматизированных систем в защищенном исполнении) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Маркшейдерское дело):full-time",
+          "title": "Горное дело (Маркшейдерское дело)",
+          "code": "21.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 0,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "e51f4df1-c226-5734-8b1c-56bb592e5f20",
+              "official_id": "21.05.04:full-time:budget:general:9d83a54f111bbf65",
+              "title": "Горное дело (Маркшейдерское дело) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Маркшейдерское дело):extramural",
+          "title": "Горное дело (Маркшейдерское дело)",
+          "code": "21.05.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 32,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "1ac0269b-76ad-59d6-8976-50869b36822c",
+              "official_id": "21.05.04:extramural:budget:general:9d83a54f111bbf65",
+              "title": "Горное дело (Маркшейдерское дело) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "ac634afa-5962-594e-80ce-79d209282753",
+              "official_id": "21.05.04:extramural:paid:general:9d83a54f111bbf65",
+              "title": "Горное дело (Маркшейдерское дело) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 32
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Обогащение полезных ископаемых):full-time",
+          "title": "Горное дело (Обогащение полезных ископаемых)",
+          "code": "21.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 0,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "991cf4ba-79e0-5908-b495-47754ce54b35",
+              "official_id": "21.05.04:full-time:budget:general:b970a60721898813",
+              "title": "Горное дело (Обогащение полезных ископаемых) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Обогащение полезных ископаемых):extramural",
+          "title": "Горное дело (Обогащение полезных ископаемых)",
+          "code": "21.05.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 32,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "60ed79eb-07b4-5e64-a6a8-d5788fd1ab00",
+              "official_id": "21.05.04:extramural:budget:general:b970a60721898813",
+              "title": "Горное дело (Обогащение полезных ископаемых) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "62f0e6a2-3ef6-5ac1-ab93-b51b6eb8697a",
+              "official_id": "21.05.04:extramural:paid:general:b970a60721898813",
+              "title": "Горное дело (Обогащение полезных ископаемых) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 32
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Подземная разработка рудных месторождений):full-time",
+          "title": "Горное дело (Подземная разработка рудных месторождений)",
+          "code": "21.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 0,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "f9ce6c2f-ca0e-5592-8c16-37da8831e8cd",
+              "official_id": "21.05.04:full-time:budget:general:74b8e1dda3b05f08",
+              "title": "Горное дело (Подземная разработка рудных месторождений) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Подземная разработка рудных месторождений):extramural",
+          "title": "Горное дело (Подземная разработка рудных месторождений)",
+          "code": "21.05.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 26,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "e4558665-c24c-573e-8c66-74e2e7cb9663",
+              "official_id": "21.05.04:extramural:budget:general:74b8e1dda3b05f08",
+              "title": "Горное дело (Подземная разработка рудных месторождений) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "c0d14857-55d5-513b-a0c8-1f2078e81f63",
+              "official_id": "21.05.04:extramural:paid:general:74b8e1dda3b05f08",
+              "title": "Горное дело (Подземная разработка рудных месторождений) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 26
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Открытые горные работы):full-time",
+          "title": "Горное дело (Открытые горные работы)",
+          "code": "21.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 0,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "c9450cc6-8b3c-5718-a741-d18e65fb55b1",
+              "official_id": "21.05.04:full-time:budget:general:4c2c54ca567c661f",
+              "title": "Горное дело (Открытые горные работы) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Открытые горные работы):extramural",
+          "title": "Горное дело (Открытые горные работы)",
+          "code": "21.05.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 26,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "92502629-b561-5f28-a5d2-a81593e0c66f",
+              "official_id": "21.05.04:extramural:budget:general:4c2c54ca567c661f",
+              "title": "Горное дело (Открытые горные работы) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "962b38aa-4147-5af4-9502-02dba3fe3ca4",
+              "official_id": "21.05.04:extramural:paid:general:4c2c54ca567c661f",
+              "title": "Горное дело (Открытые горные работы) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 26
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Горные машины и оборудование):full-time",
+          "title": "Горное дело (Горные машины и оборудование)",
+          "code": "21.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 0,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "84b122f6-2456-5e36-ad26-7f16e5b4956e",
+              "official_id": "21.05.04:full-time:budget:general:ed3d7ce1c99fd852",
+              "title": "Горное дело (Горные машины и оборудование) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            }
+          ]
+        },
+        {
+          "source_key": "21.05.04:Горное дело (Горные машины и оборудование):extramural",
+          "title": "Горное дело (Горные машины и оборудование)",
+          "code": "21.05.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 25,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "518dbc21-9d63-57fb-ba20-4ca414836661",
+              "official_id": "21.05.04:extramural:budget:general:ed3d7ce1c99fd852",
+              "title": "Горное дело (Горные машины и оборудование) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "b74f739f-747a-5a35-ab0a-152e1c0f879b",
+              "official_id": "21.05.04:extramural:paid:general:ed3d7ce1c99fd852",
+              "title": "Горное дело (Горные машины и оборудование) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "23.05.04:Эксплуатация железных дорог (Промышленный транспорт):full-time",
+          "title": "Эксплуатация железных дорог (Промышленный транспорт)",
+          "code": "23.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "paid_foreign": 5
+          },
+          "groups": [
+            {
+              "id": "0e04f681-362e-500b-8d38-9786122a99db",
+              "official_id": "23.05.04:full-time:budget:general:f61b42b807094ecd",
+              "title": "Эксплуатация железных дорог (Промышленный транспорт) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "d5e2246b-ab1e-5257-a16e-eb7019607811",
+              "official_id": "23.05.04:full-time:paid:general:f61b42b807094ecd",
+              "title": "Эксплуатация железных дорог (Промышленный транспорт) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "21582378-2039-5411-842e-cf04af81569a",
+              "official_id": "23.05.04:full-time:paid:foreign-paid:f61b42b807094ecd",
+              "title": "Эксплуатация железных дорог (Промышленный транспорт) · иностранные граждане, платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "foreign-paid",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "23.05.04:Эксплуатация железных дорог (Промышленный транспорт):extramural",
+          "title": "Эксплуатация железных дорог (Промышленный транспорт)",
+          "code": "23.05.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "9ea180ed-f52d-57d2-ae50-546f6fc5f71d",
+              "official_id": "23.05.04:extramural:paid:general:f61b42b807094ecd",
+              "title": "Эксплуатация железных дорог (Промышленный транспорт) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "45.05.01:Перевод и переводоведение (Английский язык и немецкий язык):full-time",
+          "title": "Перевод и переводоведение (Английский язык и немецкий язык)",
+          "code": "45.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 14,
+            "paid_foreign": 0
+          },
+          "groups": [
+            {
+              "id": "e9323390-a436-59e2-8d3d-8c6e3eb8f0dc",
+              "official_id": "45.05.01:full-time:paid:general:8ee01b28da17f58a",
+              "title": "Перевод и переводоведение (Английский язык и немецкий язык) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 14
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "muctr-bachelor-places-2026",
+      "university_id": "miccedu-223",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "muctr-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Российский химико-технологический университет имени Д.И.Менделеева\"",
+      "university_url": "https://www.muctr.ru",
+      "region": "г.Москва",
+      "url": "https://www.muctr.ru/abitur/bachelor/number-seats/",
+      "final_url": "https://www.muctr.ru/abitur/bachelor/number-seats/",
+      "original_sha256": "ca1e297c83de0a3dad427b0d2ce38387f6b22ef391c760edfeb7a002cb346a8a",
+      "fetched_at": "2026-12-03T12:43:51.846831+00:00",
+      "checked_at": "2026-12-03T12:43:59.880831+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "muctr-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "04.03.01:Химия:full-time"
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия:full-time"
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование:full-time"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств - - - - - 30:full-time"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:full-time"
+        },
+        {
+          "source_key": "18.03.02:Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии:full-time"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов:full-time"
+        },
+        {
+          "source_key": "27.03.01:Стандартизация и метрология:full-time"
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time"
+        },
+        {
+          "source_key": "28.03.02:Наноинженерия:full-time"
+        },
+        {
+          "source_key": "28.03.03:Наноматериалы:full-time"
+        },
+        {
+          "source_key": "29.03.04:Технология художественной обработки материалов:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:extramural"
+        }
+      ],
+      "review_method": "Official MUCTR 2026 full-time and extramural bachelor/specialist table. Each row publishes total budget, special, separate, target, main budget and paid places; names carrying a duplicated numeric tail from the source layout are cleaned. Only non-zero columns become groups.",
+      "programs": [
+        {
+          "source_key": "04.03.01:Химия:full-time",
+          "title": "Химия",
+          "code": "04.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "paid_total": 20,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "05b562b3-4b5c-541f-b2d3-c24ed6f95c2f",
+              "official_id": "04.03.01:full-time:budget:general:90c42b8d40cdcd3d",
+              "title": "Химия · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 48
+            },
+            {
+              "id": "846e2754-1c9b-5ba2-b73d-3c17071ef372",
+              "official_id": "04.03.01:full-time:budget:special-quota:90c42b8d40cdcd3d",
+              "title": "Химия · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 6
+            },
+            {
+              "id": "a5230230-2cd4-5de3-84fb-20e7765b2e19",
+              "official_id": "04.03.01:full-time:budget:separate-quota:90c42b8d40cdcd3d",
+              "title": "Химия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "2b88c552-e55b-57ac-84d3-3a4d03db66ac",
+              "official_id": "04.03.01:full-time:paid:general:90c42b8d40cdcd3d",
+              "title": "Химия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование:full-time",
+          "title": "Экология и природопользование",
+          "code": "05.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "paid_total": 25,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "033d868b-179a-501f-be76-662c25a0a4dd",
+              "official_id": "05.03.06:full-time:budget:general:8072170d715f34bf",
+              "title": "Экология и природопользование · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 39
+            },
+            {
+              "id": "80b2d9fa-d005-5b7e-a7a4-ceb2f595507b",
+              "official_id": "05.03.06:full-time:budget:special-quota:8072170d715f34bf",
+              "title": "Экология и природопользование · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "162267ed-17ed-5f5c-b9ad-908a0ca3e193",
+              "official_id": "05.03.06:full-time:budget:separate-quota:8072170d715f34bf",
+              "title": "Экология и природопользование · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "76279c6a-c448-58f2-bd78-146fde3e4363",
+              "official_id": "05.03.06:full-time:budget:target-quota:8072170d715f34bf",
+              "title": "Экология и природопользование · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "63d9233d-02a1-5f80-8d0a-2d6717c53204",
+              "official_id": "05.03.06:full-time:paid:general:8072170d715f34bf",
+              "title": "Экология и природопользование · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 15,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "da242c87-68f5-5145-9943-18bde173c432",
+              "official_id": "09.03.01:full-time:budget:general:fd399d109cc10cd6",
+              "title": "Информатика и вычислительная техника · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "d656b754-075c-500e-827f-9270f31e9b7e",
+              "official_id": "09.03.01:full-time:budget:special-quota:fd399d109cc10cd6",
+              "title": "Информатика и вычислительная техника · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "53feb1c8-97b1-5eec-97e1-6202161a2f20",
+              "official_id": "09.03.01:full-time:budget:separate-quota:fd399d109cc10cd6",
+              "title": "Информатика и вычислительная техника · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "cee54ccb-c99a-5b92-af2d-e33593178280",
+              "official_id": "09.03.01:full-time:paid:general:fd399d109cc10cd6",
+              "title": "Информатика и вычислительная техника · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "paid_total": 30,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "460d1b97-5fbc-58a3-8202-efb3fbbf5327",
+              "official_id": "09.03.02:full-time:budget:general:6e81c64a19e3a668",
+              "title": "Информационные системы и технологии · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 40
+            },
+            {
+              "id": "23e15c7f-5afe-5387-ae32-10e3fc575dd9",
+              "official_id": "09.03.02:full-time:budget:special-quota:6e81c64a19e3a668",
+              "title": "Информационные системы и технологии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "c7732f6b-c5b9-542c-b073-11abc9e1fe77",
+              "official_id": "09.03.02:full-time:budget:separate-quota:6e81c64a19e3a668",
+              "title": "Информационные системы и технологии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "0ec22d74-22a5-50f4-8021-3c027ec02624",
+              "official_id": "09.03.02:full-time:paid:general:6e81c64a19e3a668",
+              "title": "Информационные системы и технологии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия:full-time",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 15,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c4583ebb-e278-528c-a8fe-5c6a80fdf7c1",
+              "official_id": "09.03.04:full-time:budget:general:e89002e2f4f6f52e",
+              "title": "Программная инженерия · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "4b734a5d-46d7-5287-bf3c-59a78e34d092",
+              "official_id": "09.03.04:full-time:budget:special-quota:e89002e2f4f6f52e",
+              "title": "Программная инженерия · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "ebfb491f-ee8a-5949-9299-a618621273ad",
+              "official_id": "09.03.04:full-time:budget:separate-quota:e89002e2f4f6f52e",
+              "title": "Программная инженерия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "51d86c8a-ed38-5719-95dc-ee0db26a6321",
+              "official_id": "09.03.04:full-time:paid:general:e89002e2f4f6f52e",
+              "title": "Программная инженерия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование:full-time",
+          "title": "Технологические машины и оборудование",
+          "code": "15.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 50,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "b5beb04f-514e-519f-bfdd-9a96c8f86e5d",
+              "official_id": "15.03.02:full-time:budget:general:6714b7c6b6345917",
+              "title": "Технологические машины и оборудование · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "14afbd0c-eec8-5285-8a55-e9b90a163827",
+              "official_id": "15.03.02:full-time:budget:special-quota:6714b7c6b6345917",
+              "title": "Технологические машины и оборудование · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "558cdd60-4a28-5600-be54-2528a592b2c6",
+              "official_id": "15.03.02:full-time:budget:separate-quota:6714b7c6b6345917",
+              "title": "Технологические машины и оборудование · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "b21f0fb6-d573-5e71-9e03-3e4bd3a9a700",
+              "official_id": "15.03.02:full-time:paid:general:6714b7c6b6345917",
+              "title": "Технологические машины и оборудование · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств - - - - - 30:full-time",
+          "title": "Автоматизация технологических процессов и производств - - - - - 30",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "4f09e780-74e1-5144-8bd4-5508eeefa78c",
+              "official_id": "15.03.04:full-time:paid:general:7b2b55d45dd57e7b",
+              "title": "Автоматизация технологических процессов и производств - - - - - 30 · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:full-time",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 510,
+          "admission_totals": {
+            "budget_total": 510,
+            "paid_total": 165,
+            "special_quota": 51,
+            "separate_quota": 51,
+            "target_quota": 46
+          },
+          "groups": [
+            {
+              "id": "cf08e9de-ac3e-5f8e-831f-ab72b65e4fe8",
+              "official_id": "18.03.01:full-time:budget:general:2fd204e7e2552748",
+              "title": "Химическая технология · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 362
+            },
+            {
+              "id": "a7f76848-52bb-503e-8c5e-8f8ad95f64fa",
+              "official_id": "18.03.01:full-time:budget:special-quota:2fd204e7e2552748",
+              "title": "Химическая технология · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 51
+            },
+            {
+              "id": "07474871-2a1d-5b83-ad12-56939f84ab9c",
+              "official_id": "18.03.01:full-time:budget:separate-quota:2fd204e7e2552748",
+              "title": "Химическая технология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 51
+            },
+            {
+              "id": "d6a3f4ce-7a09-5b35-950d-125d467ae714",
+              "official_id": "18.03.01:full-time:budget:target-quota:2fd204e7e2552748",
+              "title": "Химическая технология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 46
+            },
+            {
+              "id": "7f00dae9-82bf-5276-b5ed-4e8487d73f6c",
+              "official_id": "18.03.01:full-time:paid:general:2fd204e7e2552748",
+              "title": "Химическая технология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 165
+            }
+          ]
+        },
+        {
+          "source_key": "18.03.02:Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии:full-time",
+          "title": "Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии",
+          "code": "18.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 100,
+          "admission_totals": {
+            "budget_total": 100,
+            "paid_total": 25,
+            "special_quota": 10,
+            "separate_quota": 10,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "8cbda5e8-e022-561d-af26-49f62a9fe29a",
+              "official_id": "18.03.02:full-time:budget:general:5ff436e9553677c4",
+              "title": "Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 79
+            },
+            {
+              "id": "14915263-1c50-5e16-acf8-745b814d9298",
+              "official_id": "18.03.02:full-time:budget:special-quota:5ff436e9553677c4",
+              "title": "Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 10
+            },
+            {
+              "id": "161e91eb-a9fc-52e2-9c1d-b4e975234ea1",
+              "official_id": "18.03.02:full-time:budget:separate-quota:5ff436e9553677c4",
+              "title": "Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 10
+            },
+            {
+              "id": "08724d2c-2c96-5cb4-9044-e679d242da10",
+              "official_id": "18.03.02:full-time:budget:target-quota:5ff436e9553677c4",
+              "title": "Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "ce99a3dc-2c88-5b32-95ba-368ee94a028b",
+              "official_id": "18.03.02:full-time:paid:general:5ff436e9553677c4",
+              "title": "Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "19.03.01:Биотехнология:full-time",
+          "title": "Биотехнология",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 70,
+            "paid_total": 20,
+            "special_quota": 7,
+            "separate_quota": 7,
+            "target_quota": 6
+          },
+          "groups": [
+            {
+              "id": "9c25718a-1949-50fa-b6d1-28a2aef2ba39",
+              "official_id": "19.03.01:full-time:budget:general:09b11ba1bd7bb957",
+              "title": "Биотехнология · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 50
+            },
+            {
+              "id": "c5057292-d7ab-5d1b-bb8a-1f3abdc68949",
+              "official_id": "19.03.01:full-time:budget:special-quota:09b11ba1bd7bb957",
+              "title": "Биотехнология · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 7
+            },
+            {
+              "id": "c66f1ab7-1de2-5bdb-b175-8e011c4ebe2d",
+              "official_id": "19.03.01:full-time:budget:separate-quota:09b11ba1bd7bb957",
+              "title": "Биотехнология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 7
+            },
+            {
+              "id": "e752f133-398c-5191-bbc2-1ce64096cbb4",
+              "official_id": "19.03.01:full-time:budget:target-quota:09b11ba1bd7bb957",
+              "title": "Биотехнология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 6
+            },
+            {
+              "id": "75fb827c-5b87-5780-92cb-63b95339ce97",
+              "official_id": "19.03.01:full-time:paid:general:09b11ba1bd7bb957",
+              "title": "Биотехнология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "paid_total": 10,
+            "special_quota": 4,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "d57659ac-1883-5b1a-8613-a9809859dbbd",
+              "official_id": "20.03.01:full-time:budget:general:bdde97c6741a4809",
+              "title": "Техносферная безопасность · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 32
+            },
+            {
+              "id": "32228339-4bdf-52c9-bf9a-8cd6eef27d93",
+              "official_id": "20.03.01:full-time:budget:special-quota:bdde97c6741a4809",
+              "title": "Техносферная безопасность · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "931ccb05-ad5e-54cd-b827-15dcbf60166a",
+              "official_id": "20.03.01:full-time:budget:separate-quota:bdde97c6741a4809",
+              "title": "Техносферная безопасность · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "817fbb03-15e5-5baa-ac41-cf81986ec19b",
+              "official_id": "20.03.01:full-time:paid:general:bdde97c6741a4809",
+              "title": "Техносферная безопасность · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов:full-time",
+          "title": "Материаловедение и технологии материалов",
+          "code": "22.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "paid_total": 45,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 6
+          },
+          "groups": [
+            {
+              "id": "d037420e-497b-5523-b691-437507c550a4",
+              "official_id": "22.03.01:full-time:budget:general:c1bb81c509d32ade",
+              "title": "Материаловедение и технологии материалов · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 42
+            },
+            {
+              "id": "5e44b9e4-fd2a-5b15-aa98-2aa2f2be3516",
+              "official_id": "22.03.01:full-time:budget:special-quota:c1bb81c509d32ade",
+              "title": "Материаловедение и технологии материалов · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 6
+            },
+            {
+              "id": "c8f08c12-0a8c-5d6e-9994-888ce9e5b999",
+              "official_id": "22.03.01:full-time:budget:separate-quota:c1bb81c509d32ade",
+              "title": "Материаловедение и технологии материалов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "87109ec3-3f48-5453-b263-92c3b5c8e147",
+              "official_id": "22.03.01:full-time:budget:target-quota:c1bb81c509d32ade",
+              "title": "Материаловедение и технологии материалов · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 6
+            },
+            {
+              "id": "4a3678cf-986e-55ff-95b9-82436d8a945c",
+              "official_id": "22.03.01:full-time:paid:general:c1bb81c509d32ade",
+              "title": "Материаловедение и технологии материалов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 45
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.01:Стандартизация и метрология:full-time",
+          "title": "Стандартизация и метрология",
+          "code": "27.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "e7608914-2039-5c57-9301-11fc76c56128",
+              "official_id": "27.03.01:full-time:paid:general:6de81d3bd23922d6",
+              "title": "Стандартизация и метрология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time",
+          "title": "Инноватика",
+          "code": "27.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c8fcef98-8ed1-5ecc-8df7-a2b621a04794",
+              "official_id": "27.03.05:full-time:budget:general:73234dbaae3d2c38",
+              "title": "Инноватика · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 20
+            },
+            {
+              "id": "6a214090-fe01-5fba-8d2a-7521614e0c13",
+              "official_id": "27.03.05:full-time:budget:special-quota:73234dbaae3d2c38",
+              "title": "Инноватика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "4fb92ca3-c40d-5d42-a0ea-4bd15c82df72",
+              "official_id": "27.03.05:full-time:budget:separate-quota:73234dbaae3d2c38",
+              "title": "Инноватика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "72f6e4f7-04d9-5d6b-b7c8-59d3e1458a1a",
+              "official_id": "27.03.05:full-time:paid:general:73234dbaae3d2c38",
+              "title": "Инноватика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "28.03.02:Наноинженерия:full-time",
+          "title": "Наноинженерия",
+          "code": "28.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "paid_total": 10,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "7aaced72-059c-55cc-90e4-452673022be2",
+              "official_id": "28.03.02:full-time:budget:general:8f1c586bb691628d",
+              "title": "Наноинженерия · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 47
+            },
+            {
+              "id": "aec968ac-4c58-588e-87b3-70da4bcc1223",
+              "official_id": "28.03.02:full-time:budget:special-quota:8f1c586bb691628d",
+              "title": "Наноинженерия · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 6
+            },
+            {
+              "id": "b0e66cb7-4419-5024-8f06-33cade32562d",
+              "official_id": "28.03.02:full-time:budget:separate-quota:8f1c586bb691628d",
+              "title": "Наноинженерия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "53a2cf68-25f7-599b-8d78-340d48b74119",
+              "official_id": "28.03.02:full-time:budget:target-quota:8f1c586bb691628d",
+              "title": "Наноинженерия · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "135c1ae4-7dfe-518b-86c3-564638c54ce1",
+              "official_id": "28.03.02:full-time:paid:general:8f1c586bb691628d",
+              "title": "Наноинженерия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "28.03.03:Наноматериалы:full-time",
+          "title": "Наноматериалы",
+          "code": "28.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "817c1c37-62ed-56e6-8eb9-dcd4f05b0a40",
+              "official_id": "28.03.03:full-time:budget:general:0e5123bb6d50411e",
+              "title": "Наноматериалы · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "cc5fe52b-fac8-5d5d-b955-252a0e4b48b2",
+              "official_id": "28.03.03:full-time:budget:special-quota:0e5123bb6d50411e",
+              "title": "Наноматериалы · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "59a33e9e-c19b-56c6-a9ad-bbbcf20e73da",
+              "official_id": "28.03.03:full-time:budget:separate-quota:0e5123bb6d50411e",
+              "title": "Наноматериалы · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "87424d67-dc2f-52c8-9f97-b246fd48a935",
+              "official_id": "28.03.03:full-time:paid:general:0e5123bb6d50411e",
+              "title": "Наноматериалы · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "29.03.04:Технология художественной обработки материалов:full-time",
+          "title": "Технология художественной обработки материалов",
+          "code": "29.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "2692b748-41b6-5e94-94d1-c9a5e3cf8560",
+              "official_id": "29.03.04:full-time:budget:general:815d35d7eb514031",
+              "title": "Технология художественной обработки материалов · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "a60b39cb-f78d-532e-ad3a-4c65e1527199",
+              "official_id": "29.03.04:full-time:budget:special-quota:815d35d7eb514031",
+              "title": "Технология художественной обработки материалов · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "a030716d-5f8a-59b8-b5d9-88864edac1d1",
+              "official_id": "29.03.04:full-time:budget:separate-quota:815d35d7eb514031",
+              "title": "Технология художественной обработки материалов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "ab5b0fdc-0e15-527c-959c-4fb3860adce4",
+              "official_id": "29.03.04:full-time:paid:general:815d35d7eb514031",
+              "title": "Технология художественной обработки материалов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономика:full-time",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "30210365-7cca-5689-9981-9b965d18ba87",
+              "official_id": "38.03.01:full-time:paid:general:916a691b72049eae",
+              "title": "Экономика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 12,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "b2fe8ed4-dfa5-53c6-9084-54f2b2a35bdc",
+              "official_id": "38.03.02:full-time:paid:general:a4d749d14b65d017",
+              "title": "Менеджмент · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 12
+            }
+          ]
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:extramural",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 100,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 100,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "fc17cf2b-db01-54bd-9d39-2a7b38c4f502",
+              "official_id": "18.03.01:extramural:paid:general:c124f9b913562f2a",
+              "title": "Химическая технология · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "muctr-specialist-places-2026",
+      "university_id": "miccedu-223",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "muctr-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Российский химико-технологический университет имени Д.И.Менделеева\"",
+      "university_url": "https://www.muctr.ru",
+      "region": "г.Москва",
+      "url": "https://www.muctr.ru/abitur/bachelor/number-seats/",
+      "final_url": "https://www.muctr.ru/abitur/bachelor/number-seats/",
+      "original_sha256": "ca1e297c83de0a3dad427b0d2ce38387f6b22ef391c760edfeb7a002cb346a8a",
+      "fetched_at": "2026-12-03T12:43:51.846831+00:00",
+      "checked_at": "2026-12-03T12:43:59.900830+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "muctr-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия:full-time"
+        },
+        {
+          "source_key": "15.05.01:Проектирование технологических машин и комплексов:full-time"
+        },
+        {
+          "source_key": "18.05.01:Химическая технология энергонасыщенных материалов и изделий:full-time"
+        },
+        {
+          "source_key": "18.05.02:Химическая технология материалов современной энергетики:full-time"
+        }
+      ],
+      "review_method": "Official MUCTR 2026 full-time and extramural bachelor/specialist table. Each row publishes total budget, special, separate, target, main budget and paid places; names carrying a duplicated numeric tail from the source layout are cleaned. Only non-zero columns become groups.",
+      "programs": [
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия:full-time",
+          "title": "Фундаментальная и прикладная химия",
+          "code": "04.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 113,
+          "admission_totals": {
+            "budget_total": 113,
+            "paid_total": 30,
+            "special_quota": 12,
+            "separate_quota": 12,
+            "target_quota": 5
+          },
+          "groups": [
+            {
+              "id": "e7edc019-5b21-51cd-87da-3cb99436589e",
+              "official_id": "04.05.01:full-time:budget:general:9f5c9a927c0c9fa9",
+              "title": "Фундаментальная и прикладная химия · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 84
+            },
+            {
+              "id": "d89b670a-c269-5445-9235-7762470853a8",
+              "official_id": "04.05.01:full-time:budget:special-quota:9f5c9a927c0c9fa9",
+              "title": "Фундаментальная и прикладная химия · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 12
+            },
+            {
+              "id": "74a8c2b3-89e7-5058-906e-0450fd992136",
+              "official_id": "04.05.01:full-time:budget:separate-quota:9f5c9a927c0c9fa9",
+              "title": "Фундаментальная и прикладная химия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 12
+            },
+            {
+              "id": "fa8c7d41-7b9a-50c8-bd15-c48a5c1a2ec7",
+              "official_id": "04.05.01:full-time:budget:target-quota:9f5c9a927c0c9fa9",
+              "title": "Фундаментальная и прикладная химия · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 5
+            },
+            {
+              "id": "46d8810f-b242-54fe-bb2a-64f9ac745cea",
+              "official_id": "04.05.01:full-time:paid:general:9f5c9a927c0c9fa9",
+              "title": "Фундаментальная и прикладная химия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "15.05.01:Проектирование технологических машин и комплексов:full-time",
+          "title": "Проектирование технологических машин и комплексов",
+          "code": "15.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 25,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "483a96e9-a117-52bc-a9c5-2be973635db7",
+              "official_id": "15.05.01:full-time:budget:general:47974d672ecf5f08",
+              "title": "Проектирование технологических машин и комплексов · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "1685b381-6738-5852-9dc1-ced729fbe910",
+              "official_id": "15.05.01:full-time:budget:special-quota:47974d672ecf5f08",
+              "title": "Проектирование технологических машин и комплексов · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "7e963fdf-98bb-556e-b5b9-0fa2db26bdcc",
+              "official_id": "15.05.01:full-time:budget:separate-quota:47974d672ecf5f08",
+              "title": "Проектирование технологических машин и комплексов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "d15580b3-7bd3-52ec-80b6-666e257b2eb8",
+              "official_id": "15.05.01:full-time:budget:target-quota:47974d672ecf5f08",
+              "title": "Проектирование технологических машин и комплексов · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "f6e7a303-511e-5cf0-8013-b3aff6f432c4",
+              "official_id": "15.05.01:full-time:paid:general:47974d672ecf5f08",
+              "title": "Проектирование технологических машин и комплексов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "18.05.01:Химическая технология энергонасыщенных материалов и изделий:full-time",
+          "title": "Химическая технология энергонасыщенных материалов и изделий",
+          "code": "18.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 95,
+          "admission_totals": {
+            "budget_total": 95,
+            "paid_total": 20,
+            "special_quota": 10,
+            "separate_quota": 10,
+            "target_quota": 29
+          },
+          "groups": [
+            {
+              "id": "0c6ce28c-7a80-5f86-889b-aa914d0344f4",
+              "official_id": "18.05.01:full-time:budget:general:7f69ee9b3bdb0dda",
+              "title": "Химическая технология энергонасыщенных материалов и изделий · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 46
+            },
+            {
+              "id": "adc81ec0-b31e-5e56-a35d-014da37eea96",
+              "official_id": "18.05.01:full-time:budget:special-quota:7f69ee9b3bdb0dda",
+              "title": "Химическая технология энергонасыщенных материалов и изделий · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 10
+            },
+            {
+              "id": "4ed933ee-9457-5b13-bb6f-aeef41f9c0fa",
+              "official_id": "18.05.01:full-time:budget:separate-quota:7f69ee9b3bdb0dda",
+              "title": "Химическая технология энергонасыщенных материалов и изделий · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 10
+            },
+            {
+              "id": "bae7a6d5-9619-5559-9aa0-9e67c651a312",
+              "official_id": "18.05.01:full-time:budget:target-quota:7f69ee9b3bdb0dda",
+              "title": "Химическая технология энергонасыщенных материалов и изделий · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 29
+            },
+            {
+              "id": "0a61d69e-e034-5b47-a5e8-cc8c40886887",
+              "official_id": "18.05.01:full-time:paid:general:7f69ee9b3bdb0dda",
+              "title": "Химическая технология энергонасыщенных материалов и изделий · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "18.05.02:Химическая технология материалов современной энергетики:full-time",
+          "title": "Химическая технология материалов современной энергетики",
+          "code": "18.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 120,
+          "admission_totals": {
+            "budget_total": 120,
+            "paid_total": 30,
+            "special_quota": 12,
+            "separate_quota": 12,
+            "target_quota": 7
+          },
+          "groups": [
+            {
+              "id": "0186b463-d4b8-5525-b2b1-ada362e81dad",
+              "official_id": "18.05.02:full-time:budget:general:3b321a16d602bad8",
+              "title": "Химическая технология материалов современной энергетики · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 89
+            },
+            {
+              "id": "a2485f07-45d2-5fe9-b8cf-a021bbf8d581",
+              "official_id": "18.05.02:full-time:budget:special-quota:3b321a16d602bad8",
+              "title": "Химическая технология материалов современной энергетики · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 12
+            },
+            {
+              "id": "3465e543-a0fc-548d-b15d-d174962f773f",
+              "official_id": "18.05.02:full-time:budget:separate-quota:3b321a16d602bad8",
+              "title": "Химическая технология материалов современной энергетики · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 12
+            },
+            {
+              "id": "da8f26b9-f7fe-5974-8045-711726978709",
+              "official_id": "18.05.02:full-time:budget:target-quota:3b321a16d602bad8",
+              "title": "Химическая технология материалов современной энергетики · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 7
+            },
+            {
+              "id": "5dd00238-2c6c-5966-9c9d-82c1bf677154",
+              "official_id": "18.05.02:full-time:paid:general:3b321a16d602bad8",
+              "title": "Химическая технология материалов современной энергетики · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

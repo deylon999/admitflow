@@ -1301,6 +1301,172 @@ def guu_places_2026(doc, review):
 EXTRACTORS['guu-places-2026-v1'] = guu_places_2026
 
 
+MAGTU_FORMS = ('full-time', 'part-time', 'extramural')
+
+
+def magtu_places_2026(doc, review):
+    """MAGTU's official 2026 bachelor/specialist budget and commercial table.
+
+    The table publishes budget, commercial and foreign-commercial places for
+    each study form; quotas are not part of this document. Only non-zero columns
+    become groups.
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-120' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест' not in text or '2026' not in text or 'Магнитогорский государственный технический университет' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    selected = None
+    for table in doc.find_all('table'):
+        header = clean(' '.join(cell.get_text(' ', strip=True) for row in table.find_all('tr')[:2]
+                                 for cell in row.find_all(['th', 'td'])))
+        if 'БЮДЖЕТНЫЙ ПРИЕМ' in header and 'КОММЕРЧЕСКИЙ ПРИЕМ' in header:
+            selected = table
+            break
+    if selected is None:
+        raise ValueError('catalog_source_structure_changed')
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    records = []
+    for row in selected.find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) != 11 or not re.match(r'^\d{2}\.\d{2}\.\d{2}\b', cells[0]):
+            continue
+        code, name = cells[0].split(' ', 1)
+        if code.split('.')[1] != levels[review['level']]:
+            continue
+        values = []
+        for value in cells[2:11]:
+            values.append(int(value) if re.fullmatch(r'\d{1,5}', value) else 0)
+        title = clean(f'{name} ({cells[1]})' if cells[1] else name)
+        key_base = f'{code}:{title}'
+        if len(title) > 300 or len(key_base) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        token = hashlib.sha256(key_base.encode('utf-8')).hexdigest()[:16]
+        for index, form in enumerate(MAGTU_FORMS):
+            budget, paid, foreign = values[index], values[3 + index], values[6 + index]
+            if budget + paid + foreign == 0:
+                continue
+            key = f'{key_base}:{form}'
+            if any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=budget, paid_total=paid, paid_foreign=foreign)
+            record = _record(key, title, code, form, totals)
+            if budget > 0:
+                record['funding'], record['seats'] = 'budget', budget
+            elif paid > 0:
+                record['funding'], record['seats'] = 'paid', paid
+            elif foreign > 0:
+                record['funding'], record['seats'] = 'paid', foreign
+            for category, label, funding, seats in (
+                    ('general', 'основные бюджетные места', 'budget', budget),
+                    ('general', 'платные места', 'paid', paid),
+                    ('foreign-paid', 'иностранные граждане, платные места', 'paid', foreign)):
+                if seats == 0:
+                    continue
+                official_id = f'{code}:{form}:{funding}:{category}:{token}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                            study_form=form, funding=funding, category=category),
+                    official_id=official_id, title=f'{title} · {label}', study_form=form,
+                    funding=funding, category=category, seats=seats))
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['magtu-places-2026-v1'] = magtu_places_2026
+
+
+def muctr_places_2026(doc, review):
+    """MUCTR's official 2026 full-time bachelor/specialist place table.
+
+    Each row publishes total budget, special, separate, target, main budget and
+    paid places. Names can carry a duplicated numeric tail from the source
+    layout; that tail is stripped before identity is built.
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-223' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест' not in text or '2026' not in text or 'РХТУ' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    selected = None
+    for table in doc.find_all('table'):
+        header = clean(' '.join(cell.get_text(' ', strip=True) for row in table.find_all('tr')[:3]
+                                 for cell in row.find_all(['th', 'td'])))
+        if 'Контрольные цифры приема' in header and 'По договорам' in header:
+            selected = table
+            break
+    if selected is None:
+        raise ValueError('catalog_source_structure_changed')
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    records = []
+    form = None
+    for row in selected.find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) == 1:
+            text = cells[0].casefold()
+            if text.startswith('очно-заочная форма обучения'):
+                form = 'part-time'
+            elif text.startswith('заочная форма обучения'):
+                form = 'extramural'
+            elif text.startswith('очная форма обучения'):
+                form = 'full-time'
+            continue
+        if len(cells) != 7 or not re.match(r'^\d{2}\.\d{2}\.\d{2}\b', cells[0]):
+            continue
+        if form is None:
+            raise ValueError('catalog_source_structure_changed')
+        code, name = cells[0].split(' ', 1)
+        if code.split('.')[1] != levels[review['level']]:
+            continue
+        name = re.sub(r'\s+\d+(?:\s+[-–—\d]+){4,}\s*$', '', name).strip()
+        title = clean(name)
+        values = []
+        for value in cells[1:7]:
+            match = re.match(r'^(\d{1,5})', value)
+            values.append(int(match.group(1)) if match else 0)
+        total, special, separate, target, main, paid = values
+        if total != special + separate + target + main:
+            raise ValueError('catalog_source_structure_changed')
+        key = f'{code}:{title}:{form}'
+        if len(title) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total, paid_total=paid, special_quota=special,
+                      separate_quota=separate, target_quota=target)
+        record = _record(key, title, code, form, totals)
+        if total > 0:
+            record['funding'], record['seats'] = 'budget', total
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+        for category, label, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', main),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('general', 'платные места', 'paid', paid)):
+            if seats == 0:
+                continue
+            official_id = f'{code}:{form}:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label}', study_form=form,
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['muctr-places-2026-v1'] = muctr_places_2026
+
+
 VSTU_LEVELS = {'bachelor': '03', 'specialist': '05'}
 
 
