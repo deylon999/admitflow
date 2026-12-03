@@ -55,9 +55,11 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'itmo-robotics-ai-2026', 'itmo-software-engineering-2026',
         'itmo-theoretical-physics-2026', 'itmo-urbanistics-2026', 'itmo-wireless-2026',
         'kemsu-bachelor-places-2026', 'kemsu-specialist-places-2026',
+        'leti-bachelor-places-2026', 'leti-specialist-places-2026',
         'magtu-bachelor-places-2026', 'magtu-specialist-places-2026',
         'mari-bachelor-places-2026', 'mari-specialist-places-2026',
         'mephi-bachelor-places-2026', 'mephi-specialist-places-2026',
+        'mgppu-bachelor-places-2026', 'mgppu-specialist-places-2026',
         'muctr-bachelor-places-2026', 'muctr-specialist-places-2026',
         'narfu-bachelor-places-2026', 'narfu-specialist-places-2026',
         'nntu-bachelor-places-2026', 'nntu-specialist-places-2026',
@@ -65,6 +67,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'rudn-bachelor-directions-2026', 'rudn-specialist-directions-2026',
         'sfu-bachelor-guide-2026', 'sfu-specialist-guide-2026', 'sgu-seats-2026',
         'udsu-bachelor-places-2026', 'udsu-specialist-places-2026',
+        'unecon-bachelor-places-2026', 'unecon-specialist-places-2026',
         'vstu-bachelor-places-2026', 'vstu-specialist-places-2026']
     for keys in (['sgu-seats-2026'], ['hse-design-2027']*2, []):
         with pytest.raises(ValueError):

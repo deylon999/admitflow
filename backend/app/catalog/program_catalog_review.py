@@ -1723,6 +1723,205 @@ PDF_EXTRACTORS = {'nntu-metallurgy-brochure-v1': nntu_department_brochure,
 PDF_EXTRACTORS['vstu-places-2026-v1'] = vstu_places_2026
 
 
+def leti_places_2026(body, review):
+    """LETI's official 2026/27 full-time bachelor/specialist place PDF.
+
+    Each row publishes total budget, special, separate, target and paid places.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-247' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 2:
+        raise ValueError('catalog_source_structure_changed')
+    text = '\n'.join(page.extract_text(extraction_mode='layout') or '' for page in pdf.pages)
+    if '2026/27' not in text or 'очной форме обучения' not in text or 'Количество мест' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    records = []
+    for line in text.splitlines():
+        match = re.match(r'^\s*(\d{2}\.\d{2}\.\d{2})\s+(.+?)\s+(\d{1,5}|[-–—])\s+(\d{1,5}|[-–—])\s+(\d{1,5}|[-–—])\s+(\d{1,5}|[-–—])\s+(\d{1,5}|[-–—])\s*$', line)
+        if not match:
+            continue
+        code, title, total, special, separate, target, paid = match.groups()
+        if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+            continue
+        values = [0 if value in '-–—' else int(value) for value in (total, special, separate, target, paid)]
+        total, special, separate, target, paid = values
+        main = total - special - separate - target
+        if main < 0:
+            raise ValueError('catalog_source_structure_changed')
+        title = clean(title)
+        key = f'{code}:{title}:full-time'
+        if len(title) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total, paid_total=paid, special_quota=special,
+                      separate_quota=separate, target_quota=target)
+        record = _record(key, title, code, 'full-time', totals)
+        if total > 0:
+            record['funding'], record['seats'] = 'budget', total
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        token = hashlib.sha256(f'{title}:full-time'.encode('utf-8')).hexdigest()[:16]
+        for category, label, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', main),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('general', 'платные места', 'paid', paid)):
+            if seats == 0:
+                continue
+            official_id = f'{code}:full-time:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form='full-time', funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label}', study_form='full-time',
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['leti-places-2026-v1'] = leti_places_2026
+
+
+MGPPU_FORMS = {'очная': 'full-time', 'очно-заочная': 'part-time', 'заочная': 'extramural'}
+
+
+def mgppu_places_2026(body, review):
+    """MGPPU's official 2026/27 budget place PDF.
+
+    The PDF is a multi-line table. A row is accepted only when its total equals
+    special + separate + target + main, so layout-shifted rows stay unconfirmed.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-2151' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 3:
+        raise ValueError('catalog_source_structure_changed')
+    text = '\n'.join(page.extract_text(extraction_mode='layout') or '' for page in pdf.pages)
+    if '2026' not in text or '2027' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    records = []
+    for page_text in (page.extract_text(extraction_mode='layout') or '' for page in pdf.pages):
+        code = direction = None
+        for line in page_text.splitlines():
+            header = re.match(r'^\s*(\d{2}\.\d{2}\.\d{2})\s+(.+?)\s*$', line)
+            if header:
+                code, direction = header.group(1), clean(header.group(2))
+                continue
+            data = re.match(r'^\s*\d+\s+(.+?)\s+(очная|очно-заочная|заочная)\s+(\d{1,5})\s+(\d{1,5})\s+(\d{1,5})\s+(\d{1,5})\s+(\d{1,5})', line)
+            if not data or code is None:
+                continue
+            program, form_text, total, special, separate, target, main = data.groups()
+            if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+                continue
+            total, special, separate, target, main = [int(value) for value in (total, special, separate, target, main)]
+            if total != special + separate + target + main:
+                continue
+            form = MGPPU_FORMS.get(form_text.casefold())
+            if form is None:
+                continue
+            title = clean(f'{direction} ({program})' if program else direction)
+            key = f'{code}:{title}:{form}'
+            if len(title) > 300 or len(key) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            if any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=total, special_quota=special, separate_quota=separate,
+                          target_quota=target)
+            record = _record(key, title, code, form, totals)
+            record['funding'], record['seats'] = 'budget', total
+            token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+            for category, label, seats in (
+                    ('general', 'основные бюджетные места', main),
+                    ('special-quota', 'особая квота', special),
+                    ('separate-quota', 'отдельная квота', separate),
+                    ('target-quota', 'целевая квота', target)):
+                if seats == 0:
+                    continue
+                official_id = f'{code}:{form}:budget:{category}:{token}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                            study_form=form, funding='budget', category=category),
+                    official_id=official_id, title=f'{title} · {label}', study_form=form,
+                    funding='budget', category=category, seats=seats))
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['mgppu-places-2026-v1'] = mgppu_places_2026
+
+
+def unecon_places_2026(body, review):
+    """UNEcon's official 2026/27 budget, paid and foreign-paid place PDF.
+
+    The row text does not expose a reliable study form, so programmes keep a
+    null form and no competition group is invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-315' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 4:
+        raise ValueError('catalog_source_structure_changed')
+    text = '\n'.join(page.extract_text(extraction_mode='layout') or '' for page in pdf.pages)
+    if '2026-2027' not in text or 'Всего мест на' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    for line in text.splitlines():
+        match = re.match(r'^\s*(\d{2}\.\d{2}\.\d{2})\s+(.+?)\s+Всего мест на\s+(\d{1,5}|[-–—])\s+(\d{1,5}|[-–—])\s+(\d{1,5}|[-–—])\s*$', line)
+        if not match:
+            continue
+        code, title, budget, paid, foreign = match.groups()
+        if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+            continue
+        budget, paid, foreign = [0 if value in '-–—' else int(value) for value in (budget, paid, foreign)]
+        title = clean(title)
+        key = f'{code}:{title}'
+        if len(title) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, paid_total=paid, paid_foreign=foreign)
+        record = _record(key, title, code, None, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        elif foreign > 0:
+            record['funding'], record['seats'] = 'paid', foreign
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['unecon-places-2026-v1'] = unecon_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

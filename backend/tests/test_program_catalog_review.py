@@ -122,6 +122,12 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'muctr-specialist-places-2026': ('miccedu-223', 2026),
         'mephi-bachelor-places-2026': ('miccedu-165', 2026),
         'mephi-specialist-places-2026': ('miccedu-165', 2026),
+        'leti-bachelor-places-2026': ('miccedu-247', 2026),
+        'leti-specialist-places-2026': ('miccedu-247', 2026),
+        'mgppu-bachelor-places-2026': ('miccedu-2151', 2026),
+        'mgppu-specialist-places-2026': ('miccedu-2151', 2026),
+        'unecon-bachelor-places-2026': ('miccedu-315', 2026),
+        'unecon-specialist-places-2026': ('miccedu-315', 2026),
         'udsu-bachelor-places-2026': ('miccedu-303', 2026),
         'udsu-specialist-places-2026': ('miccedu-303', 2026),
         'vstu-bachelor-places-2026': ('miccedu-35', 2026),
@@ -418,6 +424,27 @@ def test_mephi_2026_keeps_only_single_direction_group_totals():
                for p in bachelor['programs'] + specialist['programs'])
     assert all(set(p['admission_totals']) == {'budget_total'}
                for p in bachelor['programs'] + specialist['programs'])
+
+
+def test_leti_mgppu_and_unecon_2026_sources_keep_explicit_limits():
+    reviews = {r['key']: r for r in load_reviews()}
+    expected = {
+        'leti-bachelor-places-2026': (23, 106),
+        'leti-specialist-places-2026': (2, 10),
+        'mgppu-bachelor-places-2026': (5, 18),
+        'mgppu-specialist-places-2026': (2, 7),
+        'unecon-bachelor-places-2026': (19, 0),
+        'unecon-specialist-places-2026': (2, 0),
+    }
+    for key, (programs, groups) in expected.items():
+        review = reviews[key]
+        assert len(review['programs']) == programs
+        assert sum(len(p['groups']) for p in review['programs']) == groups
+    assert all(p['study_form'] == 'full-time'
+               for p in reviews['leti-bachelor-places-2026']['programs'])
+    assert all(p['study_form'] is None and p['groups'] == []
+               for p in reviews['unecon-bachelor-places-2026']['programs'])
+    assert all(p['funding'] in ('budget', 'paid') for p in reviews['unecon-bachelor-places-2026']['programs'])
 
 
 ITMO_SEAT = '''<html><body>
