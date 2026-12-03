@@ -37,6 +37,42 @@ async function signIn(page: Page, email = 'alice@example.org') {
     await page.getByRole('button', { name: 'Войти ↗', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Мой аккаунт', exact: true })).toBeVisible();
 }
+test('protected routes redirect guests with a safe target and demo cannot bypass the guard', async ({ page, context }) => {
+    const server = await mockAuth(context);
+    await page.goto('/app/settings?mode=demo');
+    await expect(page).toHaveURL(/\/auth\/login\?next=%2Fapp%2Fsettings$/);
+    await expect(page.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
+    await expect(page.getByText('Демонстрация интерфейса')).toHaveCount(0);
+    await page.getByLabel('EMAIL', { exact: true }).fill('alice@example.org');
+    await page.getByLabel('ПАРОЛЬ', { exact: true }).fill('a sufficiently long password');
+    await page.getByRole('button', { name: 'Войти ↗' }).click();
+    await expect(page).toHaveURL(/\/app\/settings$/);
+    await expect(page.getByRole('heading', { name: 'Управляй своим пространством.' })).toBeVisible();
+    await page.getByRole('button', { name: 'Выйти из аккаунта' }).click();
+    await expect(page).toHaveURL(/\/auth\/login\?next=%2Fapp%2Fsettings$/);
+    expect(server.posts).toEqual(['login', 'logout']);
+});
+test('unsafe return targets fall back to the account page', async ({ page, context }) => {
+    await mockAuth(context);
+    await page.goto('/auth/login?next=' + encodeURIComponent('https://evil.example/app'));
+    await page.getByLabel('EMAIL', { exact: true }).fill('alice@example.org');
+    await page.getByLabel('ПАРОЛЬ', { exact: true }).fill('a sufficiently long password');
+    await page.getByRole('button', { name: 'Войти ↗' }).click();
+    await expect(page).toHaveURL(/\/app\/profile$/);
+    await expect(page.getByRole('heading', { name: 'Мой аккаунт', exact: true })).toBeVisible();
+});
+test('expired account access refreshes once and keeps the protected target', async ({ page, context }) => {
+    const server = await mockAuth(context); server.user = 'alice'; server.expired = true;
+    await page.goto('/app/settings');
+    await expect(page.getByRole('heading', { name: 'Управляй своим пространством.' })).toBeVisible();
+    await expect(page).toHaveURL(/\/app\/settings$/);
+    expect(server.refreshes).toBe(1);
+});
+test('guest user sections keep explicit guest access without account redirect', async ({ page }) => {
+    await page.goto('/app/watchlist');
+    await expect(page).toHaveURL(/\/app\/watchlist$/);
+    await expect(page.getByRole('button', { name: 'Начать гостевую сессию' })).toBeVisible();
+});
 test('live login uses server proof, survives reload and server logout preserves guest storage', async ({ page, context }) => {
     const server = await mockAuth(context);
     await signIn(page);
@@ -44,7 +80,8 @@ test('live login uses server proof, survives reload and server logout preserves 
     await page.reload();
     await expect(page.locator('#root')).toContainText('alice@example.org');
     await page.getByRole('button', { name: 'Выйти из аккаунта' }).click();
-    await expect(page.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
+    await expect(page).toHaveURL(/\/auth\/login\?next=%2Fapp%2Fprofile$/);
     expect(server.posts).toEqual(['login', 'logout']);
     const storage = await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }));
     expect(storage).toContain('guest-direction');
@@ -116,7 +153,7 @@ test('parallel tabs refresh once and reconcile logout and account switching', as
     await expect(other.locator('#root')).toContainText('alice@example.org');
     expect(server.refreshes).toBe(1);
     await page.getByRole('button', { name: 'Выйти из аккаунта' }).click();
-    await expect(other.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await expect(other.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
     await signIn(page, 'bob@example.org');
     await expect(other.locator('#root')).toContainText('bob@example.org');
     await expect(other.locator('#root')).not.toContainText('alice@example.org');
@@ -169,14 +206,15 @@ test('peer clears private content before a slow logout completes', async ({ page
     server.delay = 800;
     await page.getByRole('button', { name: 'Выйти из аккаунта' }).click();
     await expect(other.locator('#root')).not.toContainText('alice@example.org');
-    await expect(other.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await expect(other.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
 });
 test('expired refresh is terminal, a failed refresh is never looped', async ({ page, context }) => {
     const server = await mockAuth(context); server.user = 'alice'; server.expired = true;
     let refreshes = 0;
     await context.route('**/api/v1/auth/refresh', route => { refreshes++; return route.fulfill({ status: 401, json: { code: 'not_authenticated' } }); });
     await page.goto('/app/profile');
-    await expect(page.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
+    await expect(page).toHaveURL(/\/auth\/login\?next=%2Fapp%2Fprofile$/);
     expect(refreshes).toBe(1);
     await expect(page.locator('#root')).not.toContainText('alice@example.org');
 });
@@ -217,13 +255,13 @@ test('BroadcastChannel synchronises account transitions when storage writes are 
     const server = await mockAuth(context);
     await context.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('Storage unavailable'); }; });
     const other = await context.newPage(); await other.goto('/app/profile');
-    await expect(other.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await expect(other.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
     await signIn(page);
     await expect(other.locator('#root')).toContainText('alice@example.org');
     server.delay = 500;
     await page.getByRole('button', { name: 'Выйти из аккаунта' }).click();
     await expect(other.locator('#root')).not.toContainText('alice@example.org');
-    await expect(other.getByRole('heading', { name: 'Войдите в аккаунт' })).toBeVisible();
+    await expect(other.getByRole('heading', { name: 'С возвращением!' })).toBeVisible();
 });
 
 

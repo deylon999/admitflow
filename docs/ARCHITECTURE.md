@@ -2,7 +2,7 @@
 
 | Часть | Ответственность |
 | --- | --- |
-| [Frontend](../frontend/README.md) | React v3, один entry point [main.tsx](../frontend/src/main.tsx), маршруты через History API. `shared/api.ts` управляет запросами и сессией, DTO проверяются на границе клиента. Live и demo используют явный выбор режима. |
+| [Frontend](../frontend/README.md) | React v3, один entry point [main.tsx](../frontend/src/main.tsx), маршруты через History API. `shared/api.ts` управляет запросами и сессией, DTO проверяются на границе клиента. Live и demo используют явный выбор режима; account-маршруты требуют вход, сохраняют `next` и не отключают guard из-за demo. |
 | [FastAPI](../backend/app/main.py) | Собирает маршруты, общую HTTP-защиту и проверки готовности. Общие настройки, БД, DTO и HTTP-утилиты находятся в [app/core](../backend/app/core). |
 | [Каталог](../backend/app/catalog/product_catalog.py) | Публичное чтение справочника, архивов и текущих подтверждённых программ. Фильтрация, точный счётчик и пагинация работают в SQL в согласованном снимке PostgreSQL. |
 | [Импорт программ](../backend/app/program_catalog_import.py) | Захват, экспертная сверка и публикация ревизии документа. Сырые оригиналы хранятся приватно. |

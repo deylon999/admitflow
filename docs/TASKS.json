@@ -10488,6 +10488,48 @@
         }
       ],
       "blockedReason": null
+    },
+    {
+      "id": "T342",
+      "title": "Unified account access, login return and expired-session handling across routes",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "review",
+      "dependsOn": [],
+      "deliverables": [
+        "frontend/src/app/access.ts",
+        "frontend/src/app/RequireAccount.tsx",
+        "frontend/src/app/navigation.ts",
+        "frontend/src/features/auth/AuthPage.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/app/PrivateRoute.tsx",
+        "frontend/tests/auth.spec.ts",
+        "frontend/tests/auth-live.spec.ts",
+        "frontend/tests/auth-unit.spec.ts",
+        "frontend/SCREEN_INVENTORY.md"
+      ],
+      "steps": [
+        "Classify all public, guest, account, auth and demo routes. Add one account guard that never renders private content before verification, redirects anonymous visitors to login with a sanitized same-origin target, and returns to that target after login. Keep direct login usable for account switching, refresh expired access once, handle failed refresh/logout without loops, preserve explicit guest access, and remove the demo bypass from account routes."
+      ],
+      "acceptance": [
+        "Any closed page shows the login flow instead of private or demo content; successful login returns to the requested target; unsafe or auth-targeted next values fall back safely; expired access refreshes once and either remains on the target or ends on login; logout clears private content and redirects consistently; guest sections keep explicit guest access; no redirect loops or private-data flashes; browser E2E covers the behavior."
+      ],
+      "evidence": [
+        {
+          "path": "frontend/tests/auth.spec.ts",
+          "note": "Chromium mock-auth cases cover guarded redirect with next, demo bypass rejection, unsafe target fallback, one refresh on expired access, cross-tab account transitions, logout redirect and explicit guest access."
+        },
+        {
+          "path": "frontend/tests/auth-live.spec.ts",
+          "note": "7/7 live account journeys passed in Chromium on an owned SQLite runtime because PostgreSQL/Docker is unavailable locally; the same file remains the native-PostgreSQL three-browser CI suite. PR #52 (stacked on #51): https://github.com/deylon999/admitflow/pull/52"
+        },
+        {
+          "path": "frontend/tests/auth-unit.spec.ts",
+          "note": "Route matrix and return-target sanitizer reject external, protocol-relative, auth and control-character targets. npm test: 399 passed."
+        }
+      ],
+      "blockedReason": null
     }
   ]
 }
