@@ -657,6 +657,93 @@ def nsu_places_2026(doc, review):
 EXTRACTORS['nsu-places-2026-v1'] = nsu_places_2026
 
 
+ISU_FORMS = {'очная': 'full-time', 'очно-заочная': 'part-time', 'заочная': 'extramural'}
+
+
+def isu_places_2026(doc, review):
+    """ISU's official 2026 bachelor/specialist plan table.
+
+    Each row publishes the study form, the total budget places, the main budget
+    places (general competition), the three quota columns and paid places. The
+    total equals the main budget places plus the three quotas; a mismatch is a
+    source-structure error, not a silent adjustment. The main budget and quota
+    columns become competition groups; explicit zero columns stay in
+    admission_totals and do not create empty groups.
+    """
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if review['university_id'] != 'miccedu-83' or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Количество бюджетных и платных мест' not in text or '2026' not in text or 'Иркутский государственный университет' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    records = []
+    for row in tables[0].find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) not in (9, 10):
+            continue
+        if len(cells) == 10:
+            code, name, language, form_text = cells[:4]
+            values = cells[4:]
+        else:
+            code, name, form_text = cells[:3]
+            language, values = None, cells[3:]
+        if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code) or code.split('.')[1] != levels[review['level']]:
+            continue
+        numbers = []
+        for value in values:
+            raw = value.replace('*', '').strip()
+            if not re.fullmatch(r'\d{1,5}', raw):
+                raise ValueError('catalog_source_structure_changed')
+            numbers.append(int(raw))
+        if len(numbers) != 6:
+            raise ValueError('catalog_source_structure_changed')
+        total, main, special, separate, target, paid = numbers
+        if total != main + special + separate + target:
+            raise ValueError('catalog_source_structure_changed')
+        form = ISU_FORMS.get(form_text.casefold())
+        if form is None:
+            raise ValueError('catalog_source_structure_changed')
+        title = clean(f'{name} ({language})' if language else name)
+        key = f'{code}:{title}:{form}'
+        if len(title) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total, paid_total=paid, special_quota=special,
+                      separate_quota=separate, target_quota=target)
+        record = _record(key, title, code, form, totals)
+        if total > 0:
+            record['funding'], record['seats'] = 'budget', total
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+        for category, label, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', main),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('general', 'платные места', 'paid', paid)):
+            if seats == 0:
+                continue
+            official_id = f'{code}:{form}:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label}', study_form=form,
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['isu-places-2026-v1'] = isu_places_2026
+
+
 def sfu_guide_2026(body, review):
     """SFU's official 2026 bachelor/specialist guide: head-university seat table.
 
