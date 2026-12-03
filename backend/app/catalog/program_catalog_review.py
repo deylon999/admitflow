@@ -1977,6 +1977,68 @@ def gstou_places_2026(body, review):
 PDF_EXTRACTORS['gstou-places-2026-v1'] = gstou_places_2026
 
 
+MTUCI_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time', 'Заочная': 'extramural'}
+
+
+def mtuci_program_2026(doc, review):
+    """MTUCI's official 2026/27 programme page, one reviewed programme per page.
+
+    The page publishes budget, paid, target and study form. The source was
+    captured manually because the site's robots.txt denies the batch fetcher;
+    the original bytes are pinned in the review.
+    """
+    if review['university_id'] != 'miccedu-1593' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if '2026' not in text or 'Общее количество бюджетных мест' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    h1 = doc.find('h1')
+    title = clean(h1.get_text(' ', strip=True)) if h1 else ''
+    code = review['program_code']
+    if title != review['program_title'] or code not in text:
+        raise ValueError('catalog_source_structure_changed')
+    budget = re.search(r'Общее количество бюджетных мест\s+(\d+)', text)
+    paid = re.search(r'Общее количество платных мест\s+(\d+)', text)
+    form_text = re.search(r'Форма обучения\s+(Очная|Очно-заочная|Заочная)', text)
+    target = re.search(r'Количество мест на целевое обучение\s+(\d+)', text)
+    if not budget or not paid or not form_text:
+        raise ValueError('catalog_source_structure_changed')
+    form = MTUCI_FORMS.get(form_text.group(1))
+    if form is None or form != review['study_form']:
+        raise ValueError('catalog_source_structure_changed')
+    total = int(budget.group(1))
+    paid_total = int(paid.group(1))
+    target_quota = int(target.group(1)) if target else 0
+    main = total - target_quota
+    if main < 0:
+        raise ValueError('catalog_source_structure_changed')
+    key = f'{code}:{title}:{form}'
+    totals = dict(budget_total=total, paid_total=paid_total, target_quota=target_quota)
+    record = _record(key, title, code, form, totals)
+    if total > 0:
+        record['funding'], record['seats'] = 'budget', total
+    elif paid_total > 0:
+        record['funding'], record['seats'] = 'paid', paid_total
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+    for category, label, funding, seats in (
+            ('general', 'основные бюджетные места', 'budget', main),
+            ('target-quota', 'целевая квота', 'budget', target_quota),
+            ('general', 'платные места', 'paid', paid_total)):
+        if seats == 0:
+            continue
+        official_id = f'{code}:{form}:{funding}:{category}:{token}'
+        record['groups'].append(dict(
+            id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                    study_form=form, funding=funding, category=category),
+            official_id=official_id, title=f'{title} · {label}', study_form=form,
+            funding=funding, category=category, seats=seats))
+    return [record]
+
+
+EXTRACTORS['mtuci-program-2026-v1'] = mtuci_program_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

@@ -54743,6 +54743,1329 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-01-03-02-1-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-01-03-02-1-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/01.03.02/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/01.03.02/",
+      "original_sha256": "2fed83a02b84f6b215626737781e37ca27719d551c2a96e1c877146d0c3b8ffc",
+      "fetched_at": "2026-12-03T13:17:25.328797+00:00",
+      "checked_at": "2026-12-03T13:18:27.854592+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "01.03.02",
+      "program_title": "Прикладная математика и программирование",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "01.03.02:Прикладная математика и программирование:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "01.03.02:Прикладная математика и программирование:full-time",
+          "title": "Прикладная математика и программирование",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "paid_total": 30,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "cac2ecbc-530d-50d8-be63-08a7fedf5f9f",
+              "official_id": "01.03.02:full-time:budget:general:90e7efec00aecf26",
+              "title": "Прикладная математика и программирование · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "772eeb9d-76a4-5ac0-96ea-c16cecd91645",
+              "official_id": "01.03.02:full-time:budget:target-quota:90e7efec00aecf26",
+              "title": "Прикладная математика и программирование · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "e1906f39-8270-586d-9880-629ee5e44f7b",
+              "official_id": "01.03.02:full-time:paid:general:90e7efec00aecf26",
+              "title": "Прикладная математика и программирование · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-02-03-01-2-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-02-03-01-2-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/02.03.01/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/02.03.01/",
+      "original_sha256": "88526dd9bee2170521714bb8e990ceefde0619fa339dbc7bb950ccc83beb9c44",
+      "fetched_at": "2026-12-03T13:17:27.697686+00:00",
+      "checked_at": "2026-12-03T13:18:27.892122+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "02.03.01",
+      "program_title": "Инженерия данных",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "02.03.01:Инженерия данных:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "02.03.01:Инженерия данных:full-time",
+          "title": "Инженерия данных",
+          "code": "02.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 30,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "4bf49139-0d94-5209-adec-6440ef352696",
+              "official_id": "02.03.01:full-time:budget:general:b144850143769b70",
+              "title": "Инженерия данных · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "a3538547-4bb4-5aac-a2c8-8e2bd9e83de3",
+              "official_id": "02.03.01:full-time:budget:target-quota:b144850143769b70",
+              "title": "Инженерия данных · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "9f5296f5-0115-568b-b9c9-90eb118c039d",
+              "official_id": "02.03.01:full-time:paid:general:b144850143769b70",
+              "title": "Инженерия данных · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-09-03-01-3-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-09-03-01-3-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/09.03.01.oz/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/09.03.01.oz/",
+      "original_sha256": "07f1c85b01753b559860c86736c5a091e9132fe205d67ad2cf0ee65cfee17765",
+      "fetched_at": "2026-12-03T13:17:30.030586+00:00",
+      "checked_at": "2026-12-03T13:18:27.928135+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.01",
+      "program_title": "Организация и технологии защиты информации",
+      "study_form": "part-time",
+      "selection": [
+        {
+          "source_key": "09.03.01:Организация и технологии защиты информации:part-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.01:Организация и технологии защиты информации:part-time",
+          "title": "Организация и технологии защиты информации",
+          "code": "09.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 100,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "0d5e625f-5aa4-523c-a88e-4f3ed6dbbd7f",
+              "official_id": "09.03.01:part-time:budget:general:3812678002accfb0",
+              "title": "Организация и технологии защиты информации · основные бюджетные места",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "9b95ab81-e1d6-55f6-85f0-e2610b53117c",
+              "official_id": "09.03.01:part-time:budget:target-quota:3812678002accfb0",
+              "title": "Организация и технологии защиты информации · целевая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "c086347b-1693-5ced-ab56-a999e526d533",
+              "official_id": "09.03.01:part-time:paid:general:3812678002accfb0",
+              "title": "Организация и технологии защиты информации · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-09-03-01-4-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-09-03-01-4-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/09.03.01/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/09.03.01/",
+      "original_sha256": "68061d3a604b166b98f9293befc9a5d18e624355263609427a477e60fed2331f",
+      "fetched_at": "2026-12-03T13:17:32.369586+00:00",
+      "checked_at": "2026-12-03T13:18:27.965654+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.01",
+      "program_title": "ТОП-ИИ: Инженерия систем искусственного интеллекта",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "09.03.01:ТОП-ИИ: Инженерия систем искусственного интеллекта:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.01:ТОП-ИИ: Инженерия систем искусственного интеллекта:full-time",
+          "title": "ТОП-ИИ: Инженерия систем искусственного интеллекта",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 70,
+            "paid_total": 250,
+            "target_quota": 5
+          },
+          "groups": [
+            {
+              "id": "7cd5a4e1-69a9-5ead-bd29-89fcc3b9ffc9",
+              "official_id": "09.03.01:full-time:budget:general:aab3a97c8e0fea8c",
+              "title": "ТОП-ИИ: Инженерия систем искусственного интеллекта · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 65
+            },
+            {
+              "id": "e736a28c-1bc2-5377-9ff7-3d794426a28a",
+              "official_id": "09.03.01:full-time:budget:target-quota:aab3a97c8e0fea8c",
+              "title": "ТОП-ИИ: Инженерия систем искусственного интеллекта · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 5
+            },
+            {
+              "id": "f0188208-3627-5b96-8328-6637963ffbee",
+              "official_id": "09.03.01:full-time:paid:general:aab3a97c8e0fea8c",
+              "title": "ТОП-ИИ: Инженерия систем искусственного интеллекта · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 250
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-09-03-02-5-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-09-03-02-5-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/09.03.02/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/09.03.02/",
+      "original_sha256": "57c95e36dbf42a552c57c68bcc3e5149b0e86d52319fd5dd29015dbbce9023ff",
+      "fetched_at": "2026-12-03T13:17:34.785527+00:00",
+      "checked_at": "2026-12-03T13:18:28.002671+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.02",
+      "program_title": "Инженерия DevSecOps",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "09.03.02:Инженерия DevSecOps:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.02:Инженерия DevSecOps:full-time",
+          "title": "Инженерия DevSecOps",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35,
+            "paid_total": 200,
+            "target_quota": 9
+          },
+          "groups": [
+            {
+              "id": "9d7c90a1-8e5c-5abe-86dd-e7b6b6a1f5e6",
+              "official_id": "09.03.02:full-time:budget:general:874f874ffbda3287",
+              "title": "Инженерия DevSecOps · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 26
+            },
+            {
+              "id": "dd634656-6378-56ca-b1fc-49c3418bd4b5",
+              "official_id": "09.03.02:full-time:budget:target-quota:874f874ffbda3287",
+              "title": "Инженерия DevSecOps · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 9
+            },
+            {
+              "id": "af08f34a-674d-58e7-bc98-e58533aa6f0d",
+              "official_id": "09.03.02:full-time:paid:general:874f874ffbda3287",
+              "title": "Инженерия DevSecOps · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 200
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-09-03-03-6-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-09-03-03-6-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/09.03.03/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/09.03.03/",
+      "original_sha256": "c5adc76e6a00c803ad1708d29a020c6facb053b7a1cae704f0c683d651b7ad7e",
+      "fetched_at": "2026-12-03T13:17:37.099387+00:00",
+      "checked_at": "2026-12-03T13:18:28.061705+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.03",
+      "program_title": "Прикладные информационные системы",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "09.03.03:Прикладные информационные системы:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.03:Прикладные информационные системы:full-time",
+          "title": "Прикладные информационные системы",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 200,
+            "target_quota": 4
+          },
+          "groups": [
+            {
+              "id": "84c6ef5c-2ec7-59e0-9bba-8aec82bc94f3",
+              "official_id": "09.03.03:full-time:budget:general:d5cba6355a481c49",
+              "title": "Прикладные информационные системы · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 21
+            },
+            {
+              "id": "f285346a-055e-5098-bd7e-114c730a3ff6",
+              "official_id": "09.03.03:full-time:budget:target-quota:d5cba6355a481c49",
+              "title": "Прикладные информационные системы · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            },
+            {
+              "id": "afc89664-e79b-5e5d-a744-6cf6ba20f880",
+              "official_id": "09.03.03:full-time:paid:general:d5cba6355a481c49",
+              "title": "Прикладные информационные системы · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 200
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-09-03-04-7-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-09-03-04-7-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/09.03.04/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/09.03.04/",
+      "original_sha256": "8fc58b3212f834e5ba4aed28a0cc1a88e8f47c5433b5749ff0c8bca1e807e72c",
+      "fetched_at": "2026-12-03T13:17:39.409879+00:00",
+      "checked_at": "2026-12-03T13:18:28.097740+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.04",
+      "program_title": "Разработка и сопровождение программного обеспечения",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "09.03.04:Разработка и сопровождение программного обеспечения:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.04:Разработка и сопровождение программного обеспечения:full-time",
+          "title": "Разработка и сопровождение программного обеспечения",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 80,
+          "admission_totals": {
+            "budget_total": 80,
+            "paid_total": 250,
+            "target_quota": 4
+          },
+          "groups": [
+            {
+              "id": "53836b82-8169-5ba5-a494-77e94a89c89e",
+              "official_id": "09.03.04:full-time:budget:general:bb2c36609f1d9924",
+              "title": "Разработка и сопровождение программного обеспечения · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 76
+            },
+            {
+              "id": "336069eb-5003-52b0-ad7c-09cf8e6d756f",
+              "official_id": "09.03.04:full-time:budget:target-quota:bb2c36609f1d9924",
+              "title": "Разработка и сопровождение программного обеспечения · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            },
+            {
+              "id": "6bf3a0e2-bc3e-5b6d-98a5-7564db4d2e67",
+              "official_id": "09.03.04:full-time:paid:general:bb2c36609f1d9924",
+              "title": "Разработка и сопровождение программного обеспечения · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 250
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-10-03-01-8-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-10-03-01-8-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/10.03.01.avt/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/10.03.01.avt/",
+      "original_sha256": "87764937f2b08e7d116189ba93d538932d3d79da3c891b51efc72cbd2b77835f",
+      "fetched_at": "2026-12-03T13:17:41.741584+00:00",
+      "checked_at": "2026-12-03T13:18:28.134252+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "10.03.01",
+      "program_title": "Безопасность автоматизированных систем (по отрасли или в профессиональной деятельности)",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "10.03.01:Безопасность автоматизированных систем (по отрасли или в профессиональной деятельности):full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "10.03.01:Безопасность автоматизированных систем (по отрасли или в профессиональной деятельности):full-time",
+          "title": "Безопасность автоматизированных систем (по отрасли или в профессиональной деятельности)",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 200,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "1024ad9b-fd4f-5b92-8f6e-18e8a50a4bf2",
+              "official_id": "10.03.01:full-time:budget:general:7e4945f8c4d04334",
+              "title": "Безопасность автоматизированных систем (по отрасли или в профессиональной деятельности) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "6793ab1c-48ed-57cf-b1a0-7bd765615d20",
+              "official_id": "10.03.01:full-time:budget:target-quota:7e4945f8c4d04334",
+              "title": "Безопасность автоматизированных систем (по отрасли или в профессиональной деятельности) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "3d2dc8a8-11f4-5552-ab2c-f06f37847fdc",
+              "official_id": "10.03.01:full-time:paid:general:7e4945f8c4d04334",
+              "title": "Безопасность автоматизированных систем (по отрасли или в профессиональной деятельности) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 200
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-10-03-01-9-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-10-03-01-9-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/10.03.01.comp/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/10.03.01.comp/",
+      "original_sha256": "09b3184ab37e9f039dc4900014ad672af957b547bce83150e0519f32286eb4a1",
+      "fetched_at": "2026-12-03T13:17:44.054402+00:00",
+      "checked_at": "2026-12-03T13:18:28.171271+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "10.03.01",
+      "program_title": "Безопасность компьютерных систем (по отрасли или в профессиональной деятельности)",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "10.03.01:Безопасность компьютерных систем (по отрасли или в профессиональной деятельности):full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "10.03.01:Безопасность компьютерных систем (по отрасли или в профессиональной деятельности):full-time",
+          "title": "Безопасность компьютерных систем (по отрасли или в профессиональной деятельности)",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11,
+            "paid_total": 250,
+            "target_quota": 5
+          },
+          "groups": [
+            {
+              "id": "ee059af9-9888-58db-a0d3-06556a567e9d",
+              "official_id": "10.03.01:full-time:budget:general:920c40cc138e3381",
+              "title": "Безопасность компьютерных систем (по отрасли или в профессиональной деятельности) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "4ad34aae-67d8-58d5-b705-84c737bc7691",
+              "official_id": "10.03.01:full-time:budget:target-quota:920c40cc138e3381",
+              "title": "Безопасность компьютерных систем (по отрасли или в профессиональной деятельности) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 5
+            },
+            {
+              "id": "bbdfe289-7c2e-554e-a6ad-996ef3ad0694",
+              "official_id": "10.03.01:full-time:paid:general:920c40cc138e3381",
+              "title": "Безопасность компьютерных систем (по отрасли или в профессиональной деятельности) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 250
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-10-05-02-10-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "mtuci-10-05-02-10-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/10.05.02/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/10.05.02/",
+      "original_sha256": "b4fc1b74506ff7fd3a45488a2dd4538e961461e21c41a8ebfe5d392f21132375",
+      "fetched_at": "2026-12-03T13:17:46.416266+00:00",
+      "checked_at": "2026-12-03T13:18:28.208287+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "10.05.02",
+      "program_title": "Управление безопасностью телекоммуникационных систем и сетей (Специалитет)",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "10.05.02:Управление безопасностью телекоммуникационных систем и сетей (Специалитет):full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "10.05.02:Управление безопасностью телекоммуникационных систем и сетей (Специалитет):full-time",
+          "title": "Управление безопасностью телекоммуникационных систем и сетей (Специалитет)",
+          "code": "10.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22,
+            "paid_total": 100,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "3e168c13-fc5f-545c-a919-69232f010dd2",
+              "official_id": "10.05.02:full-time:budget:general:956861baa5109922",
+              "title": "Управление безопасностью телекоммуникационных систем и сетей (Специалитет) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 21
+            },
+            {
+              "id": "12931a23-1681-55c7-8c74-d12037481ccb",
+              "official_id": "10.05.02:full-time:budget:target-quota:956861baa5109922",
+              "title": "Управление безопасностью телекоммуникационных систем и сетей (Специалитет) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "46bfd5ea-eda5-54e1-9e90-28616f9dbe7c",
+              "official_id": "10.05.02:full-time:paid:general:956861baa5109922",
+              "title": "Управление безопасностью телекоммуникационных систем и сетей (Специалитет) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-11-03-01-11-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-11-03-01-11-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/11.03.01/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/11.03.01/",
+      "original_sha256": "9ff21c407bf2d0f880b7766a06c7e2a4a2c77f8fcb8352a882b3ccb40b47af55",
+      "fetched_at": "2026-12-03T13:17:48.752068+00:00",
+      "checked_at": "2026-12-03T13:18:28.243806+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "11.03.01",
+      "program_title": "Радиотехника и аудиовизуальные технологии",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "11.03.01:Радиотехника и аудиовизуальные технологии:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "11.03.01:Радиотехника и аудиовизуальные технологии:full-time",
+          "title": "Радиотехника и аудиовизуальные технологии",
+          "code": "11.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "paid_total": 90,
+            "target_quota": 7
+          },
+          "groups": [
+            {
+              "id": "a6272a66-df40-573f-a638-e804a269c549",
+              "official_id": "11.03.01:full-time:budget:general:2a08d8fe30f24e47",
+              "title": "Радиотехника и аудиовизуальные технологии · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 43
+            },
+            {
+              "id": "7c051a4b-119c-5919-bf48-b7221ea5c968",
+              "official_id": "11.03.01:full-time:budget:target-quota:2a08d8fe30f24e47",
+              "title": "Радиотехника и аудиовизуальные технологии · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 7
+            },
+            {
+              "id": "914e7b46-e50f-5845-abb1-f859d4047a4b",
+              "official_id": "11.03.01:full-time:paid:general:2a08d8fe30f24e47",
+              "title": "Радиотехника и аудиовизуальные технологии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 90
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-11-03-02-12-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-11-03-02-12-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/11.03.02.rit/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/11.03.02.rit/",
+      "original_sha256": "43b31dcb53e091c02191844252e935a65c78b9347bb6270d21f2ca01ace4259c",
+      "fetched_at": "2026-12-03T13:17:51.142213+00:00",
+      "checked_at": "2026-12-03T13:18:28.280324+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "11.03.02",
+      "program_title": "Беспроводная связь",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "11.03.02:Беспроводная связь:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "11.03.02:Беспроводная связь:full-time",
+          "title": "Беспроводная связь",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 260,
+          "admission_totals": {
+            "budget_total": 260,
+            "paid_total": 100,
+            "target_quota": 9
+          },
+          "groups": [
+            {
+              "id": "a8605ce7-ee4d-5e40-954c-2bd5cf24f6be",
+              "official_id": "11.03.02:full-time:budget:general:ca24ac27c974a1e9",
+              "title": "Беспроводная связь · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 251
+            },
+            {
+              "id": "2215de7e-933f-5fd4-bda4-a34ad849f16c",
+              "official_id": "11.03.02:full-time:budget:target-quota:ca24ac27c974a1e9",
+              "title": "Беспроводная связь · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 9
+            },
+            {
+              "id": "35ca0b7e-cf67-54b5-82a0-ae214c4913be",
+              "official_id": "11.03.02:full-time:paid:general:ca24ac27c974a1e9",
+              "title": "Беспроводная связь · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-11-03-02-13-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-11-03-02-13-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/11.03.02/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/11.03.02/",
+      "original_sha256": "dbb4ec1e5b3a8cdb9922f97be955bba1178f3a4e513baf579faace3d9037a6de",
+      "fetched_at": "2026-12-03T13:17:53.591387+00:00",
+      "checked_at": "2026-12-03T13:18:28.318858+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "11.03.02",
+      "program_title": "Сетевая инженерия телекоммуникаций",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "11.03.02:Сетевая инженерия телекоммуникаций:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "11.03.02:Сетевая инженерия телекоммуникаций:full-time",
+          "title": "Сетевая инженерия телекоммуникаций",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 295,
+          "admission_totals": {
+            "budget_total": 295,
+            "paid_total": 100,
+            "target_quota": 5
+          },
+          "groups": [
+            {
+              "id": "d901f752-aaca-5414-80a4-2d2343401143",
+              "official_id": "11.03.02:full-time:budget:general:0e8d453e12b6d939",
+              "title": "Сетевая инженерия телекоммуникаций · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 290
+            },
+            {
+              "id": "6300d4fb-d732-5025-a72b-ed98f19867fb",
+              "official_id": "11.03.02:full-time:budget:target-quota:0e8d453e12b6d939",
+              "title": "Сетевая инженерия телекоммуникаций · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 5
+            },
+            {
+              "id": "57f5ba2e-19e1-506c-aaa7-f62976f12fe2",
+              "official_id": "11.03.02:full-time:paid:general:0e8d453e12b6d939",
+              "title": "Сетевая инженерия телекоммуникаций · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-15-03-04-14-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-15-03-04-14-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/15.03.04/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/15.03.04/",
+      "original_sha256": "4aa9a4a285871bbe49221dbc28cb5fb59f7c36ed1c3fd427cb99a0c641fcc203",
+      "fetched_at": "2026-12-03T13:17:55.980832+00:00",
+      "checked_at": "2026-12-03T13:18:28.384893+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "15.03.04",
+      "program_title": "Промышленный интернет вещей и робототехника",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "15.03.04:Промышленный интернет вещей и робототехника:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "15.03.04:Промышленный интернет вещей и робототехника:full-time",
+          "title": "Промышленный интернет вещей и робототехника",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 45,
+          "admission_totals": {
+            "budget_total": 45,
+            "paid_total": 80,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "edf8b17e-c5fb-54bd-91bb-17c6694db82d",
+              "official_id": "15.03.04:full-time:budget:general:dba2dba87e734fa1",
+              "title": "Промышленный интернет вещей и робототехника · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 44
+            },
+            {
+              "id": "2bce87b9-a0e7-59ec-999b-f7b9d70219e1",
+              "official_id": "15.03.04:full-time:budget:target-quota:dba2dba87e734fa1",
+              "title": "Промышленный интернет вещей и робототехника · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "6a05181a-0420-5986-851f-2c6cf02834f0",
+              "official_id": "15.03.04:full-time:paid:general:dba2dba87e734fa1",
+              "title": "Промышленный интернет вещей и робототехника · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 80
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-27-03-04-15-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-27-03-04-15-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/27.03.04/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/27.03.04/",
+      "original_sha256": "acb9d330c95f0351bfa51f42323a3c1f1e2760001a8bf918d071f365a2fd1c3e",
+      "fetched_at": "2026-12-03T13:17:58.403881+00:00",
+      "checked_at": "2026-12-03T13:18:28.422371+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "27.03.04",
+      "program_title": "Разработка и программирование автономных робототехнических систем",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "27.03.04:Разработка и программирование автономных робототехнических систем:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "27.03.04:Разработка и программирование автономных робототехнических систем:full-time",
+          "title": "Разработка и программирование автономных робототехнических систем",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "paid_total": 80,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "4b618660-398c-5c89-8b3b-3d34172b3667",
+              "official_id": "27.03.04:full-time:budget:general:037f7a8929ed78e1",
+              "title": "Разработка и программирование автономных робототехнических систем · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "be3d3e74-a497-5b6a-99c6-aec6dcef25e6",
+              "official_id": "27.03.04:full-time:budget:target-quota:037f7a8929ed78e1",
+              "title": "Разработка и программирование автономных робототехнических систем · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "47b59e43-1701-549f-b2f8-32a04d82f931",
+              "official_id": "27.03.04:full-time:paid:general:037f7a8929ed78e1",
+              "title": "Разработка и программирование автономных робототехнических систем · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 80
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-38-03-01-16-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-38-03-01-16-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/38.03.01/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/38.03.01/",
+      "original_sha256": "be7596af1a0c04503fa475234a7c73b94c1f8ddd64f8421f6935f49a78ca3486",
+      "fetched_at": "2026-12-03T13:18:00.727971+00:00",
+      "checked_at": "2026-12-03T13:18:28.457389+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "38.03.01",
+      "program_title": "Бизнес-аналитика и технологии цифровой экономики",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "38.03.01:Бизнес-аналитика и технологии цифровой экономики:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "38.03.01:Бизнес-аналитика и технологии цифровой экономики:full-time",
+          "title": "Бизнес-аналитика и технологии цифровой экономики",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 104,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "f626ef4c-ce9e-504e-b624-eeb32af762a7",
+              "official_id": "38.03.01:full-time:budget:general:9ed3d4f3e330dd24",
+              "title": "Бизнес-аналитика и технологии цифровой экономики · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "fe2cde8f-8935-5299-a4d5-cc3883fa3fb3",
+              "official_id": "38.03.01:full-time:paid:general:9ed3d4f3e330dd24",
+              "title": "Бизнес-аналитика и технологии цифровой экономики · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 104
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-38-03-05-17-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-38-03-05-17-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/38.03.05/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/38.03.05/",
+      "original_sha256": "34a6bf0661308587aa6d7c4d906d8715d67ef861e66aebfca2be98dddbb8e41b",
+      "fetched_at": "2026-12-03T13:18:03.141439+00:00",
+      "checked_at": "2026-12-03T13:18:28.492398+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "38.03.05",
+      "program_title": "Дата-аналитика и системы больших данных",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "38.03.05:Дата-аналитика и системы больших данных:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "38.03.05:Дата-аналитика и системы больших данных:full-time",
+          "title": "Дата-аналитика и системы больших данных",
+          "code": "38.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": 185,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "a85b813f-e42b-5090-adec-8ac6872a9869",
+              "official_id": "38.03.05:full-time:budget:general:55eff41ea145e415",
+              "title": "Дата-аналитика и системы больших данных · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "845b3690-49d4-5cae-9ef1-bfaff2eb401f",
+              "official_id": "38.03.05:full-time:paid:general:55eff41ea145e415",
+              "title": "Дата-аналитика и системы больших данных · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 185
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mtuci-42-03-01-18-2026",
+      "university_id": "miccedu-1593",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mtuci-42-03-01-18-2026",
+      "university_name": "Ордена Трудового Красного Знамени Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский технический университет связи и информатики\"",
+      "university_url": "http://www.mtuci.ru",
+      "region": "г.Москва",
+      "url": "https://abitur.mtuci.ru/bachelor/42.03.01/",
+      "final_url": "https://abitur.mtuci.ru/bachelor/42.03.01/",
+      "original_sha256": "480a0d95549a336855764278d3d81e1698237fff7f1a664e64a91a3e512e9dbc",
+      "fetched_at": "2026-12-03T13:18:05.435274+00:00",
+      "checked_at": "2026-12-03T13:18:28.527916+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mtuci-program-2026-v1",
+      "completeness": "partial",
+      "program_code": "42.03.01",
+      "program_title": "Цифровые технологии рекламы и связи с общественностью",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "42.03.01:Цифровые технологии рекламы и связи с общественностью:full-time"
+        }
+      ],
+      "review_method": "Official MTUCI 2026/27 bachelor/specialist programme page. The page publishes budget, paid, target places and study form. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "42.03.01:Цифровые технологии рекламы и связи с общественностью:full-time",
+          "title": "Цифровые технологии рекламы и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 92,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "1d4a9532-644b-5d60-902b-8f8aa7c6c427",
+              "official_id": "42.03.01:full-time:budget:general:6534a80bbec173fd",
+              "title": "Цифровые технологии рекламы и связи с общественностью · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "e414b365-c1d4-5db0-b01b-b60099dde399",
+              "official_id": "42.03.01:full-time:paid:general:6534a80bbec173fd",
+              "title": "Цифровые технологии рекламы и связи с общественностью · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 92
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
