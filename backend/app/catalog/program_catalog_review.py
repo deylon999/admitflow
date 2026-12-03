@@ -368,6 +368,45 @@ def rudn_directions_2026(doc, review):
 EXTRACTORS['rudn-directions-2026-v1'] = rudn_directions_2026
 
 
+def itmo_programs_2026(doc, review):
+    """ITMO's official 2026-2027 bachelor programme list.
+
+    The list confirms programme titles and codes only. It does not publish
+    study form, funding or seats; those stay null and no competition group is
+    invented. The list is linked from the 2026-2027 bachelor admission page.
+    """
+    if review['university_id'] != 'miccedu-234' or review['level'] != 'bachelor':
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Образовательные программы' not in text or 'бакалавриат' not in text.casefold():
+        raise ValueError('catalog_source_structure_changed')
+    cards = doc.select('div.ProgramsList_card__NdCoF')
+    if not 5 <= len(cards) <= 60:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for card in cards:
+        title_node = card.select_one('h5')
+        code_node = card.select_one('p')
+        if not title_node or not code_node:
+            raise ValueError('catalog_source_structure_changed')
+        title = clean(title_node.get_text(' ', strip=True))
+        match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$', clean(code_node.get_text(' ', strip=True)))
+        if not match:
+            raise ValueError('catalog_source_structure_changed')
+        code = match.group(1)
+        key = f'{code}:{title}'
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, title, code)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['itmo-programs-2026-v1'] = itmo_programs_2026
+
+
 def sfu_guide_2026(body, review):
     """SFU's official 2026 bachelor/specialist guide: head-university seat table.
 

@@ -92,6 +92,7 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'hse-urban-planning-2027': ('miccedu-1766', 2027), 'nntu-metallurgy-2027': ('miccedu-169', 2027),
         'hse-bachelor-seats-2026': ('miccedu-1766', 2026),
         'hse-specialist-seats-2026': ('miccedu-1766', 2026),
+        'itmo-programs-2026': ('miccedu-234', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
@@ -163,6 +164,15 @@ def test_sfu_2026_review_packages_keep_forms_and_explicit_seat_totals():
         assert programme['seats'] == (totals['budget_total'] if totals['budget_total'] else totals['paid_total'])
         group, = programme['groups']
         assert (group['funding'], group['category'], group['seats']) == ('paid', 'general', totals['paid_total'])
+
+
+def test_itmo_2026_program_list_keeps_unpublished_fields_unknown():
+    review = next(r for r in load_reviews() if r['key'] == 'itmo-programs-2026')
+    assert review['level'] == 'bachelor' and len(review['programs']) == 20
+    assert len({p['source_key'] for p in review['programs']}) == 20
+    assert all(p['code'].split('.')[1] == '03' for p in review['programs'])
+    assert all(p['study_form'] is None and p['funding'] is None and p['seats'] is None for p in review['programs'])
+    assert all(p['admission_totals'] is None and p['groups'] == [] for p in review['programs'])
 
 
 HSE_SEATS = '''<html><head><title>Количество бюджетных и платных мест в 2026 году</title></head><body>

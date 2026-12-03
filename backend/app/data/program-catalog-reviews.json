@@ -14811,6 +14811,312 @@
       ],
       "document_type": "admission-guide",
       "verification_status": "verified"
+    },
+    {
+      "key": "itmo-programs-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-bachelor-programs-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/programs/bachelor",
+      "final_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "15cc7fcafb70195b8415467c43d062c9429e119d36703290fd860fdbd50bc8f7",
+      "fetched_at": "2026-12-03T10:22:30.434372+00:00",
+      "checked_at": "2026-12-03T10:35:00+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-programs-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.02:AI360: ML Native"
+        },
+        {
+          "source_key": "01.03.02:Компьютерные технологии"
+        },
+        {
+          "source_key": "02.03.03:Инженерия искусственного интеллекта"
+        },
+        {
+          "source_key": "03.03.02:Теоретическая и экспериментальная физика"
+        },
+        {
+          "source_key": "04.03.01:Инфохимия"
+        },
+        {
+          "source_key": "05.03.06:Экотехнологии и устойчивое развитие"
+        },
+        {
+          "source_key": "07.03.04:Урбанистика и анализ городских данных"
+        },
+        {
+          "source_key": "09.03.01:Компьютерные системы и технологии"
+        },
+        {
+          "source_key": "09.03.02:Разработка программного обеспечения / Software Engineering"
+        },
+        {
+          "source_key": "09.03.03:Управление эксплуатацией систем ИИ"
+        },
+        {
+          "source_key": "09.03.04:Компьютерные технологии в дизайне"
+        },
+        {
+          "source_key": "09.03.04:Нейротехнологии и программирование"
+        },
+        {
+          "source_key": "10.03.01:Технологии защиты информации"
+        },
+        {
+          "source_key": "11.03.02:Автоматизация разработки и управления информационными системами"
+        },
+        {
+          "source_key": "11.03.02:Технологии разработки компьютерных игр"
+        },
+        {
+          "source_key": "12.03.01:Робототехника и искусственный интеллект"
+        },
+        {
+          "source_key": "12.03.03:Лазерные технологии и фотоника"
+        },
+        {
+          "source_key": "12.03.04:Биоинженерия"
+        },
+        {
+          "source_key": "16.03.01:Беспроводные технологии"
+        },
+        {
+          "source_key": "18.03.01:Химическая инженерия"
+        }
+      ],
+      "review_method": "Official ITMO bachelor programme list linked from https://abit.itmo.ru/bachelor (the 2026-2027 admission page). It confirms 20 programme titles and codes only; study form, funding, seats and competition groups are not published on this list and remain null. Individual programme pages were not used in this review; no seats were inferred from page names.",
+      "programs": [
+        {
+          "source_key": "01.03.02:AI360: ML Native",
+          "title": "AI360: ML Native",
+          "code": "01.03.02",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "01.03.02:Компьютерные технологии",
+          "title": "Компьютерные технологии",
+          "code": "01.03.02",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "02.03.03:Инженерия искусственного интеллекта",
+          "title": "Инженерия искусственного интеллекта",
+          "code": "02.03.03",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "03.03.02:Теоретическая и экспериментальная физика",
+          "title": "Теоретическая и экспериментальная физика",
+          "code": "03.03.02",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "04.03.01:Инфохимия",
+          "title": "Инфохимия",
+          "code": "04.03.01",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "05.03.06:Экотехнологии и устойчивое развитие",
+          "title": "Экотехнологии и устойчивое развитие",
+          "code": "05.03.06",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "07.03.04:Урбанистика и анализ городских данных",
+          "title": "Урбанистика и анализ городских данных",
+          "code": "07.03.04",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Компьютерные системы и технологии",
+          "title": "Компьютерные системы и технологии",
+          "code": "09.03.01",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Разработка программного обеспечения / Software Engineering",
+          "title": "Разработка программного обеспечения / Software Engineering",
+          "code": "09.03.02",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Управление эксплуатацией систем ИИ",
+          "title": "Управление эксплуатацией систем ИИ",
+          "code": "09.03.03",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Компьютерные технологии в дизайне",
+          "title": "Компьютерные технологии в дизайне",
+          "code": "09.03.04",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Нейротехнологии и программирование",
+          "title": "Нейротехнологии и программирование",
+          "code": "09.03.04",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Технологии защиты информации",
+          "title": "Технологии защиты информации",
+          "code": "10.03.01",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Автоматизация разработки и управления информационными системами",
+          "title": "Автоматизация разработки и управления информационными системами",
+          "code": "11.03.02",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Технологии разработки компьютерных игр",
+          "title": "Технологии разработки компьютерных игр",
+          "code": "11.03.02",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "12.03.01:Робототехника и искусственный интеллект",
+          "title": "Робототехника и искусственный интеллект",
+          "code": "12.03.01",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "12.03.03:Лазерные технологии и фотоника",
+          "title": "Лазерные технологии и фотоника",
+          "code": "12.03.03",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "12.03.04:Биоинженерия",
+          "title": "Биоинженерия",
+          "code": "12.03.04",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "16.03.01:Беспроводные технологии",
+          "title": "Беспроводные технологии",
+          "code": "16.03.01",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        },
+        {
+          "source_key": "18.03.01:Химическая инженерия",
+          "title": "Химическая инженерия",
+          "code": "18.03.01",
+          "study_form": null,
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        }
+      ],
+      "document_type": "program-list",
+      "verification_status": "verified"
     }
   ]
 }
