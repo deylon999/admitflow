@@ -145,6 +145,7 @@ def main():
         registry=dict(datasetDate=registry.dataset_date.isoformat(), sha256=registry.sha256,
                       denominator=registry.denominator, scannedHeads=len(rows)),
         catalog=dict(sha256=catalog.sha256, edition=catalog.edition),
+        catalogSha256=catalog.sha256,
         limits=dict(workers=args.workers, perHostConcurrent=1, timeoutSeconds=5,
                     maxBytes=2 * 1024 * 1024, network=not args.offline),
         counts=dict(sorted(states.items())),
