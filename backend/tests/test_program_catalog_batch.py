@@ -43,7 +43,14 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'hse-design-2027', 'hse-urban-planning-2027', 'nntu-metallurgy-2027',
         'itmo-announcements-2027', 'rudn-admission-2027', 'sfu-admission-2027'}
     assert [s.key for s in select_sources(2026)] == [
-        'hse-bachelor-seats-2026', 'hse-specialist-seats-2026', 'itmo-programs-2026',
+        'hse-bachelor-seats-2026', 'hse-specialist-seats-2026',
+        'itmo-ai-2026', 'itmo-aiengineer-2026', 'itmo-bioengineering-2026',
+        'itmo-chemengineering-2026', 'itmo-cloud-2026', 'itmo-computer-systems-2026',
+        'itmo-design-2026', 'itmo-devops-2026', 'itmo-ecotechnology-2026',
+        'itmo-gamedev-2026', 'itmo-infochemistry-2026', 'itmo-information-security-2026',
+        'itmo-laser-2026', 'itmo-neurotechnologies-2026', 'itmo-programming-2026',
+        'itmo-robotics-ai-2026', 'itmo-software-engineering-2026',
+        'itmo-theoretical-physics-2026', 'itmo-urbanistics-2026', 'itmo-wireless-2026',
         'rudn-bachelor-directions-2026', 'rudn-specialist-directions-2026',
         'sfu-bachelor-guide-2026', 'sfu-specialist-guide-2026', 'sgu-seats-2026']
     for keys in (['sgu-seats-2026'], ['hse-design-2027']*2, []):

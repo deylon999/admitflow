@@ -1,5 +1,6 @@
 """Operator-reviewed exact URLs for programme research and publication."""
 from dataclasses import dataclass
+import math
 import re
 from urllib.parse import urlsplit
 
@@ -17,6 +18,7 @@ class ProgrammeSource:
     review: dict | None = None
     content_type: str = 'text/html'
     max_bytes: int = DEFAULT_SOURCE_BYTES
+    timeout: float = 30
 
     @property
     def host(self):
@@ -59,7 +61,8 @@ CANDIDATES = (
 
 def load_sources():
     reviews = tuple(ProgrammeSource(r['key'], r['university_id'], r['year'], r['url'], r, r['content_type'],
-                                    r.get('max_bytes', DEFAULT_SOURCE_BYTES)) for r in load_reviews())
+                                    r.get('max_bytes', DEFAULT_SOURCE_BYTES), r.get('timeout', 30))
+                    for r in load_reviews())
     sources = reviews + CANDIDATES
     known_heads = {row.id for row in load_catalog().institutions if not row.is_branch}
     if len({source.key for source in sources}) != len(sources):
@@ -71,6 +74,7 @@ def load_sources():
                 or url.scheme != 'https' or not valid_domains(frozenset({url.hostname}))
                 or source.content_type not in {'text/html', 'application/pdf'}
                 or type(source.max_bytes) is not int or not 1 <= source.max_bytes <= MAX_SOURCE_BYTES
+                or type(source.timeout) not in (int, float) or not math.isfinite(source.timeout) or not 0 < source.timeout <= 30
                 or url.port is not None or url.username or url.password or url.fragment or not url.path
                 or (source.review is not None and source.review['final_url'] != source.url)):
             raise ValueError('catalog_invalid_source_registry')

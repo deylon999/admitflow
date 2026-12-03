@@ -141,9 +141,9 @@ def _matches(source, entry):
     return all(entry.get(key) == value for key, value in _scope(source).items())
 
 
-def _fetch(url, *, maximum, content_types):
+def _fetch(url, *, maximum, content_types, timeout=15):
     host = urlsplit(url).hostname
-    policy = FetchPolicy(frozenset({host}), max_bytes=maximum, timeout=15,
+    policy = FetchPolicy(frozenset({host}), max_bytes=maximum, timeout=timeout,
                          max_redirects=0, content_types=frozenset(content_types))
     return bounded_fetch(url, policy)
 
@@ -156,7 +156,8 @@ def _capture(source, store, fetch, pause):
     delay = robots_delay(robots.body, robots.charset, source.url)
     store.put(robots.body, robots.payload_hash)
     pause(delay)
-    result = fetch(source.url, maximum=source.max_bytes, content_types={source.content_type})
+    result = fetch(source.url, maximum=source.max_bytes, content_types={source.content_type},
+                   timeout=source.timeout)
     if result.url != source.url or result.content_type != source.content_type:
         raise ValueError('unexpected_source_response')
     store.put(result.body, result.payload_hash)

@@ -407,6 +407,90 @@ def itmo_programs_2026(doc, review):
 EXTRACTORS['itmo-programs-2026-v1'] = itmo_programs_2026
 
 
+ITMO_SEAT_LABELS = {'бюджетных': 'budget_total', 'контрактных': 'paid_total',
+                    'целевая': 'target_quota', 'особая': 'special_quota',
+                    'отдельная': 'separate_quota'}
+ITMO_SEAT_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time', 'Заочная': 'extramural'}
+
+
+def itmo_program_seat_2026(doc, review):
+    """ITMO programme page: first seat table matching the official list card.
+
+    The page may contain related programme cards. The review carries the
+    official list title/code and the extractor uses only the first seat table
+    whose nearby code matches that card; no table means null seats, never zero.
+    """
+    if review['university_id'] != 'miccedu-234' or review['level'] != 'bachelor':
+        raise ValueError('catalog_university_scope_mismatch')
+    title = clean(review['program_title'])
+    code = review['program_code']
+    if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code) or not title:
+        raise ValueError('catalog_invalid_program_code')
+    items = []
+    for element in doc.select('div.t396__elem[data-elem-type="text"]'):
+        top, left = element.get('data-field-top-value'), element.get('data-field-left-value')
+        atom = element.select_one('.tn-atom')
+        if atom and top is not None and left is not None:
+            try:
+                items.append((int(float(top)), int(float(left)), atom.get_text(' ', strip=True)))
+            except ValueError:
+                pass
+    label_items = [(top, left, text) for top, left, text in items if text in ITMO_SEAT_LABELS]
+    chosen = None
+    for band_top in sorted({top for top, _, text in label_items if text == 'бюджетных'}):
+        nearby_codes = [(abs(top - band_top), text) for top, left, text in items
+                        if left <= 100 and re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', text)
+                        and abs(top - band_top) <= 50]
+        if nearby_codes and min(nearby_codes)[1] != code:
+            continue
+        chosen = band_top
+        break
+    seats = {}
+    form = None
+    if chosen is not None:
+        for top, left, text in label_items:
+            if abs(top - chosen) > 3:
+                continue
+            values = [(abs(value_top - top), value_top, value_left, value)
+                      for value_top, value_left, value in items
+                      if abs(value_left - left) <= 5 and re.fullmatch(r'\d{1,5}', value)
+                      and 0 < top - value_top <= 60]
+            if values:
+                values.sort()
+                seats[ITMO_SEAT_LABELS[text]] = int(values[0][3])
+        forms = [(abs(top - chosen), text) for top, left, text in items
+                 if left <= 100 and text in ITMO_SEAT_FORMS and 0 < chosen - top <= 60]
+        form = ITMO_SEAT_FORMS[min(forms)[1]] if forms else None
+    totals = {key: seats.get(key) for key in
+              ('budget_total', 'paid_total', 'special_quota', 'separate_quota', 'target_quota')}
+    record = _record(f'{code}:{title}', title, code, form,
+                     totals if chosen is not None else None)
+    budget, paid = totals['budget_total'], totals['paid_total']
+    record['funding'] = 'budget' if budget else 'paid' if paid else None
+    record['seats'] = budget if budget else paid if paid else None
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    if form is not None:
+        for category, label, funding, key in (
+                ('special-quota', 'особая квота', 'budget', 'special_quota'),
+                ('target-quota', 'целевая квота', 'budget', 'target_quota'),
+                ('separate-quota', 'отдельная квота', 'budget', 'separate_quota'),
+                ('general', 'платные места', 'paid', 'paid_total')):
+            count = totals[key]
+            if not count:
+                continue
+            token = hashlib.sha256(f'{title}:{form}'.encode('utf-8')).hexdigest()[:16]
+            official_id = f'{code}:{form}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label}', study_form=form,
+                funding=funding, category=category, seats=count))
+    return [record]
+
+
+EXTRACTORS['itmo-program-seat-2026-v1'] = itmo_program_seat_2026
+
+
 def sfu_guide_2026(body, review):
     """SFU's official 2026 bachelor/specialist guide: head-university seat table.
 

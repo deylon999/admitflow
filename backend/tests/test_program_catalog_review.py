@@ -92,7 +92,17 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'hse-urban-planning-2027': ('miccedu-1766', 2027), 'nntu-metallurgy-2027': ('miccedu-169', 2027),
         'hse-bachelor-seats-2026': ('miccedu-1766', 2026),
         'hse-specialist-seats-2026': ('miccedu-1766', 2026),
-        'itmo-programs-2026': ('miccedu-234', 2026),
+        'itmo-ai-2026': ('miccedu-234', 2026), 'itmo-aiengineer-2026': ('miccedu-234', 2026),
+        'itmo-bioengineering-2026': ('miccedu-234', 2026), 'itmo-chemengineering-2026': ('miccedu-234', 2026),
+        'itmo-cloud-2026': ('miccedu-234', 2026), 'itmo-computer-systems-2026': ('miccedu-234', 2026),
+        'itmo-design-2026': ('miccedu-234', 2026), 'itmo-devops-2026': ('miccedu-234', 2026),
+        'itmo-ecotechnology-2026': ('miccedu-234', 2026), 'itmo-gamedev-2026': ('miccedu-234', 2026),
+        'itmo-infochemistry-2026': ('miccedu-234', 2026), 'itmo-information-security-2026': ('miccedu-234', 2026),
+        'itmo-laser-2026': ('miccedu-234', 2026), 'itmo-neurotechnologies-2026': ('miccedu-234', 2026),
+        'itmo-programming-2026': ('miccedu-234', 2026), 'itmo-robotics-ai-2026': ('miccedu-234', 2026),
+        'itmo-software-engineering-2026': ('miccedu-234', 2026),
+        'itmo-theoretical-physics-2026': ('miccedu-234', 2026), 'itmo-urbanistics-2026': ('miccedu-234', 2026),
+        'itmo-wireless-2026': ('miccedu-234', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
@@ -166,13 +176,58 @@ def test_sfu_2026_review_packages_keep_forms_and_explicit_seat_totals():
         assert (group['funding'], group['category'], group['seats']) == ('paid', 'general', totals['paid_total'])
 
 
-def test_itmo_2026_program_list_keeps_unpublished_fields_unknown():
-    review = next(r for r in load_reviews() if r['key'] == 'itmo-programs-2026')
-    assert review['level'] == 'bachelor' and len(review['programs']) == 20
-    assert len({p['source_key'] for p in review['programs']}) == 20
-    assert all(p['code'].split('.')[1] == '03' for p in review['programs'])
-    assert all(p['study_form'] is None and p['funding'] is None and p['seats'] is None for p in review['programs'])
-    assert all(p['admission_totals'] is None and p['groups'] == [] for p in review['programs'])
+def test_itmo_2026_program_pages_keep_confirmed_seats_and_unknowns():
+    reviews = [r for r in load_reviews() if r['key'].startswith('itmo-')]
+    assert len(reviews) == 20
+    assert all(r['level'] == 'bachelor' and len(r['programs']) == 1 for r in reviews)
+    programs = [r['programs'][0] for r in reviews]
+    assert len({p['source_key'] for p in programs}) == 20
+    assert all(p['code'].split('.')[1] == '03' for p in programs)
+    ai = next(r['programs'][0] for r in reviews if r['key'] == 'itmo-ai-2026')
+    assert (ai['seats'], ai['funding'], ai['groups']) == (36, 'budget', [])
+    programming = next(r['programs'][0] for r in reviews if r['key'] == 'itmo-programming-2026')
+    assert (programming['seats'], programming['funding']) == (144, 'budget')
+    assert [(g['category'], g['funding'], g['seats']) for g in programming['groups']] == [
+        ('special-quota', 'budget', 18), ('target-quota', 'budget', 5),
+        ('separate-quota', 'budget', 18), ('general', 'paid', 140)]
+    assert all(p['seats'] is None or p['seats'] >= 0 for p in programs)
+    assert all(p['admission_totals'] is not None or p['groups'] == [] for p in programs)
+    groups = [g for p in programs for g in p['groups']]
+    assert len(groups) == len({g['id'] for g in groups})
+
+
+ITMO_SEAT = '''<html><body>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="239" data-field-left-value="71"><div class="tn-atom">Очная</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="250" data-field-left-value="72"><div class="tn-atom">01.03.02</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="275" data-field-left-value="72"><div class="tn-atom">Прикладная математика и информатика</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="249" data-field-left-value="693"><div class="tn-atom">144</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="249" data-field-left-value="845"><div class="tn-atom">5</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="250" data-field-left-value="979"><div class="tn-atom">18</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="250" data-field-left-value="1108"><div class="tn-atom">18</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="249" data-field-left-value="1238"><div class="tn-atom">140</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="277" data-field-left-value="693"><div class="tn-atom">бюджетных</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="278" data-field-left-value="845"><div class="tn-atom">целевая</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="278" data-field-left-value="979"><div class="tn-atom">особая</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="278" data-field-left-value="1108"><div class="tn-atom">отдельная</div></div>
+<div class="t396__elem" data-elem-type="text" data-field-top-value="278" data-field-left-value="1238"><div class="tn-atom">контрактных</div></div>
+</body></html>'''
+
+
+def test_itmo_program_seat_extractor_keeps_quota_and_contract_columns_apart():
+    review = dict(university_id='miccedu-234', year=2026, level='bachelor',
+                  source_namespace='itmo-programming-2026',
+                  program_title='Программирование', program_code='01.03.02')
+    record, = EXTRACTORS['itmo-program-seat-2026-v1'](BeautifulSoup(ITMO_SEAT, 'html.parser'), review)
+    assert (record['code'], record['study_form'], record['seats']) == ('01.03.02', 'full-time', 144)
+    assert record['admission_totals'] == dict(budget_total=144, paid_total=140, special_quota=18,
+                                              separate_quota=18, target_quota=5)
+    assert [(g['category'], g['funding'], g['seats']) for g in record['groups']] == [
+        ('special-quota', 'budget', 18), ('target-quota', 'budget', 5),
+        ('separate-quota', 'budget', 18), ('general', 'paid', 140)]
+    empty_review = dict(review, program_title='Новая программа')
+    empty, = EXTRACTORS['itmo-program-seat-2026-v1'](BeautifulSoup('<html></html>', 'html.parser'), empty_review)
+    assert empty['seats'] is None and empty['funding'] is None and empty['admission_totals'] is None
+    assert empty['groups'] == []
 
 
 HSE_SEATS = '''<html><head><title>Количество бюджетных и платных мест в 2026 году</title></head><body>

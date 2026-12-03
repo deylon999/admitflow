@@ -14813,109 +14813,168 @@
       "verification_status": "verified"
     },
     {
-      "key": "itmo-programs-2026",
+      "key": "itmo-ai-2026",
       "university_id": "miccedu-234",
       "year": 2026,
       "level": "bachelor",
-      "source_namespace": "itmo-bachelor-programs-2026",
+      "source_namespace": "itmo-ai-2026",
+      "program_title": "AI360: ML Native",
+      "program_code": "01.03.02",
       "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
       "university_url": "https://itmo.ru",
       "region": "г.Санкт-Петербург",
-      "url": "https://abit.itmo.ru/programs/bachelor",
-      "final_url": "https://abit.itmo.ru/programs/bachelor",
-      "original_sha256": "15cc7fcafb70195b8415467c43d062c9429e119d36703290fd860fdbd50bc8f7",
-      "fetched_at": "2026-12-03T10:22:30.434372+00:00",
-      "checked_at": "2026-12-03T10:35:00+00:00",
+      "url": "https://abit.itmo.ru/program/bachelor/ai",
+      "final_url": "https://abit.itmo.ru/program/bachelor/ai",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "b54f4b9fd426c6b63d14ff912cb6a9d8a57457cc2493c0d8d075fe1be4ab8026",
+      "fetched_at": "2026-12-03T10:38:03.093255+00:00",
+      "checked_at": "2026-12-03T10:56:33.839706+00:00",
       "publication_date": null,
       "content_type": "text/html",
-      "extractor_version": "itmo-programs-2026-v1",
+      "extractor_version": "itmo-program-seat-2026-v1",
       "completeness": "partial",
       "selection": [
         {
           "source_key": "01.03.02:AI360: ML Native"
-        },
-        {
-          "source_key": "01.03.02:Компьютерные технологии"
-        },
-        {
-          "source_key": "02.03.03:Инженерия искусственного интеллекта"
-        },
-        {
-          "source_key": "03.03.02:Теоретическая и экспериментальная физика"
-        },
-        {
-          "source_key": "04.03.01:Инфохимия"
-        },
-        {
-          "source_key": "05.03.06:Экотехнологии и устойчивое развитие"
-        },
-        {
-          "source_key": "07.03.04:Урбанистика и анализ городских данных"
-        },
-        {
-          "source_key": "09.03.01:Компьютерные системы и технологии"
-        },
-        {
-          "source_key": "09.03.02:Разработка программного обеспечения / Software Engineering"
-        },
-        {
-          "source_key": "09.03.03:Управление эксплуатацией систем ИИ"
-        },
-        {
-          "source_key": "09.03.04:Компьютерные технологии в дизайне"
-        },
-        {
-          "source_key": "09.03.04:Нейротехнологии и программирование"
-        },
-        {
-          "source_key": "10.03.01:Технологии защиты информации"
-        },
-        {
-          "source_key": "11.03.02:Автоматизация разработки и управления информационными системами"
-        },
-        {
-          "source_key": "11.03.02:Технологии разработки компьютерных игр"
-        },
-        {
-          "source_key": "12.03.01:Робототехника и искусственный интеллект"
-        },
-        {
-          "source_key": "12.03.03:Лазерные технологии и фотоника"
-        },
-        {
-          "source_key": "12.03.04:Биоинженерия"
-        },
-        {
-          "source_key": "16.03.01:Беспроводные технологии"
-        },
-        {
-          "source_key": "18.03.01:Химическая инженерия"
         }
       ],
-      "review_method": "Official ITMO bachelor programme list linked from https://abit.itmo.ru/bachelor (the 2026-2027 admission page). It confirms 20 programme titles and codes only; study form, funding, seats and competition groups are not published on this list and remain null. Individual programme pages were not used in this review; no seats were inferred from page names.",
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
       "programs": [
         {
           "source_key": "01.03.02:AI360: ML Native",
           "title": "AI360: ML Native",
           "code": "01.03.02",
-          "study_form": null,
-          "funding": null,
+          "study_form": "full-time",
+          "funding": "budget",
           "category": null,
-          "seats": null,
-          "admission_totals": null,
+          "seats": 36,
+          "admission_totals": {
+            "budget_total": 36,
+            "paid_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-programming-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-programming-2026",
+      "program_title": "Компьютерные технологии",
+      "program_code": "01.03.02",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/programming",
+      "final_url": "https://abit.itmo.ru/program/bachelor/programming",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "184736ce0f2f5296776531be8d87b08fcbaf372ee798641ada26eea820179893",
+      "fetched_at": "2026-12-03T10:53:09.952015+00:00",
+      "checked_at": "2026-12-03T10:56:33.931746+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.02:Компьютерные технологии"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "01.03.02:Компьютерные технологии",
           "title": "Компьютерные технологии",
           "code": "01.03.02",
-          "study_form": null,
-          "funding": null,
+          "study_form": "full-time",
+          "funding": "budget",
           "category": null,
-          "seats": null,
-          "admission_totals": null,
-          "groups": []
-        },
+          "seats": 144,
+          "admission_totals": {
+            "budget_total": 144,
+            "paid_total": 140,
+            "special_quota": 18,
+            "separate_quota": 18,
+            "target_quota": 5
+          },
+          "groups": [
+            {
+              "id": "ffe43542-fbe7-588c-a2b8-94b2298d38ee",
+              "official_id": "01.03.02:full-time:special-quota:f6dbfae54942184a",
+              "title": "Компьютерные технологии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 18
+            },
+            {
+              "id": "38760805-73aa-5932-b4a6-06de8f3e1e1a",
+              "official_id": "01.03.02:full-time:target-quota:f6dbfae54942184a",
+              "title": "Компьютерные технологии · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 5
+            },
+            {
+              "id": "6c7ad162-b6d5-5696-b21c-d3a4560d1b65",
+              "official_id": "01.03.02:full-time:separate-quota:f6dbfae54942184a",
+              "title": "Компьютерные технологии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 18
+            },
+            {
+              "id": "5617f1c4-06fd-5408-a0fb-09ffbee3c4e3",
+              "official_id": "01.03.02:full-time:general:f6dbfae54942184a",
+              "title": "Компьютерные технологии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 140
+            }
+          ]
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-aiengineer-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-aiengineer-2026",
+      "program_title": "Инженерия искусственного интеллекта",
+      "program_code": "02.03.03",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/aiengineer",
+      "final_url": "https://abit.itmo.ru/program/bachelor/aiengineer",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "9d58e04e9bf011d6e1db420d4eb3dd01c8b63f4c82cbfe1b593315c97e8e8396",
+      "fetched_at": "2026-12-03T10:38:37.871390+00:00",
+      "checked_at": "2026-12-03T10:56:33.953253+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "02.03.03:Инженерия искусственного интеллекта"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "02.03.03:Инженерия искусственного интеллекта",
           "title": "Инженерия искусственного интеллекта",
@@ -14926,7 +14985,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-theoretical-physics-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-theoretical-physics-2026",
+      "program_title": "Теоретическая и экспериментальная физика",
+      "program_code": "03.03.02",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/theoretical_physics",
+      "final_url": "https://abit.itmo.ru/program/bachelor/theoretical_physics",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "9575151fe8992d76b7f9f73a6b322ea3cfc50e15f0be2e21028389a3a83a09bc",
+      "fetched_at": "2026-12-03T10:53:16.641662+00:00",
+      "checked_at": "2026-12-03T10:56:33.975262+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "03.03.02:Теоретическая и экспериментальная физика"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "03.03.02:Теоретическая и экспериментальная физика",
           "title": "Теоретическая и экспериментальная физика",
@@ -14937,7 +15028,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-infochemistry-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-infochemistry-2026",
+      "program_title": "Инфохимия",
+      "program_code": "04.03.01",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/infochemistry",
+      "final_url": "https://abit.itmo.ru/program/bachelor/infochemistry",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "59d379776c63424adb128a15c676d4b2bf4789f8f6e91942ef3f9e0f6da583f9",
+      "fetched_at": "2026-12-03T10:53:23.337507+00:00",
+      "checked_at": "2026-12-03T10:56:33.998785+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "04.03.01:Инфохимия"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "04.03.01:Инфохимия",
           "title": "Инфохимия",
@@ -14948,7 +15071,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-ecotechnology-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-ecotechnology-2026",
+      "program_title": "Экотехнологии и устойчивое развитие",
+      "program_code": "05.03.06",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/ecotechnology",
+      "final_url": "https://abit.itmo.ru/program/bachelor/ecotechnology",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "b6484df54b31f0f0663a86cbe51668ebd41519e4079dcca8f8d9538e55b7b726",
+      "fetched_at": "2026-12-03T10:51:06.034867+00:00",
+      "checked_at": "2026-12-03T10:56:34.021788+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "05.03.06:Экотехнологии и устойчивое развитие"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "05.03.06:Экотехнологии и устойчивое развитие",
           "title": "Экотехнологии и устойчивое развитие",
@@ -14959,7 +15114,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-urbanistics-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-urbanistics-2026",
+      "program_title": "Урбанистика и анализ городских данных",
+      "program_code": "07.03.04",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/urbanistics",
+      "final_url": "https://abit.itmo.ru/program/bachelor/urbanistics",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "e9228d71c372ae3ddba1b9fcffc8b38f6a1591126729c37241ee284d99095183",
+      "fetched_at": "2026-12-03T10:53:30.007450+00:00",
+      "checked_at": "2026-12-03T10:56:34.042798+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "07.03.04:Урбанистика и анализ городских данных"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "07.03.04:Урбанистика и анализ городских данных",
           "title": "Урбанистика и анализ городских данных",
@@ -14970,7 +15157,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-computer-systems-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-computer-systems-2026",
+      "program_title": "Компьютерные системы и технологии",
+      "program_code": "09.03.01",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/computer_systems",
+      "final_url": "https://abit.itmo.ru/program/bachelor/computer_systems",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "27e5cec884c86faadb54023008629141779ba3f6dd63cfcfc93b56f609b3c789",
+      "fetched_at": "2026-12-03T10:45:45.468827+00:00",
+      "checked_at": "2026-12-03T10:56:34.087322+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.01:Компьютерные системы и технологии"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "09.03.01:Компьютерные системы и технологии",
           "title": "Компьютерные системы и технологии",
@@ -14981,18 +15200,88 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-software-engineering-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-software-engineering-2026",
+      "program_title": "Разработка программного обеспечения / Software Engineering",
+      "program_code": "09.03.02",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/software_engineering",
+      "final_url": "https://abit.itmo.ru/program/bachelor/software_engineering",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "f06566f07e89b341d79e4ed3cdc1d0b0067d2a0e6fdeb9c96aeceb37dc7bde71",
+      "fetched_at": "2026-12-03T10:53:36.782931+00:00",
+      "checked_at": "2026-12-03T10:56:34.175855+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.02:Разработка программного обеспечения / Software Engineering"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "09.03.02:Разработка программного обеспечения / Software Engineering",
           "title": "Разработка программного обеспечения / Software Engineering",
           "code": "09.03.02",
           "study_form": null,
-          "funding": null,
+          "funding": "budget",
           "category": null,
-          "seats": null,
-          "admission_totals": null,
+          "seats": 175,
+          "admission_totals": {
+            "budget_total": 175,
+            "paid_total": 500,
+            "special_quota": 18,
+            "separate_quota": 18,
+            "target_quota": 0
+          },
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-cloud-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-cloud-2026",
+      "program_title": "Управление эксплуатацией систем ИИ",
+      "program_code": "09.03.03",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/cloud",
+      "final_url": "https://abit.itmo.ru/program/bachelor/cloud",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "2a221474dbdcb000e38f56ce5e9a3a6e8dad04c7e045025eff222aa58d261bcd",
+      "fetched_at": "2026-12-03T10:43:58.541537+00:00",
+      "checked_at": "2026-12-03T10:56:34.198862+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.03:Управление эксплуатацией систем ИИ"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "09.03.03:Управление эксплуатацией систем ИИ",
           "title": "Управление эксплуатацией систем ИИ",
@@ -15003,7 +15292,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-design-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-design-2026",
+      "program_title": "Компьютерные технологии в дизайне",
+      "program_code": "09.03.04",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/design",
+      "final_url": "https://abit.itmo.ru/program/bachelor/design",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "66aede3e7ebff73b16db13769fa470f4d8859a7676f0548df27a3b2dc92264db",
+      "fetched_at": "2026-12-03T10:47:32.365522+00:00",
+      "checked_at": "2026-12-03T10:56:34.221875+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.04:Компьютерные технологии в дизайне"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "09.03.04:Компьютерные технологии в дизайне",
           "title": "Компьютерные технологии в дизайне",
@@ -15014,7 +15335,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-neurotechnologies-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-neurotechnologies-2026",
+      "program_title": "Нейротехнологии и программирование",
+      "program_code": "09.03.04",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/neurotechnologies",
+      "final_url": "https://abit.itmo.ru/program/bachelor/neurotechnologies",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "fd52acc8fe495f3fad0918f280d46683f7095ba355026e5a72083b234c193a7d",
+      "fetched_at": "2026-12-03T10:53:43.718077+00:00",
+      "checked_at": "2026-12-03T10:56:34.242885+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.04:Нейротехнологии и программирование"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "09.03.04:Нейротехнологии и программирование",
           "title": "Нейротехнологии и программирование",
@@ -15025,7 +15378,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-information-security-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-information-security-2026",
+      "program_title": "Технологии защиты информации",
+      "program_code": "10.03.01",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/information_security",
+      "final_url": "https://abit.itmo.ru/program/bachelor/information_security",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "5a384fe3b50257aa8f3d8ce810f27b5d1f786664d0a44ea25f9c14da3c4db45b",
+      "fetched_at": "2026-12-03T10:53:50.421036+00:00",
+      "checked_at": "2026-12-03T10:56:34.264895+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "10.03.01:Технологии защиты информации"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "10.03.01:Технологии защиты информации",
           "title": "Технологии защиты информации",
@@ -15036,7 +15421,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-devops-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-devops-2026",
+      "program_title": "Автоматизация разработки и управления информационными системами",
+      "program_code": "11.03.02",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/devops",
+      "final_url": "https://abit.itmo.ru/program/bachelor/devops",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "397c97272fc20e214bfeda6d2db251ee2961a61c178c0b2d588747cedcf0c640",
+      "fetched_at": "2026-12-03T10:49:19.165702+00:00",
+      "checked_at": "2026-12-03T10:56:34.287402+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "11.03.02:Автоматизация разработки и управления информационными системами"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "11.03.02:Автоматизация разработки и управления информационными системами",
           "title": "Автоматизация разработки и управления информационными системами",
@@ -15047,7 +15464,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-gamedev-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-gamedev-2026",
+      "program_title": "Технологии разработки компьютерных игр",
+      "program_code": "11.03.02",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/gamedev",
+      "final_url": "https://abit.itmo.ru/program/bachelor/gamedev",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "5332ec52e423fe919a82e0b78c1bd8afd223a19f5019504e80b94e187056e877",
+      "fetched_at": "2026-12-03T10:53:57.097591+00:00",
+      "checked_at": "2026-12-03T10:56:34.307411+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "11.03.02:Технологии разработки компьютерных игр"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "11.03.02:Технологии разработки компьютерных игр",
           "title": "Технологии разработки компьютерных игр",
@@ -15058,7 +15507,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-robotics-ai-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-robotics-ai-2026",
+      "program_title": "Робототехника и искусственный интеллект",
+      "program_code": "12.03.01",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/robotics_ai",
+      "final_url": "https://abit.itmo.ru/program/bachelor/robotics_ai",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "710d9c2b64ea1b402f2d614f8085520c3ae1e0180cadfd7ad9ccc944f5c1bbf0",
+      "fetched_at": "2026-12-03T10:54:03.779181+00:00",
+      "checked_at": "2026-12-03T10:56:34.331921+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "12.03.01:Робототехника и искусственный интеллект"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "12.03.01:Робототехника и искусственный интеллект",
           "title": "Робототехника и искусственный интеллект",
@@ -15069,7 +15550,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-laser-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-laser-2026",
+      "program_title": "Лазерные технологии и фотоника",
+      "program_code": "12.03.03",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/laser",
+      "final_url": "https://abit.itmo.ru/program/bachelor/laser",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "f0af1cc972bed977ff6d38aaa3af5be323476205cdd69a3f2088c4d46c4fe634",
+      "fetched_at": "2026-12-03T10:54:10.517191+00:00",
+      "checked_at": "2026-12-03T10:56:34.354932+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "12.03.03:Лазерные технологии и фотоника"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "12.03.03:Лазерные технологии и фотоника",
           "title": "Лазерные технологии и фотоника",
@@ -15080,7 +15593,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-bioengineering-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-bioengineering-2026",
+      "program_title": "Биоинженерия",
+      "program_code": "12.03.04",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/bioengineering",
+      "final_url": "https://abit.itmo.ru/program/bachelor/bioengineering",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "b7737e29c14094f4022d3a8952f4463abdbe4207686eae3df5e7f32954c158b2",
+      "fetched_at": "2026-12-03T10:40:24.810983+00:00",
+      "checked_at": "2026-12-03T10:56:34.377435+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "12.03.04:Биоинженерия"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "12.03.04:Биоинженерия",
           "title": "Биоинженерия",
@@ -15091,7 +15636,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-wireless-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-wireless-2026",
+      "program_title": "Беспроводные технологии",
+      "program_code": "16.03.01",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/wireless",
+      "final_url": "https://abit.itmo.ru/program/bachelor/wireless",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "c3d1ce8a6c69984b67884e5e5529af465637700d12af547f108095dd98169442",
+      "fetched_at": "2026-12-03T10:54:17.217571+00:00",
+      "checked_at": "2026-12-03T10:56:34.400444+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "16.03.01:Беспроводные технологии"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "16.03.01:Беспроводные технологии",
           "title": "Беспроводные технологии",
@@ -15102,7 +15679,39 @@
           "seats": null,
           "admission_totals": null,
           "groups": []
-        },
+        }
+      ],
+      "document_type": "program-page",
+      "verification_status": "verified"
+    },
+    {
+      "key": "itmo-chemengineering-2026",
+      "university_id": "miccedu-234",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "itmo-chemengineering-2026",
+      "program_title": "Химическая инженерия",
+      "program_code": "18.03.01",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский университет ИТМО»",
+      "university_url": "https://itmo.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://abit.itmo.ru/program/bachelor/chemengineering",
+      "final_url": "https://abit.itmo.ru/program/bachelor/chemengineering",
+      "program_list_url": "https://abit.itmo.ru/programs/bachelor",
+      "original_sha256": "d6cac6be2e0e006923e90f02800bb8428e7b68c031e2fe1a6a1799bcafc1934a",
+      "fetched_at": "2026-12-03T10:42:11.717395+00:00",
+      "checked_at": "2026-12-03T10:56:34.417454+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "itmo-program-seat-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "18.03.01:Химическая инженерия"
+        }
+      ],
+      "review_method": "Official ITMO 2026-2027 programme page linked from https://abit.itmo.ru/programs/bachelor. The extractor uses the first seat table whose nearby programme code matches the official list card; related programme cards are ignored. Budget totals include quotas and stay programme totals, while explicit special, target, separate and paid columns become groups. No table means null seats, never zero. Study form comes from the table context.",
+      "programs": [
         {
           "source_key": "18.03.01:Химическая инженерия",
           "title": "Химическая инженерия",
@@ -15115,7 +15724,7 @@
           "groups": []
         }
       ],
-      "document_type": "program-list",
+      "document_type": "program-page",
       "verification_status": "verified"
     }
   ]
