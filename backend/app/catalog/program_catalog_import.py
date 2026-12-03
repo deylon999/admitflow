@@ -297,7 +297,7 @@ def import_sources(engine, raw_directory, raw_store, *, keys=None):
 
 
 def read_original(raw_directory, review):
-    extension = '.pdf' if review['content_type'] == 'application/pdf' else '.html'
+    extension = {'application/pdf': '.pdf', 'application/json': '.json'}.get(review['content_type'], '.html')
     path = Path(raw_directory) / (review['original_sha256'] + extension)
     try:
         if path.is_file() and not path.is_symlink():

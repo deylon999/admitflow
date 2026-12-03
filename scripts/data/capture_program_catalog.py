@@ -49,7 +49,7 @@ def capture(key, output, *, fetch=None, pause=time.sleep):
         raise ValueError('unexpected_source_response')
     output.mkdir(parents=True, exist_ok=True)
     # Content addressing preserves old documents when a source changes.
-    suffix = '.pdf' if source.content_type == 'application/pdf' else '.html'
+    suffix = {'application/pdf': '.pdf', 'application/json': '.json'}.get(source.content_type, '.html')
     for response, suffix in [(robots, '.robots'), (result, suffix)]:
         if hashlib.sha256(response.body).hexdigest() != response.payload_hash:
             raise ValueError('capture_hash_mismatch')

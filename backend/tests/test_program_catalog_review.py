@@ -1,12 +1,13 @@
 """Synthetic documents exercise extraction; real-original evidence lives in reviews."""
 from copy import deepcopy
 import hashlib
+import json
 from types import SimpleNamespace
 
 import pytest
 from bs4 import BeautifulSoup
 
-from app.program_catalog_review import EXTRACTORS, extract_reviewed, load_reviews
+from app.program_catalog_review import EXTRACTORS, bmstu_major_2026, extract_reviewed, load_reviews
 
 HSE = '''<div id="w-3369"><p class="lead">В 2027 году: бакалаврские программы
 <a href="http://design.hse.ru/ba/program/fashion">«Example Fashion»</a>,
@@ -88,6 +89,58 @@ def test_new_structures_are_rejected_even_after_a_new_checksum_is_declared(befor
 def test_review_package_keeps_actual_target_and_archive_years_separate():
     reviews = load_reviews()
     assert {r['key']: (r['university_id'], r['year']) for r in reviews} == {
+        'bmstu-01-03-02-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-01-03-03-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-01-03-04-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-02-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-09-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-09-03-02-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-09-03-03-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-09-03-04-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-10-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-10-05-03-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-10-05-05-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-11-03-03-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-11-03-04-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-11-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-12-03-04-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-12-03-05-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-12-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-13-03-02-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-13-03-03-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-14-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-15-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-15-03-02-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-15-03-03-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-15-03-04-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-15-03-06-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-15-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-15-05-02-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-16-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-16-03-02-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-16-03-03-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-16-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-17-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-17-05-02-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-20-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-22-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-23-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-23-05-02-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-24-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-24-05-01-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-24-05-02-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-24-05-04-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-24-05-06-specialist-2026': ('miccedu-147', 2026),
+        'bmstu-27-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-27-03-04-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-27-03-05-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-28-03-02-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-38-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-38-03-02-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-38-03-05-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-45-03-02-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-45-03-03-bachelor-2026': ('miccedu-147', 2026),
+        'bmstu-54-03-01-bachelor-2026': ('miccedu-147', 2026),
         'hse-design-2027': ('miccedu-1766', 2027), 'sgu-seats-2026': ('sgu-saratov', 2026),
         'hse-urban-planning-2027': ('miccedu-1766', 2027), 'nntu-metallurgy-2027': ('miccedu-169', 2027),
         'hse-bachelor-seats-2026': ('miccedu-1766', 2026),
@@ -571,3 +624,45 @@ def test_pdf_requires_the_approved_admission_scope(monkeypatch, change, error):
             extract_reviewed(byte_fixture, review)
     else:
         assert extract_reviewed(byte_fixture, review) == review['programs']
+
+
+def test_bmstu_2026_reviews_keep_aggregate_places_without_invented_groups():
+    reviews = [r for r in load_reviews() if r['university_id'] == 'miccedu-147']
+    assert len(reviews) == 52
+    assert all(r['content_type'] == 'application/json' for r in reviews)
+    assert all(len(r['programs']) == 1 and not r['programs'][0]['groups'] for r in reviews)
+    assert all(r['programs'][0]['study_form'] == 'full-time' for r in reviews)
+    assert all(len(r['programs'][0]['code']) == 8 for r in reviews)
+    assert sum(p['code'].split('.')[1] == '05' for r in reviews for p in r['programs']) == 17
+    assert sum(p['admission_totals']['budget_total'] for r in reviews for p in r['programs']) == 3753
+    assert sum(p['admission_totals']['paid_total'] for r in reviews for p in r['programs']) == 2167
+    assert all(set(p['admission_totals']) == {'budget_total', 'paid_total'}
+               for r in reviews for p in r['programs'])
+    assert len({p['source_key'] for r in reviews for p in r['programs']}) == 52
+
+
+def test_json_source_requires_pinned_bytes_and_exact_reviewed_facts():
+    payload = {'additional': {'code': '09.03.02', 'name': 'Тестовая программа',
+                              'qualification': 'бакалавр', 'oldPoints': {'2026': {'budget': 1}}},
+               'places': [{'title': 'Бюджетных', 'count': 12}, {'title': 'Платных', 'count': 3}],
+               'price': [{'studyForm': 'Очная'}]}
+    body = json.dumps(payload, ensure_ascii=False).encode()
+    review = dict(university_id='miccedu-147', year=2026, level='bachelor',
+                  program_code='09.03.02', program_title='Тестовая программа',
+                  content_type='application/json', extractor_version='bmstu-major-2026-v1',
+                  original_sha256=hashlib.sha256(body).hexdigest(),
+                  selection=[dict(source_key='09.03.02:Тестовая программа')])
+    review['programs'] = bmstu_major_2026(payload, review)
+    result = extract_reviewed(body, review)
+    assert result[0]['admission_totals'] == {'budget_total': 12, 'paid_total': 3}
+    assert (result[0]['funding'], result[0]['seats'], result[0]['groups']) == ('budget', 12, [])
+    with pytest.raises(ValueError, match='catalog_original_hash_mismatch'):
+        extract_reviewed(body + b' ', review)
+    multi_form = deepcopy(payload)
+    multi_form['price'].append({'studyForm': 'Заочная'})
+    with pytest.raises(ValueError, match='catalog_source_structure_changed'):
+        bmstu_major_2026(multi_form, review)
+    no_2026 = deepcopy(payload)
+    no_2026['additional']['oldPoints'] = {'2025': {'budget': 1}}
+    with pytest.raises(ValueError, match='catalog_campaign_mismatch'):
+        bmstu_major_2026(no_2026, review)

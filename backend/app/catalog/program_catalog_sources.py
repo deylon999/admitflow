@@ -72,7 +72,7 @@ def load_sources():
         if (not re.fullmatch(r'[a-z0-9-]{1,80}', source.key) or source.university_id not in known_heads
                 or type(source.year) is not int or not 2000 <= source.year <= 2100
                 or url.scheme != 'https' or not valid_domains(frozenset({url.hostname}))
-                or source.content_type not in {'text/html', 'application/pdf'}
+                or source.content_type not in {'text/html', 'application/pdf', 'application/json'}
                 or type(source.max_bytes) is not int or not 1 <= source.max_bytes <= MAX_SOURCE_BYTES
                 or type(source.timeout) not in (int, float) or not math.isfinite(source.timeout) or not 0 < source.timeout <= 30
                 or url.port is not None or url.username or url.password or url.fragment or not url.path

@@ -56066,6 +56066,2398 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-24-05-06-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-24-05-06-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/sistemy-upravlenia-letatelnymi-apparatami-240506",
+      "final_url": "https://api.www.bmstu.ru/majors/sistemy-upravlenia-letatelnymi-apparatami-240506",
+      "original_sha256": "5aefb03ed6ca36720f42d1648a1c662539c2513892b7be702be3e4adcb31fb21",
+      "fetched_at": "2026-12-03T13:30:13.448643+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "24.05.06",
+      "program_title": "Системы управления летательными аппаратами",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "24.05.06:Системы управления летательными аппаратами"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "24.05.06:Системы управления летательными аппаратами",
+          "title": "Системы управления летательными аппаратами",
+          "code": "24.05.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 248,
+          "admission_totals": {
+            "budget_total": 248,
+            "paid_total": 41
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-27-03-04-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-27-03-04-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/upravlenie-v-tehniceskih-sistemah-270304",
+      "final_url": "https://api.www.bmstu.ru/majors/upravlenie-v-tehniceskih-sistemah-270304",
+      "original_sha256": "5ccdf05effe428b93b9597239ec48ba747836a9e5eaa0bc04e5bc478c2ea06cf",
+      "fetched_at": "2026-12-03T13:30:14.191664+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "27.03.04",
+      "program_title": "Управление в технических системах",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "27.03.04:Управление в технических системах"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "27.03.04:Управление в технических системах",
+          "title": "Управление в технических системах",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 71,
+          "admission_totals": {
+            "budget_total": 71,
+            "paid_total": 37
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-09-03-02-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-09-03-02-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/informacionnye-sistemy-i-tehnologii-090302",
+      "final_url": "https://api.www.bmstu.ru/majors/informacionnye-sistemy-i-tehnologii-090302",
+      "original_sha256": "0525149dbb1c2cba33ac92db0b3b05a38ab5fa9bb816375a75783b6d6dd456e9",
+      "fetched_at": "2026-12-03T13:30:14.880644+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.02",
+      "program_title": "Информационные системы и технологии",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "09.03.02:Информационные системы и технологии"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.02:Информационные системы и технологии",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 54,
+          "admission_totals": {
+            "budget_total": 54,
+            "paid_total": 19
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-11-03-03-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-11-03-03-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/konstruirovanie-i-tehnologia-elektronnyh-sredstv-110303",
+      "final_url": "https://api.www.bmstu.ru/majors/konstruirovanie-i-tehnologia-elektronnyh-sredstv-110303",
+      "original_sha256": "21266b4d4674c4033b69c798b12b308130db7ae466b883f02fd765d684c8ad95",
+      "fetched_at": "2026-12-03T13:30:15.635555+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "11.03.03",
+      "program_title": "Конструирование и технология электронных средств",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "11.03.03:Конструирование и технология электронных средств"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "11.03.03:Конструирование и технология электронных средств",
+          "title": "Конструирование и технология электронных средств",
+          "code": "11.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 117,
+          "admission_totals": {
+            "budget_total": 117,
+            "paid_total": 50
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-09-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-09-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/informatika-i-vycislitelnaa-tehnika-090301",
+      "final_url": "https://api.www.bmstu.ru/majors/informatika-i-vycislitelnaa-tehnika-090301",
+      "original_sha256": "2918e340177cf6fad1567973c72b1cd526e7e96a02d5bab0340e8bbfddde92d8",
+      "fetched_at": "2026-12-03T13:30:16.497358+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.01",
+      "program_title": "Информатика и вычислительная техника",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 318,
+          "admission_totals": {
+            "budget_total": 318,
+            "paid_total": 230
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-09-03-03-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-09-03-03-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/prikladnaa-informatika-090303",
+      "final_url": "https://api.www.bmstu.ru/majors/prikladnaa-informatika-090303",
+      "original_sha256": "f73b8120286e67d91e2cb3e53ebaa77979a52b07bb233664199a06e00f4b1453",
+      "fetched_at": "2026-12-03T13:30:17.354366+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.03",
+      "program_title": "Прикладная информатика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "09.03.03:Прикладная информатика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.03:Прикладная информатика",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 74,
+          "admission_totals": {
+            "budget_total": 74,
+            "paid_total": 120
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-09-03-04-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-09-03-04-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/programmnaa-inzeneria-090304",
+      "final_url": "https://api.www.bmstu.ru/majors/programmnaa-inzeneria-090304",
+      "original_sha256": "45f6961c5267adac07a70034fefc74ccfd479863a2fc26c90c9469c9b5fd9a69",
+      "fetched_at": "2026-12-03T13:30:18.062201+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "09.03.04",
+      "program_title": "Программная инженерия",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "09.03.04:Программная инженерия"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "09.03.04:Программная инженерия",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 84,
+          "admission_totals": {
+            "budget_total": 84,
+            "paid_total": 86
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-10-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-10-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/komputernaa-bezopasnost-100501",
+      "final_url": "https://api.www.bmstu.ru/majors/komputernaa-bezopasnost-100501",
+      "original_sha256": "ef8f39e2eb03823d32ffcdfdb3468bde8c8ea0dd60111c4d0b57f9f8bb070a9c",
+      "fetched_at": "2026-12-03T13:30:18.752894+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "10.05.01",
+      "program_title": "Компьютерная безопасность",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "10.05.01:Компьютерная безопасность"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "10.05.01:Компьютерная безопасность",
+          "title": "Компьютерная безопасность",
+          "code": "10.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "paid_total": 37
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-10-05-03-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-10-05-03-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/informacionnaa-bezopasnost-avtomatizirovannyh-sistem-100503",
+      "final_url": "https://api.www.bmstu.ru/majors/informacionnaa-bezopasnost-avtomatizirovannyh-sistem-100503",
+      "original_sha256": "46b78f60debee66446e430e1859a532581b69f836a00a28e8a6c17d108145cbc",
+      "fetched_at": "2026-12-03T13:30:19.497786+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "10.05.03",
+      "program_title": "Информационная безопасность автоматизированных систем",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "10.05.03:Информационная безопасность автоматизированных систем"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "10.05.03:Информационная безопасность автоматизированных систем",
+          "title": "Информационная безопасность автоматизированных систем",
+          "code": "10.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 52,
+          "admission_totals": {
+            "budget_total": 52,
+            "paid_total": 120
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-01-03-02-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-01-03-02-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/prikladnaa-matematika-i-informatika-010302",
+      "final_url": "https://api.www.bmstu.ru/majors/prikladnaa-matematika-i-informatika-010302",
+      "original_sha256": "8970939a2f0930d3b5146be39d32b7d8c44f4841848d2aa2791ef2a7d0a698eb",
+      "fetched_at": "2026-12-03T13:30:20.190270+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "01.03.02",
+      "program_title": "Прикладная математика и информатика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика",
+          "title": "Прикладная математика и информатика",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 34,
+          "admission_totals": {
+            "budget_total": 34,
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-38-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-38-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/ekonomika-380301",
+      "final_url": "https://api.www.bmstu.ru/majors/ekonomika-380301",
+      "original_sha256": "717a585a91a476344bd429a19028cb7c83740ba1f6df254a83f002a65871ab1a",
+      "fetched_at": "2026-12-03T13:30:20.897139+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "38.03.01",
+      "program_title": "Экономика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "38.03.01:Экономика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "38.03.01:Экономика",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 75,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 75
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-27-03-05-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-27-03-05-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/innovatika-270305",
+      "final_url": "https://api.www.bmstu.ru/majors/innovatika-270305",
+      "original_sha256": "cb4c728fb61c3d76dd7957004a15a29db935cba03d9378a66d42ee0c60ded50f",
+      "fetched_at": "2026-12-03T13:30:21.682955+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "27.03.05",
+      "program_title": "Инноватика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "27.03.05:Инноватика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "27.03.05:Инноватика",
+          "title": "Инноватика",
+          "code": "27.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 177,
+          "admission_totals": {
+            "budget_total": 177,
+            "paid_total": 118
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-38-03-02-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-38-03-02-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/menedzment-380302",
+      "final_url": "https://api.www.bmstu.ru/majors/menedzment-380302",
+      "original_sha256": "c0884f34201272f5a80b0e58c71dc690f20d358716fba2d7b5f7acb43916e790",
+      "fetched_at": "2026-12-03T13:30:22.385016+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "38.03.02",
+      "program_title": "Менеджмент",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "38.03.02:Менеджмент"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "38.03.02:Менеджмент",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 72,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 72
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-38-03-05-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-38-03-05-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/biznes-informatika-380305",
+      "final_url": "https://api.www.bmstu.ru/majors/biznes-informatika-380305",
+      "original_sha256": "a50a8f67f05d587d12e2a6a5193ab5cab2195e7c77a508c0339dc1f724e7ab61",
+      "fetched_at": "2026-12-03T13:30:23.132978+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "38.03.05",
+      "program_title": "Бизнес-информатика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "38.03.05:Бизнес-информатика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "38.03.05:Бизнес-информатика",
+          "title": "Бизнес-информатика",
+          "code": "38.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 68,
+          "admission_totals": {
+            "budget_total": 68,
+            "paid_total": 87
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-15-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-15-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/masinostroenie-150301",
+      "final_url": "https://api.www.bmstu.ru/majors/masinostroenie-150301",
+      "original_sha256": "e813125150ff016c32c26a5dcbb6fd88abd05276186d5f82b091783c3b129225",
+      "fetched_at": "2026-12-03T13:30:23.839320+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "15.03.01",
+      "program_title": "Машиностроение",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "15.03.01:Машиностроение"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "15.03.01:Машиностроение",
+          "title": "Машиностроение",
+          "code": "15.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-15-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-15-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/proektirovanie-tehnologiceskih-masin-i-kompleksov-150501",
+      "final_url": "https://api.www.bmstu.ru/majors/proektirovanie-tehnologiceskih-masin-i-kompleksov-150501",
+      "original_sha256": "c9a6e955c1a3b1af5a2582e115d2db8a422e736fb4bea81733a5c45f119d65b9",
+      "fetched_at": "2026-12-03T13:30:25.747996+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "15.05.01",
+      "program_title": "Проектирование технологических машин и комплексов",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "15.05.01:Проектирование технологических машин и комплексов"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "15.05.01:Проектирование технологических машин и комплексов",
+          "title": "Проектирование технологических машин и комплексов",
+          "code": "15.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 307,
+          "admission_totals": {
+            "budget_total": 307,
+            "paid_total": 85
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-27-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-27-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/standartizacia-i-metrologia-270301",
+      "final_url": "https://api.www.bmstu.ru/majors/standartizacia-i-metrologia-270301",
+      "original_sha256": "6f83148d12aa8028d12ba0eacc4fa2dec247ebf5e91854ce94834dbad4103149",
+      "fetched_at": "2026-12-03T13:30:26.447035+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "27.03.01",
+      "program_title": "Стандартизация и метрология",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "27.03.01:Стандартизация и метрология"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "27.03.01:Стандартизация и метрология",
+          "title": "Стандартизация и метрология",
+          "code": "27.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22,
+            "paid_total": 5
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-22-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-22-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/materialovedenie-i-tehnologia-materialov-220301",
+      "final_url": "https://api.www.bmstu.ru/majors/materialovedenie-i-tehnologia-materialov-220301",
+      "original_sha256": "3df44191d0ce18d1598d6c527cb957ba3a0d67391d46841eb7b7fa275a954401",
+      "fetched_at": "2026-12-03T13:30:27.239707+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "22.03.01",
+      "program_title": "Материаловедение и технология материалов",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "22.03.01:Материаловедение и технология материалов"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "22.03.01:Материаловедение и технология материалов",
+          "title": "Материаловедение и технология материалов",
+          "code": "22.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 62,
+          "admission_totals": {
+            "budget_total": 62,
+            "paid_total": 17
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-54-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-54-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/dizajn-540301",
+      "final_url": "https://api.www.bmstu.ru/majors/dizajn-540301",
+      "original_sha256": "2bffbbcfc7d5d3a2ecef58f0aa3537bda9c950a2ff9fbf626a2c1442ef82a872",
+      "fetched_at": "2026-12-03T13:30:27.948403+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "54.03.01",
+      "program_title": "Дизайн",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "54.03.01:Дизайн"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "54.03.01:Дизайн",
+          "title": "Дизайн",
+          "code": "54.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 14
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-28-03-02-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-28-03-02-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/nanoinzeneria-280302",
+      "final_url": "https://api.www.bmstu.ru/majors/nanoinzeneria-280302",
+      "original_sha256": "4869275f0685fda47bac93684f417bcf45dd5534aede103cefbe5e168653cba2",
+      "fetched_at": "2026-12-03T13:30:28.687471+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "28.03.02",
+      "program_title": "Наноинженерия",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "28.03.02:Наноинженерия"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "28.03.02:Наноинженерия",
+          "title": "Наноинженерия",
+          "code": "28.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 58,
+          "admission_totals": {
+            "budget_total": 58,
+            "paid_total": 19
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-11-03-04-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-11-03-04-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/elektronika-i-nanoelektronika-110304",
+      "final_url": "https://api.www.bmstu.ru/majors/elektronika-i-nanoelektronika-110304",
+      "original_sha256": "ed62bdb4061cf469edc49732292c1fa605e486731de4bef79a8cf5539e3a554c",
+      "fetched_at": "2026-12-03T13:30:29.368921+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "11.03.04",
+      "program_title": "Электроника и наноэлектроника",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника",
+          "title": "Электроника и наноэлектроника",
+          "code": "11.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 10
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-24-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-24-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/raketnye-kompleksy-i-kosmonavtika-240301",
+      "final_url": "https://api.www.bmstu.ru/majors/raketnye-kompleksy-i-kosmonavtika-240301",
+      "original_sha256": "f43b12afc0bba8153a64e418d29499d655783758ce58b7b60158fec094f400e3",
+      "fetched_at": "2026-12-03T13:30:30.109226+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "24.03.01",
+      "program_title": "Ракетные комплексы и космонавтика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "24.03.01:Ракетные комплексы и космонавтика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "24.03.01:Ракетные комплексы и космонавтика",
+          "title": "Ракетные комплексы и космонавтика",
+          "code": "24.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 38,
+          "admission_totals": {
+            "budget_total": 38,
+            "paid_total": 17
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-24-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-24-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/proektirovanie-proizvodstvo-i-ekspluatacia-raket-i-raketno-kosmiceskih-kompleksov-240501",
+      "final_url": "https://api.www.bmstu.ru/majors/proektirovanie-proizvodstvo-i-ekspluatacia-raket-i-raketno-kosmiceskih-kompleksov-240501",
+      "original_sha256": "a82e06187c3a804405a5e9a8a36349912cd0bfdff9aa7e850ed1801eabd5c19e",
+      "fetched_at": "2026-12-03T13:30:31.799026+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "24.05.01",
+      "program_title": "Проектирование, производство и эксплуатация ракет и ракетно-космических комплексов",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "24.05.01:Проектирование, производство и эксплуатация ракет и ракетно-космических комплексов"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "24.05.01:Проектирование, производство и эксплуатация ракет и ракетно-космических комплексов",
+          "title": "Проектирование, производство и эксплуатация ракет и ракетно-космических комплексов",
+          "code": "24.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 248,
+          "admission_totals": {
+            "budget_total": 248,
+            "paid_total": 65
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-24-05-04-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-24-05-04-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/navigacionno-ballisticeskoe-obespecenie-primenenia-kosmiceskoj-tehniki-240504",
+      "final_url": "https://api.www.bmstu.ru/majors/navigacionno-ballisticeskoe-obespecenie-primenenia-kosmiceskoj-tehniki-240504",
+      "original_sha256": "212bc84f0c382fdd21f59e80cbffff284c3841a80a49c361452e0cc6578a3527",
+      "fetched_at": "2026-12-03T13:30:32.499589+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "24.05.04",
+      "program_title": "Навигационно-баллистическое обеспечение применения космической техники",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "24.05.04:Навигационно-баллистическое обеспечение применения космической техники"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "24.05.04:Навигационно-баллистическое обеспечение применения космической техники",
+          "title": "Навигационно-баллистическое обеспечение применения космической техники",
+          "code": "24.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "paid_total": 10
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-17-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-17-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/boepripasy-i-vzryvateli-170501",
+      "final_url": "https://api.www.bmstu.ru/majors/boepripasy-i-vzryvateli-170501",
+      "original_sha256": "f228e629fb84cbf5572ae0fb93f4b5fca15f22bab9b188c50eeaee286d0cb03d",
+      "fetched_at": "2026-12-03T13:30:33.190503+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "17.05.01",
+      "program_title": "Боеприпасы и взрыватели",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "17.05.01:Боеприпасы и взрыватели"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "17.05.01:Боеприпасы и взрыватели",
+          "title": "Боеприпасы и взрыватели",
+          "code": "17.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 57,
+          "admission_totals": {
+            "budget_total": 57,
+            "paid_total": 10
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-11-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-11-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/radioelektronnye-sistemy-i-kompleksy-110501",
+      "final_url": "https://api.www.bmstu.ru/majors/radioelektronnye-sistemy-i-kompleksy-110501",
+      "original_sha256": "856a78c7bc36162b3cf6f9557d267dc2c25f492d00fec407de67bead87c26532",
+      "fetched_at": "2026-12-03T13:30:34.015983+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "11.05.01",
+      "program_title": "Радиоэлектронные системы и комплексы",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "11.05.01:Радиоэлектронные системы и комплексы"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "11.05.01:Радиоэлектронные системы и комплексы",
+          "title": "Радиоэлектронные системы и комплексы",
+          "code": "11.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 152,
+          "admission_totals": {
+            "budget_total": 152,
+            "paid_total": 40
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-17-05-02-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-17-05-02-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/strelkovo-pusecnoe-artillerijskoe-i-raketnoe-oruzie-170502",
+      "final_url": "https://api.www.bmstu.ru/majors/strelkovo-pusecnoe-artillerijskoe-i-raketnoe-oruzie-170502",
+      "original_sha256": "100606af0180e3044060e106389ccacbb1ef19bf4ee8ae4e412f9673bef9734d",
+      "fetched_at": "2026-12-03T13:30:34.709873+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "17.05.02",
+      "program_title": "Стрелково-пушечное, артиллерийское и ракетное оружие",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "17.05.02:Стрелково-пушечное, артиллерийское и ракетное оружие"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "17.05.02:Стрелково-пушечное, артиллерийское и ракетное оружие",
+          "title": "Стрелково-пушечное, артиллерийское и ракетное оружие",
+          "code": "17.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 48,
+          "admission_totals": {
+            "budget_total": 48,
+            "paid_total": 15
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-15-03-06-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-15-03-06-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/mehatronika-i-robototehnika-150306",
+      "final_url": "https://api.www.bmstu.ru/majors/mehatronika-i-robototehnika-150306",
+      "original_sha256": "5c16a4d5ed7141c061d942fb2132ae35370bce139425521287aac1426c6f7f6f",
+      "fetched_at": "2026-12-03T13:30:35.663446+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "15.03.06",
+      "program_title": "Мехатроника и робототехника",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника",
+          "title": "Мехатроника и робототехника",
+          "code": "15.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 134,
+          "admission_totals": {
+            "budget_total": 134,
+            "paid_total": 83
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-23-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-23-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/nazemnye-transportno-tehnologiceskie-sredstva-230501",
+      "final_url": "https://api.www.bmstu.ru/majors/nazemnye-transportno-tehnologiceskie-sredstva-230501",
+      "original_sha256": "c4a5d2b5ec647f6979ddb6168a6b7b4445289bcdd45edff9328130bc5ed77662",
+      "fetched_at": "2026-12-03T13:30:36.464663+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "23.05.01",
+      "program_title": "Наземные транспортно-технологические средства",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства",
+          "title": "Наземные транспортно-технологические средства",
+          "code": "23.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 62,
+          "admission_totals": {
+            "budget_total": 62,
+            "paid_total": 24
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-23-05-02-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-23-05-02-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/transportnye-sredstva-specialnogo-naznacenia-230502",
+      "final_url": "https://api.www.bmstu.ru/majors/transportnye-sredstva-specialnogo-naznacenia-230502",
+      "original_sha256": "0b6808179439a3d01b937b561e2570e9e72dd7ac0b21529c1163d99e14f15878",
+      "fetched_at": "2026-12-03T13:30:37.213879+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "23.05.02",
+      "program_title": "Транспортные средства специального назначения",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "23.05.02:Транспортные средства специального назначения"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "23.05.02:Транспортные средства специального назначения",
+          "title": "Транспортные средства специального назначения",
+          "code": "23.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42,
+            "paid_total": 18
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-13-03-02-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-13-03-02-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/elektroenergetika-i-elektrotehnika-130302",
+      "final_url": "https://api.www.bmstu.ru/majors/elektroenergetika-i-elektrotehnika-130302",
+      "original_sha256": "38d38f800ae16c22d8ea14827c243bac07448df1f6a7e30b2ea10a1497e1131d",
+      "fetched_at": "2026-12-03T13:30:38.056705+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "13.03.02",
+      "program_title": "Электроэнергетика и электротехника",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника",
+          "title": "Электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 89,
+          "admission_totals": {
+            "budget_total": 89,
+            "paid_total": 24
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-12-03-04-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-12-03-04-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/biotehniceskie-sistemy-i-tehnologii-120304",
+      "final_url": "https://api.www.bmstu.ru/majors/biotehniceskie-sistemy-i-tehnologii-120304",
+      "original_sha256": "b23aa80c96b8add596661d6ade779451a231ccc658c3f200ba0c167637d6d163",
+      "fetched_at": "2026-12-03T13:30:38.788480+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "12.03.04",
+      "program_title": "Биотехнические системы и технологии",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии",
+          "title": "Биотехнические системы и технологии",
+          "code": "12.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 80,
+          "admission_totals": {
+            "budget_total": 80,
+            "paid_total": 62
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-12-03-05-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-12-03-05-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/lazernaa-tehnika-i-lazernye-tehnologii-120305",
+      "final_url": "https://api.www.bmstu.ru/majors/lazernaa-tehnika-i-lazernye-tehnologii-120305",
+      "original_sha256": "1aaff5a95c3539ec58b083f7db859d97b49176959825d965dd79eae863407f56",
+      "fetched_at": "2026-12-03T13:30:39.503731+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "12.03.05",
+      "program_title": "Лазерная техника и лазерные технологии",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "12.03.05:Лазерная техника и лазерные технологии"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "12.03.05:Лазерная техника и лазерные технологии",
+          "title": "Лазерная техника и лазерные технологии",
+          "code": "12.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "paid_total": 15
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-12-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-12-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/elektronnye-i-optiko-elektronnye-pribory-i-sistemy-specialnogo-naznacenia-120501",
+      "final_url": "https://api.www.bmstu.ru/majors/elektronnye-i-optiko-elektronnye-pribory-i-sistemy-specialnogo-naznacenia-120501",
+      "original_sha256": "81fadd066232f79434c3cde58f94b58917d7de5ce92a9193555e4dba038996b8",
+      "fetched_at": "2026-12-03T13:30:40.218697+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "12.05.01",
+      "program_title": "Электронные и оптико-электронные приборы и системы специального назначения",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "12.05.01:Электронные и оптико-электронные приборы и системы специального назначения"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "12.05.01:Электронные и оптико-электронные приборы и системы специального назначения",
+          "title": "Электронные и оптико-электронные приборы и системы специального назначения",
+          "code": "12.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 83,
+          "admission_totals": {
+            "budget_total": 83,
+            "paid_total": 10
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-24-05-02-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-24-05-02-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/proektirovanie-aviacionnyh-i-raketnyh-dvigatelej-240502",
+      "final_url": "https://api.www.bmstu.ru/majors/proektirovanie-aviacionnyh-i-raketnyh-dvigatelej-240502",
+      "original_sha256": "5459a7df82c7c3c2fbdd4a0bac395287b9464c5af1e21553a5681a1c12e65512",
+      "fetched_at": "2026-12-03T13:30:41.198840+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "24.05.02",
+      "program_title": "Проектирование авиационных и ракетных двигателей",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "24.05.02:Проектирование авиационных и ракетных двигателей"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "24.05.02:Проектирование авиационных и ракетных двигателей",
+          "title": "Проектирование авиационных и ракетных двигателей",
+          "code": "24.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 145,
+          "admission_totals": {
+            "budget_total": 145,
+            "paid_total": 65
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-16-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-16-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/specialnye-sistemy-zizneobespecenia-160501",
+      "final_url": "https://api.www.bmstu.ru/majors/specialnye-sistemy-zizneobespecenia-160501",
+      "original_sha256": "b5b63c2ebed7f20978421e0eae7c61b70633b43c1a146b049695b87c61a3cea4",
+      "fetched_at": "2026-12-03T13:30:41.891156+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "16.05.01",
+      "program_title": "Специальные системы жизнеобеспечения",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "16.05.01:Специальные системы жизнеобеспечения"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "16.05.01:Специальные системы жизнеобеспечения",
+          "title": "Специальные системы жизнеобеспечения",
+          "code": "16.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-16-03-03-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-16-03-03-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/holodilnaa-kriogennaa-tehnika-i-sistemy-zizneobespecenia-160303",
+      "final_url": "https://api.www.bmstu.ru/majors/holodilnaa-kriogennaa-tehnika-i-sistemy-zizneobespecenia-160303",
+      "original_sha256": "8496a725699fe17e1acb541dafb8e6b39ad09712776d63c6d349350baff6e1b6",
+      "fetched_at": "2026-12-03T13:30:42.574296+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "16.03.03",
+      "program_title": "Холодильная, криогенная техника и системы жизнеобеспечения",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "16.03.03:Холодильная, криогенная техника и системы жизнеобеспечения"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "16.03.03:Холодильная, криогенная техника и системы жизнеобеспечения",
+          "title": "Холодильная, криогенная техника и системы жизнеобеспечения",
+          "code": "16.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23,
+            "paid_total": 5
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-15-03-02-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-15-03-02-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/tehnologiceskie-masiny-i-oborudovanie-150302",
+      "final_url": "https://api.www.bmstu.ru/majors/tehnologiceskie-masiny-i-oborudovanie-150302",
+      "original_sha256": "8115df128f790b5a61400fe003b040b56d97760d0d17287890f292d8bc5899f2",
+      "fetched_at": "2026-12-03T13:30:43.267537+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "15.03.02",
+      "program_title": "Технологические машины и оборудование",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование",
+          "title": "Технологические машины и оборудование",
+          "code": "15.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16,
+            "paid_total": 5
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-14-05-01-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-14-05-01-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/adernye-reaktory-i-materialy-140501",
+      "final_url": "https://api.www.bmstu.ru/majors/adernye-reaktory-i-materialy-140501",
+      "original_sha256": "5c7cc909970a3f5df3b8e39442224293f0e93cd5338398cf6d113ab71b565790",
+      "fetched_at": "2026-12-03T13:30:43.952711+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "14.05.01",
+      "program_title": "Ядерные реакторы и материалы",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "14.05.01:Ядерные реакторы и материалы"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "14.05.01:Ядерные реакторы и материалы",
+          "title": "Ядерные реакторы и материалы",
+          "code": "14.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 37,
+          "admission_totals": {
+            "budget_total": 37,
+            "paid_total": 23
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-16-03-02-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-16-03-02-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/vysokotehnologicnye-plazmennye-i-energeticeskie-ustanovki-160302",
+      "final_url": "https://api.www.bmstu.ru/majors/vysokotehnologicnye-plazmennye-i-energeticeskie-ustanovki-160302",
+      "original_sha256": "5bafa1e05fc9dc276b8ca1d5b511b00df5e0335cf84f53c6c1a09c6afc862f6e",
+      "fetched_at": "2026-12-03T13:30:44.655649+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "16.03.02",
+      "program_title": "Высокотехнологические плазменные и энергетические установки",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "16.03.02:Высокотехнологические плазменные и энергетические установки"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "16.03.02:Высокотехнологические плазменные и энергетические установки",
+          "title": "Высокотехнологические плазменные и энергетические установки",
+          "code": "16.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "paid_total": 8
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-20-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-20-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/tehnosfernaa-bezopasnost-200301",
+      "final_url": "https://api.www.bmstu.ru/majors/tehnosfernaa-bezopasnost-200301",
+      "original_sha256": "0c8d64cdf2217dcc126f0e1146987854ae248c4b261bdd48ecbd1299960b0066",
+      "fetched_at": "2026-12-03T13:30:45.344915+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "20.03.01",
+      "program_title": "Техносферная безопасность",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "20.03.01:Техносферная безопасность"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "20.03.01:Техносферная безопасность",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42,
+            "paid_total": 8
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-13-03-03-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-13-03-03-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/energeticeskoe-masinostroenie-130303",
+      "final_url": "https://api.www.bmstu.ru/majors/energeticeskoe-masinostroenie-130303",
+      "original_sha256": "63f5c5eb562b849a2af2c72779ed7f23a65e7608796074b6177b744cb0d4f455",
+      "fetched_at": "2026-12-03T13:30:46.087186+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "13.03.03",
+      "program_title": "Энергетическое машиностроение",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "13.03.03:Энергетическое машиностроение"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "13.03.03:Энергетическое машиностроение",
+          "title": "Энергетическое машиностроение",
+          "code": "13.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 68,
+          "admission_totals": {
+            "budget_total": 68,
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-15-03-03-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-15-03-03-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/prikladnaa-mehanika-150303",
+      "final_url": "https://api.www.bmstu.ru/majors/prikladnaa-mehanika-150303",
+      "original_sha256": "fedca4cc4e2bb168a41287dd116ee7a1b207c20cff5725cb481ae3d8cf75305d",
+      "fetched_at": "2026-12-03T13:30:46.775192+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "15.03.03",
+      "program_title": "Прикладная механика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "15.03.03:Прикладная механика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "15.03.03:Прикладная механика",
+          "title": "Прикладная механика",
+          "code": "15.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "paid_total": 18
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-15-03-04-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-15-03-04-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/avtomatizacia-tehnologiceskih-processovi-proizodstv-150304",
+      "final_url": "https://api.www.bmstu.ru/majors/avtomatizacia-tehnologiceskih-processovi-proizodstv-150304",
+      "original_sha256": "1b278e39504ebf3524490a4df5b550d0dcd3b1aae8a44d7e876692a024e079ff",
+      "fetched_at": "2026-12-03T13:30:47.488539+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "15.03.04",
+      "program_title": "Автоматизация технологических процессов и производств",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств",
+          "title": "Автоматизация технологических процессов и производств",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 63,
+          "admission_totals": {
+            "budget_total": 63,
+            "paid_total": 54
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-01-03-04-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-01-03-04-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/prikladnaa-matematika-010304",
+      "final_url": "https://api.www.bmstu.ru/majors/prikladnaa-matematika-010304",
+      "original_sha256": "2696537915f82b8bf46ff84221aae45f77e99726daed3d697e5985ff5f651dea",
+      "fetched_at": "2026-12-03T13:30:48.316069+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "01.03.04",
+      "program_title": "Прикладная математика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "01.03.04:Прикладная математика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "01.03.04:Прикладная математика",
+          "title": "Прикладная математика",
+          "code": "01.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 116,
+          "admission_totals": {
+            "budget_total": 116,
+            "paid_total": 56
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-16-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-16-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/tehniceskaa-fizika-160301",
+      "final_url": "https://api.www.bmstu.ru/majors/tehniceskaa-fizika-160301",
+      "original_sha256": "0022c3758135c38df9fd822e1d98177afba9d373ce25f2dafecc11ba9a3ac528",
+      "fetched_at": "2026-12-03T13:30:48.998110+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "16.03.01",
+      "program_title": "Техническая физика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "16.03.01:Техническая физика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "16.03.01:Техническая физика",
+          "title": "Техническая физика",
+          "code": "16.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42,
+            "paid_total": 15
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-02-03-01-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-02-03-01-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/matematika-i-komputernye-nauki-020301",
+      "final_url": "https://api.www.bmstu.ru/majors/matematika-i-komputernye-nauki-020301",
+      "original_sha256": "6d98f0451b7f6c20166074b6c21d77b995605983c8f6664cfe774f53068e0a1e",
+      "fetched_at": "2026-12-03T13:30:49.707054+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "02.03.01",
+      "program_title": "Математика и компьютерные науки",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки",
+          "title": "Математика и компьютерные науки",
+          "code": "02.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 46,
+          "admission_totals": {
+            "budget_total": 46,
+            "paid_total": 22
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-45-03-02-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-45-03-02-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/lingvistika-450302",
+      "final_url": "https://api.www.bmstu.ru/majors/lingvistika-450302",
+      "original_sha256": "755173062a607fd73ad27f13b507f27f61a12e3b3c2f663f3af7a45322a22d67",
+      "fetched_at": "2026-12-03T13:30:50.379059+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "45.03.02",
+      "program_title": "Лингвистика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "45.03.02:Лингвистика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "45.03.02:Лингвистика",
+          "title": "Лингвистика",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-01-03-03-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-01-03-03-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/mekhanika-i-matematicheskoe-modelirovanie",
+      "final_url": "https://api.www.bmstu.ru/majors/mekhanika-i-matematicheskoe-modelirovanie",
+      "original_sha256": "88078e878d7e29dbb934d220bcb0d62b11db4dda1ab97e1f46a1ebcd9c47a74d",
+      "fetched_at": "2026-12-03T13:30:51.792228+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "01.03.03",
+      "program_title": "Механика и математическое моделирование",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "01.03.03:Механика и математическое моделирование"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "01.03.03:Механика и математическое моделирование",
+          "title": "Механика и математическое моделирование",
+          "code": "01.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 58,
+          "admission_totals": {
+            "budget_total": 58,
+            "paid_total": 55
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-45-03-03-bachelor-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bmstu-45-03-03-bachelor-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/fundamentalnaya-i-kompyuternaya-lingvistika",
+      "final_url": "https://api.www.bmstu.ru/majors/fundamentalnaya-i-kompyuternaya-lingvistika",
+      "original_sha256": "b49f5f2cff941304d8c77d1f54214115fd55af8601ac1fe106fc41298301d68b",
+      "fetched_at": "2026-12-03T13:30:52.477322+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "45.03.03",
+      "program_title": "Фундаментальная и прикладная лингвистика",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "45.03.03:Фундаментальная и прикладная лингвистика"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "45.03.03:Фундаментальная и прикладная лингвистика",
+          "title": "Фундаментальная и прикладная лингвистика",
+          "code": "45.03.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-15-05-02-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-15-05-02-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/robototekhnika-voennogo-i-specialnogo-naznacheniya",
+      "final_url": "https://api.www.bmstu.ru/majors/robototekhnika-voennogo-i-specialnogo-naznacheniya",
+      "original_sha256": "b0c315ef2503817c08f9498b05519c98ce7f749c00102e49c7e03c5de10d9e2f",
+      "fetched_at": "2026-12-03T13:30:53.223849+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "15.05.02",
+      "program_title": "Робототехника военного и специального назначения",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "15.05.02:Робототехника военного и специального назначения"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "15.05.02:Робототехника военного и специального назначения",
+          "title": "Робототехника военного и специального назначения",
+          "code": "15.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 33,
+          "admission_totals": {
+            "budget_total": 33,
+            "paid_total": 23
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bmstu-10-05-05-specialist-2026",
+      "university_id": "miccedu-147",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bmstu-10-05-05-specialist-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Московский государственный технический университет имени Н.Э.Баумана (национальный исследовательский университет)»",
+      "university_url": "https://bmstu.ru",
+      "region": "г.Москва",
+      "url": "https://api.www.bmstu.ru/majors/bezopasnost-informacionnykh-tekhnologii-v-pravookhranitelnoi-sfere",
+      "final_url": "https://api.www.bmstu.ru/majors/bezopasnost-informacionnykh-tekhnologii-v-pravookhranitelnoi-sfere",
+      "original_sha256": "dd337753dd9c0b5dc61a0ab264524ebb5dbf115b2d8f1726528763555d07ced6",
+      "fetched_at": "2026-12-03T13:30:53.910091+00:00",
+      "checked_at": "2026-12-03T13:31:32.428244+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "bmstu-major-2026-v1",
+      "completeness": "partial",
+      "program_code": "10.05.05",
+      "program_title": "Безопасность информационных технологий в правоохранительной сфере",
+      "study_form": "full-time",
+      "selection": [
+        {
+          "source_key": "10.05.05:Безопасность информационных технологий в правоохранительной сфере"
+        }
+      ],
+      "review_method": "Official BMSTU 2026/27 programme record from the public admission API. The record publishes one study form and aggregate budget and paid place totals; quotas are not split, so no competition group is invented. The source was captured manually because robots.txt denies the batch fetcher; the original bytes are pinned in the review.",
+      "programs": [
+        {
+          "source_key": "10.05.05:Безопасность информационных технологий в правоохранительной сфере",
+          "title": "Безопасность информационных технологий в правоохранительной сфере",
+          "code": "10.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 70
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

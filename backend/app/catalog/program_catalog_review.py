@@ -1977,6 +1977,70 @@ def gstou_places_2026(body, review):
 PDF_EXTRACTORS['gstou-places-2026-v1'] = gstou_places_2026
 
 
+BMTSU_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time', 'Заочная': 'extramural'}
+
+
+def bmstu_major_2026(payload, review):
+    """BMSTU's official 2026/27 programme record from its public admission API.
+
+    The API publishes one study form per programme and aggregate budget and paid
+    place totals. Those totals include quotas, so they stay programme totals: no
+    quota split and no competition group is invented.
+    """
+    if review['university_id'] != 'miccedu-147' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    if not isinstance(payload, dict) or not isinstance(payload.get('additional'), dict):
+        raise ValueError('catalog_source_structure_changed')
+    additional = payload['additional']
+    code = additional.get('code')
+    title = clean(additional.get('name') or '')
+    if not isinstance(code, str) or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+        raise ValueError('catalog_program_identity_ambiguous')
+    if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if code != review['program_code'] or title != review['program_title']:
+        raise ValueError('catalog_source_structure_changed')
+    old_points = additional.get('oldPoints')
+    if not isinstance(old_points, dict) or '2026' not in old_points:
+        raise ValueError('catalog_campaign_mismatch')
+    places = payload.get('places')
+    if not isinstance(places, list):
+        raise ValueError('catalog_source_structure_changed')
+    totals = {}
+    for place in places:
+        if (not isinstance(place, dict) or place.get('title') not in ('Бюджетных', 'Платных')
+                or type(place.get('count')) is not int or place['count'] < 0
+                or place['title'] in totals):
+            raise ValueError('catalog_source_structure_changed')
+        totals[place['title']] = place['count']
+    if set(totals) != {'Бюджетных', 'Платных'}:
+        raise ValueError('catalog_source_structure_changed')
+    price = payload.get('price')
+    if not isinstance(price, list) or not price or not all(isinstance(item, dict) for item in price):
+        raise ValueError('catalog_source_structure_changed')
+    forms = {item.get('studyForm') for item in price}
+    if len(forms) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    form = BMTSU_FORMS.get(next(iter(forms)))
+    if form is None:
+        raise ValueError('catalog_source_structure_changed')
+    budget, paid = totals['Бюджетных'], totals['Платных']
+    key = f'{code}:{title}'
+    if len(title) > 300 or len(key) > 300:
+        raise ValueError('catalog_program_identity_ambiguous')
+    record = _record(key, title, code, form, dict(budget_total=budget, paid_total=paid))
+    if budget > 0:
+        record['funding'], record['seats'] = 'budget', budget
+    elif paid > 0:
+        record['funding'], record['seats'] = 'paid', paid
+    return [record]
+
+
+JSON_EXTRACTORS = {'bmstu-major-2026-v1': bmstu_major_2026}
+
+
 MTUCI_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time', 'Заочная': 'extramural'}
 
 
@@ -2047,11 +2111,18 @@ def extract_reviewed(body, review):
     if hashlib.sha256(body).hexdigest() != review['original_sha256']:
         raise ValueError('catalog_original_hash_mismatch')
     content_type = review.get('content_type', 'text/html')
-    extractors = {'text/html': EXTRACTORS, 'application/pdf': PDF_EXTRACTORS}.get(content_type, {})
+    if content_type == 'application/json':
+        try:
+            original = json.loads(body.decode('utf-8'))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise ValueError('catalog_invalid_document') from error
+        extractors = JSON_EXTRACTORS
+    else:
+        original = BeautifulSoup(body.decode('utf-8', errors='strict'), 'html.parser') if content_type == 'text/html' else body
+        extractors = {'text/html': EXTRACTORS, 'application/pdf': PDF_EXTRACTORS}.get(content_type, {})
     extractor = extractors.get(review['extractor_version'])
     if not extractor:
         raise ValueError('catalog_unsupported_extractor')
-    original = BeautifulSoup(body.decode('utf-8', errors='strict'), 'html.parser') if content_type == 'text/html' else body
     records = extractor(original, review)
     if records != review['programs']:
         raise ValueError('catalog_review_facts_mismatch')
