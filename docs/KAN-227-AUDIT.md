@@ -1,8 +1,8 @@
 # KAN-227 — аудит source pipeline и базовый реестр источников
 
-Дата: 2026-12-03. База: `main` `6f27f6c`. Это **PR 1**: только аудит и
-воспроизводимый baseline. В этом PR нет новых парсеров, регистрации источников,
-изменений API, миграций или включения worker.
+Дата: 2026-12-03. База: `main` `6f27f6c`. PR 1 содержит только аудит и
+воспроизводимый baseline. PR 2 добавляет национальный inventory-инструмент.
+В этих PR нет новых парсеров, регистрации источников, изменений API и миграций.
 
 ## Метод
 
@@ -125,6 +125,40 @@ backend/.venv/Scripts/python.exe scripts/qa/audit_kan227.py \
 - XLSX/PDF — отдельные задачи под конкретный источник с fixture и независимой
   сверкой;
 - динамический JS, CAPTCHA, авторизация и обход ограничений — не входят.
+
+## Инструмент национального inventory
+
+В PR 2 добавлен `scripts/data/kan227_national_inventory.py`:
+
+```bash
+backend/.venv/Scripts/python.exe scripts/data/kan227_national_inventory.py \
+  --workers 6 \
+  --cache backend/var/research/kan227-homepages \
+  --output test-results/kan227-national-inventory.json
+```
+
+Он делает ровно один homepage-обход на каждую головную организацию:
+
+- официальный URL из реестра или каталога;
+- robots и bounded fetch;
+- admissions-ссылки и их score;
+- форматные подсказки;
+- текущие reviewed-профили;
+- причина `unknown_site`/`invalid_site`/`unavailable`;
+- без скачивания конкурсных списков и без регистрации источников.
+
+Полный прогон по 785 головам является observation registry, а не заявлением
+о покрытии. Для следующего этапа есть read-only ранжирование:
+
+```bash
+backend/.venv/Scripts/python.exe scripts/qa/kan227_pilot_candidates.py \
+  --input test-results/kan227-national-inventory.json \
+  --output test-results/kan227-pilot-candidates.json
+```
+
+Ранжирование — эвристика для ручного выбора пилота: reviewed-профиль, ссылка
+на список, admissions-ссылка, форматные подсказки и состояние сайта. Оно не
+является attestation и не разрешает публикацию.
 
 ## Пилот
 
