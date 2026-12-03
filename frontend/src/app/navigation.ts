@@ -1,4 +1,4 @@
-export function navigate(to: string): void {
+export function navigate(to: string, options: { replace?: boolean } = {}): void {
   if (typeof window === 'undefined') return;
   const target = new URL(to, window.location.href);
   if (target.origin !== window.location.origin) {
@@ -6,7 +6,8 @@ export function navigate(to: string): void {
     return;
   }
   if (target.href !== window.location.href) {
-    window.history.pushState({}, '', target.pathname + target.search + target.hash);
+    if (options.replace) window.history.replaceState({}, '', target.pathname + target.search + target.hash);
+    else window.history.pushState({}, '', target.pathname + target.search + target.hash);
     window.dispatchEvent(new PopStateEvent('popstate'));
   }
   if (target.hash && !['/auth/verify', '/auth/reset'].includes(target.pathname)) {

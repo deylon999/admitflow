@@ -7,7 +7,10 @@ import math
 import multiprocessing
 import os
 from pathlib import Path
-import resource
+try:
+    import resource
+except ImportError:  # Windows has no POSIX address-space limits.
+    resource = None
 import tempfile
 import time
 from typing import Literal
@@ -201,6 +204,9 @@ def limit_memory():
     megabytes=int(os.getenv('WORKER_MEMORY_LIMIT_MB','2048'))
     if not 256<=megabytes<=65536:
         raise RuntimeError('WORKER_MEMORY_LIMIT_MB must be between 256 and 65536.')
+    if resource is None:
+        # Windows development keeps the byte caps below; production still uses POSIX limits.
+        return
     resource.setrlimit(resource.RLIMIT_AS,(megabytes*1024*1024,resource.getrlimit(resource.RLIMIT_AS)[1]))
 
 

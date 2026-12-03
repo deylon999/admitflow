@@ -72,6 +72,7 @@ CI запускает валидатор Markdown. Остальные коман
 | Имя .py | Назначение | Основные зависимости | Тесты и Docker | Документы | Пути |
 | --- | --- | --- | --- | --- | --- |
 | `check_doc_links` | Локальные Markdown-ссылки и якоря | stdlib, Git | `test_check_doc_links` и CLI включены в CI | AGENTS, operations/ci | ROOT и отслеживаемые пути Git |
+| `audit_kan227` | Read-only baseline source pipeline: 785 головных организаций, reviewed profiles, покрытие, пробелы | backend registry/catalog/profiles, stdlib | ручной аудит KAN-227, сеть/БД не нужны | KAN-227-AUDIT | ROOT, `--output` cwd |
 | `audit_private_artifacts` | Проверка артефактов на приватные данные | Git, bs4, оригинал и приватный ключ | — | b11-progress, privacy scan | ROOT, Git и frontend/dist, аргументы cwd |
 | `load_profile` | Синтетическая нагрузка на HTTP/PG | httpx, SQLAlchemy, backend, load_server | ручной нагрузочный прогон, выделенный PG | t044-load, QUALITY | ROOT, дочерний процесс, отчёт cwd |
 | `load_server` | Uvicorn API только для стенда | Uvicorn, backend, load_support, LOAD_PORT | дочерний процесс load_profile | t044-load | ROOT, именованный импорт Uvicorn |
@@ -171,7 +172,7 @@ CI запускает валидатор Markdown. Остальные коман
 | `app.sources.cli` | `ACTION [SOURCE_ID] [--enable]` | Состояние и управление зарегистрированными источниками. SQLAlchemy, реестр и очередь | `test_worker` и `test_source_operations`, CI тест, операторский Compose exec | RUNBOOK и паспорта |
 | `app.sources.retention` | `--days`, `--apply` | Аудит хранения raw. Удаление применяется флагом | backend-тесты retention, CI тест | RUNBOOK и DATA_RULES |
 | `app.university_name_report` | `--output FILE` | Снимок имён и provenance. Справочные данные приложения и JSON | тесты имён вузов, CI тест | UNIVERSITY-DISPLAY-NAMES |
-| `app.worker` | `once` или `loop`, `--poll-seconds` | Обработка jobs на настроенных PostgreSQL/raw. POSIX `resource` в части fetch | `test_worker`, оба Compose вызывают worker | RUNBOOK |
+| `app.worker` | `once` или `loop`, `--poll-seconds` | Обработка jobs на настроенных PostgreSQL/raw. POSIX-лимит памяти через `resource` при наличии модуля, byte caps в fetch | `test_worker`, оба Compose вызывают worker | RUNBOOK |
 | `backend/tests/auth_runtime.py` | env `TEST_DATABASE_URL`, `AUTH_TEST_DIRECTORY` | Временная схема PostgreSQL, clock и mailbox. Запускается через `npm run test:auth` | CI backend, Firefox/Chromium/WebKit | KAN-214-PR6 |
 | `backend/tests/catalog_runtime.py` | env `CATALOG_CONTROL_STDIN` | SQLite и fixture API на loopback. Дочерний процесс `npm test` и `test-api.mjs` | CI frontend | catalog-runbook |
 | `backend/tests/check_migrations.py` | env `MIGRATION_DATABASE_URL` | Одноразовая PostgreSQL, сравнение ревизии и метаданных. Запуск из `backend/` | CI migrations, PostgreSQL service | operations/ci |

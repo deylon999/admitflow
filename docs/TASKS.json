@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-02",
   "owner": "maintainer",
   "statusLegend": {
     "todo": "Запланировано",
@@ -10517,6 +10517,85 @@
         {
           "path": "docs/BACKEND_ORGANIZATION_FINAL_REPORT.md",
           "note": "PR #42 ready for review. Linux PostgreSQL 1278 passed, one inherited skip. Both Checks events passed at 1c7a9f1f753e."
+        }
+      ],
+      "blockedReason": null
+    },
+    {
+      "id": "T341",
+      "title": "Account profile: EGE scores, settings, privacy and owner isolation",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "review",
+      "dependsOn": [],
+      "deliverables": [
+        "backend/alembic/versions/0017_account_profile.py",
+        "backend/app/auth/account_profile_models.py",
+        "backend/app/auth/account_profile_dto.py",
+        "backend/app/auth/account_profile_api.py",
+        "backend/tests/test_account_profile.py",
+        "frontend/src/features/profile",
+        "frontend/src/shared/profile.ts",
+        "frontend/src/shared/profileDto.ts",
+        "frontend/tests/auth-live.spec.ts"
+      ],
+      "steps": [
+        "Persist owner-bound profile, EGE scores, preferences and consents with a compatible additive migration. Expose authenticated read/replace/delete API and CSRF-protected writes. Connect /app/profile, /app/settings and the dashboard summary. Keep demo routes opt-in. Add validation, owner-isolation, consent, deletion, decoder and browser E2E coverage."
+      ],
+      "acceptance": [
+        "Profile and EGE CRUD persists after a new login and on another device; another account cannot read or mutate the owner records; empty profiles return explicit defaults; personal-data and notification consents are stored and revocable; deletion removes profile and scores without deleting the account; browser E2E covers the live pages."
+      ],
+      "evidence": [
+        {
+          "path": "backend/tests/test_account_profile.py",
+          "note": "PostgreSQL-marked cases cover empty state, round trip, second-device login, EGE edit/delete, owner isolation, validation, consent revocation, CSRF and data deletion."
+        },
+        {
+          "path": "frontend/tests/auth-live.spec.ts",
+          "note": "Browser journey covers profile and EGE save/reload, dashboard summary, second device, second owner isolation, settings persistence and deletion; 1/1 Chromium passed locally on an owned SQLite runtime because Docker/PostgreSQL is unavailable here. PR #51: https://github.com/deylon999/admitflow/pull/51"
+        }
+      ],
+      "blockedReason": null
+    },
+    {
+      "id": "T342",
+      "title": "Unified account access, login return and expired-session handling across routes",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "review",
+      "dependsOn": [],
+      "deliverables": [
+        "frontend/src/app/access.ts",
+        "frontend/src/app/RequireAccount.tsx",
+        "frontend/src/app/navigation.ts",
+        "frontend/src/features/auth/AuthPage.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/app/PrivateRoute.tsx",
+        "frontend/tests/auth.spec.ts",
+        "frontend/tests/auth-live.spec.ts",
+        "frontend/tests/auth-unit.spec.ts",
+        "frontend/SCREEN_INVENTORY.md"
+      ],
+      "steps": [
+        "Classify all public, guest, account, auth and demo routes. Add one account guard that never renders private content before verification, redirects anonymous visitors to login with a sanitized same-origin target, and returns to that target after login. Keep direct login usable for account switching, refresh expired access once, handle failed refresh/logout without loops, preserve explicit guest access, and remove the demo bypass from account routes."
+      ],
+      "acceptance": [
+        "Any closed page shows the login flow instead of private or demo content; successful login returns to the requested target; unsafe or auth-targeted next values fall back safely; expired access refreshes once and either remains on the target or ends on login; logout clears private content and redirects consistently; guest sections keep explicit guest access; no redirect loops or private-data flashes; browser E2E covers the behavior."
+      ],
+      "evidence": [
+        {
+          "path": "frontend/tests/auth.spec.ts",
+          "note": "Chromium mock-auth cases cover guarded redirect with next, demo bypass rejection, unsafe target fallback, one refresh on expired access, cross-tab account transitions, logout redirect and explicit guest access."
+        },
+        {
+          "path": "frontend/tests/auth-live.spec.ts",
+          "note": "7/7 live account journeys passed in Chromium on an owned SQLite runtime because PostgreSQL/Docker is unavailable locally; the same file remains the native-PostgreSQL three-browser CI suite. PR #52 (stacked on #51): https://github.com/deylon999/admitflow/pull/52"
+        },
+        {
+          "path": "frontend/tests/auth-unit.spec.ts",
+          "note": "Route matrix and return-target sanitizer reject external, protocol-relative, auth and control-character targets. npm test: 399 passed."
         }
       ],
       "blockedReason": null

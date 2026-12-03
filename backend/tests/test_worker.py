@@ -162,3 +162,10 @@ def test_worker_memory_limit_setting_is_validated(monkeypatch):
     monkeypatch.setenv('WORKER_MEMORY_LIMIT_MB','1')
     with pytest.raises(RuntimeError):
         limit_memory()
+
+
+def test_worker_memory_limit_is_optional_without_posix_resource(monkeypatch):
+    from app.worker import limit_memory
+    monkeypatch.setattr('app.worker.resource',None)
+    monkeypatch.setenv('WORKER_MEMORY_LIMIT_MB','2048')
+    limit_memory()

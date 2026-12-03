@@ -2,14 +2,15 @@ import { LiveDirections, LiveEvents, LiveSources, LiveAdd, Unsupported } from '.
 import { CoveragePage } from '../pages/CoveragePage';
 import { ExamMatchPage } from '../features/matching/ExamMatchPage';
 import { CompetitionPage, CompetitionsIndex, CompetitorsPage } from '../pages/CompetitionPages';
-import { AccountPage } from '../pages/AccountPages';
+import { LiveProfilePage, LiveSettingsPage } from '../pages/ProfilePages';
 import {
   AddWatch, Dashboard, Compare, CompetitionList, Competitors, ForecastForm, ForecastMethod,
-  ForecastResult, ProfilePage, SettingsPage, StatusPage, Watchlist,
+  ForecastResult, StatusPage, Watchlist,
 } from '../pages/AppPages';
 import { Action, EmptyMessage } from '../shared/UI';
 import { decodeRouteId } from './navigation';
 import { NotFound } from './NotFound';
+import { RequireAccount } from './RequireAccount';
 
 export function PrivateRoute({ path, tracked, onToggle }: {
   path: string;
@@ -33,7 +34,7 @@ export function PrivateRoute({ path, tracked, onToggle }: {
   switch (path) {
     case '/app': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><Dashboard tracked={tracked}/></Unsupported> : <LiveDirections />;
     case '/app/competitions': return <CompetitionsIndex />;
-    case '/app/profile': return new URLSearchParams(location.search).get('mode') === 'demo' ? <Unsupported><ProfilePage /></Unsupported> : <AccountPage />;
+    case '/app/profile': return <RequireAccount path={path}><LiveProfilePage /></RequireAccount>;
     case '/app/forecast': return new URLSearchParams(location.search).get('mode') === 'demo' ? <Unsupported><ForecastForm /></Unsupported> : <ExamMatchPage />;
     case '/app/forecast/example': return <Unsupported><ForecastResult /></Unsupported>;
     case '/app/forecast/method': return <Unsupported><ForecastMethod /></Unsupported>;
@@ -43,7 +44,7 @@ export function PrivateRoute({ path, tracked, onToggle }: {
     case '/app/compare': return <Unsupported><Compare /></Unsupported>;
     case '/app/history': return <LiveEvents />;
     case '/app/notifications': return <LiveEvents />;
-    case '/app/settings': return <Unsupported><SettingsPage /></Unsupported>;
+    case '/app/settings': return <RequireAccount path={path}><LiveSettingsPage /></RequireAccount>;
     case '/app/sources': return <LiveSources />;
     case '/app/coverage': return <CoveragePage />;
     case '/app/states/empty': return <Unsupported><StatusPage variant="empty" /></Unsupported>;
