@@ -173,6 +173,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'itmo-wireless-2026': ('miccedu-234', 2026),
         'nntu-bachelor-places-2026': ('miccedu-169', 2026),
         'nntu-specialist-places-2026': ('miccedu-169', 2026),
+        'nstu-bachelor-extramural-plan-2026': ('miccedu-177', 2026),
+        'nstu-bachelor-full-time-plan-2026': ('miccedu-177', 2026),
+        'nstu-bachelor-part-time-plan-2026': ('miccedu-177', 2026),
+        'nstu-specialist-full-time-plan-2026': ('miccedu-177', 2026),
+        'nstu-specialist-part-time-plan-2026': ('miccedu-177', 2026),
         'nsu-bachelor-places-2026': ('miccedu-174', 2026),
         'nsu-specialist-places-2026': ('miccedu-174', 2026),
         'isu-bachelor-places-2026': ('miccedu-83', 2026),
@@ -1342,3 +1347,44 @@ def test_vsu_2026_reviews_use_reconstructed_full_time_titles():
     first = next(p for p in programmes if p['code'] == '03.03.03')
     assert first['seats'] == 42
     assert len(first['title']) > 5
+
+
+def test_nstu_2026_reviews_reconcile_three_study_forms():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-177'}
+    assert set(reviews) == {
+        'nstu-bachelor-full-time-plan-2026', 'nstu-specialist-full-time-plan-2026',
+        'nstu-bachelor-extramural-plan-2026', 'nstu-bachelor-part-time-plan-2026',
+        'nstu-specialist-part-time-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'nstu-bachelor-full-time-plan-2026': (50, 1942, 2851, 346),
+        'nstu-specialist-full-time-plan-2026': (5, 149, 152, 26),
+        'nstu-bachelor-extramural-plan-2026': (11, 153, 395, 64),
+        'nstu-bachelor-part-time-plan-2026': (3, 8, 60, 6),
+        'nstu-specialist-part-time-plan-2026': (1, 0, 20, 2),
+    }
+    for review in reviews.values():
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 70
+    assert sum((p['admission_totals'] or {}).get('budget_total') or 0
+               for p in programmes) == 2252
+    assert sum((p['admission_totals'] or {}).get('paid_total') or 0
+               for p in programmes) == 3478
+    assert sum(len(p['groups']) for p in programmes) == 444
+    exact = next(p for p in programmes
+                 if p['code'] == '09.03.01' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 145, 'paid_total': 201, 'special_quota': 15,
+        'separate_quota': 15, 'target_quota': 3}
+    assert len(exact['groups']) == 9
+    paid_only = next(p for p in programmes
+                     if p['code'] == '24.05.07' and p['study_form'] == 'part-time')
+    assert paid_only['funding'] == 'paid' and paid_only['seats'] == 20
+    assert all(p['groups'] for p in programmes)

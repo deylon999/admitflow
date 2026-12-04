@@ -4574,6 +4574,149 @@ def vsu_kcp_2026(body, review):
 PDF_EXTRACTORS['vsu-kcp-2026-v1'] = vsu_kcp_2026
 
 
+NSTU_FORMS = {'Очная форма обучения': 'full-time',
+              'Заочная форма обучения': 'extramural',
+              'Вечерняя форма обучения (очно-заочная)': 'part-time'}
+NSTU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+NSTU_EXPECTED = {
+    ('bachelor', 'full-time'): (50, 1942, 2851, 346),
+    ('specialist', 'full-time'): (5, 149, 152, 26),
+    ('bachelor', 'extramural'): (11, 153, 395, 64),
+    ('bachelor', 'part-time'): (3, 8, 60, 6),
+    ('specialist', 'part-time'): (1, 0, 20, 2),
+}
+
+
+def nstu_plan_2026(doc, review):
+    """Novosibirsk State Technical University's official 2026 admission plan.
+
+    The page publishes three study-form blocks. Each row is one competition
+    group with budget, special, separate, target and contract places; a blank
+    cell means the group has no places of that kind. Rows are grouped into one
+    programme per code, direction and form, and each row becomes a competition
+    group. Faculty subtotal rows are not programmes and stay out. The form
+    block totals reconcile with the published page header.
+    """
+    if review['university_id'] != 'miccedu-177' or review['level'] not in NSTU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in set(NSTU_FORMS.values()):
+        raise ValueError('catalog_university_scope_mismatch')
+    expected = NSTU_EXPECTED.get((review['level'], form))
+    if expected is None:
+        raise ValueError('catalog_university_scope_mismatch')
+    main = doc.select_one('main.page-content')
+    title_node = doc.find('h1')
+    if main is None or title_node is None or 'План набора' not in clean(title_node.get_text(' ', strip=True)):
+        raise ValueError('catalog_source_structure_changed')
+    if 'Приемная кампания 2026' not in clean(doc.get_text(' ', strip=True)):
+        raise ValueError('catalog_campaign_mismatch')
+    headings = [node for node in main.select('div.h3')
+                if clean(node.get_text(' ', strip=True)) in NSTU_FORMS]
+    matches = [node for node in headings
+               if NSTU_FORMS[clean(node.get_text(' ', strip=True))] == form]
+    if len(matches) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    rows = []
+    for sibling in matches[0].find_next_siblings():
+        if (sibling.name == 'div' and 'h3' in (sibling.get('class') or [])
+                and clean(sibling.get_text(' ', strip=True)) in NSTU_FORMS):
+            break
+        rows.extend(sibling.select('div.enrollment-plan__table-row.display-card'))
+    if not rows:
+        raise ValueError('catalog_incomplete_document')
+    programmes = {}
+    for row in rows:
+        cells = row.select(':scope > .enrollee-plan__table-cell')
+        if len(cells) < 8:
+            continue
+        code_node = cells[0].select_one('.enrollee-plan__table-cell-code')
+        name_node = cells[0].select_one('.enrollee-plan__table-cell-direction')
+        if not code_node or not name_node:
+            continue
+        code = clean(code_node.get_text(' ', strip=True))
+        if (not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code)
+                or code.split('.')[1] != NSTU_LEVELS[review['level']]):
+            continue
+        title = clean(name_node.get_text(' ', strip=True))
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        numbers = {}
+        for name, cell in zip(('budget_total', 'special_quota', 'separate_quota',
+                               'target_quota', 'paid_total'), cells[1:6]):
+            match = re.search(r':\s*(\d+)\s*(?:заказчики)?$',
+                              clean(cell.get_text(' ', strip=True)))
+            numbers[name] = int(match.group(1)) if match else None
+        group = clean(cells[6].get_text(' ', strip=True)).removeprefix(
+            'Конкурсная группа:').strip()
+        if not group:
+            raise ValueError('catalog_source_structure_changed')
+        item = programmes.setdefault((code, title), {'totals': {}, 'rows': []})
+        for name, value in numbers.items():
+            if value is not None:
+                item['totals'][name] = item['totals'].get(name, 0) + value
+        item['rows'].append((group, numbers))
+    records = []
+    for (code, title), item in programmes.items():
+        totals = {name: item['totals'].get(name) for name in
+                  ('budget_total', 'paid_total', 'special_quota',
+                   'separate_quota', 'target_quota')}
+        budget = totals['budget_total'] or 0
+        paid = totals['paid_total'] or 0
+        if budget == 0 and paid == 0:
+            continue
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, title, code, form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        seen_groups = set()
+        for group, numbers in item['rows']:
+            if group in seen_groups:
+                raise ValueError('catalog_program_identity_ambiguous')
+            seen_groups.add(group)
+            general = None
+            if numbers['budget_total'] is not None:
+                general = numbers['budget_total'] - sum(
+                    numbers[name] or 0 for name in
+                    ('special_quota', 'separate_quota', 'target_quota'))
+                if general < 0:
+                    raise ValueError('catalog_source_structure_changed')
+            for category, label, funding, seats in (
+                    ('general', 'основные бюджетные места', 'budget', general),
+                    ('special-quota', 'особая квота', 'budget', numbers['special_quota']),
+                    ('separate-quota', 'отдельная квота', 'budget', numbers['separate_quota']),
+                    ('target-quota', 'целевая квота', 'budget', numbers['target_quota']),
+                    ('general', 'платные места', 'paid', numbers['paid_total'])):
+                if not seats:
+                    continue
+                official_id = f'{code}:{form}:{group}:{funding}:{category}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'],
+                                            official_id, study_form=form,
+                                            funding=funding, category=category),
+                    official_id=official_id,
+                    title=f'{title} · {group} · {label}', study_form=form,
+                    funding=funding, category=category, seats=seats))
+        records.append(record)
+    observed = (len(records),
+                sum(record['admission_totals']['budget_total'] or 0 for record in records),
+                sum(record['admission_totals']['paid_total'] or 0 for record in records),
+                sum(len(record['groups']) for record in records))
+    if observed != expected:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['nstu-plan-2026-v1'] = nstu_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
