@@ -38,5 +38,6 @@ export default function App() {
     ? <PrivateRoute key={pathname} path={pathname} search={routeKey.slice(pathname.length)} tracked={tracked} onToggle={onToggle} />
     : <PublicRoute path={pathname} />;
   // Catalog, university, program, EGE and private routes share one persistent sidebar.
-  return <AppShell path={pathname}><FavoritesProvider>{content}</FavoritesProvider></AppShell>;
+  const favoriteActions = pathname === '/app/favorites' || pathname === '/programs' || pathname.startsWith('/programs/');
+  return <AppShell path={pathname}><FavoritesProvider active={favoriteActions}>{content}</FavoritesProvider></AppShell>;
 }

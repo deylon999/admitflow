@@ -26,10 +26,10 @@ type Favorites = {
 const Context = createContext<Favorites | null>(null);
 export function useFavorites() { return use(Context); }
 
-export function FavoritesProvider({ children }: { children: ReactNode }) {
+export function FavoritesProvider({ active, children }: { active: boolean; children: ReactNode }) {
   const account = useAccount();
   const owner = account.status === 'authenticated' ? account.session.account.id : null;
-  const list = useResource('account/favorites', favoriteList, owner);
+  const list = useResource('account/favorites', favoriteList, active ? owner : null);
   const guest = useGuestFavorites();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string>();
