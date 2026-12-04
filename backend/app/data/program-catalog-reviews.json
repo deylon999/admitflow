@@ -95923,6 +95923,533 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "bsu-bachelor-kcp-2026",
+      "university_id": "miccedu-17",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "bsu-bachelor-kcp-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Белгородский государственный национальный исследовательский университет»",
+      "university_url": "http://www.bsuedu.ru",
+      "region": "Белгородская область",
+      "url": "https://abitur.bsuedu.ru/_files/PK2026/KCP_kvota_B_S.pdf",
+      "final_url": "https://abitur.bsuedu.ru/_files/PK2026/KCP_kvota_B_S.pdf",
+      "original_sha256": "eddd6c56c4511a7992fc379ad4fd79b86f466827597cbedb27162ee884b68e6b",
+      "fetched_at": "2026-12-04T13:18:00.566771+00:00",
+      "checked_at": "2026-12-04T13:18:08.391907+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "bsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "03.03.02:Физика"
+        },
+        {
+          "source_key": "04.03.01:Химия"
+        },
+        {
+          "source_key": "06.03.01:Биология"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность"
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура"
+        },
+        {
+          "source_key": "37.03.01:Психология"
+        },
+        {
+          "source_key": "42.03.05:Медиакоммуникации"
+        },
+        {
+          "source_key": "43.03.01:Сервис"
+        },
+        {
+          "source_key": "43.03.02:Туризм"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое"
+        },
+        {
+          "source_key": "45.03.01:Филология (отечественная)"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика"
+        },
+        {
+          "source_key": "47.03.01:Философия"
+        },
+        {
+          "source_key": "48.03.01:Теология"
+        },
+        {
+          "source_key": "49.03.01:Физическая культура"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование"
+        }
+      ],
+      "review_method": "Official Belgorod State University 2026 budget place appendix with quotas (https://abitur.bsuedu.ru/_files/PK2026/KCP_kvota_B_S.pdf). The appendix publishes total, general, special, separate and target places; this review includes only rows with a complete same-line title and five closing columns: 17 bachelor programmes with 593 budget places. Wrapped titles, grouped codes and customer-detail rows remain unconfirmed, and the study form is not stated, so no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "03.03.02:Физика",
+          "title": "Физика",
+          "code": "03.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.03.01:Химия",
+          "title": "Химия",
+          "code": "04.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология",
+          "title": "Биология",
+          "code": "06.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "special_quota": 4,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные",
+          "title": "Инфокоммуникационные",
+          "code": "11.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 54,
+          "admission_totals": {
+            "budget_total": 54,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "separate_quota": 8,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура",
+          "title": "Ландшафтная архитектура",
+          "code": "35.03.10",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.03.01:Психология",
+          "title": "Психология",
+          "code": "37.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23,
+            "special_quota": 3,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.05:Медиакоммуникации",
+          "title": "Медиакоммуникации",
+          "code": "42.03.05",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42,
+            "special_quota": 5,
+            "separate_quota": 7,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.01:Сервис",
+          "title": "Сервис",
+          "code": "43.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.02:Туризм",
+          "title": "Туризм",
+          "code": "43.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое",
+          "title": "Психолого-педагогическое",
+          "code": "44.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 53,
+          "admission_totals": {
+            "budget_total": 53,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.01:Филология (отечественная)",
+          "title": "Филология (отечественная)",
+          "code": "45.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.02:Лингвистика",
+          "title": "Лингвистика",
+          "code": "45.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "47.03.01:Философия",
+          "title": "Философия",
+          "code": "47.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "48.03.01:Теология",
+          "title": "Теология",
+          "code": "48.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "49.03.01:Физическая культура",
+          "title": "Физическая культура",
+          "code": "49.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 71,
+          "admission_totals": {
+            "budget_total": 71,
+            "special_quota": 8,
+            "separate_quota": 8,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование",
+          "title": "Педагогическое образование",
+          "code": "44.03.05",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "bsu-specialist-kcp-2026",
+      "university_id": "miccedu-17",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "bsu-specialist-kcp-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Белгородский государственный национальный исследовательский университет»",
+      "university_url": "http://www.bsuedu.ru",
+      "region": "Белгородская область",
+      "url": "https://abitur.bsuedu.ru/_files/PK2026/KCP_kvota_B_S.pdf",
+      "final_url": "https://abitur.bsuedu.ru/_files/PK2026/KCP_kvota_B_S.pdf",
+      "original_sha256": "eddd6c56c4511a7992fc379ad4fd79b86f466827597cbedb27162ee884b68e6b",
+      "fetched_at": "2026-12-04T13:18:00.566771+00:00",
+      "checked_at": "2026-12-04T13:18:08.391907+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "bsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "21.05.02:Прикладная геология"
+        },
+        {
+          "source_key": "21.05.04:Горное дело"
+        },
+        {
+          "source_key": "31.05.02:Педиатрия"
+        },
+        {
+          "source_key": "32.05.01:Медико-профилактическое"
+        },
+        {
+          "source_key": "33.05.01:Фармация"
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология"
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская"
+        },
+        {
+          "source_key": "45.05.01:Перевод и переводоведение"
+        }
+      ],
+      "review_method": "Official Belgorod State University 2026 budget place appendix with quotas (https://abitur.bsuedu.ru/_files/PK2026/KCP_kvota_B_S.pdf). The appendix publishes total, general, special, separate and target places; this review includes only rows with a complete same-line title and five closing columns: 8 specialist programmes with 353 budget places. Wrapped titles, grouped codes and customer-detail rows remain unconfirmed, and the study form is not stated, so no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "21.05.02:Прикладная геология",
+          "title": "Прикладная геология",
+          "code": "21.05.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 1
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.04:Горное дело",
+          "title": "Горное дело",
+          "code": "21.05.04",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "31.05.02:Педиатрия",
+          "title": "Педиатрия",
+          "code": "31.05.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 105,
+          "admission_totals": {
+            "budget_total": 105,
+            "special_quota": 11,
+            "separate_quota": 11,
+            "target_quota": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "32.05.01:Медико-профилактическое",
+          "title": "Медико-профилактическое",
+          "code": "32.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "33.05.01:Фармация",
+          "title": "Фармация",
+          "code": "33.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология",
+          "title": "Клиническая психология",
+          "code": "37.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "separate_quota": 8,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская",
+          "title": "Судебная и прокурорская",
+          "code": "40.05.04",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "special_quota": 2,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.05.01:Перевод и переводоведение",
+          "title": "Перевод и переводоведение",
+          "code": "45.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 57,
+          "admission_totals": {
+            "budget_total": 57,
+            "special_quota": 6,
+            "separate_quota": 9,
+            "target_quota": 0
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

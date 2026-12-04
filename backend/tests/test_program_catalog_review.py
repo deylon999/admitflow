@@ -146,6 +146,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'bmstu-45-03-02-bachelor-2026': ('miccedu-147', 2026),
         'bmstu-45-03-03-bachelor-2026': ('miccedu-147', 2026),
         'bmstu-54-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'bsu-bachelor-kcp-2026': ('miccedu-17', 2026),
+        'bsu-specialist-kcp-2026': ('miccedu-17', 2026),
         'miit-bachelor-places-2026': ('miccedu-1566', 2026),
         'miit-specialist-places-2026': ('miccedu-1566', 2026),
         'madi-bachelor-places-2026': ('miccedu-132', 2026),
@@ -1298,3 +1300,23 @@ def test_utmn_2026_reviews_keep_only_unambiguous_rows():
     assert first['admission_totals'] == {
         'budget_total': 25, 'paid_total': 15, 'special_quota': 3,
         'separate_quota': 5, 'target_quota': 0}
+
+
+def test_bsu_2026_reviews_keep_only_unambiguous_rows():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-17'}
+    assert set(reviews) == {'bsu-bachelor-kcp-2026', 'bsu-specialist-kcp-2026'}
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'bsu-bachelor-kcp-2026': (17, 593),
+        'bsu-specialist-kcp-2026': (8, 353),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 25
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 946
+    assert {p['study_form'] for p in programmes} == {None}
+    assert all(p['groups'] == [] and p['funding'] == 'budget' for p in programmes)
+    exact = next(p for p in programmes if p['code'] == '03.03.02')
+    assert exact['admission_totals'] == {
+        'budget_total': 25, 'special_quota': 3, 'separate_quota': 3,
+        'target_quota': 0}

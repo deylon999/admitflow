@@ -4403,6 +4403,71 @@ def utmn_bvo_2026(body, review):
 PDF_EXTRACTORS['utmn-bvo-2026-v1'] = utmn_bvo_2026
 
 
+BSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+BSU_EXPECTED = {'bachelor': (17, 593), 'specialist': (8, 353)}
+
+
+def bsu_kcp_2026(body, review):
+    """Belgorod State University's 2026 budget place appendix with quotas.
+
+    The official appendix publishes total, general, special, separate and target
+    places. Only rows with a complete same-line title and five closing columns
+    are published; wrapped titles, grouped codes and customer-detail rows remain
+    unconfirmed. The study form is not stated on these rows, so no competition
+    groups are invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-17' or review['level'] not in BSU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 11:
+        raise ValueError('catalog_source_structure_changed')
+    place_line = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+?)\s+'
+                            r'(\d{1,4})\s+(\d{1,4})\s+(\d{1,4})\s+(\d{1,4})\s+(\d{1,4})(?:\s|$)')
+    records = []
+    for page in pdf.pages:
+        text = page.extract_text(extraction_mode='layout')
+        if text is None:
+            raise ValueError('catalog_source_structure_changed')
+        for line in text.splitlines():
+            match = place_line.match(line.strip())
+            if not match:
+                continue
+            code = match.group(1)
+            if code.split('.')[1] != BSU_LEVELS[review['level']]:
+                continue
+            title = clean(match.group(2))
+            values = [int(match.group(index)) for index in range(3, 8)]
+            total, general, special, separate, target = values
+            if total != general + special + separate + target:
+                continue
+            if not title or len(title) > 300 or title.endswith('-') or title.endswith('...'):
+                continue
+            if re.search(r'\s(и|в|на|по|с|для|или)$', title):
+                continue
+            key = f'{code}:{title}'
+            if any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=total, special_quota=special,
+                          separate_quota=separate, target_quota=target)
+            record = _record(key, title, code, None, totals)
+            record['funding'], record['seats'] = 'budget', total
+            records.append(record)
+    if (len(records), sum(record['admission_totals']['budget_total'] for record in records)) != BSU_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['bsu-kcp-2026-v1'] = bsu_kcp_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
