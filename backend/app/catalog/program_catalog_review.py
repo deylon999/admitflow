@@ -4717,6 +4717,128 @@ def nstu_plan_2026(doc, review):
 EXTRACTORS['nstu-plan-2026-v1'] = nstu_plan_2026
 
 
+PETRSU_FORMS = {'очная форма обучения': 'full-time',
+                'очно-заочная форма обучения': 'part-time',
+                'заочная форма обучения': 'extramural'}
+PETRSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+PETRSU_EXPECTED = {
+    ('bachelor', 'full-time'): (54, 1034, 398, 215),
+    ('specialist', 'full-time'): (6, 270, 296, 23),
+    ('bachelor', 'part-time'): (4, 20, 87, 7),
+    ('bachelor', 'extramural'): (19, 145, 178, 49),
+    ('specialist', 'extramural'): (1, 0, 29, 1),
+}
+
+
+def petrsu_kcp_2026(doc, review):
+    """Petrozavodsk State University's official 2026/2027 place plan.
+
+    The page publishes one row per bachelor/specialist programme with the total
+    places including paid ones and separate general, special, target, separate
+    and paid columns. Budget places are the total minus paid places. Every row
+    closes to its published total and the study-form headings delimit the three
+    blocks. The source was captured manually because the site's robots.txt
+    denies automated access to every agent; the original bytes are pinned in
+    the review.
+    """
+    if review['university_id'] != 'miccedu-199' or review['level'] not in PETRSU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in set(PETRSU_FORMS.values()):
+        raise ValueError('catalog_university_scope_mismatch')
+    expected = PETRSU_EXPECTED.get((review['level'], form))
+    if expected is None:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Контрольные цифры приема' not in text or '2026/2027' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.select('div.bachelor-border-table')
+    if len(tables) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    current_form = None
+    for child in tables[0].find_all(recursive=False):
+        heading = child.select_one('div.bachelor-border-form-of-education-inst strong')
+        if heading:
+            label = clean(heading.get_text(' ', strip=True)).lower()
+            if label in PETRSU_FORMS:
+                current_form = PETRSU_FORMS[label]
+            continue
+        if 'row-flex' not in (child.get('class') or []):
+            continue
+        cells = child.find_all(recursive=False)
+        if len(cells) < 8:
+            raise ValueError('catalog_source_structure_changed')
+        code = clean(cells[0].get_text(' ', strip=True))
+        if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            raise ValueError('catalog_source_structure_changed')
+        if code.split('.')[1] != PETRSU_LEVELS[review['level']]:
+            continue
+        if current_form != form:
+            continue
+        title_node = cells[1].select_one('a')
+        if title_node is None:
+            raise ValueError('catalog_source_structure_changed')
+        title = clean(title_node.get_text(' ', strip=True))
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        numbers = []
+        for cell in cells[2:8]:
+            match = re.search(r':\s*(\d+)', clean(cell.get_text(' ', strip=True)))
+            if match is None:
+                raise ValueError('catalog_source_structure_changed')
+            numbers.append(int(match.group(1)))
+        total, general, special, target, separate, paid = numbers
+        if total != general + special + target + separate + paid:
+            raise ValueError('catalog_source_structure_changed')
+        budget = total - paid
+        if budget != general + special + target + separate:
+            raise ValueError('catalog_source_structure_changed')
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300 or any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, paid_total=paid,
+                      special_quota=special, separate_quota=separate,
+                      target_quota=target)
+        record = _record(key, title, code, form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        else:
+            continue
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        token = hashlib.sha256(title.encode('utf-8')).hexdigest()[:16]
+        for category, label, funding, seats in (
+                ('general', 'общий конкурс', 'budget', general),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('general', 'платные места', 'paid', paid)):
+            if not seats:
+                continue
+            official_id = f'{code}:{form}:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'],
+                                        official_id, study_form=form,
+                                        funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label}',
+                study_form=form, funding=funding, category=category, seats=seats))
+        records.append(record)
+    observed = (len(records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['paid_total'] for record in records),
+                sum(len(record['groups']) for record in records))
+    if observed != expected:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['petrsu-kcp-2026-v1'] = petrsu_kcp_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
