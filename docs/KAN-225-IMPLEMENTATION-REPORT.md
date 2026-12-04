@@ -33,8 +33,8 @@
 
 ## Воспроизведение
 
-- `backend`: `python -m pytest -q --require-postgres` с одноразовой `TEST_DATABASE_URL` вида `admitflow_test*`. Миграция проверяется Alembic и тестами upgrade.
-- `frontend`: `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`. Команда `npm run test:auth` запускает аккаунтные и новые сценарии избранного в Chromium, Firefox и WebKit с реальным API и PostgreSQL.
+- Из `backend` выполните `python -m pytest -q --require-postgres` с одноразовой `TEST_DATABASE_URL` вида `admitflow_test*`. Миграция проверяется Alembic и тестами upgrade.
+- Из `frontend` выполните `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`. Команда `npm run test:auth` запускает аккаунтные и новые сценарии избранного в Chromium, Firefox и WebKit с реальным API и PostgreSQL.
 - Браузерный стенд загружает нормализованные факты четырёх официальных программ из проверенного пакета в изолированную схему PostgreSQL. API и UI читают реальные публикации этой схемы. Сетевой сбой моделируется прерыванием одного запроса в браузере. Исторический необработанный HTML в браузерный стенд не включён.
 - Production требует включённой авторизации и штатной публикации сверенных источников. Пустая установка с архивными конкурсами показывает пустой выбор опубликованных программ до их импорта. Проверка production и почтового провайдера остаётся внешней.
 
@@ -44,3 +44,19 @@
 | --- | --- | --- | --- |
 | API и миграция | [#55](https://github.com/deylon999/admitflow/pull/55) | `cafec72ffe995a84060b9fb93a5b0cc0616eb501` | [Checks](https://github.com/deylon999/admitflow/actions/runs/47433709262) |
 | Интерфейс | [#56](https://github.com/deylon999/admitflow/pull/56) | `c8121b95b0607fbc7546b7d50e90248e69deddc8` | [Checks](https://github.com/deylon999/admitflow/actions/runs/47435224239) |
+| Дашборд, перенос и E2E | [#57](https://github.com/deylon999/admitflow/pull/57) | `e3c762f75ddd31e6192441d17a205e9d125657a9`, `cca64af4234485a4b7117f7fddbd8c5ed5b76794`, `472e114a97e135f4066006e4b68fcb7c2d290eab` | [Checks текущего коммита](https://github.com/deylon999/admitflow/pull/57/checks) |
+
+## Результаты проверок
+
+| Проверка | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| GitHub Actions backend + ETL на PR #55 | 1359 | 0 | 1 |
+| Целевые backend и миграции на PostgreSQL 17.11 | 48 | 0 | 0 |
+| Frontend Playwright на стеке с дашбордом | 404 | 0 | 0 |
+| API + PostgreSQL в Chromium | 11 | 0 | 0 |
+| API + PostgreSQL в Firefox | 11 | 0 | 0 |
+| API + PostgreSQL в WebKit | 11 | 0 | 0 |
+
+В каждом из трёх браузеров прошли семь сценариев аккаунта и четыре новых сценария KAN-225. Пропуск ETL относится к отсутствующему внешнему набору MICCEDU. Lint, TypeScript, сборка, проверка ссылок и реестра задач прошли. Миграция `0018` применена поверх `0017` и с пустой БД. `alembic check` не выявил расхождений. OpenAPI после изменений содержит 53 пути и сохраняет контрольную сумму прежних 48 путей и их схем при исключении новых endpoints и DTO.
+
+Все PR открыты для ревью. Результаты полного набора для последнего SHA доступны в Checks соответствующего PR. Сценарии используют изолированный PostgreSQL и тестовый почтовый транспорт. Внешний HTTPS-стенд, доставка через реального SMTP-провайдера и точное сравнение с историческими скриншотами в этот прогон не входили.

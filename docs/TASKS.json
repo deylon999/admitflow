@@ -10537,7 +10537,7 @@
       "phase": "E7",
       "priority": "P1",
       "size": "L",
-      "status": "in_progress",
+      "status": "review",
       "dependsOn": [],
       "deliverables": [
         "docs/KAN-225-IMPLEMENTATION-REPORT.md"
@@ -10548,7 +10548,20 @@
       "acceptance": [
         "Избранное сохраняет опубликованные программы, соблюдает лимит и изоляцию владельцев. Гостевой список переживает reload и переносится по запросу, сохраняя непринятые ID. Сравнение 2–4 программ восстанавливается из публичного URL и показывает подтверждённые поля и их происхождение. Миграция, PostgreSQL, интерфейс, изоляция аккаунтов и браузерные сценарии проверены."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/KAN-225-IMPLEMENTATION-REPORT.md",
+          "note": "PR #55 → #56 → #57. Изоляция владельцев, миграция, частичный перенос и сравнение. 404 frontend, 11/11 в каждом из Chromium, Firefox и WebKit на PostgreSQL."
+        },
+        {
+          "path": "backend/tests/test_favorite_programs.py",
+          "note": "Native PostgreSQL CRUD, дубли, лимит, конкурентные записи, доступ, каскад и подтверждённое сравнение."
+        },
+        {
+          "path": "frontend/tests/favorites-live.spec.ts",
+          "note": "Четыре новых браузерных сценария в каждом движке с опубликованными фактами ВШЭ и СГУ."
+        }
+      ],
       "blockedReason": null
     }
   ]
