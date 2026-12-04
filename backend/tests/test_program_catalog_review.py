@@ -186,6 +186,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'mephi-specialist-places-2026': ('miccedu-165', 2026),
         'leti-bachelor-places-2026': ('miccedu-247', 2026),
         'leti-specialist-places-2026': ('miccedu-247', 2026),
+        'mglu-bachelor-places-2026': ('miccedu-141', 2026),
+        'mglu-specialist-places-2026': ('miccedu-141', 2026),
         'mgppu-bachelor-places-2026': ('miccedu-2151', 2026),
         'mgsu-bachelor-plan-2026': ('miccedu-144', 2026),
         'mgsu-specialist-plan-2026': ('miccedu-144', 2026),
@@ -219,6 +221,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'vstu-specialist-places-2026': ('miccedu-35', 2026),
         'narfu-bachelor-places-2026': ('miccedu-1544', 2026),
         'narfu-specialist-places-2026': ('miccedu-1544', 2026),
+        'rosunimed-bachelor-plan-2026': ('miccedu-1610', 2026),
+        'rosunimed-specialist-plan-2026': ('miccedu-1610', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
@@ -810,3 +814,55 @@ def test_mgtu_ga_and_timiryazev_2026_reviews_reconcile_published_totals():
     assert all(p['funding'] == 'budget' and p['seats'] > 0 and p['groups'] == []
                for p in timiryazev)
     assert {p['study_form'] for p in timiryazev} == {'full-time'}
+
+
+def test_rosunimed_and_mglu_2026_reviews_reconcile_published_totals():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] in ('miccedu-1610', 'miccedu-141')}
+    assert set(reviews) == {'rosunimed-bachelor-plan-2026',
+                            'rosunimed-specialist-plan-2026',
+                            'mglu-bachelor-places-2026', 'mglu-specialist-places-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals'].get('budget_total') or 0 for p in r['programs']),
+                  sum(p['admission_totals'].get('paid_total') or 0 for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'rosunimed-bachelor-plan-2026': (4, 14, 34, 0),
+        'rosunimed-specialist-plan-2026': (6, 23, 731, 0),
+        'mglu-bachelor-places-2026': (15, 13, 628, 480),
+        'mglu-specialist-places-2026': (2, 0, 118, 80),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 27
+    assert sum(p['admission_totals'].get('budget_total') or 0 for p in programmes) == 1511
+    assert sum(p['admission_totals'].get('paid_total') or 0 for p in programmes) == 560
+
+    rosunimed = [p for key in ('rosunimed-bachelor-plan-2026',
+                               'rosunimed-specialist-plan-2026')
+                 for p in reviews[key]['programs']]
+    assert {p['study_form'] for p in rosunimed} <= {'full-time', 'extramural'}
+    assert all(set(p['admission_totals']) ==
+               {'budget_total', 'special_quota', 'separate_quota', 'target_quota'}
+               for p in rosunimed)
+    assert all(sum(g['seats'] for g in p['groups']) == p['admission_totals']['budget_total']
+               for p in rosunimed)
+    lechenie = next(p for p in rosunimed if p['code'] == '31.05.01')
+    assert lechenie['seats'] == 362
+    assert lechenie['admission_totals'] == {
+        'budget_total': 362, 'special_quota': 37, 'separate_quota': 37,
+        'target_quota': 190}
+
+    mglu = [p for key in ('mglu-bachelor-places-2026', 'mglu-specialist-places-2026')
+            for p in reviews[key]['programs']]
+    formed = [p for p in mglu if p['study_form'] is not None]
+    assert len(formed) == 3 and {p['study_form'] for p in formed} == {
+        'full-time', 'part-time', 'extramural'}
+    assert all(p['groups'] for p in formed)
+    assert all(p['groups'] == [] for p in mglu if p['study_form'] is None)
+    linguistics = next(p for p in formed if p['study_form'] == 'full-time')
+    assert (linguistics['seats'], linguistics['admission_totals']['paid_total']) == (341, 243)
+    assert [g['category'] for g in linguistics['groups']] == [
+        'general', 'special-quota', 'separate-quota', 'target-quota', 'general']
+    assert sum(g['seats'] for g in linguistics['groups'] if g['funding'] == 'budget') == 341
+    assert sum(g['seats'] for g in linguistics['groups'] if g['funding'] == 'paid') == 243
+    paid_only = [p for p in mglu if p['funding'] == 'paid']
+    assert len(paid_only) == 3 and sum(p['seats'] for p in paid_only) == 55

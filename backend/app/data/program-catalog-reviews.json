@@ -68708,6 +68708,1091 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "rosunimed-bachelor-plan-2026",
+      "university_id": "miccedu-1610",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "rosunimed-bachelor-plan-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Российский университет медицины\" Министерства здравоохранения Российской Федерации",
+      "university_url": "https://www.rosunimed.ru",
+      "region": "г.Москва",
+      "url": "https://rosunimed.ru/page/kolichestvo-mest-dlya-priema-na-obuchenie-v-ramkakh-kontrolnykh-tsifr-po-razlichnym-usloviyam-postup/",
+      "final_url": "https://rosunimed.ru/page/kolichestvo-mest-dlya-priema-na-obuchenie-v-ramkakh-kontrolnykh-tsifr-po-razlichnym-usloviyam-postup/",
+      "original_sha256": "1c4422db02cd0ac64f00e19d3af09a4294e4f19714d130c6ed52a3878b03d154",
+      "fetched_at": "2026-12-04T10:28:33.104837+00:00",
+      "checked_at": "2026-12-04T10:28:48.288707+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "rosunimed-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "38.03.01:Экономика:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time"
+        },
+        {
+          "source_key": "39.03.02:Социальная работа:full-time"
+        },
+        {
+          "source_key": "39.03.02:Социальная работа:extramural"
+        }
+      ],
+      "review_method": "Official Russian University of Medicine 2026/27 budget place plan with special, separate and target quotas (https://rosunimed.ru/page/kolichestvo-mest-dlya-priema-na-obuchenie-v-ramkakh-kontrolnykh-tsifr-po-razlichnym-usloviyam-postup/). Every row publishes the total and all four columns, and each total reconciles exactly with special + separate + target + general-competition places: 34 bachelor places in 4 programme/form rows. Paid places are published on a separate official page and are not merged here because a second document would create a duplicate programme identity; the master's section is out of scope.",
+      "programs": [
+        {
+          "source_key": "38.03.01:Экономика:full-time",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "84abfe3d-ecbd-5886-952b-3cf2db1c011a",
+              "official_id": "38.03.01:full-time:budget:general:85ef9c26c07bdf42",
+              "title": "Экономика · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "806b430c-c189-5838-bcef-e77b054e6f7b",
+              "official_id": "38.03.01:full-time:budget:special-quota:85ef9c26c07bdf42",
+              "title": "Экономика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "40b11bff-abee-5323-b0fa-aef4b5c2216b",
+              "official_id": "38.03.01:full-time:budget:separate-quota:85ef9c26c07bdf42",
+              "title": "Экономика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "c8577d46-5391-593c-a75c-9738b8bf0f4d",
+              "official_id": "38.03.01:full-time:budget:target-quota:85ef9c26c07bdf42",
+              "title": "Экономика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "7dd21dd9-072c-5ea7-b21a-f4b73f0d6143",
+              "official_id": "38.03.02:full-time:budget:general:0299e3aab1f80942",
+              "title": "Менеджмент · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "44325ee4-fbeb-5fe6-8ca2-165776d26632",
+              "official_id": "38.03.02:full-time:budget:special-quota:0299e3aab1f80942",
+              "title": "Менеджмент · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "bb82e8d5-3da9-5c11-9246-b3067dec944a",
+              "official_id": "38.03.02:full-time:budget:separate-quota:0299e3aab1f80942",
+              "title": "Менеджмент · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "28919cbe-9e47-51ba-9bf8-29fea0f5cd6e",
+              "official_id": "38.03.02:full-time:budget:target-quota:0299e3aab1f80942",
+              "title": "Менеджмент · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "39.03.02:Социальная работа:full-time",
+          "title": "Социальная работа",
+          "code": "39.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "06f04ee5-8242-5e50-84b8-3419efef8ee2",
+              "official_id": "39.03.02:full-time:budget:general:deda4e82d4042830",
+              "title": "Социальная работа · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "60bccd4e-2a74-51b3-a4e8-05be69aab533",
+              "official_id": "39.03.02:full-time:budget:special-quota:deda4e82d4042830",
+              "title": "Социальная работа · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "26f4aa56-3943-57c5-b17a-fa9f4f3948bc",
+              "official_id": "39.03.02:full-time:budget:separate-quota:deda4e82d4042830",
+              "title": "Социальная работа · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "39.03.02:Социальная работа:extramural",
+          "title": "Социальная работа",
+          "code": "39.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "5ad46bec-8a51-5ede-8f9c-dc3df439ab65",
+              "official_id": "39.03.02:extramural:budget:general:e9a1863df75723a6",
+              "title": "Социальная работа · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "cfa348da-fbec-578e-97f6-963c3ce1c017",
+              "official_id": "39.03.02:extramural:budget:special-quota:e9a1863df75723a6",
+              "title": "Социальная работа · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "8ef4691a-2112-5044-bf89-f776c3ac18cf",
+              "official_id": "39.03.02:extramural:budget:separate-quota:e9a1863df75723a6",
+              "title": "Социальная работа · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "rosunimed-specialist-plan-2026",
+      "university_id": "miccedu-1610",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "rosunimed-specialist-plan-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Российский университет медицины\" Министерства здравоохранения Российской Федерации",
+      "university_url": "https://www.rosunimed.ru",
+      "region": "г.Москва",
+      "url": "https://rosunimed.ru/page/kolichestvo-mest-dlya-priema-na-obuchenie-v-ramkakh-kontrolnykh-tsifr-po-razlichnym-usloviyam-postup/",
+      "final_url": "https://rosunimed.ru/page/kolichestvo-mest-dlya-priema-na-obuchenie-v-ramkakh-kontrolnykh-tsifr-po-razlichnym-usloviyam-postup/",
+      "original_sha256": "1c4422db02cd0ac64f00e19d3af09a4294e4f19714d130c6ed52a3878b03d154",
+      "fetched_at": "2026-12-04T10:28:33.104837+00:00",
+      "checked_at": "2026-12-04T10:28:48.288707+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "rosunimed-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "30.05.03:Медицинская кибернетика:full-time"
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело:full-time"
+        },
+        {
+          "source_key": "31.05.02:Педиатрия:full-time"
+        },
+        {
+          "source_key": "31.05.03:Стоматология:full-time"
+        },
+        {
+          "source_key": "33.05.01:Фармация:full-time"
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология:full-time"
+        }
+      ],
+      "review_method": "Official Russian University of Medicine 2026/27 budget place plan with special, separate and target quotas (https://rosunimed.ru/page/kolichestvo-mest-dlya-priema-na-obuchenie-v-ramkakh-kontrolnykh-tsifr-po-razlichnym-usloviyam-postup/). Every row publishes the total and all four columns, and each total reconciles exactly with special + separate + target + general-competition places: 731 specialist places in 6 programme/form rows. Paid places are published on a separate official page and are not merged here because a second document would create a duplicate programme identity; the master's section is out of scope.",
+      "programs": [
+        {
+          "source_key": "30.05.03:Медицинская кибернетика:full-time",
+          "title": "Медицинская кибернетика",
+          "code": "30.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "11683d58-4850-5f00-abd9-843a21fbac39",
+              "official_id": "30.05.03:full-time:budget:general:dd011af82d8295aa",
+              "title": "Медицинская кибернетика · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "d43fe0c5-ee22-51d3-b91c-246959b1cc77",
+              "official_id": "30.05.03:full-time:budget:special-quota:dd011af82d8295aa",
+              "title": "Медицинская кибернетика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "79dd1182-55ef-5046-a7a5-c6d4161b124e",
+              "official_id": "30.05.03:full-time:budget:separate-quota:dd011af82d8295aa",
+              "title": "Медицинская кибернетика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело:full-time",
+          "title": "Лечебное дело",
+          "code": "31.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 362,
+          "admission_totals": {
+            "budget_total": 362,
+            "special_quota": 37,
+            "separate_quota": 37,
+            "target_quota": 190
+          },
+          "groups": [
+            {
+              "id": "a961e7b8-4dd8-561f-a2e2-1521a5019dda",
+              "official_id": "31.05.01:full-time:budget:general:c26b90d976168dcc",
+              "title": "Лечебное дело · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 98
+            },
+            {
+              "id": "df4c829d-47e7-5da3-af39-15c7a1525347",
+              "official_id": "31.05.01:full-time:budget:special-quota:c26b90d976168dcc",
+              "title": "Лечебное дело · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 37
+            },
+            {
+              "id": "c3184781-2d14-50e1-b82e-631bb7ca7711",
+              "official_id": "31.05.01:full-time:budget:separate-quota:c26b90d976168dcc",
+              "title": "Лечебное дело · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 37
+            },
+            {
+              "id": "d8d3c157-a564-5e9e-a739-3a86b03e9951",
+              "official_id": "31.05.01:full-time:budget:target-quota:c26b90d976168dcc",
+              "title": "Лечебное дело · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 190
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.02:Педиатрия:full-time",
+          "title": "Педиатрия",
+          "code": "31.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 20
+          },
+          "groups": [
+            {
+              "id": "acd8b9ec-ae7f-5d6b-a083-b66e06a0a8ef",
+              "official_id": "31.05.02:full-time:budget:general:a57332979382bcc9",
+              "title": "Педиатрия · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "07329e2a-74d1-59a8-a6fa-9b379061d6ad",
+              "official_id": "31.05.02:full-time:budget:special-quota:a57332979382bcc9",
+              "title": "Педиатрия · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "313ebb21-b2b7-55b6-b38c-2441e3939184",
+              "official_id": "31.05.02:full-time:budget:separate-quota:a57332979382bcc9",
+              "title": "Педиатрия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "824ac8ff-0660-5945-b848-ed010dd39e28",
+              "official_id": "31.05.02:full-time:budget:target-quota:a57332979382bcc9",
+              "title": "Педиатрия · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.03:Стоматология:full-time",
+          "title": "Стоматология",
+          "code": "31.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 283,
+          "admission_totals": {
+            "budget_total": 283,
+            "special_quota": 29,
+            "separate_quota": 40,
+            "target_quota": 94
+          },
+          "groups": [
+            {
+              "id": "ee8ff37e-3cd2-5572-beeb-2a2c906b4eb9",
+              "official_id": "31.05.03:full-time:budget:general:c9eaa7d18a2c8c46",
+              "title": "Стоматология · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 120
+            },
+            {
+              "id": "9154759f-e886-5d1e-92f1-e41952133b03",
+              "official_id": "31.05.03:full-time:budget:special-quota:c9eaa7d18a2c8c46",
+              "title": "Стоматология · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 29
+            },
+            {
+              "id": "3d661aee-a2fc-5f82-a597-43522f9a90f7",
+              "official_id": "31.05.03:full-time:budget:separate-quota:c9eaa7d18a2c8c46",
+              "title": "Стоматология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 40
+            },
+            {
+              "id": "fb1cc6eb-8c0c-55b2-acfc-5bfcb7b74e24",
+              "official_id": "31.05.03:full-time:budget:target-quota:c9eaa7d18a2c8c46",
+              "title": "Стоматология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 94
+            }
+          ]
+        },
+        {
+          "source_key": "33.05.01:Фармация:full-time",
+          "title": "Фармация",
+          "code": "33.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "53dd5e69-6d62-5f56-8e76-793be9c53a0a",
+              "official_id": "33.05.01:full-time:budget:general:0c8fe637c51e6fb2",
+              "title": "Фармация · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "7a34a047-2dcf-5f85-9146-9aab781cef3b",
+              "official_id": "33.05.01:full-time:budget:special-quota:0c8fe637c51e6fb2",
+              "title": "Фармация · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "f240f75c-4e06-5e06-ac07-92d354d576c8",
+              "official_id": "33.05.01:full-time:budget:separate-quota:0c8fe637c51e6fb2",
+              "title": "Фармация · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "c283d04d-c4b9-505c-a161-b022d982bddb",
+              "official_id": "33.05.01:full-time:budget:target-quota:0c8fe637c51e6fb2",
+              "title": "Фармация · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология:full-time",
+          "title": "Клиническая психология",
+          "code": "37.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 36,
+          "admission_totals": {
+            "budget_total": 36,
+            "special_quota": 4,
+            "separate_quota": 4,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "e51dd1ef-ac7d-567c-8997-195519570de4",
+              "official_id": "37.05.01:full-time:budget:general:c776030c47134b55",
+              "title": "Клиническая психология · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 26
+            },
+            {
+              "id": "bfb6b797-0766-5493-a0b2-1ff143417d31",
+              "official_id": "37.05.01:full-time:budget:special-quota:c776030c47134b55",
+              "title": "Клиническая психология · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "4ab89bd8-33dd-5d49-bcc5-a0a3f8b42b57",
+              "official_id": "37.05.01:full-time:budget:separate-quota:c776030c47134b55",
+              "title": "Клиническая психология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "38a64e0b-38eb-5c2b-bfca-ae7ca5afcdff",
+              "official_id": "37.05.01:full-time:budget:target-quota:c776030c47134b55",
+              "title": "Клиническая психология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mglu-bachelor-places-2026",
+      "university_id": "miccedu-141",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mglu-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский государственный лингвистический университет\"",
+      "university_url": "https://linguanet.ru",
+      "region": "г.Москва",
+      "url": "https://linguanet.ru/pk/kolichestvo_mest_dlya_priema.php?l=bak",
+      "final_url": "https://linguanet.ru/pk/kolichestvo_mest_dlya_priema.php?l=bak",
+      "original_sha256": "b96f6791c7cb411043a39cfa760e242bb3e4c773bc364fd4240c73699a5e20a7",
+      "fetched_at": "2026-12-04T10:28:35.283092+00:00",
+      "checked_at": "2026-12-04T10:28:48.288707+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mglu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "Лингвистика:full-time"
+        },
+        {
+          "source_key": "Лингвистика:part-time"
+        },
+        {
+          "source_key": "Лингвистика:extramural"
+        },
+        {
+          "source_key": "Фундаментальная и прикладная лингвистика:unknown"
+        },
+        {
+          "source_key": "Международные отношения:unknown"
+        },
+        {
+          "source_key": "Зарубежное регионоведение:unknown"
+        },
+        {
+          "source_key": "Политология:unknown"
+        },
+        {
+          "source_key": "Журналистика:unknown"
+        },
+        {
+          "source_key": "Реклама и связи с общественностью:unknown"
+        },
+        {
+          "source_key": "Социология:unknown"
+        },
+        {
+          "source_key": "Информационная безопасность:unknown"
+        },
+        {
+          "source_key": "Теология:unknown"
+        },
+        {
+          "source_key": "Юриспруденция:unknown"
+        },
+        {
+          "source_key": "Гостиничное дело:unknown"
+        },
+        {
+          "source_key": "Культурология:unknown"
+        }
+      ],
+      "review_method": "Official Moscow State Linguistic University 2026 place page \"Количество мест для приема 2026\" (https://linguanet.ru/pk/kolichestvo_mest_dlya_priema.php?l=bak). The bachelor/specialist table publishes net budget places, contract places and separate, special and target quotas: 628 bachelor budget and 480 paid places in 15 direction rows. Study form is stated only for the three Linguistics variants; the other rows keep an unknown form and receive no competition groups rather than an inferred full-time form. The master's and doctoral tables are out of scope.",
+      "programs": [
+        {
+          "source_key": "Лингвистика:full-time",
+          "title": "Лингвистика",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 341,
+          "admission_totals": {
+            "budget_total": 341,
+            "special_quota": 36,
+            "separate_quota": 40,
+            "target_quota": 1,
+            "paid_total": 243
+          },
+          "groups": [
+            {
+              "id": "bee9d09e-fbf3-5844-889e-7813c9c41d88",
+              "official_id": "Лингвистика:full-time:budget:general:67eb0d8d3bd127b9",
+              "title": "Лингвистика · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 264
+            },
+            {
+              "id": "4362d413-fc40-59ab-97ee-cb42f1a32cd5",
+              "official_id": "Лингвистика:full-time:budget:special-quota:67eb0d8d3bd127b9",
+              "title": "Лингвистика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 36
+            },
+            {
+              "id": "dc2bf3db-2786-51c3-a109-9dd5a0d2c913",
+              "official_id": "Лингвистика:full-time:budget:separate-quota:67eb0d8d3bd127b9",
+              "title": "Лингвистика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 40
+            },
+            {
+              "id": "2095b428-732f-5c49-994d-1aaece32a469",
+              "official_id": "Лингвистика:full-time:budget:target-quota:67eb0d8d3bd127b9",
+              "title": "Лингвистика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "94052abb-12b4-5aa3-8df4-6a292206665e",
+              "official_id": "Лингвистика:full-time:paid:general:67eb0d8d3bd127b9",
+              "title": "Лингвистика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 243
+            }
+          ]
+        },
+        {
+          "source_key": "Лингвистика:part-time",
+          "title": "Лингвистика",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 71,
+          "admission_totals": {
+            "budget_total": 71,
+            "special_quota": 8,
+            "separate_quota": 10,
+            "target_quota": 0,
+            "paid_total": 40
+          },
+          "groups": [
+            {
+              "id": "3edea373-7cc1-579e-9d8e-6e4a6c37c34f",
+              "official_id": "Лингвистика:part-time:budget:general:aee6514a28fd1812",
+              "title": "Лингвистика · основные бюджетные места",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 53
+            },
+            {
+              "id": "710adf41-3b40-5e46-8bfa-0a0fc59386aa",
+              "official_id": "Лингвистика:part-time:budget:special-quota:aee6514a28fd1812",
+              "title": "Лингвистика · особая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 8
+            },
+            {
+              "id": "f4064b39-b8bc-5d0f-9feb-2f3a97c4d2a2",
+              "official_id": "Лингвистика:part-time:budget:separate-quota:aee6514a28fd1812",
+              "title": "Лингвистика · отдельная квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 10
+            },
+            {
+              "id": "7775b59d-7759-57df-b3e3-38e7c84cff8f",
+              "official_id": "Лингвистика:part-time:paid:general:aee6514a28fd1812",
+              "title": "Лингвистика · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        },
+        {
+          "source_key": "Лингвистика:extramural",
+          "title": "Лингвистика",
+          "code": null,
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "special_quota": 4,
+            "separate_quota": 6,
+            "target_quota": 0,
+            "paid_total": 20
+          },
+          "groups": [
+            {
+              "id": "f1fdf11e-6b17-58b2-a05a-8dc50e0031f2",
+              "official_id": "Лингвистика:extramural:budget:general:fdef3e663334077e",
+              "title": "Лингвистика · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 30
+            },
+            {
+              "id": "86c8424f-6f6a-5030-bf6f-587ed5b0a75c",
+              "official_id": "Лингвистика:extramural:budget:special-quota:fdef3e663334077e",
+              "title": "Лингвистика · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "9460aa37-0753-51dc-ae14-6d29acc72a9c",
+              "official_id": "Лингвистика:extramural:budget:separate-quota:fdef3e663334077e",
+              "title": "Лингвистика · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "8162e017-b5be-5d51-a44c-527cb97b8af6",
+              "official_id": "Лингвистика:extramural:paid:general:fdef3e663334077e",
+              "title": "Лингвистика · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "Фундаментальная и прикладная лингвистика:unknown",
+          "title": "Фундаментальная и прикладная лингвистика",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Международные отношения:unknown",
+          "title": "Международные отношения",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 39,
+          "admission_totals": {
+            "budget_total": 39,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 0,
+            "paid_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Зарубежное регионоведение:unknown",
+          "title": "Зарубежное регионоведение",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 45,
+          "admission_totals": {
+            "budget_total": 45,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Политология:unknown",
+          "title": "Политология",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Журналистика:unknown",
+          "title": "Журналистика",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Реклама и связи с общественностью:unknown",
+          "title": "Реклама и связи с общественностью",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0,
+            "paid_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Социология:unknown",
+          "title": "Социология",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0,
+            "paid_total": 6
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Информационная безопасность:unknown",
+          "title": "Информационная безопасность",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 2,
+            "separate_quota": 4,
+            "target_quota": 0,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Теология:unknown",
+          "title": "Теология",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 2,
+            "separate_quota": 4,
+            "target_quota": 0,
+            "paid_total": 2
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Юриспруденция:unknown",
+          "title": "Юриспруденция",
+          "code": null,
+          "study_form": null,
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Гостиничное дело:unknown",
+          "title": "Гостиничное дело",
+          "code": null,
+          "study_form": null,
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Культурология:unknown",
+          "title": "Культурология",
+          "code": null,
+          "study_form": null,
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "paid_total": 15
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mglu-specialist-places-2026",
+      "university_id": "miccedu-141",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "mglu-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский государственный лингвистический университет\"",
+      "university_url": "https://linguanet.ru",
+      "region": "г.Москва",
+      "url": "https://linguanet.ru/pk/kolichestvo_mest_dlya_priema.php?l=bak",
+      "final_url": "https://linguanet.ru/pk/kolichestvo_mest_dlya_priema.php?l=bak",
+      "original_sha256": "b96f6791c7cb411043a39cfa760e242bb3e4c773bc364fd4240c73699a5e20a7",
+      "fetched_at": "2026-12-04T10:28:35.283092+00:00",
+      "checked_at": "2026-12-04T10:28:48.288707+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mglu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "Перевод и переводоведение:unknown"
+        },
+        {
+          "source_key": "Правовое обеспечение национальной безопасности:unknown"
+        }
+      ],
+      "review_method": "Official Moscow State Linguistic University 2026 place page \"Количество мест для приема 2026\" (https://linguanet.ru/pk/kolichestvo_mest_dlya_priema.php?l=bak). The bachelor/specialist table publishes net budget places, contract places and separate, special and target quotas: 118 specialist budget and 80 paid places in 2 direction rows. Neither specialist row states a study form, so both keep an unknown form and receive no competition groups rather than an inferred full-time form. The master's and doctoral tables are out of scope.",
+      "programs": [
+        {
+          "source_key": "Перевод и переводоведение:unknown",
+          "title": "Перевод и переводоведение",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 115,
+          "admission_totals": {
+            "budget_total": 115,
+            "special_quota": 14,
+            "separate_quota": 16,
+            "target_quota": 0,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Правовое обеспечение национальной безопасности:unknown",
+          "title": "Правовое обеспечение национальной безопасности",
+          "code": null,
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "special_quota": 1,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
