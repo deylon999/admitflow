@@ -69793,6 +69793,270 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "marhi-bachelor-plan-2026",
+      "university_id": "miccedu-133",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "marhi-bachelor-plan-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский архитектурный институт (государственная академия)\"",
+      "university_url": "http://www.marhi.ru",
+      "region": "г.Москва",
+      "url": "https://marhi.ru/abiturient/A_BAK/index.php",
+      "final_url": "https://marhi.ru/abiturient/A_BAK/index.php",
+      "original_sha256": "ab47f0cc6c6e7bbc18dad6c8b0afd5fce5321832683b19cae2eb26d483670d96",
+      "fetched_at": "2026-12-04T10:40:31.070536+00:00",
+      "checked_at": "2026-12-04T10:41:42.667445+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "marhi-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "07.03.01:Архитектура:full-time"
+        },
+        {
+          "source_key": "07.03.03:Дизайн архитектурной среды:full-time"
+        },
+        {
+          "source_key": "07.03.01:Архитектура:part-time"
+        }
+      ],
+      "review_method": "Official Moscow Architectural Institute 2026 bachelor place page (https://marhi.ru/abiturient/A_BAK/index.php). The full-time form publishes 163 budget places for Architecture 07.03.01 and 12 for Design of the Architectural Environment 07.03.03; the part-time form publishes an Architecture row. Budget totals are exact. Commercial places are stated only as \"не менее 150/5/160\", so no exact paid total is published, and the special, target and separate quota rules are percentages of the budget total rather than seat counts, so no quota seats or competition groups are invented. The part-time Architecture row keeps its seats unset because only a commercial minimum is published.",
+      "programs": [
+        {
+          "source_key": "07.03.01:Архитектура:full-time",
+          "title": "Архитектура",
+          "code": "07.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 163,
+          "admission_totals": {
+            "budget_total": 163
+          },
+          "groups": []
+        },
+        {
+          "source_key": "07.03.03:Дизайн архитектурной среды:full-time",
+          "title": "Дизайн архитектурной среды",
+          "code": "07.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "07.03.01:Архитектура:part-time",
+          "title": "Архитектура",
+          "code": "07.03.01",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": null,
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "rghpu-bachelor-places-2026",
+      "university_id": "miccedu-159",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "rghpu-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Российский государственный художественно-промышленный университет им. С.Г. Строганова»",
+      "university_url": "https://академия-строганова.рф",
+      "region": "г.Москва",
+      "url": "https://rghpu.ru/uploads/catalogfiles/9692_prilozhenie-5.-kolichestvo-mest-dlya-priema-na-obuchenie---bakalavriat,-speczialitet-(2026).pdf",
+      "final_url": "https://rghpu.ru/uploads/catalogfiles/9692_prilozhenie-5.-kolichestvo-mest-dlya-priema-na-obuchenie---bakalavriat,-speczialitet-(2026).pdf",
+      "original_sha256": "068bca58c139cb87745d5da09ee3fea8fdf9d5dea92b69e564082dc000d8db02",
+      "fetched_at": "2026-12-04T10:40:33.227380+00:00",
+      "checked_at": "2026-12-04T10:41:42.667445+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "rghpu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "54.03.01:Дизайн"
+        },
+        {
+          "source_key": "54.03.02:Декоративно-прикладное искусство и народные промыслы"
+        },
+        {
+          "source_key": "54.03.04:Реставрация"
+        },
+        {
+          "source_key": "50.03.04:Теория и история искусств"
+        }
+      ],
+      "review_method": "Official Stroganov University 2026/27 Appendix 5 \"Количество мест для приема на обучение\" (https://rghpu.ru/uploads/catalogfiles/9692_prilozhenie-5.-kolichestvo-mest-dlya-priema-na-obuchenie---bakalavriat,-speczialitet-(2026).pdf). The appendix publishes one row per bachelor direction with the budget total, special, separate, target and main-competition places and paid places: 4 directions, 179 budget and 134 paid places, and every row reconciles (for example 108 = 1 target + 16 special + 16 separate + 75 main). The document does not state a study form, so the form stays unknown and no competition groups are invented; profile sub-rows are not merged into the direction totals.",
+      "programs": [
+        {
+          "source_key": "54.03.01:Дизайн",
+          "title": "Дизайн",
+          "code": "54.03.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 108,
+          "admission_totals": {
+            "budget_total": 108,
+            "special_quota": 16,
+            "separate_quota": 16,
+            "target_quota": 1,
+            "paid_total": 105
+          },
+          "groups": []
+        },
+        {
+          "source_key": "54.03.02:Декоративно-прикладное искусство и народные промыслы",
+          "title": "Декоративно-прикладное искусство и народные промыслы",
+          "code": "54.03.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 49,
+          "admission_totals": {
+            "budget_total": 49,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 0,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "54.03.04:Реставрация",
+          "title": "Реставрация",
+          "code": "54.03.04",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 1,
+            "paid_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "50.03.04:Теория и история искусств",
+          "title": "Теория и история искусств",
+          "code": "50.03.04",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0,
+            "paid_total": 5
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "rghpu-specialist-places-2026",
+      "university_id": "miccedu-159",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "rghpu-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Российский государственный художественно-промышленный университет им. С.Г. Строганова»",
+      "university_url": "https://академия-строганова.рф",
+      "region": "г.Москва",
+      "url": "https://rghpu.ru/uploads/catalogfiles/9692_prilozhenie-5.-kolichestvo-mest-dlya-priema-na-obuchenie---bakalavriat,-speczialitet-(2026).pdf",
+      "final_url": "https://rghpu.ru/uploads/catalogfiles/9692_prilozhenie-5.-kolichestvo-mest-dlya-priema-na-obuchenie---bakalavriat,-speczialitet-(2026).pdf",
+      "original_sha256": "068bca58c139cb87745d5da09ee3fea8fdf9d5dea92b69e564082dc000d8db02",
+      "fetched_at": "2026-12-04T10:40:33.227380+00:00",
+      "checked_at": "2026-12-04T10:41:42.667445+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "rghpu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "54.05.01:Монументально-декоративное искусство"
+        },
+        {
+          "source_key": "54.05.02:Живопись"
+        },
+        {
+          "source_key": "54.05.03:Графика"
+        }
+      ],
+      "review_method": "Official Stroganov University 2026/27 Appendix 5 \"Количество мест для приема на обучение\" (https://rghpu.ru/uploads/catalogfiles/9692_prilozhenie-5.-kolichestvo-mest-dlya-priema-na-obuchenie---bakalavriat,-speczialitet-(2026).pdf). The appendix publishes one row per specialist direction with the budget total, special, separate and main-competition places and paid places: 3 directions, 85 budget and 55 paid places, and every row reconciles. The document does not state a study form, so the form stays unknown and no competition groups are invented; specialization sub-rows are not merged into the direction totals.",
+      "programs": [
+        {
+          "source_key": "54.05.01:Монументально-декоративное искусство",
+          "title": "Монументально-декоративное искусство",
+          "code": "54.05.01",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 46,
+          "admission_totals": {
+            "budget_total": 46,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 0,
+            "paid_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "54.05.02:Живопись",
+          "title": "Живопись",
+          "code": "54.05.02",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "54.05.03:Графика",
+          "title": "Графика",
+          "code": "54.05.03",
+          "study_form": null,
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

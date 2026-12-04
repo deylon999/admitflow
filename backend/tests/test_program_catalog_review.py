@@ -171,6 +171,7 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'isu-specialist-places-2026': ('miccedu-83', 2026),
         'mari-bachelor-places-2026': ('miccedu-124', 2026),
         'mari-specialist-places-2026': ('miccedu-124', 2026),
+        'marhi-bachelor-plan-2026': ('miccedu-133', 2026),
         'guap-bachelor-places-2026': ('guap-spb', 2026),
         'guap-specialist-places-2026': ('guap-spb', 2026),
         'guu-bachelor-places-2026': ('miccedu-60', 2026),
@@ -221,6 +222,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'vstu-specialist-places-2026': ('miccedu-35', 2026),
         'narfu-bachelor-places-2026': ('miccedu-1544', 2026),
         'narfu-specialist-places-2026': ('miccedu-1544', 2026),
+        'rghpu-bachelor-places-2026': ('miccedu-159', 2026),
+        'rghpu-specialist-places-2026': ('miccedu-159', 2026),
         'rosunimed-bachelor-plan-2026': ('miccedu-1610', 2026),
         'rosunimed-specialist-plan-2026': ('miccedu-1610', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
@@ -866,3 +869,70 @@ def test_rosunimed_and_mglu_2026_reviews_reconcile_published_totals():
     assert sum(g['seats'] for g in linguistics['groups'] if g['funding'] == 'paid') == 243
     paid_only = [p for p in mglu if p['funding'] == 'paid']
     assert len(paid_only) == 3 and sum(p['seats'] for p in paid_only) == 55
+
+
+def test_marhi_and_rghpu_2026_reviews_reconcile_published_totals():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] in ('miccedu-133', 'miccedu-159')}
+    assert set(reviews) == {'marhi-bachelor-plan-2026',
+                            'rghpu-bachelor-places-2026',
+                            'rghpu-specialist-places-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'marhi-bachelor-plan-2026': (3, 0, 175, 0),
+        'rghpu-bachelor-places-2026': (4, 0, 179, 134),
+        'rghpu-specialist-places-2026': (3, 0, 85, 55),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 10
+    assert sum((p['admission_totals'] or {}).get('budget_total') or 0
+               for p in programmes) == 439
+    assert sum((p['admission_totals'] or {}).get('paid_total') or 0
+               for p in programmes) == 189
+    assert all(p['groups'] == [] for p in programmes)
+
+    marhi = reviews['marhi-bachelor-plan-2026']['programs']
+    assert {p['study_form'] for p in marhi} == {'full-time', 'part-time'}
+    budget = [p for p in marhi if p['admission_totals'] is not None]
+    assert {(p['code'], p['seats']) for p in budget} == {('07.03.01', 163), ('07.03.03', 12)}
+    part_time = next(p for p in marhi if p['study_form'] == 'part-time')
+    assert part_time['seats'] is None and part_time['funding'] is None
+    assert part_time['admission_totals'] is None
+    assert all(set(p['admission_totals']) == {'budget_total'} for p in budget)
+
+    rghpu = [p for key in ('rghpu-bachelor-places-2026', 'rghpu-specialist-places-2026')
+             for p in reviews[key]['programs']]
+    assert {p['study_form'] for p in rghpu} == {None}
+    assert all(set(p['admission_totals']) ==
+               {'budget_total', 'special_quota', 'separate_quota', 'target_quota',
+                'paid_total'} for p in rghpu)
+    assert {p['code']: (p['admission_totals']['budget_total'],
+                        p['admission_totals']['target_quota'],
+                        p['admission_totals']['special_quota'],
+                        p['admission_totals']['separate_quota'],
+                        p['admission_totals']['paid_total']) for p in rghpu} == {
+        '54.03.01': (108, 1, 16, 16, 105),
+        '54.03.02': (49, 0, 6, 6, 21),
+        '54.03.04': (12, 1, 2, 2, 3),
+        '50.03.04': (10, 0, 1, 1, 5),
+        '54.05.01': (46, 0, 6, 6, 28),
+        '54.05.02': (13, 0, 2, 2, 7),
+        '54.05.03': (26, 0, 3, 3, 20),
+    }
+    design = next(p for p in rghpu if p['code'] == '54.03.01')
+    assert design['seats'] == 108
+    assert design['admission_totals'] == {
+        'budget_total': 108, 'special_quota': 16, 'separate_quota': 16,
+        'target_quota': 1, 'paid_total': 105}
+
+
+def test_declared_single_byte_html_charset_is_decoded():
+    from app.catalog.program_catalog_review import decode_html
+
+    declared = '<meta charset="windows-1251">Привет'.encode('cp1251')
+    assert decode_html(declared) == '<meta charset="windows-1251">Привет'
+    assert decode_html('Привет'.encode('utf-8')) == 'Привет'

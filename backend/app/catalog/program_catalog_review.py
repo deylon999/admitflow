@@ -23,6 +23,15 @@ def clean(value):
     return ' '.join(value.split())
 
 
+def decode_html(body):
+    """Decode an official HTML document using its declared single-byte charset."""
+    match = re.search(rb'<meta[^>]+charset=["\']?([A-Za-z0-9_.:-]+)', body[:4096],
+                      re.IGNORECASE)
+    if match and match.group(1).decode('ascii', 'ignore').lower() in ('windows-1251', 'cp1251'):
+        return body.decode('cp1251', errors='strict')
+    return body.decode('utf-8', errors='strict')
+
+
 def canonical_hash(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
@@ -3054,6 +3063,188 @@ def mglu_places_2026(doc, review):
 EXTRACTORS['mglu-places-2026-v1'] = mglu_places_2026
 
 
+MARHI_FORMS = {'ДНЕВНОЕ': 'full-time', 'ВЕЧЕРНЕЕ': 'part-time'}
+
+
+def marhi_plan_2026(doc, review):
+    """Moscow Architectural Institute's 2026 bachelor place plan.
+
+    The official page publishes, per study form and direction, the budget total
+    and commercial places. Budget totals are exact. Commercial places are stated
+    only as "не менее N", so no exact paid total is published and paid stays
+    unset; the quota rules are percentages of the budget total, not counts, so
+    no quota seats or competition groups are invented.
+    """
+    if review['university_id'] != 'miccedu-133' or review['level'] != 'bachelor':
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест для приема на I курс' not in page_text or 'БАКАЛАВРИАТ' not in page_text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.select('table.MsoTableGrid')
+    if len(tables) != 2:
+        raise ValueError('catalog_source_structure_changed')
+    rows = tables[1].find_all('tr')
+    if len(rows) != 27:
+        raise ValueError('catalog_source_structure_changed')
+    direction_index = next((index for index, row in enumerate(rows)
+                            if clean(row.get_text(' ', strip=True)).startswith('Направления подготовки')), None)
+    if direction_index is None or direction_index + 1 >= len(rows):
+        raise ValueError('catalog_source_structure_changed')
+    directions = {}
+    for cell in rows[direction_index + 1].find_all(['td', 'th'], recursive=False):
+        text = cell.get_text('\n', strip=True)
+        for match in re.finditer(r'([А-ЯЁ][^\n]*?)\n(\d{2}\.\d{2}\.\d{2})\n', text):
+            title = clean(match.group(1))
+            directions[title.casefold()] = (match.group(2), title)
+    if set(directions) != {'архитектура', 'дизайн архитектурной среды'}:
+        raise ValueError('catalog_source_structure_changed')
+    places_index = next((index for index, row in enumerate(rows)
+                         if clean(row.get_text(' ', strip=True)).startswith('Количество мест')), None)
+    if places_index is None or places_index + 1 >= len(rows):
+        raise ValueError('catalog_source_structure_changed')
+    places_row = rows[places_index + 1]
+    if len(places_row.find_all(['td', 'th'], recursive=False)) != 2:
+        raise ValueError('catalog_source_structure_changed')
+
+    records = []
+    for cell, form in zip(places_row.find_all(['td', 'th'], recursive=False),
+                          ('full-time', 'part-time')):
+        lines = [clean(line) for line in cell.get_text('\n', strip=True).splitlines() if clean(line)]
+        budget_start = next((index for index, line in enumerate(lines)
+                             if line.startswith('Бюджетные места')), None)
+        quota_end = next((index for index, line in enumerate(lines)
+                          if line.startswith('Квота приема')), None)
+        commercial_start = next((index for index, line in enumerate(lines)
+                                 if line.startswith('Коммерческие места')), None)
+        if budget_start is None or commercial_start is None or commercial_start <= budget_start:
+            raise ValueError('catalog_source_structure_changed')
+        budget_end = quota_end if quota_end is not None and quota_end > budget_start else commercial_start
+        budget_text = '\n'.join(lines[budget_start:budget_end])
+        budget_pairs = [(clean(match.group(1).replace('\n', ' ')), int(match.group(2)))
+                        for match in re.finditer(r'([А-ЯЁ][А-ЯЁ \n-]*?)\n-\s*(\d+)\s*-', budget_text)]
+        commercial_text = '\n'.join(lines[commercial_start:])
+        commercial_names = [clean(match.group(1)) for match in
+                            re.finditer(r'([А-Яа-яЁё][^\n]*?)\nне менее\n\d+\nмест', commercial_text)]
+        for name, seats in budget_pairs:
+            info = directions.get(name.casefold())
+            if info is None or seats <= 0:
+                raise ValueError('catalog_source_structure_changed')
+            code, title = info
+            key = f'{code}:{title}:{form}'
+            totals = dict(budget_total=seats)
+            record = _record(key, title, code, form, totals)
+            record['funding'], record['seats'] = 'budget', seats
+            records.append(record)
+        if not budget_pairs:
+            for name in commercial_names:
+                info = directions.get(name.casefold())
+                if info is None:
+                    raise ValueError('catalog_source_structure_changed')
+                code, title = info
+                key = f'{code}:{title}:{form}'
+                records.append(_record(key, title, code, form, None))
+    if len(records) != 3 or len({record['source_key'] for record in records}) != 3:
+        raise ValueError('catalog_source_structure_changed')
+    if sum(record['admission_totals']['budget_total'] for record in records
+           if record['admission_totals']) != 175:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['marhi-plan-2026-v1'] = marhi_plan_2026
+
+
+RGH_PU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+RGH_PU_TOTALS = {'bachelor': (179, 134), 'specialist': (85, 55)}
+
+
+def rghpu_places_2026(body, review):
+    """Stroganov University's 2026 bachelor/specialist place appendix.
+
+    The official PDF appendix publishes one row per direction with the budget
+    total, special, separate and target quotas, the main-competition places and
+    the paid places. The document does not state a study form, so the form stays
+    unknown and no competition groups are invented; every row is reconciled
+    against its budget total and total places.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-159' or review['level'] not in RGH_PU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 3:
+        raise ValueError('catalog_source_structure_changed')
+    pages = [page.extract_text(extraction_mode='layout') for page in pdf.pages]
+    if any(page is None for page in pages):
+        raise ValueError('catalog_source_structure_changed')
+    text = '\n'.join(pages)
+    if '2026/2027 учебный год' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    if 'ПО ПРОГРАММАМ БАКАЛАВРИАТА' not in text or 'ПО ПРОГРАММАМ СПЕЦИАЛИТЕТА' not in text:
+        raise ValueError('catalog_source_structure_changed')
+    specialist_start = next(index for index, page in enumerate(pages)
+                            if 'ПО ПРОГРАММАМ СПЕЦИАЛИТЕТА' in page)
+    records = []
+    for page_index, page in enumerate(pages):
+        level = 'bachelor' if page_index < specialist_start else 'specialist'
+        if level != review['level']:
+            continue
+        lines = page.splitlines()
+        for position, line in enumerate(lines):
+            match = re.search(r'(\d{2}\.\d{2}\.\d{2})\s+(.+?)\s+(?:бюджетных|Всего)', line)
+            if not match:
+                continue
+            code = match.group(1)
+            title = clean(match.group(2))
+            if code.split('.')[1] != RGH_PU_LEVELS[level] or not title or len(title) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            numbers = None
+            for candidate in lines[position + 1:position + 9]:
+                tail = re.search(r'((?:\d{1,4}\s+){5,6}\d{1,4})\s*$', candidate)
+                if tail:
+                    tokens = tail.group(1).split()
+                    numbers = [int(token) for token in tokens]
+                    break
+            if numbers is None:
+                raise ValueError('catalog_source_structure_changed')
+            if len(numbers) == 7:
+                total, target, special, separate, main, paid, seats_total = numbers
+            elif len(numbers) == 6:
+                total, special, separate, main, paid, seats_total = numbers
+                target = 0
+            else:
+                raise ValueError('catalog_source_structure_changed')
+            if total <= 0 or total != special + separate + main + target:
+                raise ValueError('catalog_source_structure_changed')
+            if seats_total != total + paid:
+                raise ValueError('catalog_source_structure_changed')
+            key = f'{code}:{title}'
+            if len(key) > 300 or any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=total, special_quota=special,
+                          separate_quota=separate, target_quota=target, paid_total=paid)
+            record = _record(key, title, code, None, totals)
+            record['funding'], record['seats'] = 'budget', total
+            records.append(record)
+    if len(records) != {'bachelor': 4, 'specialist': 3}[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    if (sum(record['admission_totals']['budget_total'] for record in records),
+            sum(record['admission_totals']['paid_total'] for record in records)) != RGH_PU_TOTALS[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['rghpu-places-2026-v1'] = rghpu_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
@@ -3069,7 +3260,7 @@ def extract_reviewed(body, review):
             raise ValueError('catalog_invalid_document') from error
         extractors = JSON_EXTRACTORS
     else:
-        original = BeautifulSoup(body.decode('utf-8', errors='strict'), 'html.parser') if content_type == 'text/html' else body
+        original = BeautifulSoup(decode_html(body), 'html.parser') if content_type == 'text/html' else body
         extractors = {'text/html': EXTRACTORS, 'application/pdf': PDF_EXTRACTORS}.get(content_type, {})
     extractor = extractors.get(review['extractor_version'])
     if not extractor:
