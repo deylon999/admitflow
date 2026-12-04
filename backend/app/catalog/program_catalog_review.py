@@ -4180,6 +4180,124 @@ def uust_places_2026(doc, review):
 EXTRACTORS['uust-places-2026-v1'] = uust_places_2026
 
 
+ASU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+ASU_FORMS = {'full-time', 'extramural', 'part-time'}
+ASU_EXPECTED = {
+    ('bachelor', 'full-time'): (52, 219, 1186, 876),
+    ('specialist', 'full-time'): (8, 31, 126, 227),
+    ('bachelor', 'extramural'): (25, 89, 370, 451),
+    ('specialist', 'extramural'): (7, 10, 29, 205),
+    ('bachelor', 'part-time'): (2, 2, 0, 22),
+}
+
+
+def asu_places_2026(body, review):
+    """Altai State University's 2026 bachelor and specialist place plans.
+
+    Each official form-specific PDF publishes, per programme, the total budget
+    places, main places net of quotas, separate, special and target quotas and
+    paid places. Wrapped programme names are joined to the next numeric row;
+    every row closes to its total. Master's rows are out of scope.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-4' or review['level'] not in ASU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    form = review.get('study_form')
+    if form not in ASU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted:
+        raise ValueError('catalog_source_structure_changed')
+    lines = []
+    for page in pdf.pages:
+        text = page.extract_text()
+        if text is None:
+            raise ValueError('catalog_source_structure_changed')
+        lines.extend(text.splitlines())
+    code_line = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\b(.*)')
+    records = []
+    code = None
+    title_parts = None
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        parts = stripped.split()
+        numeric = (len(parts) >= 8 and all(part.isdigit() for part in parts[:6])
+                   and parts[6].isdigit() and (parts[-1].isdigit() or parts[-1] == '-'))
+        if numeric and code is not None:
+            total, main, separate, special, target, paid = (int(part) for part in parts[:6])
+            title = clean(' '.join(title_parts))
+            if total != main + separate + special + target:
+                raise ValueError('catalog_source_structure_changed')
+            if code.split('.')[1] != ASU_LEVELS[review['level']]:
+                code = title_parts = None
+                continue
+            if not title or len(title) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            key = f'{code}:{title}:{form}'
+            if any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = {}
+            if total:
+                totals.update(budget_total=total, special_quota=special,
+                              separate_quota=separate, target_quota=target)
+            if paid:
+                totals['paid_total'] = paid
+            if not totals:
+                code = title_parts = None
+                continue
+            record = _record(key, title, code, form, totals)
+            if total:
+                record['funding'], record['seats'] = 'budget', total
+            else:
+                record['funding'], record['seats'] = 'paid', paid
+            campaign = campaign_id(review['university_id'], review['year'], review['level'])
+            token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
+            for category, label_text, funding, seats in (
+                    ('general', 'основные бюджетные места', 'budget', main),
+                    ('separate-quota', 'отдельная квота', 'budget', separate),
+                    ('special-quota', 'особая квота', 'budget', special),
+                    ('target-quota', 'целевая квота', 'budget', target),
+                    ('general', 'платные места', 'paid', paid)):
+                if seats == 0:
+                    continue
+                official_id = f'{code}:{form}:{funding}:{category}:{token}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                            study_form=form, funding=funding, category=category),
+                    official_id=official_id, title=f'{title} · {label_text}', study_form=form,
+                    funding=funding, category=category, seats=seats))
+            records.append(record)
+            code = title_parts = None
+            continue
+        found = code_line.match(stripped)
+        if found:
+            code = found.group(1)
+            title_parts = [found.group(2).strip()]
+            continue
+        if code is not None:
+            title_parts.append(stripped)
+    expected = ASU_EXPECTED.get((review['level'], form))
+    if expected is None:
+        raise ValueError('catalog_incomplete_document')
+    if (len(records), sum(len(record['groups']) for record in records),
+            sum((record['admission_totals'].get('budget_total') or 0) for record in records),
+            sum((record['admission_totals'].get('paid_total') or 0) for record in records)) != expected:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['asu-places-2026-v1'] = asu_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

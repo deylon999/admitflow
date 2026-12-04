@@ -89,6 +89,11 @@ def test_new_structures_are_rejected_even_after_a_new_checksum_is_declared(befor
 def test_review_package_keeps_actual_target_and_archive_years_separate():
     reviews = load_reviews()
     assert {r['key']: (r['university_id'], r['year']) for r in reviews} == {
+        'asu-bachelor-extramural-2026': ('miccedu-4', 2026),
+        'asu-bachelor-full-time-2026': ('miccedu-4', 2026),
+        'asu-bachelor-part-time-2026': ('miccedu-4', 2026),
+        'asu-specialist-extramural-2026': ('miccedu-4', 2026),
+        'asu-specialist-full-time-2026': ('miccedu-4', 2026),
         'bmstu-01-03-02-bachelor-2026': ('miccedu-147', 2026),
         'bmstu-01-03-03-bachelor-2026': ('miccedu-147', 2026),
         'bmstu-01-03-04-bachelor-2026': ('miccedu-147', 2026),
@@ -1229,3 +1234,41 @@ def test_uust_2026_reviews_reconcile_published_totals():
     assert first['admission_totals'] == {
         'budget_total': 125, 'paid_total': 2, 'special_quota': 13,
         'separate_quota': 13, 'target_quota': 5}
+
+
+def test_asu_2026_reviews_reconcile_published_totals():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-4'}
+    assert set(reviews) == {
+        'asu-bachelor-full-time-2026', 'asu-specialist-full-time-2026',
+        'asu-bachelor-extramural-2026', 'asu-specialist-extramural-2026',
+        'asu-bachelor-part-time-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'asu-bachelor-full-time-2026': (52, 219, 1186, 876),
+        'asu-specialist-full-time-2026': (8, 31, 126, 227),
+        'asu-bachelor-extramural-2026': (25, 89, 370, 451),
+        'asu-specialist-extramural-2026': (7, 10, 29, 205),
+        'asu-bachelor-part-time-2026': (2, 2, 0, 22),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 94
+    assert sum((p['admission_totals'] or {}).get('budget_total') or 0
+               for p in programmes) == 1711
+    assert sum((p['admission_totals'] or {}).get('paid_total') or 0
+               for p in programmes) == 1781
+    assert {p['study_form'] for p in programmes} == {'full-time', 'extramural', 'part-time'}
+    budget = [p for p in programmes if p['funding'] == 'budget']
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in budget)
+    part_time = reviews['asu-bachelor-part-time-2026']['programs']
+    assert all(p['funding'] == 'paid' and set(p['admission_totals']) == {'paid_total'}
+               for p in part_time)
+    regional = next(p for p in programmes if p['code'] == '41.03.01'
+                    and p['study_form'] == 'full-time')
+    assert regional['admission_totals'] == {
+        'budget_total': 5, 'paid_total': 19, 'special_quota': 1,
+        'separate_quota': 1, 'target_quota': 0}
