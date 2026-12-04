@@ -95,6 +95,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'bmstu-45-03-02-bachelor-2026',
         'bmstu-45-03-03-bachelor-2026',
         'bmstu-54-03-01-bachelor-2026',
+        'gikit-bachelor-places-2026', 'gikit-specialist-places-2026',
         'gitis-bachelor-places-2026', 'gitis-specialist-places-2026',
         'gstou-bachelor-places-2026', 'gstou-specialist-places-2026',
         'guap-bachelor-places-2026', 'guap-specialist-places-2026',

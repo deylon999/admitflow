@@ -3952,6 +3952,136 @@ def spbguvm_places_2026(body, review):
 PDF_EXTRACTORS['spbguvm-places-2026-v1'] = spbguvm_places_2026
 
 
+GIKIT_LEVELS = {'bachelor': '03', 'specialist': '05'}
+GIKIT_EXPECTED = {'bachelor': (14, 41, 87, 269), 'specialist': (12, 49, 99, 184)}
+
+
+def gikit_places_2026(doc, review):
+    """SPbGIKiT's 2026 bachelor and specialist admission plan.
+
+    The page publishes full-time places with special, separate, target and
+    second-higher quotas plus paid places, and part-time/extramural places with
+    budget and paid totals only. Main-competition places are the exact remainder
+    of the published total. The 55.05.01 profile rows inherit their published
+    parent code. Master's, aspirantura and assistantship rows are out of scope.
+    """
+    if review['university_id'] != 'miccedu-1738' or review['level'] not in GIKIT_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if 'План приема' not in page_text or 'ПРОГРАММЫ БАКАЛАВРИАТА' not in page_text:
+        raise ValueError('catalog_campaign_mismatch')
+    code_line = re.compile(r'(\d{2}\.\d{2}\.\d{2})\s*(.*)')
+    forms = {'ОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'full-time',
+             'ОЧНО-ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'part-time',
+             'ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'extramural'}
+
+    def number(value):
+        value = clean(value)
+        if value in ('', '-', '—', '–'):
+            return 0
+        if not re.fullmatch(r'\d{1,4}', value):
+            raise ValueError('catalog_invalid_places')
+        return int(value)
+
+    records = []
+    for table in doc.find_all('table'):
+        heading = table.find_previous('h2')
+        heading_text = clean(heading.get_text(' ', strip=True)) if heading else ''
+        if heading_text not in forms:
+            continue
+        form = forms[heading_text]
+        current_code = current_title = None
+        for row in table.find_all('tr'):
+            cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['td', 'th'])]
+            if form == 'full-time':
+                if len(cells) == 1:
+                    if cells[0].startswith('ПРОГРАММЫ'):
+                        current_code = current_title = None
+                    continue
+                if len(cells) != 7:
+                    continue
+                name = cells[0]
+                match = code_line.match(name)
+                if match:
+                    code = match.group(1)
+                    title = re.sub(r'\s*Программа:\s*$', '', match.group(2).strip())
+                    if not any(cells[1:7]):
+                        current_code, current_title = code, title
+                        continue
+                    current_code, current_title = code, title
+                else:
+                    if current_code is None:
+                        continue
+                    code = current_code
+                    title = f'{current_title} — {name}'
+                values = [number(value) for value in cells[1:7]]
+                total, special, separate, target, second, paid = values
+                main = total - special - separate - target - second
+                if total and main < 0:
+                    raise ValueError('catalog_source_structure_changed')
+            else:
+                if len(cells) != 3:
+                    continue
+                match = code_line.match(cells[0])
+                if not match:
+                    continue
+                code = match.group(1)
+                title = re.sub(r'\s*Программа:\s*$', '', match.group(2).strip())
+                total = number(cells[1])
+                paid_cell = clean(cells[2])
+                paid = sum(int(value) for value in re.findall(r'\d+', paid_cell)) if paid_cell else 0
+                special = separate = target = second = 0
+                main = total
+            if code.split('.')[1] != GIKIT_LEVELS[review['level']]:
+                continue
+            if not title or len(title) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            key = f'{code}:{title}:{form}'
+            if len(key) > 300 or any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = {}
+            if total:
+                totals.update(budget_total=total, special_quota=special,
+                              separate_quota=separate, target_quota=target)
+            if paid:
+                totals['paid_total'] = paid
+            if not totals:
+                raise ValueError('catalog_incomplete_document')
+            record = _record(key, title, code, form, totals)
+            if total:
+                record['funding'], record['seats'] = 'budget', total
+            else:
+                record['funding'], record['seats'] = 'paid', paid
+            campaign = campaign_id(review['university_id'], review['year'], review['level'])
+            token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
+            for category, label_text, funding, seats in (
+                    ('general', 'основные бюджетные места', 'budget', main),
+                    ('special-quota', 'особая квота', 'budget', special),
+                    ('separate-quota', 'отдельная квота', 'budget', separate),
+                    ('target-quota', 'целевая квота', 'budget', target),
+                    ('second-higher', 'второе высшее', 'budget', second),
+                    ('general', 'платные места', 'paid', paid)):
+                if seats == 0:
+                    continue
+                official_id = f'{code}:{form}:{funding}:{category}:{token}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                            study_form=form, funding=funding, category=category),
+                    official_id=official_id, title=f'{title} · {label_text}', study_form=form,
+                    funding=funding, category=category, seats=seats))
+            records.append(record)
+    if (len(records), sum(len(record['groups']) for record in records),
+            sum((record['admission_totals'].get('budget_total') or 0) for record in records),
+            sum((record['admission_totals'].get('paid_total') or 0) for record in records)) != GIKIT_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['gikit-places-2026-v1'] = gikit_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

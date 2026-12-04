@@ -78496,6 +78496,1394 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "gikit-bachelor-places-2026",
+      "university_id": "miccedu-1738",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "gikit-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Санкт-Петербургский государственный институт кино и телевидения»",
+      "university_url": "http://www.gikit.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://www.gikit.ru/abiturient/priem/bakspecmag/plan-priema2026/",
+      "final_url": "https://www.gikit.ru/abiturient/priem/bakspecmag/plan-priema2026/",
+      "original_sha256": "3622c25c2905beee70b52284f8eb10ac7fd15c6b8bb2130d3775fdafc38073b3",
+      "fetched_at": "2026-12-04T11:35:00+00:00",
+      "checked_at": "2026-12-04T12:02:52.646916+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "gikit-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.02:Информационные системы и технологии Программа: Интеллектуальные системы и технологии в медиаискусстве:full-time"
+        },
+        {
+          "source_key": "11.03.01:Радиотехника Программа: Звукоинженерия в теле- и киноиндустрии:full-time"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью Программа: Реклама и связи с общественностью в медиаиндустрии:full-time"
+        },
+        {
+          "source_key": "42.03.02:Журналистика Программа: Журналистика в медиаиндустрии:full-time"
+        },
+        {
+          "source_key": "42.03.04:Телевидение Программа: Телевизионное производство и вещание:full-time"
+        },
+        {
+          "source_key": "50.03.01:Искусства и гуманитарные науки Программа: Кинопроизводство:full-time"
+        },
+        {
+          "source_key": "51.03.02:Народная художественная культура Программа: Руководство студией кино-, фото- и видеотворчества:full-time"
+        },
+        {
+          "source_key": "52.03.06:Драматургия Программа: Кинодраматург:full-time"
+        },
+        {
+          "source_key": "54.03.01:Дизайн Программа: Дизайн в медиаиндустрии:full-time"
+        },
+        {
+          "source_key": "54.03.04:Реставрация Программа: Реставрация кинофотодокументов:full-time"
+        },
+        {
+          "source_key": "42.03.02:Журналистика Программа: Журналистика в медиаиндустрии:part-time"
+        },
+        {
+          "source_key": "54.03.01:Дизайн Программа: Дизайн в медиаиндустрии:part-time"
+        },
+        {
+          "source_key": "50.03.01:Искусства и гуманитарные науки Программа: Кинопроизводство:extramural"
+        },
+        {
+          "source_key": "52.03.06:Драматургия Программа: Драматургия кино и телевидения:extramural"
+        }
+      ],
+      "review_method": "Official SPbGIKiT 2026 admission plan (https://www.gikit.ru/abiturient/priem/bakspecmag/plan-priema2026/). The full-time table publishes the budget total split into special, separate, target and second-higher quotas plus paid places; main-competition places are the exact remainder. Part-time and extramural rows publish budget and paid totals only. This review covers 14 bachelor records with 87 budget and 269 paid places. The 55.05.01 profile rows inherit their published parent code; master's, aspirantura and assistantship rows are out of scope. robots.txt denies the batch fetcher, so the original was captured manually and pinned by SHA-256.",
+      "programs": [
+        {
+          "source_key": "09.03.02:Информационные системы и технологии Программа: Интеллектуальные системы и технологии в медиаискусстве:full-time",
+          "title": "Информационные системы и технологии Программа: Интеллектуальные системы и технологии в медиаискусстве",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "paid_total": 16
+          },
+          "groups": [
+            {
+              "id": "c64e8ce8-2a1d-5c02-becd-b654755d863d",
+              "official_id": "09.03.02:full-time:paid:general:d0e941a024b32d28",
+              "title": "Информационные системы и технологии Программа: Интеллектуальные системы и технологии в медиаискусстве · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 16
+            }
+          ]
+        },
+        {
+          "source_key": "11.03.01:Радиотехника Программа: Звукоинженерия в теле- и киноиндустрии:full-time",
+          "title": "Радиотехника Программа: Звукоинженерия в теле- и киноиндустрии",
+          "code": "11.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 7
+          },
+          "groups": [
+            {
+              "id": "5d6ba165-3172-550f-b637-f22b174b40c7",
+              "official_id": "11.03.01:full-time:budget:general:246d00fdfdb4f1b9",
+              "title": "Радиотехника Программа: Звукоинженерия в теле- и киноиндустрии · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "84725eb8-8676-5526-abd5-d86d41d46642",
+              "official_id": "11.03.01:full-time:budget:special-quota:246d00fdfdb4f1b9",
+              "title": "Радиотехника Программа: Звукоинженерия в теле- и киноиндустрии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "d70386f9-39fc-5cd8-859e-950aaf4ca657",
+              "official_id": "11.03.01:full-time:budget:separate-quota:246d00fdfdb4f1b9",
+              "title": "Радиотехника Программа: Звукоинженерия в теле- и киноиндустрии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "02881aee-5b72-5438-9d98-8d25e06ff6be",
+              "official_id": "11.03.01:full-time:paid:general:246d00fdfdb4f1b9",
+              "title": "Радиотехника Программа: Звукоинженерия в теле- и киноиндустрии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 7
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью Программа: Реклама и связи с общественностью в медиаиндустрии:full-time",
+          "title": "Реклама и связи с общественностью Программа: Реклама и связи с общественностью в медиаиндустрии",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0,
+            "paid_total": 37
+          },
+          "groups": [
+            {
+              "id": "9f264a43-510a-5ec6-a6bc-1c9b3eab207c",
+              "official_id": "42.03.01:full-time:budget:general:58264c02bb7ab5c2",
+              "title": "Реклама и связи с общественностью Программа: Реклама и связи с общественностью в медиаиндустрии · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "85ce3a7e-35e8-5f36-877d-c3f610ef92a2",
+              "official_id": "42.03.01:full-time:budget:special-quota:58264c02bb7ab5c2",
+              "title": "Реклама и связи с общественностью Программа: Реклама и связи с общественностью в медиаиндустрии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "04a9e81d-bd90-5bf5-a7fa-4d658181ed5c",
+              "official_id": "42.03.01:full-time:budget:separate-quota:58264c02bb7ab5c2",
+              "title": "Реклама и связи с общественностью Программа: Реклама и связи с общественностью в медиаиндустрии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "77cf2fb8-85d4-5709-88eb-b6a581ce69ad",
+              "official_id": "42.03.01:full-time:paid:general:58264c02bb7ab5c2",
+              "title": "Реклама и связи с общественностью Программа: Реклама и связи с общественностью в медиаиндустрии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 37
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.02:Журналистика Программа: Журналистика в медиаиндустрии:full-time",
+          "title": "Журналистика Программа: Журналистика в медиаиндустрии",
+          "code": "42.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 18
+          },
+          "groups": [
+            {
+              "id": "7f35b893-2988-5e9b-b60c-20c57bbcf1c7",
+              "official_id": "42.03.02:full-time:budget:general:e5175148e98d727e",
+              "title": "Журналистика Программа: Журналистика в медиаиндустрии · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "e3890d7f-feed-5538-9278-173f307ac27f",
+              "official_id": "42.03.02:full-time:budget:special-quota:e5175148e98d727e",
+              "title": "Журналистика Программа: Журналистика в медиаиндустрии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "1be2690b-5d9f-5d41-b204-b0bd9ba256e8",
+              "official_id": "42.03.02:full-time:budget:separate-quota:e5175148e98d727e",
+              "title": "Журналистика Программа: Журналистика в медиаиндустрии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "e1d5c85b-2b23-581c-b09b-fbba61fcc6c0",
+              "official_id": "42.03.02:full-time:paid:general:e5175148e98d727e",
+              "title": "Журналистика Программа: Журналистика в медиаиндустрии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 18
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.04:Телевидение Программа: Телевизионное производство и вещание:full-time",
+          "title": "Телевидение Программа: Телевизионное производство и вещание",
+          "code": "42.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1,
+            "paid_total": 36
+          },
+          "groups": [
+            {
+              "id": "684b8214-127a-5455-b963-2b54081ee7d6",
+              "official_id": "42.03.04:full-time:budget:general:26192d199052676f",
+              "title": "Телевидение Программа: Телевизионное производство и вещание · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "7a7d7408-9e5a-5c6b-9a0f-2a5b01d71017",
+              "official_id": "42.03.04:full-time:budget:special-quota:26192d199052676f",
+              "title": "Телевидение Программа: Телевизионное производство и вещание · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "24a57b02-9789-56fe-84ed-a19ad541bcac",
+              "official_id": "42.03.04:full-time:budget:separate-quota:26192d199052676f",
+              "title": "Телевидение Программа: Телевизионное производство и вещание · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "cb27bb66-a3e7-50ab-98ed-ad1389ec4e48",
+              "official_id": "42.03.04:full-time:budget:target-quota:26192d199052676f",
+              "title": "Телевидение Программа: Телевизионное производство и вещание · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "88b10a90-7afb-5937-827b-dbd9344b21f2",
+              "official_id": "42.03.04:full-time:paid:general:26192d199052676f",
+              "title": "Телевидение Программа: Телевизионное производство и вещание · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 36
+            }
+          ]
+        },
+        {
+          "source_key": "50.03.01:Искусства и гуманитарные науки Программа: Кинопроизводство:full-time",
+          "title": "Искусства и гуманитарные науки Программа: Кинопроизводство",
+          "code": "50.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "paid_total": 22
+          },
+          "groups": [
+            {
+              "id": "ce63c69d-402f-5baf-91d1-bd35187c3f7b",
+              "official_id": "50.03.01:full-time:paid:general:e6300f3f820da848",
+              "title": "Искусства и гуманитарные науки Программа: Кинопроизводство · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 22
+            }
+          ]
+        },
+        {
+          "source_key": "51.03.02:Народная художественная культура Программа: Руководство студией кино-, фото- и видеотворчества:full-time",
+          "title": "Народная художественная культура Программа: Руководство студией кино-, фото- и видеотворчества",
+          "code": "51.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0,
+            "paid_total": 15
+          },
+          "groups": [
+            {
+              "id": "2d012b10-d2ab-53e9-9310-ef201a342c7c",
+              "official_id": "51.03.02:full-time:budget:general:3aabb223dd29bc73",
+              "title": "Народная художественная культура Программа: Руководство студией кино-, фото- и видеотворчества · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 3
+            },
+            {
+              "id": "6bd32e58-91a5-5ce2-8e28-3e250721234c",
+              "official_id": "51.03.02:full-time:budget:special-quota:3aabb223dd29bc73",
+              "title": "Народная художественная культура Программа: Руководство студией кино-, фото- и видеотворчества · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "395e15c3-ff22-566b-8486-6ea480fba434",
+              "official_id": "51.03.02:full-time:budget:separate-quota:3aabb223dd29bc73",
+              "title": "Народная художественная культура Программа: Руководство студией кино-, фото- и видеотворчества · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "a37f89a6-dc1f-5403-b63a-2aa84c7f3603",
+              "official_id": "51.03.02:full-time:paid:general:3aabb223dd29bc73",
+              "title": "Народная художественная культура Программа: Руководство студией кино-, фото- и видеотворчества · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.06:Драматургия Программа: Кинодраматург:full-time",
+          "title": "Драматургия Программа: Кинодраматург",
+          "code": "52.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 11
+          },
+          "groups": [
+            {
+              "id": "f23b63fa-af03-542a-bed7-31cf3b84118d",
+              "official_id": "52.03.06:full-time:budget:general:d7b8bc72b14c518b",
+              "title": "Драматургия Программа: Кинодраматург · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "ed1b06f7-9f4a-54bc-9298-ed361dab820f",
+              "official_id": "52.03.06:full-time:budget:special-quota:d7b8bc72b14c518b",
+              "title": "Драматургия Программа: Кинодраматург · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "c80c5bc5-32a3-5c76-889a-b126043278a9",
+              "official_id": "52.03.06:full-time:budget:separate-quota:d7b8bc72b14c518b",
+              "title": "Драматургия Программа: Кинодраматург · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "ad250160-219c-5f2d-8d56-d3048ac2b4fe",
+              "official_id": "52.03.06:full-time:paid:general:d7b8bc72b14c518b",
+              "title": "Драматургия Программа: Кинодраматург · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 11
+            }
+          ]
+        },
+        {
+          "source_key": "54.03.01:Дизайн Программа: Дизайн в медиаиндустрии:full-time",
+          "title": "Дизайн Программа: Дизайн в медиаиндустрии",
+          "code": "54.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 5
+          },
+          "groups": [
+            {
+              "id": "a46a8165-1c3f-5ce7-94ca-b9a640ca2cb2",
+              "official_id": "54.03.01:full-time:budget:general:f56771c7d73d07c5",
+              "title": "Дизайн Программа: Дизайн в медиаиндустрии · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "940bcfc3-9823-5c23-92c9-69fd214688ad",
+              "official_id": "54.03.01:full-time:budget:special-quota:f56771c7d73d07c5",
+              "title": "Дизайн Программа: Дизайн в медиаиндустрии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "2deb941c-9945-56ba-a378-5fd03068e3f4",
+              "official_id": "54.03.01:full-time:budget:separate-quota:f56771c7d73d07c5",
+              "title": "Дизайн Программа: Дизайн в медиаиндустрии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "6b312b3a-17f1-5f47-94d0-8eee9351c3a7",
+              "official_id": "54.03.01:full-time:paid:general:f56771c7d73d07c5",
+              "title": "Дизайн Программа: Дизайн в медиаиндустрии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "54.03.04:Реставрация Программа: Реставрация кинофотодокументов:full-time",
+          "title": "Реставрация Программа: Реставрация кинофотодокументов",
+          "code": "54.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "special_quota": 1,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 3
+          },
+          "groups": [
+            {
+              "id": "e79952fd-d9b3-5977-a01a-626689b82919",
+              "official_id": "54.03.04:full-time:budget:general:b5d5f680ccd42978",
+              "title": "Реставрация Программа: Реставрация кинофотодокументов · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "71b5e530-c4fe-524d-8371-e51baa3d2aac",
+              "official_id": "54.03.04:full-time:budget:special-quota:b5d5f680ccd42978",
+              "title": "Реставрация Программа: Реставрация кинофотодокументов · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "6dc89f60-4287-5195-9941-45d074173356",
+              "official_id": "54.03.04:full-time:budget:separate-quota:b5d5f680ccd42978",
+              "title": "Реставрация Программа: Реставрация кинофотодокументов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "fa73ab0f-a5c7-5b88-b5e7-c995187a1e80",
+              "official_id": "54.03.04:full-time:paid:general:b5d5f680ccd42978",
+              "title": "Реставрация Программа: Реставрация кинофотодокументов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.02:Журналистика Программа: Журналистика в медиаиндустрии:part-time",
+          "title": "Журналистика Программа: Журналистика в медиаиндустрии",
+          "code": "42.03.02",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 3
+          },
+          "groups": [
+            {
+              "id": "053751db-4ed1-5508-a535-e4648258d28d",
+              "official_id": "42.03.02:part-time:budget:general:1a0e85b81444eb1b",
+              "title": "Журналистика Программа: Журналистика в медиаиндустрии · основные бюджетные места",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "0a4a63e7-8c5d-59e8-9c6b-c28719204980",
+              "official_id": "42.03.02:part-time:paid:general:1a0e85b81444eb1b",
+              "title": "Журналистика Программа: Журналистика в медиаиндустрии · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "54.03.01:Дизайн Программа: Дизайн в медиаиндустрии:part-time",
+          "title": "Дизайн Программа: Дизайн в медиаиндустрии",
+          "code": "54.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 11
+          },
+          "groups": [
+            {
+              "id": "9f481745-8cb9-5800-94df-47bdbb0a86a2",
+              "official_id": "54.03.01:part-time:budget:general:395008bc150678b7",
+              "title": "Дизайн Программа: Дизайн в медиаиндустрии · основные бюджетные места",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "f8d38bc6-df2e-5325-904e-692268dfc226",
+              "official_id": "54.03.01:part-time:paid:general:395008bc150678b7",
+              "title": "Дизайн Программа: Дизайн в медиаиндустрии · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 11
+            }
+          ]
+        },
+        {
+          "source_key": "50.03.01:Искусства и гуманитарные науки Программа: Кинопроизводство:extramural",
+          "title": "Искусства и гуманитарные науки Программа: Кинопроизводство",
+          "code": "50.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "paid_total": 25
+          },
+          "groups": [
+            {
+              "id": "18256a5a-e514-5997-aa6c-d6adb567aeb1",
+              "official_id": "50.03.01:extramural:paid:general:db5c0c0a407fb25d",
+              "title": "Искусства и гуманитарные науки Программа: Кинопроизводство · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.06:Драматургия Программа: Драматургия кино и телевидения:extramural",
+          "title": "Драматургия Программа: Драматургия кино и телевидения",
+          "code": "52.03.06",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "paid_total": 60
+          },
+          "groups": [
+            {
+              "id": "d8cc22c1-63b8-5e43-8bda-5e2d2f1441a7",
+              "official_id": "52.03.06:extramural:paid:general:c7e673daaacac046",
+              "title": "Драматургия Программа: Драматургия кино и телевидения · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 60
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "gikit-specialist-places-2026",
+      "university_id": "miccedu-1738",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "gikit-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Санкт-Петербургский государственный институт кино и телевидения»",
+      "university_url": "http://www.gikit.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://www.gikit.ru/abiturient/priem/bakspecmag/plan-priema2026/",
+      "final_url": "https://www.gikit.ru/abiturient/priem/bakspecmag/plan-priema2026/",
+      "original_sha256": "3622c25c2905beee70b52284f8eb10ac7fd15c6b8bb2130d3775fdafc38073b3",
+      "fetched_at": "2026-12-04T11:35:00+00:00",
+      "checked_at": "2026-12-04T12:02:52.646916+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "gikit-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "52.05.01:Актерское искусство Программа: Артист драматического театра и кино:full-time"
+        },
+        {
+          "source_key": "54.05.03:Графика Программа: Художник анимации и компьютерной графики:full-time"
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер игрового кино- и телефильма:full-time"
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер неигрового кино- и телефильма:full-time"
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер анимации и компьютерной графики:full-time"
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер телевизионных фильмов, телепрограмм:full-time"
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер мультимедиа:full-time"
+        },
+        {
+          "source_key": "55.05.02:Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств:full-time"
+        },
+        {
+          "source_key": "55.05.03:Кинооператорство Программа: Кинооператор:full-time"
+        },
+        {
+          "source_key": "55.05.04:Продюсерство Программа: Продюсер кино и телевидения:full-time"
+        },
+        {
+          "source_key": "55.05.05:Киноведение Программа: Киновед, арт-блогер:full-time"
+        },
+        {
+          "source_key": "55.05.04:Продюсерство Программа: Продюсер кино и телевидения:extramural"
+        }
+      ],
+      "review_method": "Official SPbGIKiT 2026 admission plan (https://www.gikit.ru/abiturient/priem/bakspecmag/plan-priema2026/). The full-time table publishes the budget total split into special, separate, target and second-higher quotas plus paid places; main-competition places are the exact remainder. Part-time and extramural rows publish budget and paid totals only. This review covers 12 specialist records with 99 budget and 184 paid places. The 55.05.01 profile rows inherit their published parent code; master's, aspirantura and assistantship rows are out of scope. robots.txt denies the batch fetcher, so the original was captured manually and pinned by SHA-256.",
+      "programs": [
+        {
+          "source_key": "52.05.01:Актерское искусство Программа: Артист драматического театра и кино:full-time",
+          "title": "Актерское искусство Программа: Артист драматического театра и кино",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 17
+          },
+          "groups": [
+            {
+              "id": "8ebcadee-18ca-5c2a-8676-60509f840bd7",
+              "official_id": "52.05.01:full-time:budget:general:fa28978461790a70",
+              "title": "Актерское искусство Программа: Артист драматического театра и кино · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "48e8c449-5c6b-5a02-9763-f109b18450c0",
+              "official_id": "52.05.01:full-time:budget:special-quota:fa28978461790a70",
+              "title": "Актерское искусство Программа: Артист драматического театра и кино · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "5d43a6c3-0760-513b-8931-c4c491f8115b",
+              "official_id": "52.05.01:full-time:budget:separate-quota:fa28978461790a70",
+              "title": "Актерское искусство Программа: Артист драматического театра и кино · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "c2316f34-0e21-58ed-be47-a8423b721c7e",
+              "official_id": "52.05.01:full-time:paid:general:fa28978461790a70",
+              "title": "Актерское искусство Программа: Артист драматического театра и кино · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 17
+            }
+          ]
+        },
+        {
+          "source_key": "54.05.03:Графика Программа: Художник анимации и компьютерной графики:full-time",
+          "title": "Графика Программа: Художник анимации и компьютерной графики",
+          "code": "54.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 18
+          },
+          "groups": [
+            {
+              "id": "0ccd7dba-0ae7-5f4f-848f-dd56843311cc",
+              "official_id": "54.05.03:full-time:budget:general:bcf6f1d4993726ce",
+              "title": "Графика Программа: Художник анимации и компьютерной графики · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "521fb8d5-30f3-57e3-87ca-b8c5348ea5fd",
+              "official_id": "54.05.03:full-time:budget:special-quota:bcf6f1d4993726ce",
+              "title": "Графика Программа: Художник анимации и компьютерной графики · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "ffe5143b-47a6-5209-8390-717dc61fd56b",
+              "official_id": "54.05.03:full-time:budget:separate-quota:bcf6f1d4993726ce",
+              "title": "Графика Программа: Художник анимации и компьютерной графики · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "897dcce9-df75-5647-8339-1597e9706157",
+              "official_id": "54.05.03:full-time:paid:general:bcf6f1d4993726ce",
+              "title": "Графика Программа: Художник анимации и компьютерной графики · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 18
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер игрового кино- и телефильма:full-time",
+          "title": "Режиссура кино и телевидения Программы: — Режиссер игрового кино- и телефильма",
+          "code": "55.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "special_quota": 0,
+            "separate_quota": 1,
+            "target_quota": 0,
+            "paid_total": 29
+          },
+          "groups": [
+            {
+              "id": "ce160cc9-aa24-513c-ada7-de7f520944ad",
+              "official_id": "55.05.01:full-time:budget:general:4e7908b6d4de58d3",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер игрового кино- и телефильма · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "d0999139-2023-5326-8f7a-0a410cca3b00",
+              "official_id": "55.05.01:full-time:budget:separate-quota:4e7908b6d4de58d3",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер игрового кино- и телефильма · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "7fb730d7-6a10-5db6-9201-a804a7eec536",
+              "official_id": "55.05.01:full-time:budget:second-higher:4e7908b6d4de58d3",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер игрового кино- и телефильма · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
+              "seats": 2
+            },
+            {
+              "id": "e7a1ed08-2463-50a7-a4a9-15a7622fef76",
+              "official_id": "55.05.01:full-time:paid:general:4e7908b6d4de58d3",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер игрового кино- и телефильма · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 29
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер неигрового кино- и телефильма:full-time",
+          "title": "Режиссура кино и телевидения Программы: — Режиссер неигрового кино- и телефильма",
+          "code": "55.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0,
+            "paid_total": 17
+          },
+          "groups": [
+            {
+              "id": "d8037435-ff6e-5093-a4ee-f48429fc27fa",
+              "official_id": "55.05.01:full-time:budget:general:612413ca9877e45f",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер неигрового кино- и телефильма · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "d918c311-2929-572c-81cc-b355f253082d",
+              "official_id": "55.05.01:full-time:budget:special-quota:612413ca9877e45f",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер неигрового кино- и телефильма · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "936b72ad-06b2-5810-95c5-fb50df7dcf0b",
+              "official_id": "55.05.01:full-time:budget:separate-quota:612413ca9877e45f",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер неигрового кино- и телефильма · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "4ccba5be-e24b-5bb8-bae2-f13bb193c6d3",
+              "official_id": "55.05.01:full-time:budget:second-higher:612413ca9877e45f",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер неигрового кино- и телефильма · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
+              "seats": 1
+            },
+            {
+              "id": "62890bfb-b0cf-5eab-b233-a0310bb16065",
+              "official_id": "55.05.01:full-time:paid:general:612413ca9877e45f",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер неигрового кино- и телефильма · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 17
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер анимации и компьютерной графики:full-time",
+          "title": "Режиссура кино и телевидения Программы: — Режиссер анимации и компьютерной графики",
+          "code": "55.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4,
+            "special_quota": 1,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 13
+          },
+          "groups": [
+            {
+              "id": "38319c01-f468-5f98-a994-e81759fc20e7",
+              "official_id": "55.05.01:full-time:budget:general:6a1dfab6b670e333",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер анимации и компьютерной графики · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "29980cf6-cd7f-502f-9325-bac3eeb0eac3",
+              "official_id": "55.05.01:full-time:budget:special-quota:6a1dfab6b670e333",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер анимации и компьютерной графики · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "4c67e1a0-93f2-53fc-8656-e60881b7c46e",
+              "official_id": "55.05.01:full-time:budget:second-higher:6a1dfab6b670e333",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер анимации и компьютерной графики · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
+              "seats": 1
+            },
+            {
+              "id": "60fbc9fc-c49f-5500-a368-119af0b3ffdf",
+              "official_id": "55.05.01:full-time:paid:general:6a1dfab6b670e333",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер анимации и компьютерной графики · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 13
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер телевизионных фильмов, телепрограмм:full-time",
+          "title": "Режиссура кино и телевидения Программы: — Режиссер телевизионных фильмов, телепрограмм",
+          "code": "55.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4,
+            "special_quota": 0,
+            "separate_quota": 1,
+            "target_quota": 1,
+            "paid_total": 12
+          },
+          "groups": [
+            {
+              "id": "a59bea59-6c0d-54bd-9883-74a25be36ca0",
+              "official_id": "55.05.01:full-time:budget:general:ab87eadc4035cd85",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер телевизионных фильмов, телепрограмм · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "e7be50db-09e8-5f18-a603-bc83293481e8",
+              "official_id": "55.05.01:full-time:budget:separate-quota:ab87eadc4035cd85",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер телевизионных фильмов, телепрограмм · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "b19f53d4-7cdc-5921-86cb-5e56e6c17c7f",
+              "official_id": "55.05.01:full-time:budget:target-quota:ab87eadc4035cd85",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер телевизионных фильмов, телепрограмм · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "22522087-0106-56fd-b8e7-86f4b1f28a22",
+              "official_id": "55.05.01:full-time:budget:second-higher:ab87eadc4035cd85",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер телевизионных фильмов, телепрограмм · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
+              "seats": 1
+            },
+            {
+              "id": "b738728e-ba08-5d81-9e48-dcff6a6dacbd",
+              "official_id": "55.05.01:full-time:paid:general:ab87eadc4035cd85",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер телевизионных фильмов, телепрограмм · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 12
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения Программы: — Режиссер мультимедиа:full-time",
+          "title": "Режиссура кино и телевидения Программы: — Режиссер мультимедиа",
+          "code": "55.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "special_quota": 1,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 9
+          },
+          "groups": [
+            {
+              "id": "24a02d54-a892-532a-9cfe-d3833953f388",
+              "official_id": "55.05.01:full-time:budget:general:85fa4f1304acce82",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер мультимедиа · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "9edf5fc0-ed30-51b3-89c5-1a03ee43f34f",
+              "official_id": "55.05.01:full-time:budget:special-quota:85fa4f1304acce82",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер мультимедиа · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "dc9e3e66-e59f-58d7-804e-c3b8f26054a0",
+              "official_id": "55.05.01:full-time:budget:second-higher:85fa4f1304acce82",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер мультимедиа · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
+              "seats": 1
+            },
+            {
+              "id": "1bc0c5df-584c-5a7e-9be5-d0a7cfc3c9e7",
+              "official_id": "55.05.01:full-time:paid:general:85fa4f1304acce82",
+              "title": "Режиссура кино и телевидения Программы: — Режиссер мультимедиа · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 9
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.02:Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств:full-time",
+          "title": "Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств",
+          "code": "55.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 1,
+            "paid_total": 14
+          },
+          "groups": [
+            {
+              "id": "aba5bd4f-d48b-5290-83b0-9f380746448d",
+              "official_id": "55.05.02:full-time:budget:general:a473b91fc7899399",
+              "title": "Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "6805d52f-8b5e-59e1-922a-8b194875912e",
+              "official_id": "55.05.02:full-time:budget:special-quota:a473b91fc7899399",
+              "title": "Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "1d102f96-2ae8-5d4b-96aa-2004d1128374",
+              "official_id": "55.05.02:full-time:budget:separate-quota:a473b91fc7899399",
+              "title": "Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "ac4f0218-9ef9-526a-8bf7-33d902810b33",
+              "official_id": "55.05.02:full-time:budget:target-quota:a473b91fc7899399",
+              "title": "Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "c90cb3e3-3649-5059-8baf-2f1deae090ae",
+              "official_id": "55.05.02:full-time:budget:second-higher:a473b91fc7899399",
+              "title": "Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
+              "seats": 1
+            },
+            {
+              "id": "16e671dd-60a1-5744-bbef-a371111e45b8",
+              "official_id": "55.05.02:full-time:paid:general:a473b91fc7899399",
+              "title": "Звукорежиссура аудиовизуальных искусств Программа: Звукорежиссура аудиовизуальных искусств · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 14
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.03:Кинооператорство Программа: Кинооператор:full-time",
+          "title": "Кинооператорство Программа: Кинооператор",
+          "code": "55.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11,
+            "special_quota": 2,
+            "separate_quota": 3,
+            "target_quota": 0,
+            "paid_total": 9
+          },
+          "groups": [
+            {
+              "id": "2c1ff6bd-3c29-5ebb-a347-aa457b613c6d",
+              "official_id": "55.05.03:full-time:budget:general:e779619ff540d169",
+              "title": "Кинооператорство Программа: Кинооператор · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "89ce28ce-7d81-53a5-abe4-956b7fb3aaf5",
+              "official_id": "55.05.03:full-time:budget:special-quota:e779619ff540d169",
+              "title": "Кинооператорство Программа: Кинооператор · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "05265597-b781-5bb4-a4da-6d56ab869721",
+              "official_id": "55.05.03:full-time:budget:separate-quota:e779619ff540d169",
+              "title": "Кинооператорство Программа: Кинооператор · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "7256f80b-096f-5c65-986a-c9206235db92",
+              "official_id": "55.05.03:full-time:paid:general:e779619ff540d169",
+              "title": "Кинооператорство Программа: Кинооператор · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 9
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.04:Продюсерство Программа: Продюсер кино и телевидения:full-time",
+          "title": "Продюсерство Программа: Продюсер кино и телевидения",
+          "code": "55.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 29
+          },
+          "groups": [
+            {
+              "id": "38c0ed51-30da-55e8-b148-62faae856851",
+              "official_id": "55.05.04:full-time:budget:general:944db8bcd0c79cb7",
+              "title": "Продюсерство Программа: Продюсер кино и телевидения · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 13
+            },
+            {
+              "id": "4e75da2d-f4a3-592b-bf4f-1a6770a4962d",
+              "official_id": "55.05.04:full-time:budget:special-quota:944db8bcd0c79cb7",
+              "title": "Продюсерство Программа: Продюсер кино и телевидения · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "4422da9f-64ab-5bcd-97d5-e1c1d13b26c9",
+              "official_id": "55.05.04:full-time:budget:separate-quota:944db8bcd0c79cb7",
+              "title": "Продюсерство Программа: Продюсер кино и телевидения · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "f431f228-11b6-50f9-b36c-ead0a3b99a03",
+              "official_id": "55.05.04:full-time:paid:general:944db8bcd0c79cb7",
+              "title": "Продюсерство Программа: Продюсер кино и телевидения · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 29
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.05:Киноведение Программа: Киновед, арт-блогер:full-time",
+          "title": "Киноведение Программа: Киновед, арт-блогер",
+          "code": "55.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0,
+            "paid_total": 2
+          },
+          "groups": [
+            {
+              "id": "d55175df-834e-5ff6-a2ad-cd8773fcd01f",
+              "official_id": "55.05.05:full-time:budget:general:d09b6efee304ce16",
+              "title": "Киноведение Программа: Киновед, арт-блогер · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "d3f964d1-a4c2-572f-99ee-5701bbfd9132",
+              "official_id": "55.05.05:full-time:budget:special-quota:d09b6efee304ce16",
+              "title": "Киноведение Программа: Киновед, арт-блогер · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "9b4bf0d4-17a0-5e45-876b-b8a4cd41ae84",
+              "official_id": "55.05.05:full-time:budget:separate-quota:d09b6efee304ce16",
+              "title": "Киноведение Программа: Киновед, арт-блогер · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "897cae6e-333d-5f39-b09a-8686b0807552",
+              "official_id": "55.05.05:full-time:paid:general:d09b6efee304ce16",
+              "title": "Киноведение Программа: Киновед, арт-блогер · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.04:Продюсерство Программа: Продюсер кино и телевидения:extramural",
+          "title": "Продюсерство Программа: Продюсер кино и телевидения",
+          "code": "55.05.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "paid_total": 15
+          },
+          "groups": [
+            {
+              "id": "e11db74f-0a6a-5fcd-8adb-dff0b840c448",
+              "official_id": "55.05.04:extramural:paid:general:92f3c39adb52f051",
+              "title": "Продюсерство Программа: Продюсер кино и телевидения · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
