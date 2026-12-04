@@ -1,7 +1,7 @@
 import { array, bool, checksum, count, date, identifier, invalid, nullable, object, oneOf, positive, text, url, year } from '../shared/api';
 import type { Accreditation, CatalogCompetitionGroup, CatalogProgram, ExamRequirements, ExamTest, ProgramResults, Provenance, University, UniversityResults } from './types';
 
-function provenance(value: unknown): Provenance {
+export function provenance(value: unknown): Provenance {
     const p = object(value);
     return { ...p, url: url(p.url), verifiedAt: date(p.verifiedAt), sourceUpdatedAt: nullable(p.sourceUpdatedAt, date), kind: oneOf(p.kind, ['archive', 'monitoring', 'accreditation', 'admissions']), edition: nullable(p.edition, year), originalSha256: nullable(p.originalSha256, checksum) };
 }
@@ -44,7 +44,7 @@ function examTests(value: unknown): ExamTest[] {
     if (tests.some((t, i) => t.position !== i + 1)) invalid();
     return tests;
 }
-function examRequirements(value: unknown): ExamRequirements {
+export function examRequirements(value: unknown): ExamRequirements {
     const p = object(value);
     if (Object.keys(p).length !== 5 || p.benefits !== null) invalid();
     const tests = examTests(p.tests);

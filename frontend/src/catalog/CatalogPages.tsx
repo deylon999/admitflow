@@ -1,3 +1,4 @@
+import { FavoriteFeedback } from '../features/favorites/FavoriteButton';
 import { EmptyMessage, PageTitle, Pill } from '../shared/UI';
 import { CatalogCard, Pagination, ResourceState } from './parts';
 import { useCatalog, useCatalogFilters, useDebounced } from './state';
@@ -53,6 +54,7 @@ export function ProgramsCatalog() {
   const resource = useCatalog(`programs?${requestKey}`, programResults);
   return <>
     <PageTitle kicker="ПОДБОР ПРОГРАММ" title="Направление сначала. Вуз — следом." description="Выбирай специальность и проверяй параметры приёма." />
+    {resource.data?.items.some(item => item.provenance.kind === 'admissions') && <FavoriteFeedback />}
     <div className="af-search-panel af-catalog-controls">
       <label className="af-field af-field--grow"><span>НАПРАВЛЕНИЕ</span><input placeholder="Поиск по названию или коду" maxLength={120} value={query} onChange={e => update('q', e.target.value)} /></label>
       <label className="af-field"><span>ПРЕДМЕТ</span><select value={subject} onChange={e => update('subject', e.target.value)}>

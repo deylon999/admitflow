@@ -29,10 +29,11 @@ test('competition table search and original tabs filter participants',async({pag
   await page.getByRole('button',{name:'Все',exact:true}).click();await page.getByLabel('Поиск кода абитуриента').fill('no-match');await expect(page.locator('tbody tr')).toHaveCount(0);
 });
 
-test('comparison permits four choices and exposes the original empty state',async({page})=>{
-  await page.goto('/app/compare?mode=demo');const choices=page.locator('.af-choice-row input');
-  await choices.nth(3).check();await choices.nth(4).click();await expect(page.locator('.af-compare-col')).toHaveCount(4);await expect(choices.nth(4)).not.toBeChecked();
-  for(const input of await choices.all())if(await input.isChecked())await input.uncheck();await expect(page.locator('.af-empty')).toContainText('Выбери направления');
+test('comparison starts empty and never fills the choice with demo programs', async ({ page }) => {
+  await page.goto('/app/compare?mode=demo');
+  await expect(page.getByRole('heading', { name: 'Выбери минимум 2 программы' })).toBeVisible();
+  await expect(page.getByRole('checkbox')).toHaveCount(0);
+  await expect(page.getByRole('table', { name: 'Сравнение программ' })).toHaveCount(0);
 });
 
 test('exam analytics switches subject without inventing new behavior',async({page})=>{
