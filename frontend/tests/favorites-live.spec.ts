@@ -129,13 +129,16 @@ test('PostgreSQL favorites: second device, logout, same-tab switch and failed re
   } finally { await device.close(); }
 
   // Switch through SPA navigation so stale state stays observable in the same document.
-  await page.evaluate(() => {
-    const link = document.createElement('a');
-    link.href = '/auth/login?next=%2Fapp%2Ffavorites';
-    link.textContent = 'Сменить аккаунт';
-    document.querySelector('main')!.prepend(link);
-  });
-  await page.getByRole('link', { name: 'Сменить аккаунт' }).click();
+  async function openInApp(href: string, label: string) {
+    await page.evaluate(({ href, label }) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      document.querySelector('main')!.prepend(link);
+    }, { href, label });
+    await page.getByRole('link', { name: label, exact: true }).click();
+  }
+  await openInApp('/auth/login', 'Сменить аккаунт');
   await page.evaluate(title => {
     document.body.dataset.favoriteFlash = 'false';
     const observer = new MutationObserver(() => {
@@ -144,10 +147,14 @@ test('PostgreSQL favorites: second device, logout, same-tab switch and failed re
     });
     observer.observe(document.querySelector('#root')!, { childList: true, subtree: true, characterData: true });
   }, first.title);
-  await page.route('**/api/v1/account/favorites', route => route.abort(), { times: 1 });
   await submitLogin(page, other);
+  await expect(page.getByRole('heading', { name: 'Мой аккаунт' })).toBeVisible();
+  const favoritesApi = '**/api/v1/account/favorites';
+  await page.route(favoritesApi, route => route.abort());
+  await openInApp('/app/favorites', 'Избранное другого аккаунта');
   await expect(page.getByRole('heading', { name: 'Не удалось загрузить данные' })).toBeVisible();
   await expect(links(page)).toHaveCount(0);
+  await page.unroute(favoritesApi);
   await page.getByRole('button', { name: 'Повторить' }).click();
   await expect(empty(page)).toBeVisible();
   expect(await page.locator('body').getAttribute('data-favorite-flash')).toBe('false');
