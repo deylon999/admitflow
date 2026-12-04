@@ -13,6 +13,10 @@ docker compose exec backend python -m app.catalog_import
 
 Для официальных документов используйте `python -m app.program_catalog_import --help` из `backend/`. Нужны применённая схема PostgreSQL, явный `DATABASE_URL`, сверенные оригиналы и приватный `--raw-store`. Возобновляемый `app.program_catalog_batch` делит `capture --year YEAR --work-dir DIR` и `publish --year YEAR --captured DIR --raw-store DIR`. Перед публикацией сверяйте источники, кампанию и результат. Захват сам по себе не меняет публичную выдачу.
 
+Для отчёта о программах используйте `python -m app.national_coverage --target-year 2026 --output coverage-2026.json`. Целевая кампания — 2026, последняя с опубликованными официальными страницами; 2027 остаётся в `laterCampaigns` и не смешивается с ней. Для отдельной проверки будущей кампании добавьте `--target-year 2027`. Секция `programCoverage` показывает покрытие целевой кампании, архивные и более поздние годы, частичные наборы, филиалы и версии опубликованных оригиналов. Статусы наблюдений относятся к конкретным страницам и датам проверки. Для воспроизведения импорта храните сверенные HTML, PDF и JSON под именами `<sha256>.html`, `<sha256>.pdf` и `<sha256>.json`.
+
+Перед подключением конкурсных списков KAN-227 проверьте готовность связей командой `python -m app.catalog.kan227_handoff --output handoff.json`. Отчёт подтверждает стабильность ID конкурсов, кампаний и программ, состав дискриминаторов и привязку источников списков; он не создаёт и не переименовывает идентичности.
+
 ## Миграции и диагностика
 
 [Backend-контейнер](../backend/Dockerfile) выполняет `python -m alembic upgrade head` перед Uvicorn. В production `AUTO_CREATE_SCHEMA=false`. Для ручной диагностики из `backend/` с заданным `DATABASE_URL`:

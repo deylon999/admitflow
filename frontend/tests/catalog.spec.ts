@@ -42,8 +42,18 @@ test('published admissions programme can be found and opened without a contest',
   if (rehearsal) {
     await page.getByRole('link', { name: 'Университет ↗', exact: true }).click();
     await expect(page).toHaveURL(/\/universities\/miccedu-1766$/);
-    await expect(page.locator('.af-program-card')).toHaveCount(2);
+    await expect(page.locator('.af-program-card')).toHaveCount(3);
     await expect(page.locator('.af-program-card').getByRole('link', { name: 'Мода', exact: true })).toBeVisible();
+    await expect(page.locator('.af-program-card').getByRole('link', { name: 'Девелопмент и городское планирование', exact: true })).toBeVisible();
+    await page.goto('/universities?q=22.03.02');
+    await expect(page.locator('.af-program-card')).toHaveCount(1);
+    await page.locator('.af-program-card h3 a').click();
+    await expect(page).toHaveURL(/\/universities\/miccedu-169$/);
+    await page.getByRole('link', { name: 'Производство и сбыт металлопродукции', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Производство и сбыт металлопродукции', exact: true })).toBeVisible();
+    await expect(page.locator('.af-info-row').filter({ hasText: /^Форма обучения/ })).toContainText('Очная');
+    await expect(page.locator('.af-info-row').filter({ hasText: /^Мест/ })).toContainText('Нет данных');
+    await expect(page.getByRole('link', { name: 'Источник ↗' })).toHaveAttribute('href', /^https:\/\/www\.nntu\.ru\/.*\.pdf\?/);
   }
 });
 
@@ -263,6 +273,15 @@ test('national coverage dashboard keeps layers apart and exports the report', as
   await expect(layers.nth(2)).toContainText('1 из 785');
   await expect(layers.nth(2)).toContainText('Ниже порога');
   await expect(page.locator('.af-coverage-denominator')).toContainText('10.11.2026');
+  const programmes = page.locator('.af-coverage-programmes');
+  await expect(programmes).toContainText('Программы: кампания 2026');
+  await expect(programmes).toContainText('1 из 785 головных вузов');
+  await expect(programmes).toContainText('не хватает 470');
+  await expect(programmes).toContainText('Ниже порога');
+  await expect(programmes.locator('.af-coverage-programmes__levels tbody tr')).toHaveCount(2);
+  await expect(programmes.locator('.af-coverage-programmes__levels tbody tr').first()).toContainText('Бакалавриат');
+  await expect(programmes).toContainText('Более ранних проверенных кампаний нет.');
+  await expect(programmes).toContainText('Более поздних проверенных кампаний нет.');
   await expect(page.locator('.af-coverage-regions tbody tr')).toHaveCount(15);
   await page.getByRole('button', { name: /Все регионы/ }).click();
   await expect.poll(() => page.locator('.af-coverage-regions tbody tr').count()).toBeGreaterThan(15);

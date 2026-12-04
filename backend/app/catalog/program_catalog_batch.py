@@ -16,7 +16,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.catalog.program_catalog_batch_fetch import bounded_fetch
 from app.catalog.program_catalog_import import import_document, read_original, require_import_schema
 from app.catalog.program_catalog_sources import select_sources
-from app.sources.fetcher import DEFAULT_SOURCE_BYTES, FetchError, FetchPolicy
+from app.sources.fetcher import MAX_SOURCE_BYTES, FetchError, FetchPolicy
 from app.sources.storage import RawStore, StorageError
 
 
@@ -141,9 +141,9 @@ def _matches(source, entry):
     return all(entry.get(key) == value for key, value in _scope(source).items())
 
 
-def _fetch(url, *, maximum, content_types):
+def _fetch(url, *, maximum, content_types, timeout=15):
     host = urlsplit(url).hostname
-    policy = FetchPolicy(frozenset({host}), max_bytes=maximum, timeout=15,
+    policy = FetchPolicy(frozenset({host}), max_bytes=maximum, timeout=timeout,
                          max_redirects=0, content_types=frozenset(content_types))
     return bounded_fetch(url, policy)
 
@@ -156,8 +156,9 @@ def _capture(source, store, fetch, pause):
     delay = robots_delay(robots.body, robots.charset, source.url)
     store.put(robots.body, robots.payload_hash)
     pause(delay)
-    result = fetch(source.url, maximum=DEFAULT_SOURCE_BYTES, content_types={'text/html'})
-    if result.url != source.url or result.content_type != 'text/html':
+    result = fetch(source.url, maximum=source.max_bytes, content_types={source.content_type},
+                   timeout=source.timeout)
+    if result.url != source.url or result.content_type != source.content_type:
         raise ValueError('unexpected_source_response')
     store.put(result.body, result.payload_hash)
     return dict(sha256=result.payload_hash, bytes=len(result.body), contentType=result.content_type,
@@ -305,13 +306,13 @@ def main(argv=None):
     try:
         sources = select_sources(args.year, args.keys)
         if args.phase == 'capture':
-            result = capture_batch(sources, RawStore(args.work_dir, max_bytes=DEFAULT_SOURCE_BYTES), limit=args.limit)
+            result = capture_batch(sources, RawStore(args.work_dir, max_bytes=MAX_SOURCE_BYTES), limit=args.limit)
         else:
             engine = make_engine(Settings.from_env().database_url)
             try:
                 require_import_schema(engine)
-                captured = RawStore(args.captured) if args.captured else None
-                result = publish_batch(engine, sources, RawStore(args.raw_store),
+                captured = RawStore(args.captured, max_bytes=MAX_SOURCE_BYTES) if args.captured else None
+                result = publish_batch(engine, sources, RawStore(args.raw_store, max_bytes=MAX_SOURCE_BYTES),
                                        captured=captured, originals=args.reviewed_originals)
             finally:
                 engine.dispose()

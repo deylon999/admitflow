@@ -9851,21 +9851,163 @@
       "phase": "E5",
       "priority": "P0",
       "size": "L",
-      "status": "todo",
+      "status": "blocked",
       "dependsOn": [
         "T319"
       ],
       "deliverables": [
-        "docs/KAN-218-ARCHITECTURE.md"
+        "docs/RUNBOOK.md",
+        "backend/app/catalog/program_coverage.py",
+        "backend/app/catalog/program_catalog_review.py",
+        "backend/app/catalog/program_catalog_import.py",
+        "backend/app/catalog/program_catalog_sources.py",
+        "backend/app/data/program-catalog-reviews.json"
       ],
       "steps": [
-        "2027 coverage >=60% of dated official head denominator (471/785 until reviewed update); regions/levels/branches, partial university sets, historical years, errors/conflicts and source versions separate; independent original-source audit."
+        "2026 coverage >=60% of dated official head denominator (471/785 until reviewed update); 2026 is the owner-selected target because it is the latest campaign with published official pages. 2027 stays in laterCampaigns and never receives 2026 facts. Regions/levels/branches, partial university sets, historical years, errors/conflicts and source versions separate; independent original-source audit."
       ],
       "acceptance": [
-        "2027 coverage >=60% of dated official head denominator (471/785 until reviewed update); regions/levels/branches, partial university sets, historical years, errors/conflicts and source versions separate; independent original-source audit."
+        "2026 coverage >=60% of dated official head denominator (471/785 until reviewed update); 2026 is the owner-selected target because it is the latest campaign with published official pages. 2027 stays in laterCampaigns and never receives 2026 facts. Regions/levels/branches, partial university sets, historical years, errors/conflicts and source versions separate; independent original-source audit."
       ],
-      "evidence": [],
-      "blockedReason": null
+      "evidence": [
+        {
+          "path": "scripts/qa/verify_program_catalog.py",
+          "note": "On 2026-11-22, replayed four reviewed originals on isolated PostgreSQL 17.11 at Alembic 0016. Campaign 2027 reached 2/785 heads with 4 programmes and zero confirmed competition groups. Campaign 2026 had 1/785 heads with 4 programme entries and 2 groups. Re-import preserved all publication IDs. The real Chromium journey passed and 82 focused Linux tests passed. The 2026 figure is now the target; the 2027 figure is kept in laterCampaigns."
+        },
+        {
+          "path": "backend/app/catalog/program_catalog_sources.py",
+          "note": "Dated original hashes and dispositions for the SFU, RUDN and ITMO pages. SFU states that admission information is forthcoming. The other sampled pages give insufficient evidence for programme publication in 2027."
+        },
+        {
+          "path": "backend/app/catalog/program_coverage.py",
+          "note": "Owner decision 2026-12-02: the target campaign changed from 2027 to 2026 because official 2027 programme pages are not published. The report keeps 2027 in laterCampaigns, exposes targetYear for explicit checks and never presents 2026 facts as 2027 conditions. KAN-227 identities are unchanged."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official HSE 2026 Moscow bachelor seat plan (https://ba.hse.ru/kolmest, original SHA-256 6586805d0d56e08680d02d8b68c3594075e2f00f67985288dfa76fabc050632d). The reviews pin 71 bachelor programmes and 2 specialist programmes with 275 explicit special-right, target, separate-quota, paid and foreign-paid groups. The subtotals reconcile with the published page totals: budget 2762+45=2807, paid 5150+65=5215, special right 286+5=291, target 94+1=95, separate 316+5=321, foreign paid 206+3=209. A local pipeline replay published both documents, returned unchanged on repeat, exposed 73 public HSE 2026 programmes with group seats, reached 77 public 2026 programmes together with the SGU archive, and raised the replayed 2026 coverage from 1/785 to 2/785. This is one head's partial Moscow plan, not a national catalogue; native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official RUDN 2026 directions page (https://admission.rudn.ru/undergraduate/directions/, original SHA-256 9a57f5976896cb09be005625b0f2bca26b60c6d5245474e63aaf1a2b6a3977ab, 7,721,189 bytes under an explicit 8 MiB bounded policy). The page has 187 rendered programme rows; 17 Sochi branch rows and 23 ambiguous rows (21 bachelor, 2 specialist) whose title/language/form key repeats were excluded instead of merged. The reviews pin 130 bachelor and 17 specialist programmes with 365 explicit special, separate, target, combined-quota and paid groups. A local replay published both documents, returned unchanged on repeat, and together with HSE plus the SGU archive and review reached 224 public 2026 programmes and 3/785 heads. This is two heads' partial Moscow plans, not a national catalogue; native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official SFU 2026 admission guide (https://sfu.ru/sapi/file-upload/f62435ea4b324c9ac6b3c5060fc9da1e.pdf, original SHA-256 3a79bd48a5d1e81d6aff766c5b26e676353c8e6b1712b1e82295507bd200b913, 436,364 bytes). The head-university table on pages 7-21 pins 115 bachelor and 25 specialist programmes across full-time, part-time and extramural forms. The guide publishes one budget total and one paid total per row; budget totals that include quotas are not relabelled as general-competition groups, while the explicit paid column becomes a paid group (140 groups). Branch sections on pages 16, 19 and 21 are excluded; one full-time 08.03.01 row with seven profiles exceeds the 300-character title/source-key limit and remains unconfirmed. A local replay published both documents, returned unchanged on repeat, and together with HSE, RUDN and the SGU archive reached 362 public 2026 programmes and 4/785 heads. This is three heads' partial plans, not a national catalogue; native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Replaced the ITMO programme list placeholder with 20 reviewed programme-page documents. Three pages expose a 2026 seat table: AI360 36 budget; Programming 144 budget, 140 paid and 18+18+5 special/target/separate; Software Engineering 175 budget. The other 17 pages expose no seat table or only null competitive-group fields, so their seats, form and groups remain null rather than inferred. The 20 programme titles/codes came from the official list https://abit.itmo.ru/programs/bachelor and each page is pinned by its own SHA-256. A local replay published all 20, returned unchanged on repeat, and together with HSE, RUDN, SFU and the SGU archive reached 382 public 2026 programmes, 786 groups and 5/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official NNTU 2026 KCP place page (https://www.nntu.ru/content/abiturientam/kolichestvo-mest-dlya-priema, original SHA-256 20fbe1c561bde7f6e43c96996cdd3ccd315cf7f1f0d050eeba7dd4a3d8d8057a, 421,960 bytes). The head-university tables confirm 35 bachelor and 8 specialist programme/form rows with explicit 2026 budget totals: bachelor full-time/part-time columns and the specialist table. Branch institute tables (API/DPI), master and paid/unknown fields are excluded; KCP is a budget total without a quota breakdown, so no paid seat or competition group is invented. A local replay published both documents, returned unchanged on repeat, and together with HSE, RUDN, SFU, ITMO and the SGU archive reached 425 public 2026 programmes, 786 groups and 6/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official NSU 2026-2027 first-year budget and paid place page (https://www.nsu.ru/n/education/apply-info/scholarship-places/, original SHA-256 d739e25dbc871c25f58c1268d4d05a5e5e91e00f37da7720dda6736a96e07539, 108,392 bytes). The head-university tables publish 26 bachelor and 4 specialist programmes with explicit budget totals, separate/special/target quotas and paid totals. The page does not label a study form for the unmarked rows, so no competition group is created for them and the quota split remains evidence-only in admission_totals; only the explicitly marked part-time Psychology row becomes a paid group. Enlarged-group xx.xx.00 rows and programme rows whose total is aggregated above them are excluded instead of receiving a copied or inferred seat count. A local replay published both documents, returned unchanged on repeat, and together with HSE, RUDN, SFU, ITMO, NNTU and the SGU archive reached 457 public 2026 programmes, 787 groups and 7/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official ISU 2026 bachelor/specialist plan table (https://isu.ru/Abitur/pk2026/bachelor/count_table/index.html, original SHA-256 c434316530fc98959961b872272ed89510c49f03bdf10e314efd7c51ef106333, 191,051 bytes). The table publishes 112 bachelor and 4 specialist programme/form rows with study form, total budget places, main budget places, three quota columns and paid places. Every row was validated as total = main budget + the three quotas; language-specific rows keep their language qualifier in the title. Main budget and non-zero quota columns become competition groups; explicit zeros stay evidence-only in admission_totals. A local replay published both documents, returned unchanged on repeat, and together with HSE, RUDN, SFU, ITMO, NNTU, NSU and the SGU archive reached 573 public 2026 programmes, 1182 groups and 8/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official Mari State University 2026-2027 bachelor/specialist plan (https://marsu.ru/abitur/, original SHA-256 2c8dfab0df7ce7718e9497f0342de001fe8c182d0b4b465d1eb5b1a9337dbbd3, 461,787 bytes). The plan publishes 79 bachelor and 7 specialist programme/form rows with the study form, budget total, special-rights, target and separate quotas, and paid places. The budget total includes the quotas, so the main budget places are the exact remainder; continuation form rows reuse the previous programme identity; paid cells with a condition keep the published leading count. A local replay published both documents, returned unchanged on repeat, and together with HSE, RUDN, SFU, ITMO, NNTU, NSU, ISU and the SGU archive reached 659 public 2026 programmes, 1532 groups and 9/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the official NARFU 2026 bachelor/specialist place table (https://narfu.ru/entrant/bachelor/kolichestvo-mest/, original SHA-256 25a69b8354af2fca357754550d98e7bc5000aeb8a50de2bf7324009348c907b9, 548,091 bytes). The table publishes 76 bachelor and 12 specialist programme/form rows with the study form, budget total, separate/special/target quotas, main budget places, paid places and grand total. Where the target cell is a dash, the immediately following profile rows publish the target counts; their exact sum must equal the unaccounted remainder before it is used. A duplicate code/title/form is disambiguated by the published campus. A local replay published both documents, returned unchanged on repeat, and together with HSE, RUDN, SFU, ITMO, NNTU, NSU, ISU, Mari and the SGU archive reached 747 public 2026 programmes, 1903 groups and 10/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added five more official 2026 head-university sources. KemSU HTML: 78 bachelor + 12 specialist, 222 groups, three study forms, explicit special/general/paid columns. VSTU one-page full-time PDF: 34 + 7, 149 groups, explicit budget/main/special/separate/target/paid columns. UDSU HTML budget table: 65 + 8, 233 groups, explicit target/special/separate/main columns, blank-code target continuation rows summed locally. GUAP HTML full-time tables: 41 + 9, 169 groups, explicit budget/paid/special/separate/target columns; one combined profile title over the 300-character limit stays unconfirmed. GUU HTML full-time and part-time tables: 23 bachelor, 48 groups; one published row whose columns do not close to its total stays unconfirmed. A local replay published all five, returned unchanged on repeat, and together with HSE, RUDN, SFU, ITMO, NNTU, NSU, ISU, Mari, NARFU and the SGU archive reached 1024 public 2026 programmes, 2724 groups and 15/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added two more official 2026 head-university sources. MAGTU HTML: 67 bachelor + 14 specialist, 156 groups, budget, commercial and foreign-commercial columns across full-time, part-time and extramural forms; quotas are not part of this document. MUCTR HTML: 20 bachelor + 4 specialist, 91 groups, full-time and extramural sections with total, special, separate, target, main budget and paid places; a duplicated numeric tail in some names is cleaned before identity is built. A local replay published all four documents, returned unchanged on repeat, and together with the previous sources and the SGU archive reached 1129 public 2026 programmes, 2971 groups and 17/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added MEPhI's official 2026 Moscow bachelor/specialist place table (https://admission.mephi.ru/admission/baccalaureate-and-specialty/education/moscow, original SHA-256 7466d31ef7238d5929df95ebad032b010d6b40529ed28158e7708e220933729f, 147,312 bytes). Only enlarged groups with exactly one published direction have an unambiguous total: 8 bachelor and 2 specialist programmes with budget totals. Multi-direction groups stay unconfirmed, the page states no study form, and no competition group is invented. A local replay published both documents, returned unchanged on repeat, and together with the previous sources and the SGU archive reached 1139 public 2026 programmes, 2971 groups and 18/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added BMSTU's official 2026/27 bachelor/specialist programme records from the public admission API: 52 single-code programmes with one published study form and aggregate budget and paid place totals (3,753 budget and 2,167 paid places). Quotas are not split, so no competition group is invented; the combined 40.05.03/40.05.01 page stays unconfirmed because its total cannot be split by code. The source was captured manually because robots.txt denies the batch fetcher, with original bytes pinned by SHA-256. With the previous sources and the SGU archive a local replay reached 1316 public 2026 programmes, 3163 groups and 24/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added MIREA's official 2026/27 head-university KCP table from the public API behind https://priem.mirea.ru/first-degree/list/head: 81 bachelor, 16 specialist and 2 part-time bachelor programmes with 374 competition groups. The budget total and the special, separate and target quota columns produce 2,962 budget-group seats and 7,780 paid seats; three rows whose quotas exceed their budget total keep only their confirmed paid places. robots.txt returns 404, so no path is disallowed; the JSON was captured manually because the batch helper requires a robots document. With the previous sources and the SGU archive a local replay reached 1415 public 2026 programmes, 3537 groups and 25/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added the first two batch-C head sources: RUT (MIIT) and MADI 2026. MIIT's official admission-plan API contributes 38 bachelor and 22 specialist programmes with 2,059 budget and 2,904 paid places; repeated code/name/form groups and additional-set rows stay unconfirmed. MADI's official plan page contributes 23 bachelor and 7 specialist programmes with 1,196 budget and 938 paid places. Both keep reconciled budget/paid totals only: MIIT publishes no numeric quota plans, and MADI's quota/general columns are after redistribution and do not reconcile to the total, so no competition group is invented. With the previous sources and the SGU archive a local replay reached 1505 public 2026 programmes, 3537 groups and 27/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added MGSU and MIET 2026 head sources. MGSU's official 2026/27 bachelor and specialist plans contribute 13 programme/form rows with 2,169 budget places and 47 explicit target, separate, special and general budget groups; its paid-contract columns are published as '-' for every head programme, so paid places stay unset. MIET's official bachelor plan table is captioned for 2026 and contributes 21 programme/form rows with 966 budget places; two continuation lines are assigned to the form that reconciles with its published 955 full-time plus 11 part-time total, and paid/quota splits stay unset. Branch rows marked '(МФ)' are excluded from MGSU. With the previous sources and the SGU archive a local replay reached 1539 public 2026 programmes, 3584 groups and 29/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added MGTU GA and Timiryazev Academy 2026 head sources. MGTU GA's official 2026/27 head-organisation plan contributes 14 bachelor and 5 specialist programme/form rows with 549 budget and 489 paid places and 72 explicit target, separate, special, general and paid groups; every programme row reconciles with its published budget total and every section with its published totals, while branch and master rows stay out. Timiryazev's official programme feed contributes 50 bachelor and 3 specialist programmes with 1,874 full-time budget places (1,686 bachelor plus 188 specialist) reconciling with the official 2026/27 KCP PDF; it publishes no paid places and no quota split, so those stay unset, and five zero-budget profiles plus one extramural paid-only profile are omitted rather than invented. With the previous sources and the SGU archive a local replay reached 1611 public 2026 programmes, 3656 groups and 31/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Russian University of Medicine and Moscow State Linguistic University 2026 head sources. The medical university's official 2026/27 budget plan contributes 4 bachelor and 6 specialist programme/form rows with 765 budget places and 37 explicit special, separate, target and general-competition groups; every published total reconciles exactly with its four columns, paid places stay unset because they are published on a separate official page, and the master's section is out of scope. MGLU's official 2026 place page contributes 15 bachelor and 2 specialist direction rows with 746 budget and 560 paid places and 13 groups; study form is stated only for the three Linguistics variants, while the other rows keep an unknown form and receive no competition groups rather than an inferred full-time form, and the master's and doctoral tables stay out. With the previous sources and the SGU archive a local replay reached 1638 public 2026 programmes, 3706 groups and 33/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Moscow Architectural Institute and Stroganov University 2026 head sources. МАРХИ's official bachelor page contributes 3 direction/form rows with 175 exact budget places (163 Architecture and 12 Design of the Architectural Environment); commercial places are stated only as 'не менее N' and the special, target and separate rules are percentages rather than counts, so paid places, quota seats and competition groups stay unset. Stroganov's official 2026/27 Appendix 5 contributes 4 bachelor and 3 specialist direction rows with 264 budget and 189 paid places and reconciled special, separate and target quotas; the document states no study form, so the form and competition groups stay unset. With the previous sources and the SGU archive a local replay reached 1648 public 2026 programmes, 3706 groups and 35/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added VGIK and GITIS 2026 head sources. VGIK's official 2026/27 admission-place PDF contributes 2 bachelor and 9 specialist direction/form rows with 226 budget and 130 paid places and 47 groups; workshop rows are aggregated to their published direction and form, every aggregated row closes to its total and budget total, and the published second-higher category becomes its own group. GITIS's official 2026/27 place page contributes 8 bachelor and 31 specialist course rows with 225 budget and 255 paid places and 135 groups; every course row closes to its published total, and the master's and Blagoveshchensk branch totals in the summary are excluded. With the previous sources and the SGU archive a local replay reached 1698 public 2026 programmes, 3888 groups and 37/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Moscow Conservatory and SPbGMTU 2026 head sources. The conservatory's official specialist page contributes 5 competition-group rows with 224 KCP and 72 paid places and 22 groups; every row closes to its total, and the additional Government-quota foreign-citizen places stay outside the KCP and are not counted in the budget total. SPbGMTU's official 2026 KCP page contributes 22 bachelor and 4 specialist programme/form rows with 1,372 budget and 672 paid places and 98 groups; every row closes to its total, rows without budget places are published as paid-only, and the published 'Базовое высшее образование' rows keep their official 03/05 code level. With the previous sources and the SGU archive a local replay reached 1729 public 2026 programmes, 4008 groups and 39/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added SPbGUGA and SPbFTU 2026 head sources. SPbGUGA's official 2026/27 full-time budget appendix contributes 5 bachelor and 1 specialist specialty totals with 467 budget places and 21 explicit quota groups; every specialty total closes, extramural and paid places are published separately and stay out, and because robots.txt is an empty document the original was captured manually with a pinned SHA-256. SPbFTU's official 2026 admission plan contributes 65 bachelor programme/form rows with 1,018 budget and 1,429 paid places and 189 groups; every row closes, part-time places are paid-only, and master's rows stay out. With the previous sources and the SGU archive a local replay reached 1800 public 2026 programmes, 4218 groups and 41/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added SPbGUVM's official 2026/27 place plan: 5 bachelor and 3 specialist programme/form rows with 545 budget and 990 paid places and 33 groups; every row closes, the two unlabelled full-time paid lines of Veterinary Medicine are summed into its paid total, and master's rows stay out. With the previous sources and the SGU archive a local replay reached 1808 public 2026 programmes, 4251 groups and 42/785 heads. SPbGIK's only official 2026 place document is a scanned image PDF without a text layer, so it remains unverified and is not added. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added SPbGIKiT's official 2026 admission plan: 14 bachelor and 12 specialist records with 186 budget and 453 paid places and 90 groups; full-time rows publish special, separate, target and second-higher quotas with main places as the exact remainder, part-time and extramural rows publish budget and paid totals, and the 55.05.01 profile rows inherit their parent code. robots.txt denies the batch fetcher, so the original was captured manually with a pinned SHA-256. With the previous sources and the SGU archive a local replay reached 1834 public 2026 programmes, 4341 groups and 43/785 heads. МГУ Огарёва is not added: its 10-page place PDF nests target-customer detail columns and does not yet have a verified parser. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Ufa University's official 2026 bachelor/specialist admission plan: 183 bachelor and 39 specialist competition-group records with 3,220 budget and 3,810 paid places and 604 groups; every row publishes main, separate, special and target budget places plus paid places, rows without budget places are paid-only, and branch tables plus master's rows stay out. With the previous sources and the SGU archive a local replay reached 2056 public 2026 programmes, 4945 groups and 44/785 heads. Tyumen State University is not added: its five-page plan PDF wraps programme names and target-customer detail across lines and does not yet have a verified parser. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Altai State University's official 2026 form-specific place plans: 52 bachelor full-time, 8 specialist full-time, 25 bachelor extramural, 7 specialist extramural and 2 bachelor part-time records with 1,711 budget and 1,781 paid places and 351 groups; every row publishes total budget, main net of quotas, separate, special, target and paid places and closes to its total; master's rows stay out. With the previous sources and the SGU archive a local replay reached 2150 public 2026 programmes, 5296 groups and 45/785 heads. Tula State University is not added: its place data is spread across individual programme pages without an aggregated table. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Tyumen State University's official 2026 basic higher education plan: 48 bachelor and 5 specialist programmes with 1,591 budget and 2,061 paid places. Only rows with a complete closing numeric line are included; paid-only/foreign rows with fewer published values and the separate SAS institute table remain unconfirmed, and the plan states no study form, so no competition groups are invented. With the previous sources and the SGU archive a local replay reached 2203 public 2026 programmes, 5296 groups and 46/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Belgorod State University's official 2026 budget place appendix with quotas: 17 bachelor and 8 specialist programmes with 946 budget places. Only rows with a complete same-line title and five closing columns are included; wrapped titles, grouped codes and customer-detail rows remain unconfirmed, and the study form is not stated, so no competition groups are invented. With the previous sources and the SGU archive a local replay reached 2228 public 2026 programmes, 5296 groups and 47/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Voronezh State University's official 2026 full-time budget place plan: 45 bachelor and 10 specialist programmes with 1,612 budget places. Titles are reconstructed from adjacent text fragments and wrapped lines; the rows publish only a budget total, so no quota split or competition group is invented; extramural and paid places stay out. With the previous sources and the SGU archive a local replay reached 2283 public 2026 programmes, 5296 groups and 48/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Novosibirsk State Technical University's official 2026 admission plan for bachelor and specialist programmes: five level/form reviews contribute 70 programmes with 2,252 budget and 3,478 paid places and 444 competition groups. The page publishes separate full-time, extramural and part-time blocks; every competition-group row carries budget, special, separate, target and contract places, and each faculty subtotal reconciles with the published block header. Faculty subtotal rows are not programmes. With the previous sources and the SGU archive a local replay reached 2353 public 2026 programmes, 5740 groups and 49/785 heads. Native PostgreSQL replay and CI remain required."
+        },
+        {
+          "path": "backend/app/data/program-catalog-reviews.json",
+          "note": "Added Petrozavodsk State University's official 2026/2027 admission place plan: five level/form reviews contribute 84 bachelor and specialist programmes with 1,469 budget and 988 paid places and 295 competition groups. The page publishes total places including paid ones plus general, special, target, separate and paid columns; budget places are total minus paid, every row closes to its total, and the three study-form headings delimit the blocks. The source was captured manually because petrsu.ru/robots.txt denies automated access for every agent, and the original bytes are pinned in the review. With the previous sources and the SGU archive a local replay reached 2437 public 2026 programmes, 6035 groups and 50/785 heads. Native PostgreSQL replay and CI remain required."
+        }
+      ],
+      "blockedReason": "Verified source coverage is 50/785 head organisations for the selected 2026 campaign when the HSE, RUDN, SFU, ITMO, NNTU, NSU, ISU, Mari, NARFU, KemSU, VSTU, UDSU, GUAP, GUU, MAGTU, MUCTR, MEPhI, LETI, MGPPU, UNEcon, GSTOU, MTUCI, BMSTU, MIREA, MIIT, MADI, MGSU, MIET, MGTU GA, Timiryazev, Russian University of Medicine, MGLU, МАРХИ, Stroganov, VGIK, GITIS, Moscow Conservatory, SPbGMTU, SPbGUGA, SPbFTU, SPbGUVM, SPbGIKiT, UUST, ASU, Tyumen State University, Belgorod State University, Voronezh State University, Novosibirsk State Technical University and Petrozavodsk State University 2026 reviews are replayed; the working database remains at 1/785 until those imports are run. The gate requires 471. 2027 remains a later, unpublished campaign and is not counted. Continue with official 2026 programme pages and independent source review; do not present 2026 facts as 2027 conditions."
     },
     {
       "id": "T321",
@@ -9873,12 +10015,14 @@
       "phase": "E5",
       "priority": "P0",
       "size": "L",
-      "status": "todo",
+      "status": "blocked",
       "dependsOn": [
         "T320"
       ],
       "deliverables": [
-        "docs/KAN-218-ARCHITECTURE.md"
+        "backend/app/catalog/kan227_handoff.py",
+        "frontend/src/features/coverage/CoveragePage.tsx",
+        "docs/RUNBOOK.md"
       ],
       "steps": [
         "All KAN-218 user acceptance and DoD including actual target-year coverage, native PG, API/frontend states, exact SHA CI, reviewed PRs and owner acceptance; complete reproducible report and stable KAN-227 linkage."
@@ -9886,8 +10030,21 @@
       "acceptance": [
         "All KAN-218 user acceptance and DoD including actual target-year coverage, native PG, API/frontend states, exact SHA CI, reviewed PRs and owner acceptance; complete reproducible report and stable KAN-227 linkage."
       ],
-      "evidence": [],
-      "blockedReason": null
+      "evidence": [
+        {
+          "path": "backend/app/catalog/kan227_handoff.py",
+          "note": "Read-only KAN-227 contract report: stable campaign, programme and competition-group IDs, same-campaign programme links, confirmed form/funding/category/seats, source and snapshot bindings. Tests pass for the legacy archive and refuse readiness when a group loses a confirmed discriminator."
+        },
+        {
+          "path": "frontend/src/features/coverage/CoveragePage.tsx",
+          "note": "The v3 coverage page renders the target-year programme gate, partial sets, branches, levels, conflicts, source errors and archived or later campaigns from programCoverage. The browser check asserts 1/785 for the selected 2026 target, the 470-head gap and the separate later-campaign note."
+        },
+        {
+          "path": "backend/app/catalog/program_coverage.py",
+          "note": "With the owner-selected 2026 target, the reviewed source package covers 50/785 heads for 2026 after the HSE, RUDN, SFU, ITMO, NNTU, NSU, ISU, Mari, NARFU, KemSU, VSTU, UDSU, GUAP, GUU, MAGTU, MUCTR, MEPhI, LETI, MGPPU, UNEcon, GSTOU, MTUCI, BMSTU and MIREA, MIIT, MADI, MGSU, MIET, MGTU GA, Timiryazev, Russian University of Medicine, MGLU, МАРХИ, Stroganov, VGIK, GITIS, Moscow Conservatory, SPbGMTU, SPbGUGA, SPbFTU, SPbGUVM, SPbGIKiT, UUST, ASU, Tyumen State University, Belgorod State University, Voronezh State University, Novosibirsk State Technical University and Petrozavodsk State University 2026 replays (SGU legacy plus the forty-nine reviewed head sources; 73 HSE, 147 RUDN, 140 SFU, 20 ITMO, 43 NNTU, 30 NSU, 116 ISU, 86 Mari, 88 NARFU, 90 KemSU, 41 VSTU, 73 UDSU, 50 GUAP, 23 GUU, 81 MAGTU, 24 MUCTR, 10 MEPhI, 25 LETI, 7 MGPPU, 21 UNEcon, 54 GSTOU, 18 MTUCI, 52 BMSTU and 99 MIREA, 60 MIIT, 30 MADI, 13 MGSU, 21 MIET, 19 MGTU GA, 53 Timiryazev, 10 Russian University of Medicine, 17 MGLU, 3 МАРХИ, 7 Stroganov, 11 VGIK, 39 GITIS, 5 Moscow Conservatory, 26 SPbGMTU, 6 SPbGUGA, 65 SPbFTU, 8 SPbGUVM, 26 SPbGIKiT, 222 UUST, 94 ASU, 53 Tyumen State University, 25 Belgorod State University, 55 Voronezh State University, 50 Novosibirsk State Technical University and 84 Petrozavodsk State University programmes, 6035 groups, 2437 public 2026 programmes with the SGU archive and review) and 2/785 for the later 2027 campaign. NNTU contributes head KCP budget totals only; NSU contributes head programme totals with explicit quotas, while its unmarked study form keeps the quota split out of competition groups. ISU, Mari, NARFU, KemSU, VSTU, UDSU, GUAP, GUU, MAGTU, MUCTR, LETI, MGPPU and GSTOU contribute explicit forms and seat breakdowns. VSTU covers only the full-time PDF; UDSU publishes budget places without paid places; MAGTU publishes budget/commercial/foreign-commercial places without quotas; MUCTR covers full-time and extramural sections; MEPhI keeps only single-direction group totals, with multi-direction groups and form unconfirmed; GUAP leaves one over-limit combined profile unconfirmed; GUU leaves one non-closing row unconfirmed; KemSU does not merge the separate target-specific table; UNEcon, GSTOU and BMSTU publish aggregate totals without a complete quota split, so no competition group is invented; MIREA publishes the split, while three rows whose quotas exceed their budget total keep only confirmed paid places. The BMSTU combined 40.05.03/40.05.01 page stays unconfirmed because its total cannot be split by code. MGSU publishes reconciled budget quotas with its paid columns as \"-\", so paid places stay unset; MIET publishes budget totals by study form only and assigns two continuation lines to the form that reconciles with its published 955/11 total. MIIT and MADI publish reconciled budget and paid totals only: MIIT has repeated code/name/form groups and additional-set rows, and MADI publishes post-redistribution quota columns that do not reconcile, so no competition group is invented. MGTU GA publishes reconciled head-organisation budget totals split by quota plus paid places, while branch and master rows stay out; Timiryazev publishes full-time budget totals from its programme feed that reconcile with the official KCP PDF, and its paid places and quota split stay unset. The Russian University of Medicine publishes a reconciled budget plan with explicit quotas, and its paid places stay unset because they are published on a separate page; MGLU publishes net budget, contract and quota columns, and only its stated Linguistics study forms receive competition groups. МАРХИ publishes exact budget totals with commercial minima and quota percentages, so paid places and quota groups stay unset; Stroganov publishes reconciled budget and paid direction totals without a study form, so its form and competition groups stay unset. VGIK aggregates published workshop rows to direction/form totals with a separate second-higher group; GITIS publishes per-course budget, quota and paid splits with both study forms, while its master's and branch summary totals stay out. The Moscow Conservatory publishes KCP and paid places with explicit quota groups and keeps the additional foreign-citizen Government quota outside the KCP; SPbGMTU publishes main, quota and paid splits across three study forms, with rows without budget places kept as paid-only. SPbGUGA publishes full-time specialty totals with explicit quota groups and keeps extramural and paid places in separate documents; SPbFTU publishes main, quota and paid splits across three study forms, with part-time places paid-only. SPbGUVM publishes reconciled budget and paid totals across three study forms; СПбГИК remains unverified because its only official place document is a scanned image PDF without a text layer. SPbGIKiT publishes full-time quota and second-higher splits with main places as the exact remainder, and part-time/extramural budget and paid totals. UUST publishes one row per competition group with explicit main, quota and paid columns; Tyumen State University remains unverified because its wrapped multi-page plan PDF has no parser yet. ASU publishes three form-specific plans with total budget, main net of quotas, quota and paid columns; Tyumen State University publishes closing programme totals from its basic higher education plan, with paid-only/foreign and SAS rows left unconfirmed and no form stated; Belgorod State University publishes closing budget totals with quotas for same-line rows only, with wrapped titles and customer rows unconfirmed; Voronezh State University publishes reconstructed full-time budget totals without a quota split; Novosibirsk State Technical University publishes three form blocks whose competition-group rows carry budget, special, separate, target and contract places and whose faculty subtotals reconcile with the block headers; Petrozavodsk State University publishes total places including paid ones across three form blocks, with budget places as total minus paid and every row closing to its total; Tula State University remains unverified because its place data is spread across individual programme pages. Branch, master and other unconfirmed fields remain excluded. The target needs 471 heads, so acceptance stays blocked until 421 more head organisations publish verified 2026 programmes; the 2027 figures are not counted."
+        }
+      ],
+      "blockedReason": "Reviewed source coverage is 50/785 head organisations for 2026 when the HSE, RUDN, SFU, ITMO, NNTU, NSU, ISU, Mari, NARFU, KemSU, VSTU, UDSU, GUAP, GUU, MAGTU, MUCTR, MEPhI, LETI, MGPPU, UNEcon, GSTOU, MTUCI, BMSTU, MIREA, MIIT, MADI, MGSU, MIET, MGTU GA, Timiryazev, Russian University of Medicine, MGLU, МАРХИ, Stroganov, VGIK, GITIS, Moscow Conservatory, SPbGMTU, SPbGUGA, SPbFTU, SPbGUVM, SPbGIKiT, UUST, ASU, Tyumen State University, Belgorod State University, Voronezh State University, Novosibirsk State Technical University and Petrozavodsk State University 2026 sources are replayed; the working database must still run those imports. The gate requires 471 and 421 are missing. 2027 is a later campaign and is not counted. Resume acceptance when 421 additional heads have at least one verified public 2026 programme; never present 2026 facts as 2027 conditions."
     },
     {
       "id": "T322",

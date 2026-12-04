@@ -15,7 +15,8 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.admissions import Campaign, CampaignProgram, CompetitionGroup, CompetitionGroupProgram, Program, University
-from app.catalog.catalog_identity import NAMESPACE_V1, campaign_id, identity_text, program_id
+from app.catalog.accreditation_registry import load_registry
+from app.catalog.catalog_identity import NAMESPACE_V1, campaign_id, competition_group_id, identity_text, program_id
 from app.catalog.catalog_import import reviewed_profiles
 from app.catalog.catalog_lock import lock_catalog
 from app.catalog.national_catalog import load_catalog
@@ -23,6 +24,7 @@ from app.catalog.program_catalog_models import (ProgramCatalogDocument as Docume
     ProgramCatalogFact as Fact, ProgramCatalogGroupFact as GroupFact, ProgramCatalogPublication as Publication,
     ProgramCatalogImportAttempt as Attempt)
 from app.catalog.program_catalog_review import canonical_hash, extract_reviewed, load_reviews
+from app.sources.fetcher import MAX_SOURCE_BYTES
 from app.sources.storage import StorageError
 from app.sources.table_profiles import PROFILES
 
@@ -78,23 +80,41 @@ def _validate(review, body):
         if record['seats'] is not None and (type(record['seats']) is not int or record['seats'] < 0):
             raise ValueError('catalog_invalid_places')
         totals = record['admission_totals']
-        if totals is not None and (set(totals) != {'budget_total','paid_total','target_quota','special_quota','separate_quota'}
-                or any(v is not None and (type(v) is not int or v < 0) for v in totals.values())):
+        allowed_totals = {'budget_total','paid_total','target_quota','special_quota','separate_quota',
+                          'combined_quota','paid_foreign','online'}
+        if totals is not None and (not set(totals) <= allowed_totals or any(
+                (type(v) is not bool if key == 'online' else v is not None and (type(v) is not int or v < 0))
+                for key, v in totals.items())):
             raise ValueError('catalog_invalid_places')
         if len({g['id'] for g in record['groups']}) != len(record['groups']):
             raise ValueError('catalog_duplicate_group')
+        for group in record['groups']:
+            identity_text(group['id'], 36)
+            identity_text(group['official_id'], 160)
+            identity_text(group['title'], 300)
+            for field, maximum in [('study_form', 40), ('funding', 40), ('category', 80)]:
+                identity_text(group[field], maximum)
+            if group['seats'] is not None and (type(group['seats']) is not int or group['seats'] < 0):
+                raise ValueError('catalog_invalid_places')
     return records
 
 
 def _scope(db, review):
     catalog = load_catalog()
-    org = next((u for u in catalog.institutions if u.id == review['university_id']), None)
-    if not org or org.is_branch or (org.name, org.official_url, org.region) != (review['university_name'], review['university_url'], review['region']):
+    org = catalog.by_id.get(review['university_id'])
+    if not org or org.is_branch:
+        raise ValueError('catalog_university_scope_mismatch')
+    official_url = org.official_url
+    if not official_url:
+        accredited = load_registry().by_catalog_id.get(org.registry_id)
+        official_url = accredited.official_url if accredited and not accredited.abroad else None
+    if (not official_url or (org.name, official_url, org.region)
+            != (review['university_name'], review['university_url'], review['region'])):
         raise ValueError('catalog_university_scope_mismatch')
     university = db.get(University, org.id)
     known_profiles = (*reviewed_profiles(), *(p for p in PROFILES.values() if p.proof is not None))
     legacy = [p for p in known_profiles if dict(p.catalog)['university_id'] == org.id]
-    allowed_pairs = {(org.name, org.official_url)} | {(dict(p.catalog)['university_name'], dict(p.catalog)['university_url']) for p in legacy}
+    allowed_pairs = {(org.name, official_url)} | {(dict(p.catalog)['university_name'], dict(p.catalog)['university_url']) for p in legacy}
     if university and (university.name, university.official_url) not in allowed_pairs:
         raise ValueError('catalog_university_identity_conflict')
     if university is None:
@@ -103,7 +123,7 @@ def _scope(db, review):
         metadata = dict(legacy[0].catalog) if legacy else None
         university = _ensure(db, University, org.id,
             dict(name=metadata['university_name'] if metadata else org.name,
-                 official_url=metadata['university_url'] if metadata else org.official_url),
+                 official_url=metadata['university_url'] if metadata else official_url),
             region=org.region, provenance_url=legacy[0].url if legacy else org.provenance_url,
             verified_at=legacy[0].proof.verified_at if legacy else catalog.captured_at)
     campaign = db.scalar(select(Campaign).where(Campaign.university_id == org.id, Campaign.year == review['year'], Campaign.level == review['level']))
@@ -139,12 +159,28 @@ def _program(db, campaign, review, record):
     return program
 
 
-def _group_links(db, campaign, program, records):
+def _group_links(db, campaign, source_namespace, program, records):
+    fields = ('official_id', 'title', 'study_form', 'funding', 'category', 'seats')
     for value in records:
-        group = db.get(CompetitionGroup, value['id'])
-        fields = ('official_id', 'title', 'study_form', 'funding', 'category', 'seats')
-        if group is None or group.campaign_id != campaign.id or any(getattr(group, k) != value[k] for k in fields):
+        expected = competition_group_id(campaign.id, source_namespace, value['official_id'],
+            study_form=value['study_form'], funding=value['funding'], category=value['category'])
+        group = db.get(CompetitionGroup, expected)
+        if group is None:
+            # Existing reviewed profiles may predate the scoped key; their own
+            # stored ID wins, but every confirmed attribute must still match.
+            group = db.scalar(select(CompetitionGroup).where(
+                CompetitionGroup.campaign_id == campaign.id,
+                CompetitionGroup.official_id == value['official_id']))
+        if group is None:
+            group = CompetitionGroup(id=expected, campaign_id=campaign.id, coverage='candidate',
+                **{key: value[key] for key in fields})
+            db.add(group)
+            db.flush()
+        elif group.campaign_id != campaign.id or any(getattr(group, key) != value[key] for key in fields):
             raise ValueError('catalog_group_identity_conflict')
+        # A pre-existing profile keeps its historical ID; published facts must
+        # carry that ID, not the review's independently calculated candidate.
+        value['id'] = group.id
         key = (group.id, program.id)
         if db.get(CompetitionGroupProgram, key) is None:
             db.add(CompetitionGroupProgram(group_id=group.id, program_id=program.id, campaign_id=campaign.id))
@@ -162,7 +198,7 @@ def _rejected(engine, review, body, document_id, now, stage, error):
             document.last_checked_at = now
             document.last_error_code = code
         db.add(Attempt(document_id=document_id, attempted_at=now, stage=stage, outcome='rejected', error_code=code,
-            original_sha256=hashlib.sha256(body).hexdigest() if isinstance(body, bytes) and len(body) <= 5*1024*1024 else None))
+            original_sha256=hashlib.sha256(body).hexdigest() if isinstance(body, bytes) and len(body) <= MAX_SOURCE_BYTES else None))
         db.commit()
     return dict(documentId=document_id, outcome='rejected', stage=stage, error=code)
 
@@ -221,7 +257,7 @@ def _import_document_locked(engine, review, body, raw_store):
                 db.add(revision)
                 db.flush()
                 for record, program in identities:
-                    _group_links(db, campaign, program, record['groups'])
+                    _group_links(db, campaign, review['source_namespace'], program, record['groups'])
                     fact_fields = {k:record[k] for k in ('source_key','title','code','study_form','funding','category','seats','admission_totals')}
                     db.add(Fact(revision_id=revision.id, program_id=program.id, campaign_id=campaign.id,
                         public_id=scoped_id('program-scope', program.id, campaign.id), **fact_fields,
@@ -261,11 +297,12 @@ def import_sources(engine, raw_directory, raw_store, *, keys=None):
 
 
 def read_original(raw_directory, review):
-    path = Path(raw_directory) / (review['original_sha256'] + '.html')
+    extension = {'application/pdf': '.pdf', 'application/json': '.json'}.get(review['content_type'], '.html')
+    path = Path(raw_directory) / (review['original_sha256'] + extension)
     try:
         if path.is_file() and not path.is_symlink():
             with path.open('rb') as file:
-                return file.read(5*1024*1024+1)
+                return file.read(MAX_SOURCE_BYTES+1)
     except OSError:
         # The caller journals an unavailable document and continues the batch.
         pass
@@ -302,7 +339,7 @@ def main(argv=None):
         except ValueError as error:
             print(json.dumps({'error':str(error)}))
             return 1
-        result = import_sources(engine, args.raw_directory, RawStore(args.raw_store), keys=args.keys)
+        result = import_sources(engine, args.raw_directory, RawStore(args.raw_store, max_bytes=MAX_SOURCE_BYTES), keys=args.keys)
         print(json.dumps(result))
         return 0 if result['allSourcesSucceeded'] else 1
     finally:

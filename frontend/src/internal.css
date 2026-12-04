@@ -486,6 +486,12 @@
 .af-coverage-problems { margin-top: 14px; padding: 14px; border-radius: 14px; background: #fff1f0; }
 .af-coverage-problems p { margin: 6px 0 0; }
 .af-coverage-regions td:not(:first-child), .af-coverage-regions th:not(:first-child) { text-align: right; }
+.af-coverage-programmes { margin-bottom: 25px; }
+.af-coverage-programmes .af-split-grid { margin-bottom: 0; }
+.af-coverage-programmes__sub { margin: 22px 0 0; font-size: 15px; }
+.af-coverage-programmes__levels td:not(:first-child), .af-coverage-programmes__levels th:not(:first-child),
+.af-coverage-programmes__history td:not(:first-child), .af-coverage-programmes__history th:not(:first-child),
+.af-coverage-programmes__later td:not(:first-child), .af-coverage-programmes__later th:not(:first-child) { text-align: right; }
 @media (max-width: 760px) { .af-coverage-layers { grid-template-columns: 1fr; } }
 /* KAN-228 competition pages */
 .af-competition-controls { display: flex; gap: 10px; flex-wrap: wrap; }
