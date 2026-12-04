@@ -235,6 +235,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
         'sfu-specialist-guide-2026': ('miccedu-1507', 2026),
+        'spbftu-bachelor-places-2026': ('miccedu-232', 2026),
+        'spbguga-bachelor-places-2026': ('miccedu-1735', 2026),
+        'spbguga-specialist-places-2026': ('miccedu-1735', 2026),
         'timiryazev-bachelor-programs-2026': ('miccedu-1640', 2026),
         'timiryazev-specialist-programs-2026': ('miccedu-1640', 2026),
         'smtu-bachelor-places-2026': ('miccedu-239', 2026),
@@ -1049,3 +1052,64 @@ def test_mosconsv_and_smtu_2026_reviews_reconcile_published_totals():
     ship = next(p for p in smtu if p['code'] == '26.05.01')
     assert ship['admission_totals']['budget_total'] == 106
     assert ship['admission_totals']['paid_total'] == 20
+
+
+def test_spbguga_and_spbftu_2026_reviews_reconcile_published_totals():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] in ('miccedu-1735', 'miccedu-232')}
+    assert set(reviews) == {'spbguga-bachelor-places-2026',
+                            'spbguga-specialist-places-2026',
+                            'spbftu-bachelor-places-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'spbguga-bachelor-places-2026': (5, 17, 227, 0),
+        'spbguga-specialist-places-2026': (1, 4, 240, 0),
+        'spbftu-bachelor-places-2026': (65, 189, 1018, 1429),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 71
+    assert sum((p['admission_totals'] or {}).get('budget_total') or 0
+               for p in programmes) == 1485
+    assert sum((p['admission_totals'] or {}).get('paid_total') or 0
+               for p in programmes) == 1429
+
+    guga = [p for key in ('spbguga-bachelor-places-2026',
+                          'spbguga-specialist-places-2026')
+            for p in reviews[key]['programs']]
+    assert {p['study_form'] for p in guga} == {'full-time'}
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in guga)
+    flagship = next(p for p in guga if p['code'] == '25.05.05')
+    assert flagship['admission_totals'] == {
+        'budget_total': 240, 'special_quota': 26, 'separate_quota': 30,
+        'target_quota': 40}
+    transport = next(p for p in guga if p['code'] == '23.03.01')
+    assert transport['admission_totals'] == {
+        'budget_total': 109, 'special_quota': 11, 'separate_quota': 11,
+        'target_quota': 0}
+
+    ftu = reviews['spbftu-bachelor-places-2026']['programs']
+    assert {p['study_form'] for p in ftu} == {'full-time', 'extramural', 'part-time'}
+    assert sum(1 for p in ftu if p['study_form'] == 'full-time') == 33
+    assert sum(1 for p in ftu if p['study_form'] == 'extramural') == 25
+    assert sum(1 for p in ftu if p['study_form'] == 'part-time') == 7
+    budget = [p for p in ftu if p['funding'] == 'budget']
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in budget)
+    paid_only = [p for p in ftu if p['funding'] == 'paid']
+    assert all(set(p['admission_totals']) == {'paid_total'} and p['seats'] ==
+               p['admission_totals']['paid_total'] for p in paid_only)
+    construction = next(p for p in ftu if p['code'] == '08.03.01'
+                        and p['study_form'] == 'full-time')
+    assert construction['seats'] == construction['admission_totals']['paid_total'] == 25
+    part_time = next(p for p in ftu if p['code'] == '08.03.01'
+                     and p['study_form'] == 'part-time')
+    assert part_time['seats'] == 50
+    energy = next(p for p in ftu if p['code'] == '13.03.01'
+                  and p['study_form'] == 'full-time')
+    assert energy['admission_totals']['budget_total'] == 35
+    assert energy['admission_totals']['paid_total'] == 15
