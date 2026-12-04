@@ -34,6 +34,8 @@ def signed_in(client, app, email='favorites@example.org'):
 
 
 def test_crud_persists_across_sessions_and_cascades(auth_client, auth_app, publications, postgres_engine):
+    resource = auth_app.openapi()['paths'][BASE + '/{program_id}']
+    assert set(resource) == {'put', 'delete'}
     user_id = signed_in(auth_client, auth_app)
     first, second = publications[:2]
     assert auth_client.get(BASE).json() == {'items': [], 'limit': 100}

@@ -98,18 +98,18 @@ def install(app, database, clock):
         db.commit()
         return FavoriteImportResult(items=results)
 
-    @router.put('/{public_id}', status_code=204, response_class=Response)
-    def save_favorite(public_id: PublicProgramId, request: Request, db: Session = Depends(database)):
+    @router.put('/{program_id}', status_code=204, response_class=Response)
+    def save_favorite(program_id: PublicProgramId, request: Request, db: Session = Depends(database)):
         owner = write_owner(db, request)
-        keys = published_keys(db, [public_id])
+        keys = published_keys(db, [program_id])
         if not keys:
             raise AuthProblem(404, 'program_unavailable', 'Программа недоступна.')
         saved = {row.program_id for row in favorites_for(db, owner)}
-        program_id = keys[0].pid
-        if program_id not in saved:
+        canonical_id = keys[0].pid
+        if canonical_id not in saved:
             if len(saved) >= FAVORITE_LIMIT:
                 raise AuthProblem(409, 'favorites_limit', 'В избранном уже 100 программ.')
-            db.add(Favorite(user_id=owner, program_id=program_id, public_id=public_id))
+            db.add(Favorite(user_id=owner, program_id=canonical_id, public_id=program_id))
         db.commit()
         return Response(status_code=204)
 
