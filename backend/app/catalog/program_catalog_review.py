@@ -4082,6 +4082,104 @@ def gikit_places_2026(doc, review):
 EXTRACTORS['gikit-places-2026-v1'] = gikit_places_2026
 
 
+UUST_LEVELS = {'bachelor': '03', 'specialist': '05'}
+UUST_EXPECTED = {'bachelor': (183, 505, 2777, 3230), 'specialist': (39, 99, 443, 580)}
+
+
+def uust_places_2026(doc, review):
+    """Ufa University's 2026 bachelor and specialist place table.
+
+    The head-university table publishes, per competition group and study form,
+    main-competition, separate, special and target budget places plus paid
+    places. Every row is a distinct competition group; rows without budget
+    places are published as paid-only. Branch tables and master's rows are out
+    of scope.
+    """
+    if review['university_id'] != 'miccedu-666669204' or review['level'] not in UUST_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест' not in page_text or 'Бюджет: общий конкурс' not in page_text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 7:
+        raise ValueError('catalog_source_structure_changed')
+    table = tables[0]
+    rows = table.find_all('tr')
+    if len(rows) != 224:
+        raise ValueError('catalog_source_structure_changed')
+    header = [clean(cell.get_text(' ', strip=True)) for cell in rows[0].find_all(['th', 'td'])]
+    if len(header) != 9 or header[4] != 'Бюджет: общий конкурс' or header[8] != 'Платное обучение':
+        raise ValueError('catalog_source_structure_changed')
+    forms = {'очная': 'full-time', 'заочная': 'extramural', 'очно-заочная': 'part-time'}
+    records = []
+    for row in rows[1:]:
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) != 9 or not re.match(r'\d{2}\.\d{2}\.\d{2}\b', cells[0]):
+            continue
+        code = cells[0].split(' ', 1)[0]
+        if code.split('.')[1] != UUST_LEVELS[review['level']]:
+            continue
+        title = cells[1]
+        form = forms.get(cells[3])
+        if form is None:
+            raise ValueError('catalog_source_structure_changed')
+        values = []
+        for value in cells[4:9]:
+            if value == '':
+                values.append(0)
+            elif re.fullmatch(r'\d{1,4}', value):
+                values.append(int(value))
+            else:
+                raise ValueError('catalog_invalid_places')
+        main, separate, special, target, paid = values
+        if not any(values):
+            continue
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300 or any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        budget = main + separate + special + target
+        totals = {}
+        if budget:
+            totals.update(budget_total=budget, special_quota=special,
+                          separate_quota=separate, target_quota=target)
+        if paid:
+            totals['paid_total'] = paid
+        record = _record(key, title, code, form, totals)
+        if budget:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
+        for category, label_text, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', main),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('general', 'платные места', 'paid', paid)):
+            if seats == 0:
+                continue
+            official_id = f'{code}:{form}:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label_text}', study_form=form,
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+    if (len(records), sum(len(record['groups']) for record in records),
+            sum((record['admission_totals'].get('budget_total') or 0) for record in records),
+            sum((record['admission_totals'].get('paid_total') or 0) for record in records)) != UUST_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['uust-places-2026-v1'] = uust_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

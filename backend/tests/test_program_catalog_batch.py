@@ -159,6 +159,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'timiryazev-bachelor-programs-2026', 'timiryazev-specialist-programs-2026',
         'udsu-bachelor-places-2026', 'udsu-specialist-places-2026',
         'unecon-bachelor-places-2026', 'unecon-specialist-places-2026',
+        'uust-bachelor-places-2026', 'uust-specialist-places-2026',
         'vgik-bachelor-places-2026', 'vgik-specialist-places-2026',
         'vstu-bachelor-places-2026', 'vstu-specialist-places-2026']
     for keys in (['sgu-seats-2026'], ['hse-design-2027']*2, []):

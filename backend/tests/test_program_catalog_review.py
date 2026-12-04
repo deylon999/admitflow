@@ -221,6 +221,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'mgppu-specialist-places-2026': ('miccedu-2151', 2026),
         'unecon-bachelor-places-2026': ('miccedu-315', 2026),
         'unecon-specialist-places-2026': ('miccedu-315', 2026),
+        'uust-bachelor-places-2026': ('miccedu-666669204', 2026),
+        'uust-specialist-places-2026': ('miccedu-666669204', 2026),
         'udsu-bachelor-places-2026': ('miccedu-303', 2026),
         'udsu-specialist-places-2026': ('miccedu-303', 2026),
         'vstu-bachelor-places-2026': ('miccedu-35', 2026),
@@ -1195,3 +1197,35 @@ def test_gikit_2026_reviews_reconcile_published_totals():
     assert sound['admission_totals'] == {
         'budget_total': 16, 'paid_total': 14, 'special_quota': 2,
         'separate_quota': 2, 'target_quota': 1}
+
+
+def test_uust_2026_reviews_reconcile_published_totals():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] == 'miccedu-666669204'}
+    assert set(reviews) == {'uust-bachelor-places-2026', 'uust-specialist-places-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'uust-bachelor-places-2026': (183, 505, 2777, 3230),
+        'uust-specialist-places-2026': (39, 99, 443, 580),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 222
+    assert sum((p['admission_totals'] or {}).get('budget_total') or 0
+               for p in programmes) == 3220
+    assert sum((p['admission_totals'] or {}).get('paid_total') or 0
+               for p in programmes) == 3810
+    assert {p['study_form'] for p in programmes} == {'full-time', 'part-time', 'extramural'}
+    budget = [p for p in programmes if p['funding'] == 'budget']
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in budget)
+    paid_only = [p for p in programmes if p['funding'] == 'paid']
+    assert all(set(p['admission_totals']) == {'paid_total'} and p['seats'] ==
+               p['admission_totals']['paid_total'] for p in paid_only)
+    first = next(p for p in programmes if p['code'] == '01.03.02')
+    assert first['admission_totals'] == {
+        'budget_total': 125, 'paid_total': 2, 'special_quota': 13,
+        'separate_quota': 13, 'target_quota': 5}
