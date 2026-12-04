@@ -115,6 +115,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'mephi-bachelor-places-2026', 'mephi-specialist-places-2026',
         'mgppu-bachelor-places-2026', 'mgppu-specialist-places-2026',
         'mgsu-bachelor-plan-2026', 'mgsu-specialist-plan-2026',
+        'mgtu-ga-bachelor-plan-2026', 'mgtu-ga-specialist-plan-2026',
         'miet-bachelor-plan-2026',
         'miit-bachelor-places-2026', 'miit-specialist-places-2026',
         'mirea-fulltime-bachelor-2026',
@@ -144,6 +145,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'nsu-bachelor-places-2026', 'nsu-specialist-places-2026',
         'rudn-bachelor-directions-2026', 'rudn-specialist-directions-2026',
         'sfu-bachelor-guide-2026', 'sfu-specialist-guide-2026', 'sgu-seats-2026',
+        'timiryazev-bachelor-programs-2026', 'timiryazev-specialist-programs-2026',
         'udsu-bachelor-places-2026', 'udsu-specialist-places-2026',
         'unecon-bachelor-places-2026', 'unecon-specialist-places-2026',
         'vstu-bachelor-places-2026', 'vstu-specialist-places-2026']

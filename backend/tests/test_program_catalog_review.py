@@ -189,6 +189,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'mgppu-bachelor-places-2026': ('miccedu-2151', 2026),
         'mgsu-bachelor-plan-2026': ('miccedu-144', 2026),
         'mgsu-specialist-plan-2026': ('miccedu-144', 2026),
+        'mgtu-ga-bachelor-plan-2026': ('miccedu-1739', 2026),
+        'mgtu-ga-specialist-plan-2026': ('miccedu-1739', 2026),
         'miet-bachelor-plan-2026': ('miccedu-140', 2026),
         'mtuci-01-03-02-1-2026': ('miccedu-1593', 2026),
         'mtuci-02-03-01-2-2026': ('miccedu-1593', 2026),
@@ -221,6 +223,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
         'sfu-specialist-guide-2026': ('miccedu-1507', 2026),
+        'timiryazev-bachelor-programs-2026': ('miccedu-1640', 2026),
+        'timiryazev-specialist-programs-2026': ('miccedu-1640', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -756,3 +760,53 @@ def test_mgsu_and_miet_2026_reviews_keep_budget_only():
     assert miet['11.03.03:Конструирование и технология электронных средств:full-time']['seats'] == 50
     assert miet['38.03.02:Менеджмент:full-time']['seats'] == 5
     assert miet['38.03.02:Менеджмент:part-time']['seats'] == 1
+
+
+def test_mgtu_ga_and_timiryazev_2026_reviews_reconcile_published_totals():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] in ('miccedu-1739', 'miccedu-1640')}
+    assert set(reviews) == {'mgtu-ga-bachelor-plan-2026', 'mgtu-ga-specialist-plan-2026',
+                            'timiryazev-bachelor-programs-2026',
+                            'timiryazev-specialist-programs-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals'].get('paid_total') or 0 for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'mgtu-ga-bachelor-plan-2026': (14, 49, 330, 456),
+        'mgtu-ga-specialist-plan-2026': (5, 23, 219, 33),
+        'timiryazev-bachelor-programs-2026': (50, 0, 1686, 0),
+        'timiryazev-specialist-programs-2026': (3, 0, 188, 0),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 72
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 2423
+    assert sum(p['admission_totals'].get('paid_total') or 0 for p in programmes) == 489
+
+    mgtu = reviews['mgtu-ga-bachelor-plan-2026']['programs']
+    assert {p['study_form'] for p in mgtu} == {'full-time', 'extramural'}
+    assert all(set(p['admission_totals']) ==
+               {'budget_total', 'paid_total', 'target_quota', 'separate_quota',
+                'special_quota'} for p in mgtu)
+    first = next(p for p in mgtu if p['code'] == '20.03.01')
+    assert first['admission_totals'] == {
+        'budget_total': 20, 'paid_total': 7, 'target_quota': 0,
+        'separate_quota': 2, 'special_quota': 2}
+    paid_only = [p for p in mgtu if p['study_form'] == 'extramural']
+    assert len(paid_only) == 4
+    assert all(p['funding'] == 'paid' and p['admission_totals']['budget_total'] == 0
+               for p in paid_only)
+    assert sum(p['seats'] for p in paid_only) == 380
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in programmes
+               if 'paid_total' in p['admission_totals'])
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'paid') ==
+               p['admission_totals']['paid_total'] for p in programmes
+               if 'paid_total' in p['admission_totals'])
+
+    timiryazev = [p for key in ('timiryazev-bachelor-programs-2026',
+                                'timiryazev-specialist-programs-2026')
+                  for p in reviews[key]['programs']]
+    assert all(set(p['admission_totals']) == {'budget_total'} for p in timiryazev)
+    assert all(p['funding'] == 'budget' and p['seats'] > 0 and p['groups'] == []
+               for p in timiryazev)
+    assert {p['study_form'] for p in timiryazev} == {'full-time'}

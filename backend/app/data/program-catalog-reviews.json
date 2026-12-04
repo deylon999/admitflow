@@ -66709,6 +66709,2005 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "mgtu-ga-bachelor-plan-2026",
+      "university_id": "miccedu-1739",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mgtu-ga-bachelor-plan-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Московский государственный технический университет гражданской авиации»",
+      "university_url": "http://www.mstuca.ru",
+      "region": "г.Москва",
+      "url": "https://www.mstuca.ru/applicants/the_admissions_committee/mesta-dlya-priema/",
+      "final_url": "https://www.mstuca.ru/applicants/the_admissions_committee/mesta-dlya-priema/",
+      "original_sha256": "83ef9846a5dbfdb264253a1da2b86afaeb3fc57cde08f8bcb3ce1cbec32602cd",
+      "fetched_at": "2026-12-04T09:30:00+00:00",
+      "checked_at": "2026-12-04T09:38:36.524721+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mgtu-ga-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "20.03.01:Техносферная безопасность, профиль «Надзор и контроль техносферной безопасности на воздушном транспорте» (НКТ):full-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП):full-time"
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М):full-time"
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ):full-time"
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Безопасность полетов воздушных судов» (БП):full-time"
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Интеллектуальные системы сопровождения технической эксплуатации авиационной техники» (ИСЭ):full-time"
+        },
+        {
+          "source_key": "25.03.02:Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК):full-time"
+        },
+        {
+          "source_key": "25.03.03:Аэронавигация, профиль «Управление воздушным движением» (УВД):full-time"
+        },
+        {
+          "source_key": "25.03.03:Аэронавигация, профиль «Организация бизнес-процессов на воздушном транспорте» (ОБП):full-time"
+        },
+        {
+          "source_key": "25.03.03:Аэронавигация, профиль «Эксплуатация беспилотных авиационных систем» (БАС):full-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП_З):extramural"
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М_З):extramural"
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ_З):extramural"
+        },
+        {
+          "source_key": "25.03.02:Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК_З):extramural"
+        }
+      ],
+      "review_method": "Official MGTU GA 2026/27 head-organisation admission plan. The plan publishes, for the head organisation, the budget total split into general, special, separate and target seats plus paid places; every programme row is reconciled with its published budget total and every section with its published totals (bachelor full-time 330 budget and 76 paid, bachelor extramural 380 paid). Branch sections are outside the head organisation and stay out; master programmes are outside the bachelor/specialist scope. Paid places form one general paid group per programme.",
+      "programs": [
+        {
+          "source_key": "20.03.01:Техносферная безопасность, профиль «Надзор и контроль техносферной безопасности на воздушном транспорте» (НКТ):full-time",
+          "title": "Техносферная безопасность, профиль «Надзор и контроль техносферной безопасности на воздушном транспорте» (НКТ)",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 7,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "b4222238-28e4-5ef3-8036-0dd7cfe87c43",
+              "official_id": "20.03.01:full-time:budget:general:316443e825e60dfa",
+              "title": "Техносферная безопасность, профиль «Надзор и контроль техносферной безопасности на воздушном транспорте» (НКТ) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "cbbb8904-0663-5116-811f-583f53dcac96",
+              "official_id": "20.03.01:full-time:budget:special-quota:316443e825e60dfa",
+              "title": "Техносферная безопасность, профиль «Надзор и контроль техносферной безопасности на воздушном транспорте» (НКТ) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "40836a88-4226-5e9f-85c2-dec7b8bac169",
+              "official_id": "20.03.01:full-time:budget:separate-quota:316443e825e60dfa",
+              "title": "Техносферная безопасность, профиль «Надзор и контроль техносферной безопасности на воздушном транспорте» (НКТ) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "2f30faf3-7ef9-54a2-a436-808f42fae0db",
+              "official_id": "20.03.01:full-time:paid:general:316443e825e60dfa",
+              "title": "Техносферная безопасность, профиль «Надзор и контроль техносферной безопасности на воздушном транспорте» (НКТ) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 7
+            }
+          ]
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП):full-time",
+          "title": "Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП)",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 4,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "80e71c24-98fc-5edc-901d-4bef12ba2362",
+              "official_id": "23.03.01:full-time:budget:general:47ffaef3325bdc92",
+              "title": "Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "ace81818-ec2b-5d16-ab9a-f860566ae2f4",
+              "official_id": "23.03.01:full-time:budget:special-quota:47ffaef3325bdc92",
+              "title": "Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "2ac7db9d-bcda-5f0b-915c-ae3f966cad58",
+              "official_id": "23.03.01:full-time:budget:separate-quota:47ffaef3325bdc92",
+              "title": "Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "52876e3f-595e-5915-b389-aa67abe40961",
+              "official_id": "23.03.01:full-time:paid:general:47ffaef3325bdc92",
+              "title": "Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М):full-time",
+          "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М)",
+          "code": "25.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 53,
+          "admission_totals": {
+            "budget_total": 53,
+            "paid_total": 10,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 12
+          },
+          "groups": [
+            {
+              "id": "cc67da6f-5278-51c0-bd66-e544a4df937d",
+              "official_id": "25.03.01:full-time:budget:general:b3dcab3cdea1ff25",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 29
+            },
+            {
+              "id": "79d59b0b-1599-50d8-89d1-0c3d46783e0e",
+              "official_id": "25.03.01:full-time:budget:special-quota:b3dcab3cdea1ff25",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 6
+            },
+            {
+              "id": "2fe723c0-0e12-5771-bcc3-4c40077e51dd",
+              "official_id": "25.03.01:full-time:budget:separate-quota:b3dcab3cdea1ff25",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "0fde1fc6-3873-5c8c-9881-2c03f165e506",
+              "official_id": "25.03.01:full-time:budget:target-quota:b3dcab3cdea1ff25",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 12
+            },
+            {
+              "id": "f2e716dc-4355-5ce4-8448-8026d0db8f15",
+              "official_id": "25.03.01:full-time:paid:general:b3dcab3cdea1ff25",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ):full-time",
+          "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ)",
+          "code": "25.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "42d04615-ef6c-582a-93ce-59dbb600f12c",
+              "official_id": "25.03.01:full-time:budget:general:d8a0a4e22eb21210",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "68579be1-5089-5672-b073-fbe1a2b5385f",
+              "official_id": "25.03.01:full-time:budget:special-quota:d8a0a4e22eb21210",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "6cbff44d-a1a2-5548-9185-433573d5655f",
+              "official_id": "25.03.01:full-time:budget:separate-quota:d8a0a4e22eb21210",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "3c88563f-881e-5ce6-a8c9-13e6c47cd077",
+              "official_id": "25.03.01:full-time:paid:general:d8a0a4e22eb21210",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Безопасность полетов воздушных судов» (БП):full-time",
+          "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Безопасность полетов воздушных судов» (БП)",
+          "code": "25.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "6041bea4-82ba-5e2c-8751-9716cd7738bd",
+              "official_id": "25.03.01:full-time:budget:general:2711ddc8890c86fe",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Безопасность полетов воздушных судов» (БП) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "a2cdf2e7-d53d-5a68-9a08-efec9cb50290",
+              "official_id": "25.03.01:full-time:budget:special-quota:2711ddc8890c86fe",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Безопасность полетов воздушных судов» (БП) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "eb314ab8-866e-5c3d-8fc5-288f5529c2c6",
+              "official_id": "25.03.01:full-time:budget:separate-quota:2711ddc8890c86fe",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Безопасность полетов воздушных судов» (БП) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "62588fcd-9319-5ddb-bc92-b412c231cde3",
+              "official_id": "25.03.01:full-time:paid:general:2711ddc8890c86fe",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Безопасность полетов воздушных судов» (БП) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Интеллектуальные системы сопровождения технической эксплуатации авиационной техники» (ИСЭ):full-time",
+          "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Интеллектуальные системы сопровождения технической эксплуатации авиационной техники» (ИСЭ)",
+          "code": "25.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "808b6f92-c6a0-5255-8210-63e96ffd6181",
+              "official_id": "25.03.01:full-time:budget:general:15f5c81c29f3f1fa",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Интеллектуальные системы сопровождения технической эксплуатации авиационной техники» (ИСЭ) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 18
+            },
+            {
+              "id": "dabf18c6-0110-50f6-bed6-2d451e733a25",
+              "official_id": "25.03.01:full-time:budget:special-quota:15f5c81c29f3f1fa",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Интеллектуальные системы сопровождения технической эксплуатации авиационной техники» (ИСЭ) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "a4e67005-3530-5550-8f08-14e4f4bd07e3",
+              "official_id": "25.03.01:full-time:budget:separate-quota:15f5c81c29f3f1fa",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Интеллектуальные системы сопровождения технической эксплуатации авиационной техники» (ИСЭ) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "e0b69867-e4df-5d3e-8083-a3aa3dd79de8",
+              "official_id": "25.03.01:full-time:paid:general:15f5c81c29f3f1fa",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Интеллектуальные системы сопровождения технической эксплуатации авиационной техники» (ИСЭ) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.02:Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК):full-time",
+          "title": "Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК)",
+          "code": "25.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 3
+          },
+          "groups": [
+            {
+              "id": "7c151632-a578-546c-a82b-14da5cde8108",
+              "official_id": "25.03.02:full-time:budget:general:ff3827de1192c332",
+              "title": "Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "1a564818-153d-5368-865a-64c2f62ed03b",
+              "official_id": "25.03.02:full-time:budget:special-quota:ff3827de1192c332",
+              "title": "Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "beb1a351-5fda-5761-9eb1-12cb96bf3676",
+              "official_id": "25.03.02:full-time:budget:separate-quota:ff3827de1192c332",
+              "title": "Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "06e34e54-e617-5c68-ac1f-cf21e11912b9",
+              "official_id": "25.03.02:full-time:budget:target-quota:ff3827de1192c332",
+              "title": "Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "f9c12df5-86c4-5bb6-9e5a-50178b53610f",
+              "official_id": "25.03.02:full-time:paid:general:ff3827de1192c332",
+              "title": "Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.03:Аэронавигация, профиль «Управление воздушным движением» (УВД):full-time",
+          "title": "Аэронавигация, профиль «Управление воздушным движением» (УВД)",
+          "code": "25.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 3
+          },
+          "groups": [
+            {
+              "id": "9d07baa5-8f5e-5080-a670-b3b3e1d24fae",
+              "official_id": "25.03.03:full-time:budget:general:e690375f30d9d645",
+              "title": "Аэронавигация, профиль «Управление воздушным движением» (УВД) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "35a94d60-7ed2-5f1f-8efc-f9a449d6d3bd",
+              "official_id": "25.03.03:full-time:budget:special-quota:e690375f30d9d645",
+              "title": "Аэронавигация, профиль «Управление воздушным движением» (УВД) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "ee3697b5-16b4-5a3e-94e2-a0b4860254a1",
+              "official_id": "25.03.03:full-time:budget:separate-quota:e690375f30d9d645",
+              "title": "Аэронавигация, профиль «Управление воздушным движением» (УВД) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "cfeb228d-bf1e-5f9c-86d6-3d232faea2ee",
+              "official_id": "25.03.03:full-time:budget:target-quota:e690375f30d9d645",
+              "title": "Аэронавигация, профиль «Управление воздушным движением» (УВД) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "5f58163b-8c1b-5d07-8b8b-1e43af586667",
+              "official_id": "25.03.03:full-time:paid:general:e690375f30d9d645",
+              "title": "Аэронавигация, профиль «Управление воздушным движением» (УВД) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.03:Аэронавигация, профиль «Организация бизнес-процессов на воздушном транспорте» (ОБП):full-time",
+          "title": "Аэронавигация, профиль «Организация бизнес-процессов на воздушном транспорте» (ОБП)",
+          "code": "25.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "paid_total": 10,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "77b094b0-087a-5a98-bac0-763f10400de1",
+              "official_id": "25.03.03:full-time:budget:general:3129a8109f490015",
+              "title": "Аэронавигация, профиль «Организация бизнес-процессов на воздушном транспорте» (ОБП) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 38
+            },
+            {
+              "id": "2585f882-269e-51d7-854f-4b246caf830b",
+              "official_id": "25.03.03:full-time:budget:special-quota:3129a8109f490015",
+              "title": "Аэронавигация, профиль «Организация бизнес-процессов на воздушном транспорте» (ОБП) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "df009cf4-db85-5a4c-8821-e116cf15027b",
+              "official_id": "25.03.03:full-time:budget:separate-quota:3129a8109f490015",
+              "title": "Аэронавигация, профиль «Организация бизнес-процессов на воздушном транспорте» (ОБП) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "4a0c6605-fd45-56fe-a423-055877de2292",
+              "official_id": "25.03.03:full-time:budget:target-quota:3129a8109f490015",
+              "title": "Аэронавигация, профиль «Организация бизнес-процессов на воздушном транспорте» (ОБП) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "5dd1f0b8-95b0-576a-bc84-646c8db7a11d",
+              "official_id": "25.03.03:full-time:paid:general:3129a8109f490015",
+              "title": "Аэронавигация, профиль «Организация бизнес-процессов на воздушном транспорте» (ОБП) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.03:Аэронавигация, профиль «Эксплуатация беспилотных авиационных систем» (БАС):full-time",
+          "title": "Аэронавигация, профиль «Эксплуатация беспилотных авиационных систем» (БАС)",
+          "code": "25.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 47,
+          "admission_totals": {
+            "budget_total": 47,
+            "paid_total": 10,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "83a3d4e6-9d1c-591d-bd7f-fe9668c76587",
+              "official_id": "25.03.03:full-time:budget:general:d7bd33f64e53a688",
+              "title": "Аэронавигация, профиль «Эксплуатация беспилотных авиационных систем» (БАС) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 35
+            },
+            {
+              "id": "d2237f64-4a22-55c1-ac18-276efb02dd9e",
+              "official_id": "25.03.03:full-time:budget:special-quota:d7bd33f64e53a688",
+              "title": "Аэронавигация, профиль «Эксплуатация беспилотных авиационных систем» (БАС) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "c3d050cc-a5fa-55c2-9369-f887b551d261",
+              "official_id": "25.03.03:full-time:budget:separate-quota:d7bd33f64e53a688",
+              "title": "Аэронавигация, профиль «Эксплуатация беспилотных авиационных систем» (БАС) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "2aee497a-9293-5e00-a2c5-5040fc493e24",
+              "official_id": "25.03.03:full-time:budget:target-quota:d7bd33f64e53a688",
+              "title": "Аэронавигация, профиль «Эксплуатация беспилотных авиационных систем» (БАС) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "42662760-b1ce-5a57-9fd6-aefbb9878626",
+              "official_id": "25.03.03:full-time:paid:general:d7bd33f64e53a688",
+              "title": "Аэронавигация, профиль «Эксплуатация беспилотных авиационных систем» (БАС) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП_З):extramural",
+          "title": "Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП_З)",
+          "code": "23.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 60,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "55f3feae-4b52-5bd4-a1d0-a4dd4d069317",
+              "official_id": "23.03.01:extramural:paid:general:0cf6fc37c73ccf96",
+              "title": "Технология транспортных процессов, профиль «Организация перевозок и управление на воздушном транспорте» (ОП_З) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 60
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М_З):extramural",
+          "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М_З)",
+          "code": "25.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 200,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 200,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "d941b0a2-6fe0-59ea-a681-f8c32d764192",
+              "official_id": "25.03.01:extramural:paid:general:6f695599c17bf6b1",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Поддержание летной годности воздушных судов» (М_З) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 200
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.01:Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ_З):extramural",
+          "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ_З)",
+          "code": "25.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "6578ed19-cb33-5047-89b7-bdb6c6983508",
+              "official_id": "25.03.01:extramural:paid:general:1834415bcbcfbc20",
+              "title": "Техническая эксплуатация летательных аппаратов и двигателей, профиль «Обеспечение полетов воздушных судов авиационными горюче-смазочными материалами и специальными жидкостями» (ГСМ_З) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "25.03.02:Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК_З):extramural",
+          "title": "Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК_З)",
+          "code": "25.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 90,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 90,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "9a8e909f-17b7-5ab2-b0a8-cb12f1158cad",
+              "official_id": "25.03.02:extramural:paid:general:7a9fc594db7b3e06",
+              "title": "Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов, профиль «Техническое обслуживание и ремонт авиационных электросистем и пилотажно-навигационных комплексов» (АК_З) · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 90
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mgtu-ga-specialist-plan-2026",
+      "university_id": "miccedu-1739",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "mgtu-ga-specialist-plan-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Московский государственный технический университет гражданской авиации»",
+      "university_url": "http://www.mstuca.ru",
+      "region": "г.Москва",
+      "url": "https://www.mstuca.ru/applicants/the_admissions_committee/mesta-dlya-priema/",
+      "final_url": "https://www.mstuca.ru/applicants/the_admissions_committee/mesta-dlya-priema/",
+      "original_sha256": "83ef9846a5dbfdb264253a1da2b86afaeb3fc57cde08f8bcb3ce1cbec32602cd",
+      "fetched_at": "2026-12-04T09:30:00+00:00",
+      "checked_at": "2026-12-04T09:38:36.524721+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mgtu-ga-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "25.05.03:Техническая эксплуатация транспортного радиооборудования, специализация «Техническая эксплуатация радиоэлектронного оборудования аэропортов и воздушных трасс» (РС):full-time"
+        },
+        {
+          "source_key": "25.05.05:Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания и ремонта воздушных судов» (МС):full-time"
+        },
+        {
+          "source_key": "25.05.05:Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания авиационного и радиоэлектронного оборудования воздушных судов» (АКС):full-time"
+        },
+        {
+          "source_key": "25.05.05:Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация авиационной безопасности» (АБС):full-time"
+        },
+        {
+          "source_key": "25.05.05:Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация воздушного движения» (ОВДС):full-time"
+        }
+      ],
+      "review_method": "Official MGTU GA 2026/27 head-organisation admission plan. The plan publishes, for the head organisation, the budget total split into general, special, separate and target seats plus paid places; every programme row is reconciled with its published budget total and every section with its published totals (specialist 219 budget and 33 paid). Branch sections are outside the head organisation and stay out; master programmes are outside the bachelor/specialist scope. Paid places form one general paid group per programme.",
+      "programs": [
+        {
+          "source_key": "25.05.03:Техническая эксплуатация транспортного радиооборудования, специализация «Техническая эксплуатация радиоэлектронного оборудования аэропортов и воздушных трасс» (РС):full-time",
+          "title": "Техническая эксплуатация транспортного радиооборудования, специализация «Техническая эксплуатация радиоэлектронного оборудования аэропортов и воздушных трасс» (РС)",
+          "code": "25.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "0ae908ab-b980-5c5f-93e4-f50cc35b9742",
+              "official_id": "25.05.03:full-time:budget:general:0a32c2a20aae4f3e",
+              "title": "Техническая эксплуатация транспортного радиооборудования, специализация «Техническая эксплуатация радиоэлектронного оборудования аэропортов и воздушных трасс» (РС) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 22
+            },
+            {
+              "id": "92f077ac-ed29-5c62-a3ca-7c240089c1f3",
+              "official_id": "25.05.03:full-time:budget:special-quota:0a32c2a20aae4f3e",
+              "title": "Техническая эксплуатация транспортного радиооборудования, специализация «Техническая эксплуатация радиоэлектронного оборудования аэропортов и воздушных трасс» (РС) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "7203e7f4-0281-5c54-be4e-54c248da73d9",
+              "official_id": "25.05.03:full-time:budget:separate-quota:0a32c2a20aae4f3e",
+              "title": "Техническая эксплуатация транспортного радиооборудования, специализация «Техническая эксплуатация радиоэлектронного оборудования аэропортов и воздушных трасс» (РС) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "a8eb0def-c044-54bf-a941-3f8d3b9b1ddb",
+              "official_id": "25.05.03:full-time:budget:target-quota:0a32c2a20aae4f3e",
+              "title": "Техническая эксплуатация транспортного радиооборудования, специализация «Техническая эксплуатация радиоэлектронного оборудования аэропортов и воздушных трасс» (РС) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "4436bdba-abac-517b-bb1d-b556bef9b688",
+              "official_id": "25.05.03:full-time:paid:general:0a32c2a20aae4f3e",
+              "title": "Техническая эксплуатация транспортного радиооборудования, специализация «Техническая эксплуатация радиоэлектронного оборудования аэропортов и воздушных трасс» (РС) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "25.05.05:Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания и ремонта воздушных судов» (МС):full-time",
+          "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания и ремонта воздушных судов» (МС)",
+          "code": "25.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 78,
+          "admission_totals": {
+            "budget_total": 78,
+            "paid_total": 10,
+            "special_quota": 8,
+            "separate_quota": 8,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "91a06a5d-0b82-5d0c-b77d-4a86c1cb601b",
+              "official_id": "25.05.05:full-time:budget:general:905f35bf0caf4fc0",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания и ремонта воздушных судов» (МС) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 61
+            },
+            {
+              "id": "391bbdf4-d92d-5694-a33c-f6f22d8b7f12",
+              "official_id": "25.05.05:full-time:budget:special-quota:905f35bf0caf4fc0",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания и ремонта воздушных судов» (МС) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 8
+            },
+            {
+              "id": "94bc6dc8-7cf5-5d6e-86d5-379f39984c56",
+              "official_id": "25.05.05:full-time:budget:separate-quota:905f35bf0caf4fc0",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания и ремонта воздушных судов» (МС) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "a0d536b2-3908-570c-85e5-137e88d6a241",
+              "official_id": "25.05.05:full-time:budget:target-quota:905f35bf0caf4fc0",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания и ремонта воздушных судов» (МС) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "04f0f037-f333-59b9-8e03-4b6dd93d5536",
+              "official_id": "25.05.05:full-time:paid:general:905f35bf0caf4fc0",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания и ремонта воздушных судов» (МС) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "25.05.05:Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания авиационного и радиоэлектронного оборудования воздушных судов» (АКС):full-time",
+          "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания авиационного и радиоэлектронного оборудования воздушных судов» (АКС)",
+          "code": "25.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 58,
+          "admission_totals": {
+            "budget_total": 58,
+            "paid_total": 5,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "fc284cdb-748e-59a8-ae2c-36944a67c2cf",
+              "official_id": "25.05.05:full-time:budget:general:521b2347baba2987",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания авиационного и радиоэлектронного оборудования воздушных судов» (АКС) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 45
+            },
+            {
+              "id": "aea275c7-9ed9-55d4-98b5-b45890822b78",
+              "official_id": "25.05.05:full-time:budget:special-quota:521b2347baba2987",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания авиационного и радиоэлектронного оборудования воздушных судов» (АКС) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 6
+            },
+            {
+              "id": "97a98e4b-32cd-5eaf-b3d5-d1010b00639f",
+              "official_id": "25.05.05:full-time:budget:separate-quota:521b2347baba2987",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания авиационного и радиоэлектронного оборудования воздушных судов» (АКС) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "8422697f-fc31-5895-9fbd-f5d9597e421c",
+              "official_id": "25.05.05:full-time:budget:target-quota:521b2347baba2987",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания авиационного и радиоэлектронного оборудования воздушных судов» (АКС) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "2cbf9c53-891b-53e2-a9f0-2f88b04bc273",
+              "official_id": "25.05.05:full-time:paid:general:521b2347baba2987",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация технического обслуживания авиационного и радиоэлектронного оборудования воздушных судов» (АКС) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "25.05.05:Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация авиационной безопасности» (АБС):full-time",
+          "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация авиационной безопасности» (АБС)",
+          "code": "25.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 8,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "778756b4-8b10-59cd-93ed-350275c8eddc",
+              "official_id": "25.05.05:full-time:budget:general:2cf205c9d3c8e94b",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация авиационной безопасности» (АБС) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "0d259cf4-7af2-5c23-bd40-60408d9339fc",
+              "official_id": "25.05.05:full-time:budget:special-quota:2cf205c9d3c8e94b",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация авиационной безопасности» (АБС) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "c6c41e64-2dd2-5734-8339-e247083dccf5",
+              "official_id": "25.05.05:full-time:budget:separate-quota:2cf205c9d3c8e94b",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация авиационной безопасности» (АБС) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "60f48587-0386-571c-9e90-5567479bf0da",
+              "official_id": "25.05.05:full-time:paid:general:2cf205c9d3c8e94b",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация авиационной безопасности» (АБС) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 8
+            }
+          ]
+        },
+        {
+          "source_key": "25.05.05:Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация воздушного движения» (ОВДС):full-time",
+          "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация воздушного движения» (ОВДС)",
+          "code": "25.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "2ae4c59f-72a0-52bc-ba67-427cf02d0420",
+              "official_id": "25.05.05:full-time:budget:general:52f1c81f34a0907f",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация воздушного движения» (ОВДС) · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 22
+            },
+            {
+              "id": "2deacfb0-61a8-5c47-ba44-143d216f030a",
+              "official_id": "25.05.05:full-time:budget:special-quota:52f1c81f34a0907f",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация воздушного движения» (ОВДС) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "e800dc73-7142-58f1-9264-6c3e532af1fe",
+              "official_id": "25.05.05:full-time:budget:separate-quota:52f1c81f34a0907f",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация воздушного движения» (ОВДС) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "1bf6ef8b-16f5-5fdf-859e-713e0b2305af",
+              "official_id": "25.05.05:full-time:paid:general:52f1c81f34a0907f",
+              "title": "Эксплуатация воздушных судов и организация воздушного движения, специализация «Организация воздушного движения» (ОВДС) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "timiryazev-bachelor-programs-2026",
+      "university_id": "miccedu-1640",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "timiryazev-bachelor-programs-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Российский государственный аграрный университет - МСХА имени К.А.Тимирязева\"",
+      "university_url": "http://www.timacad.ru",
+      "region": "г.Москва",
+      "url": "https://www.timacad.ru/api/programs",
+      "final_url": "https://www.timacad.ru/api/programs",
+      "original_sha256": "9ec8f331aeb4babda9ea0d30f10091e566fbfd0a7ff3a9df96ac06f5ccbfdbf2",
+      "fetched_at": "2026-12-04T09:35:21.602522+00:00",
+      "checked_at": "2026-12-04T09:38:36.524721+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "timiryazev-programs-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "05.03.06:Экология и природопользование — Экологический мониторинг и агроэкология:full-time"
+        },
+        {
+          "source_key": "05.03.04:Гидрометеорология — Прикладная Гидрометеорология:full-time"
+        },
+        {
+          "source_key": "35.03.07:Технология производства и переработки сельскохозяйственной продукции — Производство, хранение и переработка сельскохозяйственной продукции:full-time"
+        },
+        {
+          "source_key": "35.03.01:Лесное дело — Цифровое лесное хозяйство:full-time"
+        },
+        {
+          "source_key": "19.03.03:Продукты питания животного происхождения — Биотехнология продуктов питания из мясного, молочного сырья:full-time"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортнотехнологических машин и комплексов — Сервис транспортно-технологических машин и оборудования:full-time"
+        },
+        {
+          "source_key": "20.03.02:Природообустройство и водопользование — Проектирование и оценка природных и искусственных водных обьектов:full-time"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортнотехнологических машин и комплексов — Автомобильный сервис:full-time"
+        },
+        {
+          "source_key": "35.03.11:Гидромелиорация — Проектирование, строительство и эксплуатация гидромелиоративных систем:full-time"
+        },
+        {
+          "source_key": "35.03.07:Технология производства и переработки сельскохозяйственной продукции — Безопасность и качество сельскохозяйственного сырья и продовольствия:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника — Электропивод и автоматика:full-time"
+        },
+        {
+          "source_key": "35.03.05:Садоводство — Производство продукции овощных и лекарственных растений:full-time"
+        },
+        {
+          "source_key": "19.03.02:Продукты питания из растительного сырья — Технологии пищевых ингредиентов и продуктов из растительного сырья:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника — Электроснабжение:full-time"
+        },
+        {
+          "source_key": "35.03.03:Агрохимия и агропочвоведение — Геоинформационное обеспечение почвенно-земельных ресурсов:full-time"
+        },
+        {
+          "source_key": "35.03.05:Садоводство — Декоративное садоводство и питомниководство:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность — Защита в чрезвычайной ситуации и охрана труда:full-time"
+        },
+        {
+          "source_key": "35.03.06:Агроинженерия — Испытания машин и оборудвания:full-time"
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры — Землеустройство сельских и городских территорий:full-time"
+        },
+        {
+          "source_key": "35.03.05:Садоводство — Плодоводство и виноградарство:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство — Инженерные системы водоснабжения и водоотведения:full-time"
+        },
+        {
+          "source_key": "36.03.01:Ветеринарно-санитарная экспертиза — Технологии пищевой безопасности:full-time"
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника — Инжиниринг теплоэнергетических систем:full-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов — Цифровые транспортно-логистические системы автомобильного транспорта:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство — Промышленное и гражданское строительство:full-time"
+        },
+        {
+          "source_key": "35.03.06:Агроинженерия — Интеллектуальные машины и оборудование в АПК:full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология — Управление водными биологическими ресурсами:full-time"
+        },
+        {
+          "source_key": "36.03.02:Зоотехния — Нутрициология и благополучие животных:full-time"
+        },
+        {
+          "source_key": "35.03.06:Агроинженерия — Автоматизация и роботизация технологических процессов:full-time"
+        },
+        {
+          "source_key": "35.03.04:Агрономия — Защита растений и фитосанитарный контроль:full-time"
+        },
+        {
+          "source_key": "36.03.02:Зоотехния — Продуктивное животноводство:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика — Системы искусственного интеллекта:full-time"
+        },
+        {
+          "source_key": "35.03.05:Садоводство — Селекция и биотехнология культурных растений:full-time"
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура — Ландшафтная архитектура и устойчивое развитие городской среды:full-time"
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура — Ландшафтное проектирование и дизайн:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии — Большие данные и машинное обучение:full-time"
+        },
+        {
+          "source_key": "35.03.03:Агрохимия и агропочвоведение — Агрохимическое обеспечение агротехнологий:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика — Программные решения для бизнеса:full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология — Репродуктивная биология и экология животных:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии — Компьютерные науки и технологии искусственного интеллекта:full-time"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология — Ветеринарная биотехнология:full-time"
+        },
+        {
+          "source_key": "35.03.04:Агрономия — Селекция и генетика сельскохозяйственных культур:full-time"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология — Биотехнология пищевых продуктов:full-time"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология — Агропромышленная биотехнология:full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология — Генетика животных:full-time"
+        },
+        {
+          "source_key": "35.03.04:Агрономия — Агробизнес:full-time"
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение — Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение — Экономика и управление:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии — Фулстек разработка:full-time"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология — Биотехнология и молекулярная биология:full-time"
+        }
+      ],
+      "review_method": "Official Timiryazev Academy admission-programme feed for the 2026 campaign. It lists 59 bachelor/specialist profiles and 1,874 full-time budget places, reconciling with the official 2026/27 KCP PDF (https://www.timacad.ru/uploads/files/20260120/1768926473_kcp_bak-2026.pdf, SHA-256 60bf230d0370441a79be1857c6e5d86d5e7ff79dde4e41b22d91e48650ce49cf) at 1,686 bachelor plus 188 specialist places. The feed publishes no paid places and no target, special or separate quota split, so those stay unset. Five zero-budget profiles and one extramural paid-only profile are omitted because the feed carries no paid-place data.",
+      "programs": [
+        {
+          "source_key": "05.03.06:Экология и природопользование — Экологический мониторинг и агроэкология:full-time",
+          "title": "Экология и природопользование — Экологический мониторинг и агроэкология",
+          "code": "05.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 75,
+          "admission_totals": {
+            "budget_total": 75
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.04:Гидрометеорология — Прикладная Гидрометеорология:full-time",
+          "title": "Гидрометеорология — Прикладная Гидрометеорология",
+          "code": "05.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.07:Технология производства и переработки сельскохозяйственной продукции — Производство, хранение и переработка сельскохозяйственной продукции:full-time",
+          "title": "Технология производства и переработки сельскохозяйственной продукции — Производство, хранение и переработка сельскохозяйственной продукции",
+          "code": "35.03.07",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.01:Лесное дело — Цифровое лесное хозяйство:full-time",
+          "title": "Лесное дело — Цифровое лесное хозяйство",
+          "code": "35.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.03:Продукты питания животного происхождения — Биотехнология продуктов питания из мясного, молочного сырья:full-time",
+          "title": "Продукты питания животного происхождения — Биотехнология продуктов питания из мясного, молочного сырья",
+          "code": "19.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортнотехнологических машин и комплексов — Сервис транспортно-технологических машин и оборудования:full-time",
+          "title": "Эксплуатация транспортнотехнологических машин и комплексов — Сервис транспортно-технологических машин и оборудования",
+          "code": "23.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.02:Природообустройство и водопользование — Проектирование и оценка природных и искусственных водных обьектов:full-time",
+          "title": "Природообустройство и водопользование — Проектирование и оценка природных и искусственных водных обьектов",
+          "code": "20.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортнотехнологических машин и комплексов — Автомобильный сервис:full-time",
+          "title": "Эксплуатация транспортнотехнологических машин и комплексов — Автомобильный сервис",
+          "code": "23.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.11:Гидромелиорация — Проектирование, строительство и эксплуатация гидромелиоративных систем:full-time",
+          "title": "Гидромелиорация — Проектирование, строительство и эксплуатация гидромелиоративных систем",
+          "code": "35.03.11",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.07:Технология производства и переработки сельскохозяйственной продукции — Безопасность и качество сельскохозяйственного сырья и продовольствия:full-time",
+          "title": "Технология производства и переработки сельскохозяйственной продукции — Безопасность и качество сельскохозяйственного сырья и продовольствия",
+          "code": "35.03.07",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника — Электропивод и автоматика:full-time",
+          "title": "Электроэнергетика и электротехника — Электропивод и автоматика",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.05:Садоводство — Производство продукции овощных и лекарственных растений:full-time",
+          "title": "Садоводство — Производство продукции овощных и лекарственных растений",
+          "code": "35.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.02:Продукты питания из растительного сырья — Технологии пищевых ингредиентов и продуктов из растительного сырья:full-time",
+          "title": "Продукты питания из растительного сырья — Технологии пищевых ингредиентов и продуктов из растительного сырья",
+          "code": "19.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника — Электроснабжение:full-time",
+          "title": "Электроэнергетика и электротехника — Электроснабжение",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 55,
+          "admission_totals": {
+            "budget_total": 55
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.03:Агрохимия и агропочвоведение — Геоинформационное обеспечение почвенно-земельных ресурсов:full-time",
+          "title": "Агрохимия и агропочвоведение — Геоинформационное обеспечение почвенно-земельных ресурсов",
+          "code": "35.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.05:Садоводство — Декоративное садоводство и питомниководство:full-time",
+          "title": "Садоводство — Декоративное садоводство и питомниководство",
+          "code": "35.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность — Защита в чрезвычайной ситуации и охрана труда:full-time",
+          "title": "Техносферная безопасность — Защита в чрезвычайной ситуации и охрана труда",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.06:Агроинженерия — Испытания машин и оборудвания:full-time",
+          "title": "Агроинженерия — Испытания машин и оборудвания",
+          "code": "35.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры — Землеустройство сельских и городских территорий:full-time",
+          "title": "Землеустройство и кадастры — Землеустройство сельских и городских территорий",
+          "code": "21.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 43,
+          "admission_totals": {
+            "budget_total": 43
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.05:Садоводство — Плодоводство и виноградарство:full-time",
+          "title": "Садоводство — Плодоводство и виноградарство",
+          "code": "35.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:Строительство — Инженерные системы водоснабжения и водоотведения:full-time",
+          "title": "Строительство — Инженерные системы водоснабжения и водоотведения",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "36.03.01:Ветеринарно-санитарная экспертиза — Технологии пищевой безопасности:full-time",
+          "title": "Ветеринарно-санитарная экспертиза — Технологии пищевой безопасности",
+          "code": "36.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника — Инжиниринг теплоэнергетических систем:full-time",
+          "title": "Теплоэнергетика и теплотехника — Инжиниринг теплоэнергетических систем",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов — Цифровые транспортно-логистические системы автомобильного транспорта:full-time",
+          "title": "Технология транспортных процессов — Цифровые транспортно-логистические системы автомобильного транспорта",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:Строительство — Промышленное и гражданское строительство:full-time",
+          "title": "Строительство — Промышленное и гражданское строительство",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 74,
+          "admission_totals": {
+            "budget_total": 74
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.06:Агроинженерия — Интеллектуальные машины и оборудование в АПК:full-time",
+          "title": "Агроинженерия — Интеллектуальные машины и оборудование в АПК",
+          "code": "35.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 52,
+          "admission_totals": {
+            "budget_total": 52
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология — Управление водными биологическими ресурсами:full-time",
+          "title": "Биология — Управление водными биологическими ресурсами",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "36.03.02:Зоотехния — Нутрициология и благополучие животных:full-time",
+          "title": "Зоотехния — Нутрициология и благополучие животных",
+          "code": "36.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.06:Агроинженерия — Автоматизация и роботизация технологических процессов:full-time",
+          "title": "Агроинженерия — Автоматизация и роботизация технологических процессов",
+          "code": "35.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.04:Агрономия — Защита растений и фитосанитарный контроль:full-time",
+          "title": "Агрономия — Защита растений и фитосанитарный контроль",
+          "code": "35.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "36.03.02:Зоотехния — Продуктивное животноводство:full-time",
+          "title": "Зоотехния — Продуктивное животноводство",
+          "code": "36.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика — Системы искусственного интеллекта:full-time",
+          "title": "Прикладная информатика — Системы искусственного интеллекта",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 48,
+          "admission_totals": {
+            "budget_total": 48
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.05:Садоводство — Селекция и биотехнология культурных растений:full-time",
+          "title": "Садоводство — Селекция и биотехнология культурных растений",
+          "code": "35.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура — Ландшафтная архитектура и устойчивое развитие городской среды:full-time",
+          "title": "Ландшафтная архитектура — Ландшафтная архитектура и устойчивое развитие городской среды",
+          "code": "35.03.10",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура — Ландшафтное проектирование и дизайн:full-time",
+          "title": "Ландшафтная архитектура — Ландшафтное проектирование и дизайн",
+          "code": "35.03.10",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии — Большие данные и машинное обучение:full-time",
+          "title": "Информационные системы и технологии — Большие данные и машинное обучение",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.03:Агрохимия и агропочвоведение — Агрохимическое обеспечение агротехнологий:full-time",
+          "title": "Агрохимия и агропочвоведение — Агрохимическое обеспечение агротехнологий",
+          "code": "35.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика — Программные решения для бизнеса:full-time",
+          "title": "Прикладная информатика — Программные решения для бизнеса",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология — Репродуктивная биология и экология животных:full-time",
+          "title": "Биология — Репродуктивная биология и экология животных",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии — Компьютерные науки и технологии искусственного интеллекта:full-time",
+          "title": "Информационные системы и технологии — Компьютерные науки и технологии искусственного интеллекта",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 57,
+          "admission_totals": {
+            "budget_total": 57
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.01:Биотехнология — Ветеринарная биотехнология:full-time",
+          "title": "Биотехнология — Ветеринарная биотехнология",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.04:Агрономия — Селекция и генетика сельскохозяйственных культур:full-time",
+          "title": "Агрономия — Селекция и генетика сельскохозяйственных культур",
+          "code": "35.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.01:Биотехнология — Биотехнология пищевых продуктов:full-time",
+          "title": "Биотехнология — Биотехнология пищевых продуктов",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.01:Биотехнология — Агропромышленная биотехнология:full-time",
+          "title": "Биотехнология — Агропромышленная биотехнология",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология — Генетика животных:full-time",
+          "title": "Биология — Генетика животных",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.04:Агрономия — Агробизнес:full-time",
+          "title": "Агрономия — Агробизнес",
+          "code": "35.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение — Информационные системы и технологии:full-time",
+          "title": "Профессиональное обучение — Информационные системы и технологии",
+          "code": "44.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение — Экономика и управление:full-time",
+          "title": "Профессиональное обучение — Экономика и управление",
+          "code": "44.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии — Фулстек разработка:full-time",
+          "title": "Информационные системы и технологии — Фулстек разработка",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.01:Биотехнология — Биотехнология и молекулярная биология:full-time",
+          "title": "Биотехнология — Биотехнология и молекулярная биология",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "timiryazev-specialist-programs-2026",
+      "university_id": "miccedu-1640",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "timiryazev-specialist-programs-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Российский государственный аграрный университет - МСХА имени К.А.Тимирязева\"",
+      "university_url": "http://www.timacad.ru",
+      "region": "г.Москва",
+      "url": "https://www.timacad.ru/api/programs",
+      "final_url": "https://www.timacad.ru/api/programs",
+      "original_sha256": "9ec8f331aeb4babda9ea0d30f10091e566fbfd0a7ff3a9df96ac06f5ccbfdbf2",
+      "fetched_at": "2026-12-04T09:35:21.602522+00:00",
+      "checked_at": "2026-12-04T09:38:36.524721+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "timiryazev-programs-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "23.05.01:Наземные транспортнотехнологические средства — Автомобили и тракторы:full-time"
+        },
+        {
+          "source_key": "36.05.01:Ветеринария — Ветеринарно-лечебное дело:full-time"
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность — Экономико-правовое обеспечение экономической безопасности:full-time"
+        }
+      ],
+      "review_method": "Official Timiryazev Academy admission-programme feed for the 2026 campaign. It lists 59 bachelor/specialist profiles and 1,874 full-time budget places, reconciling with the official 2026/27 KCP PDF (https://www.timacad.ru/uploads/files/20260120/1768926473_kcp_bak-2026.pdf, SHA-256 60bf230d0370441a79be1857c6e5d86d5e7ff79dde4e41b22d91e48650ce49cf) at 1,686 bachelor plus 188 specialist places. The feed publishes no paid places and no target, special or separate quota split, so those stay unset. One specialist profile without full-time budget places is omitted because the feed carries no paid-place data.",
+      "programs": [
+        {
+          "source_key": "23.05.01:Наземные транспортнотехнологические средства — Автомобили и тракторы:full-time",
+          "title": "Наземные транспортнотехнологические средства — Автомобили и тракторы",
+          "code": "23.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "36.05.01:Ветеринария — Ветеринарно-лечебное дело:full-time",
+          "title": "Ветеринария — Ветеринарно-лечебное дело",
+          "code": "36.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 133,
+          "admission_totals": {
+            "budget_total": 133
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность — Экономико-правовое обеспечение экономической безопасности:full-time",
+          "title": "Экономическая безопасность — Экономико-правовое обеспечение экономической безопасности",
+          "code": "38.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
