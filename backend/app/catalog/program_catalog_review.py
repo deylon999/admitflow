@@ -2159,6 +2159,180 @@ def mirea_places_2026(payload, review):
 JSON_EXTRACTORS['mirea-places-2026-v1'] = mirea_places_2026
 
 
+MIIT_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time', 'Заочная': 'extramural'}
+MIIT_LEVELS = {'bachelor': '03', 'specialist': '05'}
+
+
+def miit_places_2026(payload, review):
+    """RUT (MIIT)'s official 2026 admission-plan API.
+
+    The API publishes a budget total and paid places per competitive group.  It
+    does not publish numeric special/target quota plans, so no competition group
+    is invented.  Groups whose code/name/form identity is repeated are left
+    unconfirmed instead of being merged or summed.
+    """
+    if review['university_id'] != 'miccedu-1566' or review['level'] not in MIIT_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    if not isinstance(payload, dict) or not isinstance(payload.get('result'), list):
+        raise ValueError('catalog_source_structure_changed')
+    groups = []
+    for institute in payload['result']:
+        if not isinstance(institute, dict) or not isinstance(institute.get('concourseGroups'), list):
+            raise ValueError('catalog_source_structure_changed')
+        for group in institute['concourseGroups']:
+            if not isinstance(group, dict):
+                raise ValueError('catalog_source_structure_changed')
+            groups.append(group)
+    middle = MIIT_LEVELS[review['level']]
+    selected = []
+    for group in groups:
+        code = group.get('specQualifier')
+        name = clean(group.get('specName') or '')
+        if not isinstance(code, str) or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            continue
+        if code.split('.')[1] != middle or 'Дополнительный набор' in name:
+            continue
+        form_text = group.get('ktName')
+        form = MIIT_FORMS.get(form_text)
+        if form is None:
+            continue
+        if group.get('year') != '2026':
+            raise ValueError('catalog_campaign_mismatch')
+        selected.append((code, name, form, group))
+    counts = Counter((code, name, form) for code, name, form, _ in selected)
+    records = []
+    for code, name, form, group in selected:
+        key = f'{code}:{name}:{form}'
+        if counts[(code, name, form)] != 1:
+            continue
+        if len(name) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        plan = group.get('planNumbers')
+        integers = plan.get('integers') if isinstance(plan, dict) else None
+        if not isinstance(integers, dict):
+            raise ValueError('catalog_source_structure_changed')
+        values = {}
+        for field in ('BUDGET', 'PAID', 'ALL'):
+            item = integers.get(field)
+            value = item.get('PLAN') if isinstance(item, dict) else None
+            if value is None:
+                value = 0
+            if type(value) is not int or value < 0:
+                raise ValueError('catalog_source_structure_changed')
+            values[field] = value
+        budget, paid, total = values['BUDGET'], values['PAID'], values['ALL']
+        if total != budget + paid:
+            raise ValueError('catalog_source_structure_changed')
+        if budget == 0 and paid == 0:
+            continue
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, name, code, form, dict(budget_total=budget, paid_total=paid))
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+JSON_EXTRACTORS['miit-places-2026-v1'] = miit_places_2026
+
+
+MADI_TABLES = {
+    '1': ('full-time', 'budget'), '2': ('full-time', 'paid'),
+    '3': ('part-time', 'budget'), '4': ('part-time', 'paid'),
+    '5': ('extramural', 'budget'), '6': ('extramural', 'paid'),
+}
+MADI_LEVELS = {'bachelor': '03', 'specialist': '05'}
+
+
+def madi_places_2026(doc, review):
+    """MADI's official 2026 bachelor/specialist admission-plan page.
+
+    The page publishes budget and paid totals.  Its quota/general columns are
+    published after redistribution of unused quotas and do not reconcile to the
+    budget total, so only the reconciled totals are kept and no competition
+    group is invented.
+    """
+    if review['university_id'] != 'miccedu-132' or review['level'] not in MADI_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if '2026' not in page_text or ('План приема' not in page_text and 'План приёма' not in page_text):
+        raise ValueError('catalog_campaign_mismatch')
+    script = None
+    for tag in doc.find_all('script'):
+        text = tag.get_text()
+        if 'const data = {' in text:
+            script = text
+            break
+    if script is None:
+        raise ValueError('catalog_source_structure_changed')
+    start = script.find('const data = {')
+    end = script.find('};', start)
+    if start < 0 or end < 0:
+        raise ValueError('catalog_source_structure_changed')
+    block = script[start:end + 2]
+    middle = MADI_LEVELS[review['level']]
+    programs = {}
+    for table_match in re.finditer(r't(\d+):\s*\[(.*?)\n\s*\]', block, re.S):
+        table = table_match.group(1)
+        if table not in MADI_TABLES:
+            continue
+        form, funding = MADI_TABLES[table]
+        for row in re.findall(r'\{([^{}]*)\}', table_match.group(2)):
+            fields = {}
+            for field, string, number in re.findall(r'(\w+):\s*(?:"([^"]*)"|(\d+))', row):
+                fields[field] = string if string else int(number)
+            code = fields.get('code')
+            name = clean(fields.get('name') or '')
+            if not isinstance(code, str) or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+                raise ValueError('catalog_source_structure_changed')
+            if code.split('.')[1] != middle:
+                continue
+            if not name:
+                raise ValueError('catalog_source_structure_changed')
+            identity = (code, name, form)
+            item = programs.setdefault(identity, {'budget': None, 'paid': None})
+            if funding == 'budget':
+                if type(fields.get('total')) is not int or item['budget'] is not None:
+                    raise ValueError('catalog_source_structure_changed')
+                item['budget'] = fields['total']
+            else:
+                if type(fields.get('paid')) is not int or item['paid'] is not None:
+                    raise ValueError('catalog_source_structure_changed')
+                item['paid'] = fields['paid']
+    records = []
+    for (code, name, form), item in programs.items():
+        budget = item['budget'] or 0
+        paid = item['paid'] or 0
+        if budget == 0 and paid == 0:
+            continue
+        key = f'{code}:{name}:{form}'
+        if len(name) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, name, code, form, dict(budget_total=budget, paid_total=paid))
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['madi-places-2026-v1'] = madi_places_2026
+
+
 MTUCI_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time', 'Заочная': 'extramural'}
 
 

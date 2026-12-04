@@ -141,6 +141,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'bmstu-45-03-02-bachelor-2026': ('miccedu-147', 2026),
         'bmstu-45-03-03-bachelor-2026': ('miccedu-147', 2026),
         'bmstu-54-03-01-bachelor-2026': ('miccedu-147', 2026),
+        'miit-bachelor-places-2026': ('miccedu-1566', 2026),
+        'miit-specialist-places-2026': ('miccedu-1566', 2026),
+        'madi-bachelor-places-2026': ('miccedu-132', 2026),
+        'madi-specialist-places-2026': ('miccedu-132', 2026),
         'mirea-fulltime-bachelor-2026': ('miccedu-134', 2026),
         'mirea-fulltime-specialist-2026': ('miccedu-134', 2026),
         'mirea-parttime-bachelor-2026': ('miccedu-134', 2026),
@@ -694,3 +698,25 @@ def test_mirea_2026_reviews_split_budget_quotas_and_paid_places():
     assert all(p['groups'] and all(g['funding'] == 'paid' for g in p['groups']) for p in conflicts)
     assert all(g['category'] in {'general', 'special-quota', 'separate-quota', 'target-quota'} for g in groups)
     assert all(g['study_form'] in {'full-time', 'part-time'} for g in groups)
+
+
+def test_miit_and_madi_2026_reviews_keep_reconciled_totals_only():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] in ('miccedu-1566', 'miccedu-132')}
+    assert set(reviews) == {'miit-bachelor-places-2026', 'miit-specialist-places-2026',
+                            'madi-bachelor-places-2026', 'madi-specialist-places-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'miit-bachelor-places-2026': (38, 0),
+        'miit-specialist-places-2026': (22, 0),
+        'madi-bachelor-places-2026': (23, 0),
+        'madi-specialist-places-2026': (7, 0),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 90
+    assert all(p['groups'] == [] for p in programmes)
+    assert all(set(p['admission_totals']) == {'budget_total', 'paid_total'} for p in programmes)
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 3255
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 3842
+    assert {p['study_form'] for p in programmes} == {'full-time', 'part-time', 'extramural'}
+    assert all('Дополнительный набор' not in p['title'] for p in programmes)

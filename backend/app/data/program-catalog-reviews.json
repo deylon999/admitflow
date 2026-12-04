@@ -63978,6 +63978,1640 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "miit-bachelor-places-2026",
+      "university_id": "miccedu-1566",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "miit-bachelor-places-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Российский университет транспорта»",
+      "university_url": "http://www.miit.ru",
+      "region": "г.Москва",
+      "url": "https://www.miit.ru/api-1c/miit_reserv/hs/AdmissionPlan/reception-plan",
+      "final_url": "https://www.miit.ru/api-1c/miit_reserv/hs/AdmissionPlan/reception-plan",
+      "original_sha256": "81d7da1f704de5e73192e1b56ea56222cc18f42c57b28bac300d60b12c0f2a9b",
+      "fetched_at": "2026-12-04T09:11:30.818722+00:00",
+      "checked_at": "2026-12-04T09:12:05.198119+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "miit-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика:full-time"
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и информационные технологии:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство:extramural"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:extramural"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность:full-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:full-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:extramural"
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника:full-time"
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника:extramural"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:part-time"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств:extramural"
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:extramural"
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры:full-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:full-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:extramural"
+        },
+        {
+          "source_key": "23.03.02:Наземные транспортно-технологические комплексы:full-time"
+        },
+        {
+          "source_key": "25.03.03:Аэронавигация:full-time"
+        },
+        {
+          "source_key": "26.03.01:Управление водным транспортом и гидрографическое обеспечение судоходства:full-time"
+        },
+        {
+          "source_key": "26.03.03:Водные пути, порты и гидротехнические сооружения:full-time"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:part-time"
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах:full-time"
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:part-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:extramural"
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом:extramural"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:part-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:extramural"
+        },
+        {
+          "source_key": "41.03.05:Международные отношения:full-time"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью:full-time"
+        },
+        {
+          "source_key": "43.03.02:Туризм:full-time"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика:full-time"
+        }
+      ],
+      "review_method": "Official RUT (MIIT) 2026 admission-plan API. Budget and paid totals are published per competitive group; numeric special/target quota plans are not published, so no competition group is invented. Repeated code/name/form groups and additional-set rows stay unconfirmed.",
+      "programs": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика:full-time",
+          "title": "Прикладная математика и информатика",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "paid_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и информационные технологии:full-time",
+          "title": "Фундаментальная информатика и информационные технологии",
+          "code": "02.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:Строительство:extramural",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 210,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 210
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "paid_total": 6
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:full-time",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 84,
+          "admission_totals": {
+            "budget_total": 84,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:extramural",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 70
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность:full-time",
+          "title": "Информационная безопасность",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 32,
+          "admission_totals": {
+            "budget_total": 32,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:full-time",
+          "title": "Инфокоммуникационные технологии и системы связи",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 65,
+          "admission_totals": {
+            "budget_total": 65,
+            "paid_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:extramural",
+          "title": "Инфокоммуникационные технологии и системы связи",
+          "code": "11.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника:full-time",
+          "title": "Теплоэнергетика и теплотехника",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 65,
+          "admission_totals": {
+            "budget_total": 65,
+            "paid_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника:extramural",
+          "title": "Теплоэнергетика и теплотехника",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:full-time",
+          "title": "Электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:part-time",
+          "title": "Электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств:extramural",
+          "title": "Конструкторско-технологическое обеспечение машиностроительных производств",
+          "code": "15.03.05",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника:full-time",
+          "title": "Мехатроника и робототехника",
+          "code": "15.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 65,
+          "admission_totals": {
+            "budget_total": 65,
+            "paid_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 65,
+          "admission_totals": {
+            "budget_total": 65,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:extramural",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры:full-time",
+          "title": "Землеустройство и кадастры",
+          "code": "21.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:full-time",
+          "title": "Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 210,
+          "admission_totals": {
+            "budget_total": 210,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:extramural",
+          "title": "Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 70
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.02:Наземные транспортно-технологические комплексы:full-time",
+          "title": "Наземные транспортно-технологические комплексы",
+          "code": "23.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "25.03.03:Аэронавигация:full-time",
+          "title": "Аэронавигация",
+          "code": "25.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 46,
+          "admission_totals": {
+            "budget_total": 46,
+            "paid_total": 49
+          },
+          "groups": []
+        },
+        {
+          "source_key": "26.03.01:Управление водным транспортом и гидрографическое обеспечение судоходства:full-time",
+          "title": "Управление водным транспортом и гидрографическое обеспечение судоходства",
+          "code": "26.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "paid_total": 8
+          },
+          "groups": []
+        },
+        {
+          "source_key": "26.03.03:Водные пути, порты и гидротехнические сооружения:full-time",
+          "title": "Водные пути, порты и гидротехнические сооружения",
+          "code": "26.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 4
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:part-time",
+          "title": "Управление качеством",
+          "code": "27.03.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах:full-time",
+          "title": "Управление в технических системах",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 75,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 75
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time",
+          "title": "Инноватика",
+          "code": "27.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:part-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:extramural",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 75,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 75
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом:extramural",
+          "title": "Управление персоналом",
+          "code": "38.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 34,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 34
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:full-time",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:full-time",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 141,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 141
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:part-time",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:extramural",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.05:Международные отношения:full-time",
+          "title": "Международные отношения",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью:full-time",
+          "title": "Реклама и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.02:Туризм:full-time",
+          "title": "Туризм",
+          "code": "43.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 66,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 66
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.02:Лингвистика:full-time",
+          "title": "Лингвистика",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 26
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "miit-specialist-places-2026",
+      "university_id": "miccedu-1566",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "miit-specialist-places-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Российский университет транспорта»",
+      "university_url": "http://www.miit.ru",
+      "region": "г.Москва",
+      "url": "https://www.miit.ru/api-1c/miit_reserv/hs/AdmissionPlan/reception-plan",
+      "final_url": "https://www.miit.ru/api-1c/miit_reserv/hs/AdmissionPlan/reception-plan",
+      "original_sha256": "81d7da1f704de5e73192e1b56ea56222cc18f42c57b28bac300d60b12c0f2a9b",
+      "fetched_at": "2026-12-04T09:11:30.818722+00:00",
+      "checked_at": "2026-12-04T09:12:05.198119+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "miit-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и сооружений:full-time"
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность:full-time"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:full-time"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:extramural"
+        },
+        {
+          "source_key": "23.05.03:Подвижной состав железных дорог:full-time"
+        },
+        {
+          "source_key": "23.05.03:Подвижной состав железных дорог:extramural"
+        },
+        {
+          "source_key": "23.05.04:Эксплуатация железных дорог:full-time"
+        },
+        {
+          "source_key": "23.05.04:Эксплуатация железных дорог:extramural"
+        },
+        {
+          "source_key": "23.05.05:Системы обеспечения движения поездов:full-time"
+        },
+        {
+          "source_key": "23.05.05:Системы обеспечения движения поездов:extramural"
+        },
+        {
+          "source_key": "23.05.06:Строительство железных дорог, мостов и транспортных тоннелей:full-time"
+        },
+        {
+          "source_key": "23.05.06:Строительство железных дорог, мостов и транспортных тоннелей:extramural"
+        },
+        {
+          "source_key": "26.05.05:Судовождение:full-time"
+        },
+        {
+          "source_key": "26.05.06:Эксплуатация судовых энергетических установок:full-time"
+        },
+        {
+          "source_key": "26.05.07:Эксплуатация судового электрооборудования и средств автоматики:full-time"
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность:full-time"
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность:extramural"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:extramural"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:full-time"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:part-time"
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности:full-time"
+        },
+        {
+          "source_key": "40.05.03:Судебная экспертиза:full-time"
+        }
+      ],
+      "review_method": "Official RUT (MIIT) 2026 admission-plan API. Budget and paid totals are published per competitive group; numeric special/target quota plans are not published, so no competition group is invented. Repeated code/name/form groups and additional-set rows stay unconfirmed.",
+      "programs": [
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и сооружений:full-time",
+          "title": "Строительство уникальных зданий и сооружений",
+          "code": "08.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность:full-time",
+          "title": "Компьютерная безопасность",
+          "code": "10.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 85,
+          "admission_totals": {
+            "budget_total": 85,
+            "paid_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:full-time",
+          "title": "Наземные транспортно-технологические средства",
+          "code": "23.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:extramural",
+          "title": "Наземные транспортно-технологические средства",
+          "code": "23.05.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.03:Подвижной состав железных дорог:full-time",
+          "title": "Подвижной состав железных дорог",
+          "code": "23.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 150,
+          "admission_totals": {
+            "budget_total": 150,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.03:Подвижной состав железных дорог:extramural",
+          "title": "Подвижной состав железных дорог",
+          "code": "23.05.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 215
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.04:Эксплуатация железных дорог:full-time",
+          "title": "Эксплуатация железных дорог",
+          "code": "23.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 250,
+          "admission_totals": {
+            "budget_total": 250,
+            "paid_total": 100
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.04:Эксплуатация железных дорог:extramural",
+          "title": "Эксплуатация железных дорог",
+          "code": "23.05.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 215
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.05:Системы обеспечения движения поездов:full-time",
+          "title": "Системы обеспечения движения поездов",
+          "code": "23.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 150,
+          "admission_totals": {
+            "budget_total": 150,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.05:Системы обеспечения движения поездов:extramural",
+          "title": "Системы обеспечения движения поездов",
+          "code": "23.05.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 150
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.06:Строительство железных дорог, мостов и транспортных тоннелей:full-time",
+          "title": "Строительство железных дорог, мостов и транспортных тоннелей",
+          "code": "23.05.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 300,
+          "admission_totals": {
+            "budget_total": 300,
+            "paid_total": 115
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.06:Строительство железных дорог, мостов и транспортных тоннелей:extramural",
+          "title": "Строительство железных дорог, мостов и транспортных тоннелей",
+          "code": "23.05.06",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 125
+          },
+          "groups": []
+        },
+        {
+          "source_key": "26.05.05:Судовождение:full-time",
+          "title": "Судовождение",
+          "code": "26.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "26.05.06:Эксплуатация судовых энергетических установок:full-time",
+          "title": "Эксплуатация судовых энергетических установок",
+          "code": "26.05.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "26.05.07:Эксплуатация судового электрооборудования и средств автоматики:full-time",
+          "title": "Эксплуатация судового электрооборудования и средств автоматики",
+          "code": "26.05.07",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность:full-time",
+          "title": "Экономическая безопасность",
+          "code": "38.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность:extramural",
+          "title": "Экономическая безопасность",
+          "code": "38.05.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:extramural",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 36,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 36
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:full-time",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 123,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 123
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:part-time",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности:full-time",
+          "title": "Правовое обеспечение национальной безопасности",
+          "code": "40.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.03:Судебная экспертиза:full-time",
+          "title": "Судебная экспертиза",
+          "code": "40.05.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "madi-bachelor-places-2026",
+      "university_id": "miccedu-132",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "madi-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский автомобильно-дорожный государственный технический университет (МАДИ)\"",
+      "university_url": "https://www.madi.ru",
+      "region": "г.Москва",
+      "url": "https://pk.madi.ru/59-plan-priema.html",
+      "final_url": "https://pk.madi.ru/59-plan-priema.html",
+      "original_sha256": "821dd9e0c00b79d055b7bb38e5d052a989c251195a7003556cd113776bbef117",
+      "fetched_at": "2026-12-04T09:11:30.631576+00:00",
+      "checked_at": "2026-12-04T09:12:05.198119+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "madi-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.04:Прикладная математика:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:full-time"
+        },
+        {
+          "source_key": "13.03.03:Энергетическое машиностроение:full-time"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:full-time"
+        },
+        {
+          "source_key": "23.03.02:Наземные транспортно-технологические комплексы:full-time"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:full-time"
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time"
+        },
+        {
+          "source_key": "38.03.10:Жилищное хозяйство и коммунальная инфраструктура:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:part-time"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:part-time"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:part-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:extramural"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:extramural"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:extramural"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:extramural"
+        },
+        {
+          "source_key": "15.03.01:Машиностроение:extramural"
+        }
+      ],
+      "review_method": "Official MADI 2026 bachelor/specialist admission-plan page. Budget and paid totals are published; quota/general columns are after redistribution of unused quotas and do not reconcile to the total, so only reconciled totals are kept and no competition group is invented.",
+      "programs": [
+        {
+          "source_key": "01.03.04:Прикладная математика:full-time",
+          "title": "Прикладная математика",
+          "code": "01.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:Строительство:full-time",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 236,
+          "admission_totals": {
+            "budget_total": 236,
+            "paid_total": 64
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 29,
+          "admission_totals": {
+            "budget_total": 29,
+            "paid_total": 54
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:full-time",
+          "title": "Электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42,
+            "paid_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.03:Энергетическое машиностроение:full-time",
+          "title": "Энергетическое машиностроение",
+          "code": "13.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 43,
+          "admission_totals": {
+            "budget_total": 43,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов:full-time",
+          "title": "Автоматизация технологических процессов",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:full-time",
+          "title": "Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 118,
+          "admission_totals": {
+            "budget_total": 118,
+            "paid_total": 32
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.02:Наземные транспортно-технологические комплексы:full-time",
+          "title": "Наземные транспортно-технологические комплексы",
+          "code": "23.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:full-time",
+          "title": "Эксплуатация транспортно-технологических машин и комплексов",
+          "code": "23.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 96,
+          "admission_totals": {
+            "budget_total": 96,
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time",
+          "title": "Инноватика",
+          "code": "27.03.05",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика:full-time",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 39,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 39
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.10:Жилищное хозяйство и коммунальная инфраструктура:full-time",
+          "title": "Жилищное хозяйство и коммунальная инфраструктура",
+          "code": "38.03.10",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 11
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:part-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 38,
+          "admission_totals": {
+            "budget_total": 38,
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:part-time",
+          "title": "Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 29
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:part-time",
+          "title": "Эксплуатация транспортно-технологических машин и комплексов",
+          "code": "23.03.03",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетика и электротехника:extramural",
+          "title": "Электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:extramural",
+          "title": "Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 55
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:extramural",
+          "title": "Эксплуатация транспортно-технологических машин и комплексов",
+          "code": "23.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 74
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:extramural",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.01:Машиностроение:extramural",
+          "title": "Машиностроение",
+          "code": "15.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "madi-specialist-places-2026",
+      "university_id": "miccedu-132",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "madi-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московский автомобильно-дорожный государственный технический университет (МАДИ)\"",
+      "university_url": "https://www.madi.ru",
+      "region": "г.Москва",
+      "url": "https://pk.madi.ru/59-plan-priema.html",
+      "final_url": "https://pk.madi.ru/59-plan-priema.html",
+      "original_sha256": "821dd9e0c00b79d055b7bb38e5d052a989c251195a7003556cd113776bbef117",
+      "fetched_at": "2026-12-04T09:11:30.631576+00:00",
+      "checked_at": "2026-12-04T09:12:05.198119+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "madi-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и сооружений:full-time"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:full-time"
+        },
+        {
+          "source_key": "23.05.02:Транспортные средства специального назначения:full-time"
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность:full-time"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:full-time"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:part-time"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:extramural"
+        }
+      ],
+      "review_method": "Official MADI 2026 bachelor/specialist admission-plan page. Budget and paid totals are published; quota/general columns are after redistribution of unused quotas and do not reconcile to the total, so only reconciled totals are kept and no competition group is invented.",
+      "programs": [
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и сооружений:full-time",
+          "title": "Строительство уникальных зданий и сооружений",
+          "code": "08.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 70,
+            "paid_total": 45
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:full-time",
+          "title": "Наземные транспортно-технологические средства",
+          "code": "23.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 166,
+          "admission_totals": {
+            "budget_total": 166,
+            "paid_total": 44
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.02:Транспортные средства специального назначения:full-time",
+          "title": "Транспортные средства специального назначения",
+          "code": "23.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 100,
+          "admission_totals": {
+            "budget_total": 100,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность:full-time",
+          "title": "Экономическая безопасность",
+          "code": "38.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:full-time",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:part-time",
+          "title": "Наземные транспортно-технологические средства",
+          "code": "23.05.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22,
+            "paid_total": 4
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:extramural",
+          "title": "Наземные транспортно-технологические средства",
+          "code": "23.05.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 36,
+          "admission_totals": {
+            "budget_total": 36,
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
