@@ -4298,6 +4298,111 @@ def asu_places_2026(body, review):
 PDF_EXTRACTORS['asu-places-2026-v1'] = asu_places_2026
 
 
+UTMN_LEVELS = {'bachelor': '03', 'specialist': '05'}
+UTMN_EXPECTED = {'bachelor': (48, 1397, 1875), 'specialist': (5, 194, 186)}
+
+
+def utmn_bvo_2026(body, review):
+    """Tyumen State University's 2026 basic higher education place plan.
+
+    The official plan publishes one aggregate row per programme with total,
+    special, separate, target, main and paid places. Only rows with a complete,
+    closing 6- or 7-column numeric line are published; paid-only/foreign rows
+    with fewer values and the separate SAS institute table remain unconfirmed.
+    The plan does not state a study form, so no competition groups are invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-302' or review['level'] not in UTMN_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 5:
+        raise ValueError('catalog_source_structure_changed')
+    pages = [page.extract_text() for page in pdf.pages]
+    if any(text is None for text in pages):
+        raise ValueError('catalog_source_structure_changed')
+    code_line = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\s*(.*)')
+    duration = r'\d{1,2}\s*(?:год|года|лет)(?:\s+\d{1,2}\s*(?:месяц(?:ев|а)?|мес\.?))?'
+    place_line = re.compile(r'^(.*?)\s*(' + duration + r'[^\d]*?)\s+'
+                            r'((?:\d{1,4}|-)(?:\s+(?:\d{1,4}|-)){5,6})\s*$')
+    records = []
+    seen = set()
+    code = None
+    title_parts = None
+    for page in pages[:4]:
+        for line in page.splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith('Целевая квота'):
+                continue
+            found = code_line.match(stripped)
+            if found:
+                code = found.group(1)
+                title_parts = [found.group(2).strip()]
+                match = place_line.match(found.group(2).strip())
+                if match:
+                    values = [0 if token == '-' else int(token) for token in match.group(3).split()]
+                    if len(values) == 6:
+                        total, special, separate, main, paid, all_places = values
+                        target = 0
+                    else:
+                        total, special, separate, target, main, paid, all_places = values
+                    if code.split('.')[1] == UTMN_LEVELS[review['level']] and not values[0] == 0:
+                        if total != special + separate + target + main:
+                            raise ValueError('catalog_source_structure_changed')
+                        title = clean(match.group(1))
+                        if title and len(title) <= 300:
+                            key = f'{code}:{title}'
+                            if key not in seen:
+                                seen.add(key)
+                                records.append((key, title, code,
+                                                dict(budget_total=total, special_quota=special,
+                                                     separate_quota=separate, target_quota=target,
+                                                     paid_total=paid)))
+                    code = title_parts = None
+                continue
+            match = place_line.match(stripped)
+            if match and code:
+                values = [0 if token == '-' else int(token) for token in match.group(3).split()]
+                if len(values) == 6:
+                    total, special, separate, main, paid, all_places = values
+                    target = 0
+                else:
+                    total, special, separate, target, main, paid, all_places = values
+                if code.split('.')[1] == UTMN_LEVELS[review['level']] and total != 0:
+                    if total != special + separate + target + main:
+                        raise ValueError('catalog_source_structure_changed')
+                    title = clean(' '.join(title_parts + [match.group(1)]))
+                    if title and len(title) <= 300:
+                        key = f'{code}:{title}'
+                        if key not in seen:
+                            seen.add(key)
+                            records.append((key, title, code,
+                                            dict(budget_total=total, special_quota=special,
+                                                 separate_quota=separate, target_quota=target,
+                                                 paid_total=paid)))
+                code = title_parts = None
+                continue
+            if code:
+                title_parts.append(stripped)
+    output = []
+    for key, title, code, totals in records:
+        output.append(_record(key, title, code, None, totals))
+        output[-1]['funding'], output[-1]['seats'] = 'budget', totals['budget_total']
+    if (len(output), sum(record['admission_totals']['budget_total'] for record in output),
+            sum(record['admission_totals']['paid_total'] for record in output)) != UTMN_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return output
+
+
+PDF_EXTRACTORS['utmn-bvo-2026-v1'] = utmn_bvo_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

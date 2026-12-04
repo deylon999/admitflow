@@ -226,6 +226,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'mgppu-specialist-places-2026': ('miccedu-2151', 2026),
         'unecon-bachelor-places-2026': ('miccedu-315', 2026),
         'unecon-specialist-places-2026': ('miccedu-315', 2026),
+        'utmn-bachelor-bvo-2026': ('miccedu-302', 2026),
+        'utmn-specialist-bvo-2026': ('miccedu-302', 2026),
         'uust-bachelor-places-2026': ('miccedu-666669204', 2026),
         'uust-specialist-places-2026': ('miccedu-666669204', 2026),
         'udsu-bachelor-places-2026': ('miccedu-303', 2026),
@@ -1272,3 +1274,27 @@ def test_asu_2026_reviews_reconcile_published_totals():
     assert regional['admission_totals'] == {
         'budget_total': 5, 'paid_total': 19, 'special_quota': 1,
         'separate_quota': 1, 'target_quota': 0}
+
+
+def test_utmn_2026_reviews_keep_only_unambiguous_rows():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-302'}
+    assert set(reviews) == {'utmn-bachelor-bvo-2026', 'utmn-specialist-bvo-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'utmn-bachelor-bvo-2026': (48, 0, 1397, 1875),
+        'utmn-specialist-bvo-2026': (5, 0, 194, 186),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 53
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 1591
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 2061
+    assert {p['study_form'] for p in programmes} == {None}
+    assert all(p['groups'] == [] for p in programmes)
+    assert all(p['funding'] == 'budget' and p['seats'] ==
+               p['admission_totals']['budget_total'] for p in programmes)
+    first = next(p for p in programmes if p['code'] == '20.03.01')
+    assert first['admission_totals'] == {
+        'budget_total': 25, 'paid_total': 15, 'special_quota': 3,
+        'separate_quota': 5, 'target_quota': 0}
