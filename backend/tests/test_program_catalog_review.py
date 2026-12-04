@@ -175,6 +175,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'guap-bachelor-places-2026': ('guap-spb', 2026),
         'guap-specialist-places-2026': ('guap-spb', 2026),
         'guu-bachelor-places-2026': ('miccedu-60', 2026),
+        'gitis-bachelor-places-2026': ('miccedu-1717', 2026),
+        'gitis-specialist-places-2026': ('miccedu-1717', 2026),
         'gstou-bachelor-places-2026': ('miccedu-61', 2026),
         'gstou-specialist-places-2026': ('miccedu-61', 2026),
         'kemsu-bachelor-places-2026': ('miccedu-99', 2026),
@@ -220,6 +222,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'udsu-specialist-places-2026': ('miccedu-303', 2026),
         'vstu-bachelor-places-2026': ('miccedu-35', 2026),
         'vstu-specialist-places-2026': ('miccedu-35', 2026),
+        'vgik-bachelor-places-2026': ('miccedu-1723', 2026),
+        'vgik-specialist-places-2026': ('miccedu-1723', 2026),
         'narfu-bachelor-places-2026': ('miccedu-1544', 2026),
         'narfu-specialist-places-2026': ('miccedu-1544', 2026),
         'rghpu-bachelor-places-2026': ('miccedu-159', 2026),
@@ -936,3 +940,53 @@ def test_declared_single_byte_html_charset_is_decoded():
     declared = '<meta charset="windows-1251">Привет'.encode('cp1251')
     assert decode_html(declared) == '<meta charset="windows-1251">Привет'
     assert decode_html('Привет'.encode('utf-8')) == 'Привет'
+
+
+def test_vgik_and_gitis_2026_reviews_reconcile_published_totals():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] in ('miccedu-1723', 'miccedu-1717')}
+    assert set(reviews) == {'vgik-bachelor-places-2026', 'vgik-specialist-places-2026',
+                            'gitis-bachelor-places-2026', 'gitis-specialist-places-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'vgik-bachelor-places-2026': (2, 8, 36, 14),
+        'vgik-specialist-places-2026': (9, 39, 190, 116),
+        'gitis-bachelor-places-2026': (8, 34, 57, 38),
+        'gitis-specialist-places-2026': (31, 101, 168, 217),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 50
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 451
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 385
+
+    gitis = [p for key in ('gitis-bachelor-places-2026', 'gitis-specialist-places-2026')
+             for p in reviews[key]['programs']]
+    assert {p['study_form'] for p in gitis} == {'full-time', 'extramural'}
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in gitis)
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'paid') ==
+               p['admission_totals']['paid_total'] for p in gitis)
+    course = next(p for p in gitis if p['code'] == '55.05.04'
+                  and p['study_form'] == 'extramural'
+                  and 'Дьяченко' in p['title'])
+    assert course['admission_totals'] == {
+        'budget_total': 5, 'paid_total': 12, 'special_quota': 1,
+        'separate_quota': 1, 'target_quota': 0}
+
+    vgik = [p for key in ('vgik-bachelor-places-2026', 'vgik-specialist-places-2026')
+            for p in reviews[key]['programs']]
+    assert {p['study_form'] for p in vgik} == {'full-time', 'extramural'}
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in vgik)
+    direction = next(p for p in vgik if p['code'] == '55.05.01')
+    assert direction['title'] == 'Режиссура кино и телевидения'
+    assert direction['admission_totals'] == {
+        'budget_total': 69, 'paid_total': 31, 'special_quota': 9,
+        'separate_quota': 9, 'target_quota': 0}
+    second = [g for g in direction['groups'] if g['category'] == 'second-higher']
+    assert len(second) == 1 and second[0]['seats'] == 22
+    drama = next(p for p in vgik if p['code'] == '52.03.06'
+                 and p['study_form'] == 'full-time')
+    assert drama['seats'] == 21 and drama['admission_totals']['paid_total'] == 4

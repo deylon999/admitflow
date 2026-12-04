@@ -70057,6 +70057,2798 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "gitis-bachelor-places-2026",
+      "university_id": "miccedu-1717",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "gitis-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Российский институт театрального искусства – ГИТИС»",
+      "university_url": "http://www.gitis.net",
+      "region": "г.Москва",
+      "url": "https://gitis.net/postupayushim/bachelor/counts/",
+      "final_url": "https://gitis.net/postupayushim/bachelor/counts/",
+      "original_sha256": "e4c813eb3ec80789b019d9f06f1b1ea882424dcea6054d8020cf68d4599839d0",
+      "fetched_at": "2026-12-04T10:48:13.373293+00:00",
+      "checked_at": "2026-12-04T10:48:25.123628+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "gitis-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "52.03.05:Бакалавр, курс Н. А. Шалимовой:full-time"
+        },
+        {
+          "source_key": "52.03.06:Бакалавр, курс О. Михайловой и А. А. Вишневского:full-time"
+        },
+        {
+          "source_key": "52.03.01:Бакалавр, Педагог-балетмейстер, курс Н. Л. Семизоровой и М. Е. Валукина:full-time"
+        },
+        {
+          "source_key": "52.03.01:Бакалавр, Искусство балетмейстера, курс К. В. Поповой:full-time"
+        },
+        {
+          "source_key": "52.03.01:Бакалавр, Педагог-хореограф спортивного и бального танца, курс Г. Е. Гунько:full-time"
+        },
+        {
+          "source_key": "52.03.04:Бакалавр, курс В. А. Добролюбцева:full-time"
+        },
+        {
+          "source_key": "52.03.05:Бакалавр, курс О. И. Галаховой:extramural"
+        },
+        {
+          "source_key": "52.03.01:Бакалавр, профиль «Искусство балетмейстера» курс Ю. А. Смекалова:extramural"
+        }
+      ],
+      "review_method": "Official GITIS 2026/27 place page (https://gitis.net/postupayushim/bachelor/counts/). The full-time and extramural tables publish every faculty course with its budget total, main-competition, special, target and separate quota places and paid places; every row reconciles, giving 8 bachelor course rows with 57 budget and 38 paid places. The summary table also counts master's programmes and the Blagoveshchensk branch; both are outside the head bachelor scope and are excluded.",
+      "programs": [
+        {
+          "source_key": "52.03.05:Бакалавр, курс Н. А. Шалимовой:full-time",
+          "title": "Бакалавр, курс Н. А. Шалимовой",
+          "code": "52.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "f993c9ab-c1e1-5fa1-a7f5-303cc10cc87d",
+              "official_id": "52.03.05:full-time:budget:general:e65441762e3544f1",
+              "title": "Бакалавр, курс Н. А. Шалимовой · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "6993047e-3f35-5e5e-8452-d6855f385dc3",
+              "official_id": "52.03.05:full-time:budget:special-quota:e65441762e3544f1",
+              "title": "Бакалавр, курс Н. А. Шалимовой · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "2206f6f4-0c1f-5cc2-a787-e774fdf4a00c",
+              "official_id": "52.03.05:full-time:budget:target-quota:e65441762e3544f1",
+              "title": "Бакалавр, курс Н. А. Шалимовой · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "18426f87-5e53-58c6-96c9-e7b8769e4d88",
+              "official_id": "52.03.05:full-time:budget:separate-quota:e65441762e3544f1",
+              "title": "Бакалавр, курс Н. А. Шалимовой · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "5ddf125e-dcbb-54c8-95c0-93212b3c4908",
+              "official_id": "52.03.05:full-time:paid:general:e65441762e3544f1",
+              "title": "Бакалавр, курс Н. А. Шалимовой · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.06:Бакалавр, курс О. Михайловой и А. А. Вишневского:full-time",
+          "title": "Бакалавр, курс О. Михайловой и А. А. Вишневского",
+          "code": "52.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "c4cee933-4ce4-5c1d-bfe2-eb985e1d2fa3",
+              "official_id": "52.03.06:full-time:budget:general:39bbd08fc03cc8c1",
+              "title": "Бакалавр, курс О. Михайловой и А. А. Вишневского · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "5784d2c2-2b9c-5e78-9318-a3da480b297c",
+              "official_id": "52.03.06:full-time:budget:special-quota:39bbd08fc03cc8c1",
+              "title": "Бакалавр, курс О. Михайловой и А. А. Вишневского · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "fb827409-d759-5b45-8ba4-4bca445bc25a",
+              "official_id": "52.03.06:full-time:budget:target-quota:39bbd08fc03cc8c1",
+              "title": "Бакалавр, курс О. Михайловой и А. А. Вишневского · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "672e4501-4798-5216-ae2d-5f8b116110f7",
+              "official_id": "52.03.06:full-time:budget:separate-quota:39bbd08fc03cc8c1",
+              "title": "Бакалавр, курс О. Михайловой и А. А. Вишневского · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "9f4998b1-2d3d-5f23-acbf-162a7977cdf3",
+              "official_id": "52.03.06:full-time:paid:general:39bbd08fc03cc8c1",
+              "title": "Бакалавр, курс О. Михайловой и А. А. Вишневского · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.01:Бакалавр, Педагог-балетмейстер, курс Н. Л. Семизоровой и М. Е. Валукина:full-time",
+          "title": "Бакалавр, Педагог-балетмейстер, курс Н. Л. Семизоровой и М. Е. Валукина",
+          "code": "52.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "paid_total": 3,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "e9ef1df0-1997-5649-897a-aaa6b4337162",
+              "official_id": "52.03.01:full-time:budget:general:de50c8a4216c0000",
+              "title": "Бакалавр, Педагог-балетмейстер, курс Н. Л. Семизоровой и М. Е. Валукина · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "7dacf50b-d8c5-5a3a-adf4-9e92d9faee42",
+              "official_id": "52.03.01:full-time:budget:special-quota:de50c8a4216c0000",
+              "title": "Бакалавр, Педагог-балетмейстер, курс Н. Л. Семизоровой и М. Е. Валукина · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "d7a0e2b3-c1f2-5d21-8ba3-7b3452f513e0",
+              "official_id": "52.03.01:full-time:budget:separate-quota:de50c8a4216c0000",
+              "title": "Бакалавр, Педагог-балетмейстер, курс Н. Л. Семизоровой и М. Е. Валукина · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "ad33f306-42d6-52c2-93d3-0681244e44a6",
+              "official_id": "52.03.01:full-time:paid:general:de50c8a4216c0000",
+              "title": "Бакалавр, Педагог-балетмейстер, курс Н. Л. Семизоровой и М. Е. Валукина · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.01:Бакалавр, Искусство балетмейстера, курс К. В. Поповой:full-time",
+          "title": "Бакалавр, Искусство балетмейстера, курс К. В. Поповой",
+          "code": "52.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 4,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "637f611f-f4e1-52df-a700-0530f2bfd92e",
+              "official_id": "52.03.01:full-time:budget:general:9530a4ec0236d161",
+              "title": "Бакалавр, Искусство балетмейстера, курс К. В. Поповой · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "aa648a98-87bf-5915-82f7-a55456586f4e",
+              "official_id": "52.03.01:full-time:budget:special-quota:9530a4ec0236d161",
+              "title": "Бакалавр, Искусство балетмейстера, курс К. В. Поповой · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "75790efc-854a-5eab-a3ab-9992bc310a53",
+              "official_id": "52.03.01:full-time:budget:separate-quota:9530a4ec0236d161",
+              "title": "Бакалавр, Искусство балетмейстера, курс К. В. Поповой · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "b1db1992-53ff-59db-9a94-ac030a861b3c",
+              "official_id": "52.03.01:full-time:paid:general:9530a4ec0236d161",
+              "title": "Бакалавр, Искусство балетмейстера, курс К. В. Поповой · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.01:Бакалавр, Педагог-хореограф спортивного и бального танца, курс Г. Е. Гунько:full-time",
+          "title": "Бакалавр, Педагог-хореограф спортивного и бального танца, курс Г. Е. Гунько",
+          "code": "52.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 7,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "8482630c-d162-5623-b15f-9bc1f83d9dcd",
+              "official_id": "52.03.01:full-time:budget:general:d829ae7d0daef336",
+              "title": "Бакалавр, Педагог-хореограф спортивного и бального танца, курс Г. Е. Гунько · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "00f45135-a66c-57bd-a674-8e9e3053a10a",
+              "official_id": "52.03.01:full-time:budget:special-quota:d829ae7d0daef336",
+              "title": "Бакалавр, Педагог-хореограф спортивного и бального танца, курс Г. Е. Гунько · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "b526df9a-594c-52b1-a8d4-8d96855c3a15",
+              "official_id": "52.03.01:full-time:budget:separate-quota:d829ae7d0daef336",
+              "title": "Бакалавр, Педагог-хореограф спортивного и бального танца, курс Г. Е. Гунько · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "198d1fd1-a10a-56b2-a1ab-c36136de8abc",
+              "official_id": "52.03.01:full-time:paid:general:d829ae7d0daef336",
+              "title": "Бакалавр, Педагог-хореограф спортивного и бального танца, курс Г. Е. Гунько · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 7
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.04:Бакалавр, курс В. А. Добролюбцева:full-time",
+          "title": "Бакалавр, курс В. А. Добролюбцева",
+          "code": "52.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 2,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 6
+          },
+          "groups": [
+            {
+              "id": "482e23ef-8676-5558-9423-cb01e0536b7c",
+              "official_id": "52.03.04:full-time:budget:special-quota:849ed3b07f9a7829",
+              "title": "Бакалавр, курс В. А. Добролюбцева · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "67cc6bab-1b7c-5ebe-8389-b0a21b52fb6b",
+              "official_id": "52.03.04:full-time:budget:target-quota:849ed3b07f9a7829",
+              "title": "Бакалавр, курс В. А. Добролюбцева · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 6
+            },
+            {
+              "id": "6ec9a49f-4824-5690-9e9c-ea031254280e",
+              "official_id": "52.03.04:full-time:budget:separate-quota:849ed3b07f9a7829",
+              "title": "Бакалавр, курс В. А. Добролюбцева · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "359ca7af-29ec-5f02-9ad9-ae29860b4b9e",
+              "official_id": "52.03.04:full-time:paid:general:849ed3b07f9a7829",
+              "title": "Бакалавр, курс В. А. Добролюбцева · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.05:Бакалавр, курс О. И. Галаховой:extramural",
+          "title": "Бакалавр, курс О. И. Галаховой",
+          "code": "52.03.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "f9f1dea7-50f4-5888-8660-b2cd82a1fc76",
+              "official_id": "52.03.05:extramural:budget:general:6d7db213aff66460",
+              "title": "Бакалавр, курс О. И. Галаховой · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "4b47e259-3f87-5b8d-81b6-779ae53e44a6",
+              "official_id": "52.03.05:extramural:budget:special-quota:6d7db213aff66460",
+              "title": "Бакалавр, курс О. И. Галаховой · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "11fe7d3e-4f16-5aa0-8502-516451d6af6f",
+              "official_id": "52.03.05:extramural:budget:separate-quota:6d7db213aff66460",
+              "title": "Бакалавр, курс О. И. Галаховой · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "c57b3926-254e-58a2-b3fd-56b7fee34ebb",
+              "official_id": "52.03.05:extramural:paid:general:6d7db213aff66460",
+              "title": "Бакалавр, курс О. И. Галаховой · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.01:Бакалавр, профиль «Искусство балетмейстера» курс Ю. А. Смекалова:extramural",
+          "title": "Бакалавр, профиль «Искусство балетмейстера» курс Ю. А. Смекалова",
+          "code": "52.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 7,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "2cbd68e8-7bb8-551d-8730-83eb252d75b3",
+              "official_id": "52.03.01:extramural:budget:general:cb7b37888b19a0c7",
+              "title": "Бакалавр, профиль «Искусство балетмейстера» курс Ю. А. Смекалова · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 3
+            },
+            {
+              "id": "fa491c24-de94-54a4-9b1e-1bcfeed0a2a1",
+              "official_id": "52.03.01:extramural:budget:special-quota:cb7b37888b19a0c7",
+              "title": "Бакалавр, профиль «Искусство балетмейстера» курс Ю. А. Смекалова · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "173814b5-232d-5fd2-ba26-b22b59712b76",
+              "official_id": "52.03.01:extramural:budget:separate-quota:cb7b37888b19a0c7",
+              "title": "Бакалавр, профиль «Искусство балетмейстера» курс Ю. А. Смекалова · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "d02131f3-06c9-5d03-b037-a3c540040335",
+              "official_id": "52.03.01:extramural:paid:general:cb7b37888b19a0c7",
+              "title": "Бакалавр, профиль «Искусство балетмейстера» курс Ю. А. Смекалова · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 7
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "gitis-specialist-places-2026",
+      "university_id": "miccedu-1717",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "gitis-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Российский институт театрального искусства – ГИТИС»",
+      "university_url": "http://www.gitis.net",
+      "region": "г.Москва",
+      "url": "https://gitis.net/postupayushim/bachelor/counts/",
+      "final_url": "https://gitis.net/postupayushim/bachelor/counts/",
+      "original_sha256": "e4c813eb3ec80789b019d9f06f1b1ea882424dcea6054d8020cf68d4599839d0",
+      "fetched_at": "2026-12-04T10:48:13.373293+00:00",
+      "checked_at": "2026-12-04T10:48:25.123628+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "gitis-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс А. А. Блохина:full-time"
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс О. Е. Меньшикова:full-time"
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс О. Л. Кудряшова:full-time"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы, курс О. Л. Кудряшова:full-time"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы (второе высшее), курс О. Л. Кудряшова:full-time"
+        },
+        {
+          "source_key": "52.05.03:Художник по сценическому костюму, курс А. В. Белан:full-time"
+        },
+        {
+          "source_key": "52.05.01:Артист музыкального театра, курс П. В. Борисенко:full-time"
+        },
+        {
+          "source_key": "52.05.05:Артист-вокалист, курс Г. В. Тимаковой:full-time"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр музыкального театра, курс Г. В. Тимаковой:full-time"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр музыкального театра (второе высшее), курс Г. В. Тимаковой:full-time"
+        },
+        {
+          "source_key": "51.05.01:Звукорежиссёр, курс А. И. Вейценфельда:full-time"
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс М. Р. Джабраиловой и Н. Ю. Курдюбовой:full-time"
+        },
+        {
+          "source_key": "55.05.04:Продюсер исполнительских искусств, курс Э. А. Мамедова и Б. Б. Кузнецовой:full-time"
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс В. В. Шамирова:extramural"
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс Н. В. Чусовой:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы, курс Н. В. Чусовой:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссер драмы (второе высшее), курс Н. В. Чусовой:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр цирка, курс Е. В. Польди:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр цирка, курс Е. В. Польди (второе высшее):extramural"
+        },
+        {
+          "source_key": "52.05.05:Артист-вокалист, курс Л. Н. Налётовой:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр музыкального театра, курс Л. Н. Налётовой:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр музыкального театра, курс Л. Н. Налётовой (второе высшее):extramural"
+        },
+        {
+          "source_key": "51.05.01:Звукорежиссёр, курс А. И. Вейценфельда:extramural"
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс Е. Г. Гранитовой-Лавровской:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы. Курс Е. Г. Гранитовой-Лавровской:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы (второе высшее), курс Е. Г. Гранитовой-Лавровской:extramural"
+        },
+        {
+          "source_key": "55.05.04:Продюсер исполнительских искусств, курс Д. П. Дьяченко:extramural"
+        },
+        {
+          "source_key": "52.05.03:Художник по гриму, курс М. Вигдорова:extramural"
+        },
+        {
+          "source_key": "52.05.03:Художник-постановщик в театре кукол, курс В. Л. Платонова:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр театра кукол, курс В. И. Баджи:extramural"
+        },
+        {
+          "source_key": "52.05.02:Режиссёр театра кукол (второе высшее), курс В. И. Баджи:extramural"
+        }
+      ],
+      "review_method": "Official GITIS 2026/27 place page (https://gitis.net/postupayushim/bachelor/counts/). The full-time and extramural tables publish every faculty course with its budget total, main-competition, special, target and separate quota places and paid places; every row reconciles, giving 31 specialist course rows with 168 budget and 217 paid places. The summary table also counts master's programmes and the Blagoveshchensk branch; both are outside the head specialist scope and are excluded.",
+      "programs": [
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс А. А. Блохина:full-time",
+          "title": "Артист драматического театра и кино, курс А. А. Блохина",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 15,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "719ac2df-9e31-5628-ab63-0de422f8192e",
+              "official_id": "52.05.01:full-time:budget:general:0425e4fce5c78981",
+              "title": "Артист драматического театра и кино, курс А. А. Блохина · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "f4215b81-9534-5759-b539-5f6671a362e5",
+              "official_id": "52.05.01:full-time:budget:special-quota:0425e4fce5c78981",
+              "title": "Артист драматического театра и кино, курс А. А. Блохина · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "242f5a3c-039c-5c7b-99f4-90f35693ac97",
+              "official_id": "52.05.01:full-time:budget:target-quota:0425e4fce5c78981",
+              "title": "Артист драматического театра и кино, курс А. А. Блохина · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "59c76bd8-af35-5333-afa8-e40af4085274",
+              "official_id": "52.05.01:full-time:budget:separate-quota:0425e4fce5c78981",
+              "title": "Артист драматического театра и кино, курс А. А. Блохина · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "abfd1110-cc9b-5603-846e-8022a3833253",
+              "official_id": "52.05.01:full-time:paid:general:0425e4fce5c78981",
+              "title": "Артист драматического театра и кино, курс А. А. Блохина · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс О. Е. Меньшикова:full-time",
+          "title": "Артист драматического театра и кино, курс О. Е. Меньшикова",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 12,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "2ce489f9-1b8e-59dc-a6fd-56b836e1c91d",
+              "official_id": "52.05.01:full-time:budget:general:8047aa284ccc5bbb",
+              "title": "Артист драматического театра и кино, курс О. Е. Меньшикова · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "b693a9b2-9388-5d35-b264-f12c53c45555",
+              "official_id": "52.05.01:full-time:budget:special-quota:8047aa284ccc5bbb",
+              "title": "Артист драматического театра и кино, курс О. Е. Меньшикова · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "c24c69e0-7616-5207-b236-672bb4567cc8",
+              "official_id": "52.05.01:full-time:budget:separate-quota:8047aa284ccc5bbb",
+              "title": "Артист драматического театра и кино, курс О. Е. Меньшикова · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "25ce803c-f097-585b-b3df-d34ee146aef7",
+              "official_id": "52.05.01:full-time:paid:general:8047aa284ccc5bbb",
+              "title": "Артист драматического театра и кино, курс О. Е. Меньшикова · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 12
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс О. Л. Кудряшова:full-time",
+          "title": "Артист драматического театра и кино, курс О. Л. Кудряшова",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 2,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "bbdcaccb-24c3-5a64-9948-7b2fc45ba2fb",
+              "official_id": "52.05.01:full-time:budget:general:b3e8db4a9e654ade",
+              "title": "Артист драматического театра и кино, курс О. Л. Кудряшова · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "7dcf03ca-f849-51ff-8da4-95434aa2e6ef",
+              "official_id": "52.05.01:full-time:budget:special-quota:b3e8db4a9e654ade",
+              "title": "Артист драматического театра и кино, курс О. Л. Кудряшова · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "8402629c-fcce-502a-aa55-838b6eb914f1",
+              "official_id": "52.05.01:full-time:budget:separate-quota:b3e8db4a9e654ade",
+              "title": "Артист драматического театра и кино, курс О. Л. Кудряшова · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "c1916db2-1132-5311-b994-399d20440aa0",
+              "official_id": "52.05.01:full-time:paid:general:b3e8db4a9e654ade",
+              "title": "Артист драматического театра и кино, курс О. Л. Кудряшова · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы, курс О. Л. Кудряшова:full-time",
+          "title": "Режиссёр драмы, курс О. Л. Кудряшова",
+          "code": "52.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 2,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "105a4f3e-9af2-599d-940b-26efc561597d",
+              "official_id": "52.05.02:full-time:budget:general:1d9c23842d5e4b71",
+              "title": "Режиссёр драмы, курс О. Л. Кудряшова · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "6dec1cf8-7e03-5a83-872d-b369dd527aca",
+              "official_id": "52.05.02:full-time:budget:special-quota:1d9c23842d5e4b71",
+              "title": "Режиссёр драмы, курс О. Л. Кудряшова · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "0125ee11-e37e-50c3-b476-98f49ed4e87d",
+              "official_id": "52.05.02:full-time:budget:separate-quota:1d9c23842d5e4b71",
+              "title": "Режиссёр драмы, курс О. Л. Кудряшова · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "38d7718b-ec86-5dd7-8bb7-9933c456b241",
+              "official_id": "52.05.02:full-time:paid:general:1d9c23842d5e4b71",
+              "title": "Режиссёр драмы, курс О. Л. Кудряшова · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы (второе высшее), курс О. Л. Кудряшова:full-time",
+          "title": "Режиссёр драмы (второе высшее), курс О. Л. Кудряшова",
+          "code": "52.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "a10f27f1-59c6-52b0-8aba-19ee2457d7c0",
+              "official_id": "52.05.02:full-time:budget:general:1773865d2362ef43",
+              "title": "Режиссёр драмы (второе высшее), курс О. Л. Кудряшова · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.03:Художник по сценическому костюму, курс А. В. Белан:full-time",
+          "title": "Художник по сценическому костюму, курс А. В. Белан",
+          "code": "52.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "c40f74e5-b1fa-5a96-a038-ba6f346ac8f3",
+              "official_id": "52.05.03:full-time:budget:general:285e9d7e648af412",
+              "title": "Художник по сценическому костюму, курс А. В. Белан · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "cfd55839-24d1-5699-b941-e2ecbf53779b",
+              "official_id": "52.05.03:full-time:budget:special-quota:285e9d7e648af412",
+              "title": "Художник по сценическому костюму, курс А. В. Белан · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "452210cb-6731-52c8-a977-fbfabfbb76c3",
+              "official_id": "52.05.03:full-time:budget:target-quota:285e9d7e648af412",
+              "title": "Художник по сценическому костюму, курс А. В. Белан · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "c0115c93-d9b4-5bb4-8c92-4d73243bd12a",
+              "official_id": "52.05.03:full-time:budget:separate-quota:285e9d7e648af412",
+              "title": "Художник по сценическому костюму, курс А. В. Белан · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "527adabf-bf8d-53a6-96cc-b8c1bfe5c169",
+              "official_id": "52.05.03:full-time:paid:general:285e9d7e648af412",
+              "title": "Художник по сценическому костюму, курс А. В. Белан · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Артист музыкального театра, курс П. В. Борисенко:full-time",
+          "title": "Артист музыкального театра, курс П. В. Борисенко",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 20,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "566f80a8-43b4-5f98-afa6-44232729f878",
+              "official_id": "52.05.01:full-time:budget:general:bab3511c53a90ba6",
+              "title": "Артист музыкального театра, курс П. В. Борисенко · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "6f6b5747-66b2-5fe8-9fd3-ed63c71ddf1d",
+              "official_id": "52.05.01:full-time:budget:special-quota:bab3511c53a90ba6",
+              "title": "Артист музыкального театра, курс П. В. Борисенко · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "89261db7-4356-5328-92ca-284289d9ce70",
+              "official_id": "52.05.01:full-time:budget:separate-quota:bab3511c53a90ba6",
+              "title": "Артист музыкального театра, курс П. В. Борисенко · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "0040630b-d387-59e9-a35c-26cad5751fa0",
+              "official_id": "52.05.01:full-time:paid:general:bab3511c53a90ba6",
+              "title": "Артист музыкального театра, курс П. В. Борисенко · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.05:Артист-вокалист, курс Г. В. Тимаковой:full-time",
+          "title": "Артист-вокалист, курс Г. В. Тимаковой",
+          "code": "52.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 11,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "dbba0db9-ba84-575a-b1f0-3419c78b94b2",
+              "official_id": "52.05.05:full-time:budget:general:b8b3678862ba9231",
+              "title": "Артист-вокалист, курс Г. В. Тимаковой · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "91de8966-54ff-5542-8429-3dbe990f70b6",
+              "official_id": "52.05.05:full-time:budget:special-quota:b8b3678862ba9231",
+              "title": "Артист-вокалист, курс Г. В. Тимаковой · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "1d3f73ce-f7d5-52e7-a7a1-b6c3292d35a9",
+              "official_id": "52.05.05:full-time:budget:target-quota:b8b3678862ba9231",
+              "title": "Артист-вокалист, курс Г. В. Тимаковой · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "16311315-d7bc-59dc-9489-61f55d916d8d",
+              "official_id": "52.05.05:full-time:budget:separate-quota:b8b3678862ba9231",
+              "title": "Артист-вокалист, курс Г. В. Тимаковой · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "2aac026b-58cd-5d43-9338-38f0fdf977ad",
+              "official_id": "52.05.05:full-time:paid:general:b8b3678862ba9231",
+              "title": "Артист-вокалист, курс Г. В. Тимаковой · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 11
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр музыкального театра, курс Г. В. Тимаковой:full-time",
+          "title": "Режиссёр музыкального театра, курс Г. В. Тимаковой",
+          "code": "52.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 4,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "9aea4112-8411-59d7-b22f-a5b243003b89",
+              "official_id": "52.05.02:full-time:budget:general:380e02b2d154de3f",
+              "title": "Режиссёр музыкального театра, курс Г. В. Тимаковой · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "a5d1ca7c-3bde-578e-8522-a26cb3a68580",
+              "official_id": "52.05.02:full-time:budget:special-quota:380e02b2d154de3f",
+              "title": "Режиссёр музыкального театра, курс Г. В. Тимаковой · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "eed985da-02a2-5dae-bffc-7eaa110052b7",
+              "official_id": "52.05.02:full-time:budget:separate-quota:380e02b2d154de3f",
+              "title": "Режиссёр музыкального театра, курс Г. В. Тимаковой · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "51ccf93b-ae3c-5f07-9fb3-cf8ab62866ba",
+              "official_id": "52.05.02:full-time:paid:general:380e02b2d154de3f",
+              "title": "Режиссёр музыкального театра, курс Г. В. Тимаковой · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр музыкального театра (второе высшее), курс Г. В. Тимаковой:full-time",
+          "title": "Режиссёр музыкального театра (второе высшее), курс Г. В. Тимаковой",
+          "code": "52.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "af0b9004-9d42-5d2e-a4c7-2841dc9550a1",
+              "official_id": "52.05.02:full-time:budget:general:79a95a418f65a46f",
+              "title": "Режиссёр музыкального театра (второе высшее), курс Г. В. Тимаковой · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "51.05.01:Звукорежиссёр, курс А. И. Вейценфельда:full-time",
+          "title": "Звукорежиссёр, курс А. И. Вейценфельда",
+          "code": "51.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": 4,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "8c86a239-8a27-5da2-9409-7d37e4c94e05",
+              "official_id": "51.05.01:full-time:budget:general:42fd4fac25469379",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "b9a11657-d804-53e5-9b41-db7f383c667f",
+              "official_id": "51.05.01:full-time:budget:special-quota:42fd4fac25469379",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "1cfdcb55-868d-5237-80f0-5b2854a0d510",
+              "official_id": "51.05.01:full-time:budget:target-quota:42fd4fac25469379",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "4e041ab5-7551-58f9-80ef-6e1e98eaf3d8",
+              "official_id": "51.05.01:full-time:budget:separate-quota:42fd4fac25469379",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "5a8728a7-a6c3-51b4-8688-d63cfcfbd657",
+              "official_id": "51.05.01:full-time:paid:general:42fd4fac25469379",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс М. Р. Джабраиловой и Н. Ю. Курдюбовой:full-time",
+          "title": "Артист драматического театра и кино, курс М. Р. Джабраиловой и Н. Ю. Курдюбовой",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 18,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c2b70bea-d074-54a8-8ccc-dbddeedf8d62",
+              "official_id": "52.05.01:full-time:budget:general:8e0a8009c512151f",
+              "title": "Артист драматического театра и кино, курс М. Р. Джабраиловой и Н. Ю. Курдюбовой · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "dea3417f-c089-5451-87c2-2e33ff377162",
+              "official_id": "52.05.01:full-time:budget:special-quota:8e0a8009c512151f",
+              "title": "Артист драматического театра и кино, курс М. Р. Джабраиловой и Н. Ю. Курдюбовой · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "c06af9c5-9d7b-5962-b5af-6cfd38f89a66",
+              "official_id": "52.05.01:full-time:budget:separate-quota:8e0a8009c512151f",
+              "title": "Артист драматического театра и кино, курс М. Р. Джабраиловой и Н. Ю. Курдюбовой · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "f129a74f-25b3-5137-a7dc-9b4c80ad4b59",
+              "official_id": "52.05.01:full-time:paid:general:8e0a8009c512151f",
+              "title": "Артист драматического театра и кино, курс М. Р. Джабраиловой и Н. Ю. Курдюбовой · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 18
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.04:Продюсер исполнительских искусств, курс Э. А. Мамедова и Б. Б. Кузнецовой:full-time",
+          "title": "Продюсер исполнительских искусств, курс Э. А. Мамедова и Б. Б. Кузнецовой",
+          "code": "55.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11,
+            "paid_total": 13,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "894314ae-4435-56b1-b1be-89966e8ee00b",
+              "official_id": "55.05.04:full-time:budget:general:001d27397269bb84",
+              "title": "Продюсер исполнительских искусств, курс Э. А. Мамедова и Б. Б. Кузнецовой · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "d30aaebd-558b-54f6-954c-0594bc15a83f",
+              "official_id": "55.05.04:full-time:budget:special-quota:001d27397269bb84",
+              "title": "Продюсер исполнительских искусств, курс Э. А. Мамедова и Б. Б. Кузнецовой · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "51ca9d8c-6ea3-59fe-a312-4c6c4520f3b1",
+              "official_id": "55.05.04:full-time:budget:separate-quota:001d27397269bb84",
+              "title": "Продюсер исполнительских искусств, курс Э. А. Мамедова и Б. Б. Кузнецовой · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "afa6d40f-9208-5ada-abee-7e589bd93432",
+              "official_id": "55.05.04:full-time:paid:general:001d27397269bb84",
+              "title": "Продюсер исполнительских искусств, курс Э. А. Мамедова и Б. Б. Кузнецовой · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 13
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс В. В. Шамирова:extramural",
+          "title": "Артист драматического театра и кино, курс В. В. Шамирова",
+          "code": "52.05.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 15,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "bfe2d460-d90f-5629-8802-f9ff68bd36d3",
+              "official_id": "52.05.01:extramural:budget:general:41400ff1a301eb31",
+              "title": "Артист драматического театра и кино, курс В. В. Шамирова · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "e25d54d0-39ce-5c90-b730-88b0456d9f3c",
+              "official_id": "52.05.01:extramural:budget:special-quota:41400ff1a301eb31",
+              "title": "Артист драматического театра и кино, курс В. В. Шамирова · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "c6afe6d4-45b6-500a-8ebf-a7f825cb2408",
+              "official_id": "52.05.01:extramural:budget:target-quota:41400ff1a301eb31",
+              "title": "Артист драматического театра и кино, курс В. В. Шамирова · целевая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "072d3a08-7c18-55ef-a12d-591c5b18cf39",
+              "official_id": "52.05.01:extramural:budget:separate-quota:41400ff1a301eb31",
+              "title": "Артист драматического театра и кино, курс В. В. Шамирова · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "9dd07cae-d587-581b-ad88-0f02fc10fadb",
+              "official_id": "52.05.01:extramural:paid:general:41400ff1a301eb31",
+              "title": "Артист драматического театра и кино, курс В. В. Шамирова · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс Н. В. Чусовой:extramural",
+          "title": "Артист драматического театра и кино, курс Н. В. Чусовой",
+          "code": "52.05.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 15,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "01f85b1d-69b8-5e71-80ec-fb4dddfe239b",
+              "official_id": "52.05.01:extramural:budget:general:4a8ea51ba7f10c39",
+              "title": "Артист драматического театра и кино, курс Н. В. Чусовой · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 3
+            },
+            {
+              "id": "5ca3a224-1656-5eb9-8d33-10ad8cd72c7d",
+              "official_id": "52.05.01:extramural:budget:special-quota:4a8ea51ba7f10c39",
+              "title": "Артист драматического театра и кино, курс Н. В. Чусовой · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "a398ac19-4c7d-5d6a-abe7-d4dada293ee7",
+              "official_id": "52.05.01:extramural:budget:separate-quota:4a8ea51ba7f10c39",
+              "title": "Артист драматического театра и кино, курс Н. В. Чусовой · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "d7cfd14a-8039-58dc-bb21-46c76fba301b",
+              "official_id": "52.05.01:extramural:paid:general:4a8ea51ba7f10c39",
+              "title": "Артист драматического театра и кино, курс Н. В. Чусовой · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы, курс Н. В. Чусовой:extramural",
+          "title": "Режиссёр драмы, курс Н. В. Чусовой",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "paid_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "bb11e368-47aa-5d89-ac74-c743bc5a2699",
+              "official_id": "52.05.02:extramural:budget:special-quota:57a9eaa13383cb95",
+              "title": "Режиссёр драмы, курс Н. В. Чусовой · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "e605b9bc-a2f0-50e6-a163-2ec4a6481fe6",
+              "official_id": "52.05.02:extramural:budget:separate-quota:57a9eaa13383cb95",
+              "title": "Режиссёр драмы, курс Н. В. Чусовой · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "54406811-3ddf-5149-aad2-e7b41dd9b726",
+              "official_id": "52.05.02:extramural:paid:general:57a9eaa13383cb95",
+              "title": "Режиссёр драмы, курс Н. В. Чусовой · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссер драмы (второе высшее), курс Н. В. Чусовой:extramural",
+          "title": "Режиссер драмы (второе высшее), курс Н. В. Чусовой",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "paid_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "57d0fa88-184e-5f6a-a994-be92c2443eef",
+              "official_id": "52.05.02:extramural:budget:general:ea0f039e40503ff9",
+              "title": "Режиссер драмы (второе высшее), курс Н. В. Чусовой · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр цирка, курс Е. В. Польди:extramural",
+          "title": "Режиссёр цирка, курс Е. В. Польди",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1,
+            "paid_total": 5,
+            "special_quota": 1,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "86d060aa-27ef-5a67-9949-aff7ee9e8733",
+              "official_id": "52.05.02:extramural:budget:special-quota:f6fe871c9465e975",
+              "title": "Режиссёр цирка, курс Е. В. Польди · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "8ebb3573-21d2-5742-acde-5e6f26cfcc12",
+              "official_id": "52.05.02:extramural:paid:general:f6fe871c9465e975",
+              "title": "Режиссёр цирка, курс Е. В. Польди · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр цирка, курс Е. В. Польди (второе высшее):extramural",
+          "title": "Режиссёр цирка, курс Е. В. Польди (второе высшее)",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "paid_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "6a1f0418-c3f9-5c28-9d06-cee6accb3f14",
+              "official_id": "52.05.02:extramural:budget:general:c020f973ebf88dda",
+              "title": "Режиссёр цирка, курс Е. В. Польди (второе высшее) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.05:Артист-вокалист, курс Л. Н. Налётовой:extramural",
+          "title": "Артист-вокалист, курс Л. Н. Налётовой",
+          "code": "52.05.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 10,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "6028408c-bc03-54ef-9678-7adf31b3d78c",
+              "official_id": "52.05.05:extramural:budget:general:f01187e4a1ea9a1e",
+              "title": "Артист-вокалист, курс Л. Н. Налётовой · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "c817e789-aa24-5df3-b786-133c047576b6",
+              "official_id": "52.05.05:extramural:budget:special-quota:f01187e4a1ea9a1e",
+              "title": "Артист-вокалист, курс Л. Н. Налётовой · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "05652af7-2ff9-5a7c-8187-35ea9639aeff",
+              "official_id": "52.05.05:extramural:budget:separate-quota:f01187e4a1ea9a1e",
+              "title": "Артист-вокалист, курс Л. Н. Налётовой · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "088ee55d-ffbb-5b01-8e31-015ea6ee3380",
+              "official_id": "52.05.05:extramural:paid:general:f01187e4a1ea9a1e",
+              "title": "Артист-вокалист, курс Л. Н. Налётовой · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр музыкального театра, курс Л. Н. Налётовой:extramural",
+          "title": "Режиссёр музыкального театра, курс Л. Н. Налётовой",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1,
+            "paid_total": 4,
+            "special_quota": 0,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "6a5cae7a-c2d0-51d7-9625-ffb9bff7f484",
+              "official_id": "52.05.02:extramural:budget:separate-quota:6507817b9843cf5f",
+              "title": "Режиссёр музыкального театра, курс Л. Н. Налётовой · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "e099e795-7e2f-5731-8a08-aa3c3d58f470",
+              "official_id": "52.05.02:extramural:paid:general:6507817b9843cf5f",
+              "title": "Режиссёр музыкального театра, курс Л. Н. Налётовой · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр музыкального театра, курс Л. Н. Налётовой (второе высшее):extramural",
+          "title": "Режиссёр музыкального театра, курс Л. Н. Налётовой (второе высшее)",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "paid_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c86fc1a7-f3c6-5947-8ed3-2c1e5f377685",
+              "official_id": "52.05.02:extramural:budget:general:db4bce25e0290a84",
+              "title": "Режиссёр музыкального театра, курс Л. Н. Налётовой (второе высшее) · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "51.05.01:Звукорежиссёр, курс А. И. Вейценфельда:extramural",
+          "title": "Звукорежиссёр, курс А. И. Вейценфельда",
+          "code": "51.05.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 4,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 3
+          },
+          "groups": [
+            {
+              "id": "c6b4bbaa-2ea1-5061-a5e9-cd9a5d1f178a",
+              "official_id": "51.05.01:extramural:budget:special-quota:39a7c52e1ed1a31a",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "ef8aced2-8319-543c-bbd3-a9de0d80130c",
+              "official_id": "51.05.01:extramural:budget:target-quota:39a7c52e1ed1a31a",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · целевая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "e4791a21-b3a2-5338-b7bf-4e6d4b4bc7e2",
+              "official_id": "51.05.01:extramural:budget:separate-quota:39a7c52e1ed1a31a",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "359ddec3-8ab5-5c46-b89d-85d5311c5ca4",
+              "official_id": "51.05.01:extramural:paid:general:39a7c52e1ed1a31a",
+              "title": "Звукорежиссёр, курс А. И. Вейценфельда · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Артист драматического театра и кино, курс Е. Г. Гранитовой-Лавровской:extramural",
+          "title": "Артист драматического театра и кино, курс Е. Г. Гранитовой-Лавровской",
+          "code": "52.05.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 15,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "1d4571be-358d-50fa-b43f-4278f87c07f1",
+              "official_id": "52.05.01:extramural:budget:general:ae3214b6eb724c06",
+              "title": "Артист драматического театра и кино, курс Е. Г. Гранитовой-Лавровской · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 3
+            },
+            {
+              "id": "2ea2c24b-6b8c-59cc-8923-d8eeb4dfe494",
+              "official_id": "52.05.01:extramural:budget:special-quota:ae3214b6eb724c06",
+              "title": "Артист драматического театра и кино, курс Е. Г. Гранитовой-Лавровской · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "6bc19f83-c57c-5386-878e-657ca9498ed0",
+              "official_id": "52.05.01:extramural:budget:separate-quota:ae3214b6eb724c06",
+              "title": "Артист драматического театра и кино, курс Е. Г. Гранитовой-Лавровской · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "96c7363c-81fa-5840-bd2c-52e3d38638b0",
+              "official_id": "52.05.01:extramural:paid:general:ae3214b6eb724c06",
+              "title": "Артист драматического театра и кино, курс Е. Г. Гранитовой-Лавровской · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы. Курс Е. Г. Гранитовой-Лавровской:extramural",
+          "title": "Режиссёр драмы. Курс Е. Г. Гранитовой-Лавровской",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "paid_total": 5,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "e0330394-4169-5ae7-8fb6-0611dc7ae4d0",
+              "official_id": "52.05.02:extramural:budget:special-quota:da5c42f363fb55ce",
+              "title": "Режиссёр драмы. Курс Е. Г. Гранитовой-Лавровской · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "3fa4370f-3e4d-5336-b375-6b6c48a00fe9",
+              "official_id": "52.05.02:extramural:budget:separate-quota:da5c42f363fb55ce",
+              "title": "Режиссёр драмы. Курс Е. Г. Гранитовой-Лавровской · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "19826205-9e89-504c-b5c9-7d5b69c8cf91",
+              "official_id": "52.05.02:extramural:paid:general:da5c42f363fb55ce",
+              "title": "Режиссёр драмы. Курс Е. Г. Гранитовой-Лавровской · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр драмы (второе высшее), курс Е. Г. Гранитовой-Лавровской:extramural",
+          "title": "Режиссёр драмы (второе высшее), курс Е. Г. Гранитовой-Лавровской",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "paid_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "1822f705-a20b-5acd-a615-13dd728abd01",
+              "official_id": "52.05.02:extramural:budget:general:569d330015135e58",
+              "title": "Режиссёр драмы (второе высшее), курс Е. Г. Гранитовой-Лавровской · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.04:Продюсер исполнительских искусств, курс Д. П. Дьяченко:extramural",
+          "title": "Продюсер исполнительских искусств, курс Д. П. Дьяченко",
+          "code": "55.05.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 12,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "e4fa5d8c-0a0d-5927-8118-d78ae9035cb4",
+              "official_id": "55.05.04:extramural:budget:general:229a4e3445e101f4",
+              "title": "Продюсер исполнительских искусств, курс Д. П. Дьяченко · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 3
+            },
+            {
+              "id": "8c0a1381-9d82-5911-8372-c14ad0793e98",
+              "official_id": "55.05.04:extramural:budget:special-quota:229a4e3445e101f4",
+              "title": "Продюсер исполнительских искусств, курс Д. П. Дьяченко · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "8f6cf196-cc87-5a4b-afed-6f9f3b63fee0",
+              "official_id": "55.05.04:extramural:budget:separate-quota:229a4e3445e101f4",
+              "title": "Продюсер исполнительских искусств, курс Д. П. Дьяченко · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "9a57e40e-3b04-57fd-b833-ba6b660a377c",
+              "official_id": "55.05.04:extramural:paid:general:229a4e3445e101f4",
+              "title": "Продюсер исполнительских искусств, курс Д. П. Дьяченко · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 12
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.03:Художник по гриму, курс М. Вигдорова:extramural",
+          "title": "Художник по гриму, курс М. Вигдорова",
+          "code": "52.05.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": 10,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 3
+          },
+          "groups": [
+            {
+              "id": "bd2aed16-8b20-51a3-bca1-feddc394eb9c",
+              "official_id": "52.05.03:extramural:budget:general:bac373903772f9d8",
+              "title": "Художник по гриму, курс М. Вигдорова · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "bcaccfbf-a7d8-5134-ab46-94c523b11614",
+              "official_id": "52.05.03:extramural:budget:special-quota:bac373903772f9d8",
+              "title": "Художник по гриму, курс М. Вигдорова · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "668428ed-2d3c-5487-ba2e-c1408133759c",
+              "official_id": "52.05.03:extramural:budget:target-quota:bac373903772f9d8",
+              "title": "Художник по гриму, курс М. Вигдорова · целевая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "95f3ffb8-5796-54a9-900f-fd7a3a0fb82f",
+              "official_id": "52.05.03:extramural:budget:separate-quota:bac373903772f9d8",
+              "title": "Художник по гриму, курс М. Вигдорова · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "2dc1be37-c699-554a-880f-cdff43d27bfe",
+              "official_id": "52.05.03:extramural:paid:general:bac373903772f9d8",
+              "title": "Художник по гриму, курс М. Вигдорова · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.03:Художник-постановщик в театре кукол, курс В. Л. Платонова:extramural",
+          "title": "Художник-постановщик в театре кукол, курс В. Л. Платонова",
+          "code": "52.05.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 7,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "b0b71ee9-fb78-53a0-a474-5aaef4ffb0f7",
+              "official_id": "52.05.03:extramural:budget:general:9b15f1bddee186d7",
+              "title": "Художник-постановщик в театре кукол, курс В. Л. Платонова · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "e3b1d4af-2e91-5523-afbd-eeb6ce6cf5c6",
+              "official_id": "52.05.03:extramural:budget:special-quota:9b15f1bddee186d7",
+              "title": "Художник-постановщик в театре кукол, курс В. Л. Платонова · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "84c6e5d6-99ec-5f21-85e5-932ff5018b9c",
+              "official_id": "52.05.03:extramural:budget:separate-quota:9b15f1bddee186d7",
+              "title": "Художник-постановщик в театре кукол, курс В. Л. Платонова · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "4af1b475-e00e-5c77-9b5a-f0c6da24d055",
+              "official_id": "52.05.03:extramural:paid:general:9b15f1bddee186d7",
+              "title": "Художник-постановщик в театре кукол, курс В. Л. Платонова · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 7
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр театра кукол, курс В. И. Баджи:extramural",
+          "title": "Режиссёр театра кукол, курс В. И. Баджи",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1,
+            "paid_total": 4,
+            "special_quota": 0,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "2e280fa5-3b8b-5cb1-a183-34078439a0ea",
+              "official_id": "52.05.02:extramural:budget:separate-quota:c6ef7ab6ecd32f10",
+              "title": "Режиссёр театра кукол, курс В. И. Баджи · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "3f5eef54-46c8-51c5-b6f3-b051c3908c7f",
+              "official_id": "52.05.02:extramural:paid:general:c6ef7ab6ecd32f10",
+              "title": "Режиссёр театра кукол, курс В. И. Баджи · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.02:Режиссёр театра кукол (второе высшее), курс В. И. Баджи:extramural",
+          "title": "Режиссёр театра кукол (второе высшее), курс В. И. Баджи",
+          "code": "52.05.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "paid_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "907deb22-e3db-5c52-8f6c-e5b7ea091601",
+              "official_id": "52.05.02:extramural:budget:general:6628a717c3f9e97b",
+              "title": "Режиссёр театра кукол (второе высшее), курс В. И. Баджи · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "vgik-bachelor-places-2026",
+      "university_id": "miccedu-1723",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "vgik-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Всероссийский государственный университет кинематографии имени С.А.Герасимова»",
+      "university_url": "http://www.vgik.info",
+      "region": "г.Москва",
+      "url": "https://vgik.info/%D0%A6%D0%9F_%D0%92%D0%93%D0%98%D0%9A_2026%20%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf",
+      "final_url": "https://vgik.info/%D0%A6%D0%9F_%D0%92%D0%93%D0%98%D0%9A_2026%20%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf",
+      "original_sha256": "899a461db4e6912917d10bdd4644c87dd3fe7c6b57a3d868b5fcf1ac969da0af",
+      "fetched_at": "2026-12-04T10:48:15.531381+00:00",
+      "checked_at": "2026-12-04T10:48:25.123628+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vgik-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "52.03.06:Драматургия:full-time"
+        },
+        {
+          "source_key": "52.03.06:Драматургия:extramural"
+        }
+      ],
+      "review_method": "Official VGIK 2026/27 admission-place PDF (https://vgik.info/ЦП_ВГИК_2026 с квотами.pdf). The head-university table publishes, per programme and study form, the total places, the budget total split into separate, special, target, second-higher and main places, and paid places. Workshop profiles are aggregated to their published direction and form, and every aggregated row reconciles both to its total and to its budget total: 2 bachelor rows with 36 budget and 14 paid places. Branch PDFs and master's, aspirantura and assistantship rows are out of scope.",
+      "programs": [
+        {
+          "source_key": "52.03.06:Драматургия:full-time",
+          "title": "Драматургия",
+          "code": "52.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21,
+            "paid_total": 4,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "43bed950-b60d-50a2-a328-1c962bd888c1",
+              "official_id": "52.03.06:full-time:budget:general:c0ce3bc4aa0024bd",
+              "title": "Драматургия · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "d1d9e7cc-96b6-54d0-8c36-3e630348ab2d",
+              "official_id": "52.03.06:full-time:budget:special-quota:c0ce3bc4aa0024bd",
+              "title": "Драматургия · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "ce69eaf9-e8c3-5a0c-8e9e-050c59af968b",
+              "official_id": "52.03.06:full-time:budget:separate-quota:c0ce3bc4aa0024bd",
+              "title": "Драматургия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "e1485b42-6972-5161-b2ca-3bc32efa79f6",
+              "official_id": "52.03.06:full-time:paid:general:c0ce3bc4aa0024bd",
+              "title": "Драматургия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.06:Драматургия:extramural",
+          "title": "Драматургия",
+          "code": "52.03.06",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "ff5159f2-900c-5827-aac5-d022811b3c4d",
+              "official_id": "52.03.06:extramural:budget:general:a5258a34516c31eb",
+              "title": "Драматургия · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 11
+            },
+            {
+              "id": "90619919-6041-5a93-b41c-d6215e97a6b3",
+              "official_id": "52.03.06:extramural:budget:special-quota:a5258a34516c31eb",
+              "title": "Драматургия · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "ac69a1ed-e3d1-538d-94a2-49c383ac052e",
+              "official_id": "52.03.06:extramural:budget:separate-quota:a5258a34516c31eb",
+              "title": "Драматургия · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "f48786b5-63dd-5fb7-a725-2773ae66acd4",
+              "official_id": "52.03.06:extramural:paid:general:a5258a34516c31eb",
+              "title": "Драматургия · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "vgik-specialist-places-2026",
+      "university_id": "miccedu-1723",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "vgik-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Всероссийский государственный университет кинематографии имени С.А.Герасимова»",
+      "university_url": "http://www.vgik.info",
+      "region": "г.Москва",
+      "url": "https://vgik.info/%D0%A6%D0%9F_%D0%92%D0%93%D0%98%D0%9A_2026%20%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf",
+      "final_url": "https://vgik.info/%D0%A6%D0%9F_%D0%92%D0%93%D0%98%D0%9A_2026%20%D1%81%20%D0%BA%D0%B2%D0%BE%D1%82%D0%B0%D0%BC%D0%B8.pdf",
+      "original_sha256": "899a461db4e6912917d10bdd4644c87dd3fe7c6b57a3d868b5fcf1ac969da0af",
+      "fetched_at": "2026-12-04T10:48:15.531381+00:00",
+      "checked_at": "2026-12-04T10:48:25.123628+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vgik-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "52.05.01:Актерское искусство:full-time"
+        },
+        {
+          "source_key": "54.05.02:Живопись:full-time"
+        },
+        {
+          "source_key": "54.05.03:Графика:full-time"
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения:full-time"
+        },
+        {
+          "source_key": "55.05.02:Звукорежиссура аудиовизуальных искусств:full-time"
+        },
+        {
+          "source_key": "55.05.03:Кинооператорство:full-time"
+        },
+        {
+          "source_key": "55.05.04:Продюсерство:full-time"
+        },
+        {
+          "source_key": "55.05.04:Продюсерство:extramural"
+        },
+        {
+          "source_key": "55.05.05:Киноведение:full-time"
+        }
+      ],
+      "review_method": "Official VGIK 2026/27 admission-place PDF (https://vgik.info/ЦП_ВГИК_2026 с квотами.pdf). The head-university table publishes, per programme and study form, the total places, the budget total split into separate, special, target, second-higher and main places, and paid places. Workshop profiles are aggregated to their published direction and form, and every aggregated row reconciles both to its total and to its budget total: 9 specialist rows with 190 budget and 116 paid places. Branch PDFs and master's, aspirantura and assistantship rows are out of scope.",
+      "programs": [
+        {
+          "source_key": "52.05.01:Актерское искусство:full-time",
+          "title": "Актерское искусство",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 20,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "503e6c5f-9f8a-53aa-b01a-b645fd7028e8",
+              "official_id": "52.05.01:full-time:budget:general:ea13c224bc6ad6f8",
+              "title": "Актерское искусство · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "803e1dee-b57b-5b4e-a736-3f976ab70d62",
+              "official_id": "52.05.01:full-time:budget:special-quota:ea13c224bc6ad6f8",
+              "title": "Актерское искусство · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "3011a46f-5830-5e52-96e9-4c526a3d7b56",
+              "official_id": "52.05.01:full-time:budget:separate-quota:ea13c224bc6ad6f8",
+              "title": "Актерское искусство · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "18e6e405-5789-5924-b49e-d5854a243d41",
+              "official_id": "52.05.01:full-time:paid:general:ea13c224bc6ad6f8",
+              "title": "Актерское искусство · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "54.05.02:Живопись:full-time",
+          "title": "Живопись",
+          "code": "54.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 3,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "81b928c0-6996-580f-a666-9cd00fe1de8c",
+              "official_id": "54.05.02:full-time:budget:general:4e771642c4fd6da6",
+              "title": "Живопись · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "d894de1a-8e81-56fb-9cec-f7cacfc4a230",
+              "official_id": "54.05.02:full-time:budget:special-quota:4e771642c4fd6da6",
+              "title": "Живопись · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "c57d9502-dec3-5560-8606-3c597b5d724d",
+              "official_id": "54.05.02:full-time:budget:separate-quota:4e771642c4fd6da6",
+              "title": "Живопись · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "9afa3864-029e-5793-9d49-699d71b5b2d4",
+              "official_id": "54.05.02:full-time:paid:general:4e771642c4fd6da6",
+              "title": "Живопись · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "54.05.03:Графика:full-time",
+          "title": "Графика",
+          "code": "54.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 9,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "92c76874-eab2-5572-9be1-5455bbb072d6",
+              "official_id": "54.05.03:full-time:budget:general:e7a9fec120bddb25",
+              "title": "Графика · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "e9efae54-28fb-51ee-a64b-38c4310da77e",
+              "official_id": "54.05.03:full-time:budget:special-quota:e7a9fec120bddb25",
+              "title": "Графика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "a8617b69-10c6-569e-8344-72138c785e5a",
+              "official_id": "54.05.03:full-time:budget:separate-quota:e7a9fec120bddb25",
+              "title": "Графика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "0741f419-13f4-566c-a7e7-c344ac9aad34",
+              "official_id": "54.05.03:full-time:paid:general:e7a9fec120bddb25",
+              "title": "Графика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 9
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.01:Режиссура кино и телевидения:full-time",
+          "title": "Режиссура кино и телевидения",
+          "code": "55.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 69,
+          "admission_totals": {
+            "budget_total": 69,
+            "paid_total": 31,
+            "special_quota": 9,
+            "separate_quota": 9,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "1bc4c6fe-9a00-5eca-866a-9f839725bcfe",
+              "official_id": "55.05.01:full-time:budget:general:b8d5bbb37fb335da",
+              "title": "Режиссура кино и телевидения · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 29
+            },
+            {
+              "id": "bfb63f16-fb0c-585c-965c-fab0850ff47f",
+              "official_id": "55.05.01:full-time:budget:special-quota:b8d5bbb37fb335da",
+              "title": "Режиссура кино и телевидения · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 9
+            },
+            {
+              "id": "dc0ed2ac-454b-5e96-8c8e-bfa982fad390",
+              "official_id": "55.05.01:full-time:budget:separate-quota:b8d5bbb37fb335da",
+              "title": "Режиссура кино и телевидения · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 9
+            },
+            {
+              "id": "c1ecaff7-a50c-556c-9b45-013206937722",
+              "official_id": "55.05.01:full-time:budget:second-higher:b8d5bbb37fb335da",
+              "title": "Режиссура кино и телевидения · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
+              "seats": 22
+            },
+            {
+              "id": "3b6b4bf4-470e-5b19-8937-0da64a65855b",
+              "official_id": "55.05.01:full-time:paid:general:b8d5bbb37fb335da",
+              "title": "Режиссура кино и телевидения · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 31
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.02:Звукорежиссура аудиовизуальных искусств:full-time",
+          "title": "Звукорежиссура аудиовизуальных искусств",
+          "code": "55.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16,
+            "paid_total": 3,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "6ac4fb2f-e3a2-5897-81be-48ff478045ad",
+              "official_id": "55.05.02:full-time:budget:general:70cc0468159eb547",
+              "title": "Звукорежиссура аудиовизуальных искусств · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "dac3432d-d4c9-5371-831c-263a57f9f770",
+              "official_id": "55.05.02:full-time:budget:special-quota:70cc0468159eb547",
+              "title": "Звукорежиссура аудиовизуальных искусств · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "9d5b350a-763d-58f4-82e6-f59ddb126010",
+              "official_id": "55.05.02:full-time:budget:separate-quota:70cc0468159eb547",
+              "title": "Звукорежиссура аудиовизуальных искусств · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "43b76625-ff1f-576e-b535-7d6d75f04808",
+              "official_id": "55.05.02:full-time:budget:second-higher:70cc0468159eb547",
+              "title": "Звукорежиссура аудиовизуальных искусств · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
+              "seats": 5
+            },
+            {
+              "id": "98196d78-3182-5210-8464-8f3bdac5e689",
+              "official_id": "55.05.02:full-time:paid:general:70cc0468159eb547",
+              "title": "Звукорежиссура аудиовизуальных искусств · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.03:Кинооператорство:full-time",
+          "title": "Кинооператорство",
+          "code": "55.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 3,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "18212627-60dc-5f37-9555-83c8f8b10136",
+              "official_id": "55.05.03:full-time:budget:general:1b1c185adeb1dded",
+              "title": "Кинооператорство · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 13
+            },
+            {
+              "id": "ae1c5d6f-6bbf-55ba-8f7f-0818bd0f10f5",
+              "official_id": "55.05.03:full-time:budget:special-quota:1b1c185adeb1dded",
+              "title": "Кинооператорство · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "b47ad596-ebfb-542b-96ff-cafe117503fb",
+              "official_id": "55.05.03:full-time:budget:separate-quota:1b1c185adeb1dded",
+              "title": "Кинооператорство · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "15453261-80a3-52e5-b43d-9e75d918449b",
+              "official_id": "55.05.03:full-time:budget:target-quota:1b1c185adeb1dded",
+              "title": "Кинооператорство · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "3c84e879-caa4-5e35-b8c8-314ef439e5e2",
+              "official_id": "55.05.03:full-time:paid:general:1b1c185adeb1dded",
+              "title": "Кинооператорство · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.04:Продюсерство:full-time",
+          "title": "Продюсерство",
+          "code": "55.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 20,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "367c63c9-7e27-55c7-b0dd-53a569416961",
+              "official_id": "55.05.04:full-time:budget:general:638b4a43dc7fe5dd",
+              "title": "Продюсерство · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "05327678-31f0-5ffb-bc6d-a0ce6513ad14",
+              "official_id": "55.05.04:full-time:budget:special-quota:638b4a43dc7fe5dd",
+              "title": "Продюсерство · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "43f08623-13c1-5c17-be8f-b2d63940fe6f",
+              "official_id": "55.05.04:full-time:budget:separate-quota:638b4a43dc7fe5dd",
+              "title": "Продюсерство · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "a2a415d7-ce80-54d8-9c04-71f434818a51",
+              "official_id": "55.05.04:full-time:paid:general:638b4a43dc7fe5dd",
+              "title": "Продюсерство · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.04:Продюсерство:extramural",
+          "title": "Продюсерство",
+          "code": "55.05.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 24,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "385438a8-a506-5fbc-a35b-54700a562f77",
+              "official_id": "55.05.04:extramural:budget:general:4a6980a78ca98842",
+              "title": "Продюсерство · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "64775e59-4f0c-585c-97bd-08be1f7b6697",
+              "official_id": "55.05.04:extramural:budget:special-quota:4a6980a78ca98842",
+              "title": "Продюсерство · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "83afb45a-a7ea-547a-a84c-bb5432fd6dd3",
+              "official_id": "55.05.04:extramural:budget:separate-quota:4a6980a78ca98842",
+              "title": "Продюсерство · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "716d4622-8973-52bf-ae0a-69a27501ced0",
+              "official_id": "55.05.04:extramural:paid:general:4a6980a78ca98842",
+              "title": "Продюсерство · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 24
+            }
+          ]
+        },
+        {
+          "source_key": "55.05.05:Киноведение:full-time",
+          "title": "Киноведение",
+          "code": "55.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "paid_total": 3,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "1edc30f3-bb11-57d3-8d64-aceb9480b09d",
+              "official_id": "55.05.05:full-time:budget:general:a18843d717d25483",
+              "title": "Киноведение · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "e79302c4-be47-5867-a707-122ad4f17533",
+              "official_id": "55.05.05:full-time:budget:special-quota:a18843d717d25483",
+              "title": "Киноведение · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "47d44813-3713-54c2-8212-e10b928605e1",
+              "official_id": "55.05.05:full-time:budget:separate-quota:a18843d717d25483",
+              "title": "Киноведение · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "68adf85a-e571-584e-bb8f-ecff6bd3eed8",
+              "official_id": "55.05.05:full-time:paid:general:a18843d717d25483",
+              "title": "Киноведение · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

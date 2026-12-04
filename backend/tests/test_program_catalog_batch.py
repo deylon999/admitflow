@@ -95,6 +95,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'bmstu-45-03-02-bachelor-2026',
         'bmstu-45-03-03-bachelor-2026',
         'bmstu-54-03-01-bachelor-2026',
+        'gitis-bachelor-places-2026', 'gitis-specialist-places-2026',
         'gstou-bachelor-places-2026', 'gstou-specialist-places-2026',
         'guap-bachelor-places-2026', 'guap-specialist-places-2026',
         'guu-bachelor-places-2026',
@@ -152,6 +153,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'timiryazev-bachelor-programs-2026', 'timiryazev-specialist-programs-2026',
         'udsu-bachelor-places-2026', 'udsu-specialist-places-2026',
         'unecon-bachelor-places-2026', 'unecon-specialist-places-2026',
+        'vgik-bachelor-places-2026', 'vgik-specialist-places-2026',
         'vstu-bachelor-places-2026', 'vstu-specialist-places-2026']
     for keys in (['sgu-seats-2026'], ['hse-design-2027']*2, []):
         with pytest.raises(ValueError):

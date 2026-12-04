@@ -3245,6 +3245,208 @@ def rghpu_places_2026(body, review):
 PDF_EXTRACTORS['rghpu-places-2026-v1'] = rghpu_places_2026
 
 
+GITIS_LEVELS = {'bachelor': '03', 'specialist': '05'}
+GITIS_EXPECTED = {'bachelor': (8, 57, 38), 'specialist': (31, 168, 217)}
+
+
+def gitis_places_2026(doc, review):
+    """GITIS's 2026/27 bachelor and specialist place tables.
+
+    The full-time and extramural tables publish every faculty course with its
+    budget total, main-competition, special, target and separate quota places
+    and paid places. Every row reconciles. The page also publishes a summary
+    that includes master's programmes and the Blagoveshchensk branch; both are
+    outside the head bachelor/specialist scope and are excluded.
+    """
+    if review['university_id'] != 'miccedu-1717' or review['level'] not in GITIS_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест для приема на обучение на 2026/2027 учебный год' not in page_text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 4:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for table_index, form in ((1, 'full-time'), (2, 'extramural')):
+        for row in tables[table_index].find_all('tr'):
+            cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+            if len(cells) not in (8, 9):
+                continue
+            code_index = next((index for index, cell in enumerate(cells)
+                               if re.match(r'\d{2}\.\d{2}\.\d{2}\b', cell)), None)
+            if code_index is None:
+                continue
+            qualification = clean(cells[code_index - 1])
+            code = cells[code_index].split(' ', 1)[0]
+            if code.split('.')[1] != GITIS_LEVELS[review['level']]:
+                continue
+            values = []
+            for cell in cells[code_index + 1:code_index + 7]:
+                if not re.fullmatch(r'\d{1,4}', cell):
+                    raise ValueError('catalog_invalid_places')
+                values.append(int(cell))
+            if len(values) != 6:
+                raise ValueError('catalog_source_structure_changed')
+            total, general, special, target, separate, paid = values
+            if total <= 0 or total != general + special + target + separate:
+                raise ValueError('catalog_source_structure_changed')
+            if not qualification or len(qualification) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            key = f'{code}:{qualification}:{form}'
+            if len(key) > 300 or any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=total, paid_total=paid, special_quota=special,
+                          separate_quota=separate, target_quota=target)
+            record = _record(key, qualification, code, form, totals)
+            record['funding'], record['seats'] = 'budget', total
+            campaign = campaign_id(review['university_id'], review['year'], review['level'])
+            token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
+            for category, label_text, funding, seats in (
+                    ('general', 'основные бюджетные места', 'budget', general),
+                    ('special-quota', 'особая квота', 'budget', special),
+                    ('target-quota', 'целевая квота', 'budget', target),
+                    ('separate-quota', 'отдельная квота', 'budget', separate),
+                    ('general', 'платные места', 'paid', paid)):
+                if seats == 0:
+                    continue
+                official_id = f'{code}:{form}:{funding}:{category}:{token}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                            study_form=form, funding=funding, category=category),
+                    official_id=official_id, title=f'{qualification} · {label_text}',
+                    study_form=form, funding=funding, category=category, seats=seats))
+            records.append(record)
+    if (len(records), sum(record['admission_totals']['budget_total'] for record in records),
+            sum(record['admission_totals']['paid_total'] for record in records)) != GITIS_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['gitis-places-2026-v1'] = gitis_places_2026
+
+
+VGIK_LEVELS = {'bachelor': '03', 'specialist': '05'}
+VGIK_EXPECTED = {'bachelor': (2, 36, 14), 'specialist': (9, 190, 116)}
+VGIK_FORMS = {'очная': 'full-time', 'заочная': 'extramural'}
+
+
+def vgik_places_2026(body, review):
+    """VGIK's 2026/27 bachelor and specialist admission-place appendix.
+
+    The head-university table publishes, per programme and study form, the total
+    places, the budget total split into separate, special, target, second-higher
+    and main places, and paid places. Workshop profiles are aggregated to their
+    published direction and form; each aggregated row must close both to its
+    total and to its budget total. Branch appendices and master's, aspirantura
+    and assistantship rows are out of scope.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-1723' or review['level'] not in VGIK_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 3:
+        raise ValueError('catalog_source_structure_changed')
+    pages = [page.extract_text(extraction_mode='layout') for page in pdf.pages]
+    if any(page is None for page in pages):
+        raise ValueError('catalog_source_structure_changed')
+    text = '\n'.join(pages)
+    if '2026/27 учебный год' not in text or 'Цифры приема' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    place_line = re.compile(r'(очно-заочная|очная|заочная)\s+((?:\d{1,4}\s+){7}\d{1,4})\s*$')
+    code_line = re.compile(r'(\d{2}\.\d{2}\.\d{2})\s*(.*)')
+    aggregate = {}
+    titles = {}
+    for page_index in (0, 1):
+        lines = pages[page_index].splitlines()
+        for position, line in enumerate(lines):
+            match = place_line.search(line)
+            if not match:
+                continue
+            form_text = match.group(1)
+            values = [int(value) for value in match.group(2).split()]
+            if len(values) != 8:
+                raise ValueError('catalog_source_structure_changed')
+            code = None
+            source_line = None
+            for offset in range(4):
+                if position - offset < 0:
+                    break
+                found = code_line.search(lines[position - offset][:60])
+                if found:
+                    code = found.group(1)
+                    source_line = position - offset
+                    break
+            if code is None or code.split('.')[1] not in VGIK_LEVELS.values():
+                continue
+            title = code_line.search(lines[source_line][:60]).group(2).split('  ')[0].strip()
+            extra = lines[position][:45].strip()
+            if position != source_line and extra and not code_line.search(lines[position][:60]):
+                title = f'{title} {extra}'
+            title = clean(title)
+            if not title or len(title) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            form = VGIK_FORMS.get(form_text)
+            if form is None or code.split('.')[1] != VGIK_LEVELS[review['level']]:
+                continue
+            key = (code, form)
+            if key in aggregate:
+                if titles[key] != title:
+                    raise ValueError('catalog_program_identity_ambiguous')
+                aggregate[key] = [left + right for left, right in zip(aggregate[key], values)]
+            else:
+                aggregate[key] = values
+                titles[key] = title
+    records = []
+    for (code, form), values in aggregate.items():
+        total, budget, separate, special, target, second, main, paid = values
+        if total <= 0 or total != budget + paid:
+            raise ValueError('catalog_source_structure_changed')
+        if budget != separate + special + target + second + main:
+            raise ValueError('catalog_source_structure_changed')
+        title = titles[(code, form)]
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300 or any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, paid_total=paid, special_quota=special,
+                      separate_quota=separate, target_quota=target)
+        record = _record(key, title, code, form, totals)
+        record['funding'], record['seats'] = 'budget', budget
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
+        for category, label_text, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', main),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('second-higher', 'второе высшее', 'budget', second),
+                ('general', 'платные места', 'paid', paid)):
+            if seats == 0:
+                continue
+            official_id = f'{code}:{form}:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label_text}', study_form=form,
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+    if (len(records), sum(record['admission_totals']['budget_total'] for record in records),
+            sum(record['admission_totals']['paid_total'] for record in records)) != VGIK_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['vgik-places-2026-v1'] = vgik_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
