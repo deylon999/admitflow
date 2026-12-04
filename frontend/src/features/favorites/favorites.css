@@ -16,3 +16,5 @@
   .af-favorite-row { flex-direction: column; }
   .af-published-choices label { width: 100%; }
 }
+
+.af-favorites-summary { display: grid; gap: 12px; margin-bottom: 14px; }

@@ -17,6 +17,7 @@ from app.config import Settings
 from app.main import create_app
 from app.migrations import upgrade_schema
 from pg_support import isolated_postgres
+from reviewed_program_fixtures import publish_reviewed_program_fixtures
 
 
 def main():
@@ -54,6 +55,7 @@ def main():
         upgrade_schema(engine)
         seed_catalog(engine)
         import_reviewed(engine)
+        publish_reviewed_program_fixtures(engine)
         app = create_app(Settings(database_url=engine.url.render_as_string(hide_password=False),
                                   auto_create_schema=False, auth_enabled=True,
                                   auth_rate_key='isolated-browser-test-key-with-32-bytes',
