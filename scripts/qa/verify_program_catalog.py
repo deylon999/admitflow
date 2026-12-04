@@ -106,9 +106,9 @@ def main(argv=None):
             assert request('/api/v1/catalog/universities?q=22.03.02')['total'] == 1
             default_coverage = request('/api/v1/coverage/national')['programCoverage']
             assert default_coverage['targetCampaign']['year'] == 2026
-            assert default_coverage['targetCampaign']['coveredHeads'] == 37
-            assert default_coverage['targetCampaign']['programs'] == request(path+'?year=2026')['total'] == 1698
-            assert default_coverage['targetCampaign']['competitionGroups'] == 3888
+            assert default_coverage['targetCampaign']['coveredHeads'] == 39
+            assert default_coverage['targetCampaign']['programs'] == request(path+'?year=2026')['total'] == 1729
+            assert default_coverage['targetCampaign']['competitionGroups'] == 4008
             actual_coverage = request('/api/v1/coverage/national?targetYear=2027')['programCoverage']
             assert actual_coverage['targetCampaign']['coveredHeads'] == 2
             assert actual_coverage['targetCampaign']['programs'] == request(path+'?year=2027')['total'] == 4

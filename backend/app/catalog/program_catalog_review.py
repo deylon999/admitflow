@@ -3447,6 +3447,208 @@ def vgik_places_2026(body, review):
 PDF_EXTRACTORS['vgik-places-2026-v1'] = vgik_places_2026
 
 
+MOSCONSV_LEVELS = {'specialist': '05'}
+MOSCONSV_EXPECTED = {'specialist': (5, 224, 72)}
+
+
+def mosconsv_places_2026(doc, review):
+    """Moscow Conservatory's 2026 specialist place plan.
+
+    The official page publishes one row per competition group with the total,
+    the KCP total split into main, target, special and separate places, the
+    additional Government-quota places for foreign citizens and paid places.
+    Every row closes to its total. The additional foreign-citizen quota lies
+    outside the KCP and stays out of the budget total and competition groups;
+    all programmes are full-time.
+    """
+    if review['university_id'] != 'miccedu-1647' or review['level'] not in MOSCONSV_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест для приёма' not in page_text or 'Высшее образование - Специалитет' not in page_text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 8:
+        raise ValueError('catalog_source_structure_changed')
+    rows = tables[0].find_all('tr')
+    if len(rows) != 8:
+        raise ValueError('catalog_source_structure_changed')
+    header = [clean(cell.get_text(' ', strip=True)) for cell in rows[0].find_all(['th', 'td'])]
+    if (len(header) != 8 or 'Контрольные цифры приема (КЦП)' not in header[5]
+            or 'С оплатой обучения' not in header[7]):
+        raise ValueError('catalog_source_structure_changed')
+
+    def number(value):
+        value = clean(value)
+        if value in ('-', '—', '–'):
+            return 0
+        if not re.fullmatch(r'\d{1,4}', value):
+            raise ValueError('catalog_invalid_places')
+        return int(value)
+
+    records = []
+    for row in rows[1:]:
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) in (1, 7):
+            continue
+        if len(cells) != 13:
+            raise ValueError('catalog_source_structure_changed')
+        label = cells[2]
+        match = re.match(r'(\d{2}\.\d{2}\.\d{2})\s+(.+)', label)
+        if not match:
+            raise ValueError('catalog_source_structure_changed')
+        code, title = match.group(1), clean(match.group(2))
+        if code.split('.')[1] != MOSCONSV_LEVELS[review['level']]:
+            raise ValueError('catalog_source_structure_changed')
+        form = cells[3]
+        if form != 'очная':
+            raise ValueError('catalog_source_structure_changed')
+        total, kcp, main, target, special, separate, add_main, add_foreign, paid = (
+            number(value) for value in cells[4:13])
+        if total <= 0 or total != kcp + add_main + add_foreign + paid:
+            raise ValueError('catalog_source_structure_changed')
+        if kcp <= 0 or kcp != main + target + special + separate:
+            raise ValueError('catalog_source_structure_changed')
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        key = f'{code}:{title}:full-time'
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=kcp, paid_total=paid, special_quota=special,
+                      separate_quota=separate, target_quota=target)
+        record = _record(key, title, code, 'full-time', totals)
+        record['funding'], record['seats'] = 'budget', kcp
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
+        for category, label_text, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', main),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('general', 'платные места', 'paid', paid)):
+            if seats == 0:
+                continue
+            official_id = f'{code}:full-time:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form='full-time', funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label_text}', study_form='full-time',
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+    if (len(records), sum(record['admission_totals']['budget_total'] for record in records),
+            sum(record['admission_totals']['paid_total'] for record in records)) != MOSCONSV_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['mosconsv-places-2026-v1'] = mosconsv_places_2026
+
+
+SMTU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+SMTU_EXPECTED = {'bachelor': (22, 1072, 604), 'specialist': (4, 300, 68)}
+
+
+def smtu_places_2026(doc, review):
+    """SPbGMTU's 2026 bachelor and specialist place tables.
+
+    The full-time and part-time tables publish the total budget places split
+    into main, special, separate and target quotas plus paid places; the
+    extramural table publishes only paid places. Every row closes to its total.
+    The published "Базовое высшее образование" rows keep their official 03/05
+    code level. Rows with no budget places are published as paid-only.
+    """
+    if review['university_id'] != 'miccedu-239' or review['level'] not in SMTU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if 'КЦП (бакалавриат и специалитет)' not in page_text or 'Контрольные цифры приёма' not in page_text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 3:
+        raise ValueError('catalog_source_structure_changed')
+
+    def number(value):
+        value = clean(value)
+        if value in ('-', '—', '–'):
+            return None
+        if not re.fullmatch(r'\d{1,4}', value):
+            raise ValueError('catalog_invalid_places')
+        return int(value)
+
+    records = []
+    for table_index, form in ((0, 'full-time'), (1, 'part-time'), (2, 'extramural')):
+        for row in tables[table_index].find_all('tr'):
+            cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+            if not cells or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[0]):
+                continue
+            if len(cells) == 10:
+                code, title, _, _, total_text, main_text, special_text, separate_text, target_text, paid_text = cells
+            elif len(cells) == 6:
+                code, title, _, _, total_text, paid_text = cells
+                main_text = special_text = separate_text = target_text = '—'
+            else:
+                raise ValueError('catalog_source_structure_changed')
+            if code.split('.')[1] != SMTU_LEVELS[review['level']]:
+                continue
+            title = clean(title)
+            if not title or len(title) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            total = number(total_text)
+            paid = number(paid_text)
+            totals = {}
+            budget_total = None
+            if total is not None:
+                main, special, separate, target = (number(value) or 0 for value in
+                                                   (main_text, special_text, separate_text, target_text))
+                budget_total = main + special + separate + target
+                if total <= 0 or total != budget_total:
+                    raise ValueError('catalog_source_structure_changed')
+                totals.update(budget_total=total, special_quota=special,
+                              separate_quota=separate, target_quota=target)
+            if paid is not None:
+                totals['paid_total'] = paid
+            if not totals:
+                raise ValueError('catalog_incomplete_document')
+            key = f'{code}:{title}:{form}'
+            if len(key) > 300 or any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            record = _record(key, title, code, form, totals)
+            if budget_total:
+                record['funding'], record['seats'] = 'budget', budget_total
+            elif paid:
+                record['funding'], record['seats'] = 'paid', paid
+            else:
+                raise ValueError('catalog_incomplete_document')
+            campaign = campaign_id(review['university_id'], review['year'], review['level'])
+            token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
+            for category, label_text, funding, seats in (
+                    ('general', 'основные бюджетные места', 'budget', main if total is not None else 0),
+                    ('special-quota', 'особая квота', 'budget', special if total is not None else 0),
+                    ('separate-quota', 'отдельная квота', 'budget', separate if total is not None else 0),
+                    ('target-quota', 'целевая квота', 'budget', target if total is not None else 0),
+                    ('general', 'платные места', 'paid', paid or 0)):
+                if seats == 0:
+                    continue
+                official_id = f'{code}:{form}:{funding}:{category}:{token}'
+                record['groups'].append(dict(
+                    id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                            study_form=form, funding=funding, category=category),
+                    official_id=official_id, title=f'{title} · {label_text}', study_form=form,
+                    funding=funding, category=category, seats=seats))
+            records.append(record)
+    if (len(records), sum((record['admission_totals'].get('budget_total') or 0)
+                          for record in records),
+            sum((record['admission_totals'].get('paid_total') or 0)
+                for record in records)) != SMTU_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['smtu-places-2026-v1'] = smtu_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

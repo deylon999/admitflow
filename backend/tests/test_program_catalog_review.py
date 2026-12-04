@@ -147,6 +147,7 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'madi-specialist-places-2026': ('miccedu-132', 2026),
         'mirea-fulltime-bachelor-2026': ('miccedu-134', 2026),
         'mirea-fulltime-specialist-2026': ('miccedu-134', 2026),
+        'mosconsv-specialist-places-2026': ('miccedu-1647', 2026),
         'mirea-parttime-bachelor-2026': ('miccedu-134', 2026),
         'hse-design-2027': ('miccedu-1766', 2027), 'sgu-seats-2026': ('sgu-saratov', 2026),
         'hse-urban-planning-2027': ('miccedu-1766', 2027), 'nntu-metallurgy-2027': ('miccedu-169', 2027),
@@ -236,6 +237,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'sfu-specialist-guide-2026': ('miccedu-1507', 2026),
         'timiryazev-bachelor-programs-2026': ('miccedu-1640', 2026),
         'timiryazev-specialist-programs-2026': ('miccedu-1640', 2026),
+        'smtu-bachelor-places-2026': ('miccedu-239', 2026),
+        'smtu-specialist-places-2026': ('miccedu-239', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -990,3 +993,59 @@ def test_vgik_and_gitis_2026_reviews_reconcile_published_totals():
     drama = next(p for p in vgik if p['code'] == '52.03.06'
                  and p['study_form'] == 'full-time')
     assert drama['seats'] == 21 and drama['admission_totals']['paid_total'] == 4
+
+
+def test_mosconsv_and_smtu_2026_reviews_reconcile_published_totals():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] in ('miccedu-1647', 'miccedu-239')}
+    assert set(reviews) == {'mosconsv-specialist-places-2026',
+                            'smtu-bachelor-places-2026',
+                            'smtu-specialist-places-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'mosconsv-specialist-places-2026': (5, 22, 224, 72),
+        'smtu-bachelor-places-2026': (22, 80, 1072, 604),
+        'smtu-specialist-places-2026': (4, 18, 300, 68),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 31
+    assert sum((p['admission_totals'] or {}).get('budget_total') or 0
+               for p in programmes) == 1596
+    assert sum((p['admission_totals'] or {}).get('paid_total') or 0
+               for p in programmes) == 744
+
+    mosconsv = reviews['mosconsv-specialist-places-2026']['programs']
+    assert {p['study_form'] for p in mosconsv} == {'full-time'}
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in mosconsv)
+    conduct = next(p for p in mosconsv if p['code'] == '53.05.01')
+    assert conduct['admission_totals'] == {
+        'budget_total': 155, 'paid_total': 52, 'special_quota': 18,
+        'separate_quota': 18, 'target_quota': 6}
+    assert conduct['seats'] == 155
+
+    smtu = [p for key in ('smtu-bachelor-places-2026', 'smtu-specialist-places-2026')
+            for p in reviews[key]['programs']]
+    assert {p['study_form'] for p in smtu} == {'full-time', 'part-time', 'extramural'}
+    budget = [p for p in smtu if p['funding'] == 'budget']
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in budget)
+    paid_only = [p for p in smtu if p['funding'] == 'paid']
+    assert len(paid_only) == 6
+    assert all(set(p['admission_totals']) == {'paid_total'} and p['seats'] ==
+               p['admission_totals']['paid_total'] for p in paid_only)
+    assert {(p['code'], p['study_form'], p['seats']) for p in paid_only} == {
+        ('29.03.04', 'full-time', 29), ('40.03.01', 'full-time', 50),
+        ('38.03.01', 'part-time', 24), ('40.03.01', 'part-time', 24),
+        ('26.03.02', 'extramural', 50), ('40.03.01', 'extramural', 25)}
+    informatics = next(p for p in smtu if p['code'] == '09.03.01')
+    assert informatics['admission_totals'] == {
+        'budget_total': 174, 'paid_total': 60, 'special_quota': 18,
+        'separate_quota': 18, 'target_quota': 15}
+    ship = next(p for p in smtu if p['code'] == '26.05.01')
+    assert ship['admission_totals']['budget_total'] == 106
+    assert ship['admission_totals']['paid_total'] == 20
