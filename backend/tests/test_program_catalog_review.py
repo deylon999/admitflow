@@ -187,6 +187,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'leti-bachelor-places-2026': ('miccedu-247', 2026),
         'leti-specialist-places-2026': ('miccedu-247', 2026),
         'mgppu-bachelor-places-2026': ('miccedu-2151', 2026),
+        'mgsu-bachelor-plan-2026': ('miccedu-144', 2026),
+        'mgsu-specialist-plan-2026': ('miccedu-144', 2026),
+        'miet-bachelor-plan-2026': ('miccedu-140', 2026),
         'mtuci-01-03-02-1-2026': ('miccedu-1593', 2026),
         'mtuci-02-03-01-2-2026': ('miccedu-1593', 2026),
         'mtuci-09-03-01-3-2026': ('miccedu-1593', 2026),
@@ -720,3 +723,36 @@ def test_miit_and_madi_2026_reviews_keep_reconciled_totals_only():
     assert sum(p['admission_totals']['paid_total'] for p in programmes) == 3842
     assert {p['study_form'] for p in programmes} == {'full-time', 'part-time', 'extramural'}
     assert all('Дополнительный набор' not in p['title'] for p in programmes)
+
+def test_mgsu_and_miet_2026_reviews_keep_budget_only():
+    reviews = {r['key']: r for r in load_reviews()
+               if r['university_id'] in ('miccedu-144', 'miccedu-140')}
+    assert set(reviews) == {'mgsu-bachelor-plan-2026', 'mgsu-specialist-plan-2026',
+                            'miet-bachelor-plan-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'mgsu-bachelor-plan-2026': (11, 39),
+        'mgsu-specialist-plan-2026': (2, 8),
+        'miet-bachelor-plan-2026': (21, 0),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 34
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 3135
+    assert all('paid_total' not in p['admission_totals'] for p in programmes)
+    assert all(set(p['admission_totals']) == {'budget_total'} for p in
+               reviews['miet-bachelor-plan-2026']['programs'])
+    assert all(set(p['admission_totals']) ==
+               {'budget_total', 'target_quota', 'separate_quota', 'special_quota'}
+               for p in reviews['mgsu-bachelor-plan-2026']['programs'] +
+               reviews['mgsu-specialist-plan-2026']['programs'])
+    groups = [g for p in programmes for g in p['groups']]
+    assert len(groups) == 47
+    assert all(g['funding'] == 'budget' for g in groups)
+    assert sum(g['seats'] for g in groups) == 2169
+    assert all(g['category'] in {'general', 'special-quota', 'separate-quota', 'target-quota'}
+               for g in groups)
+    assert all('(МФ)' not in p['title'] and not p['title'].endswith(' МФ') for p in programmes)
+    miet = {p['source_key']: p for p in reviews['miet-bachelor-plan-2026']['programs']}
+    assert miet['11.03.03:Конструирование и технология электронных средств:full-time']['seats'] == 50
+    assert miet['38.03.02:Менеджмент:full-time']['seats'] == 5
+    assert miet['38.03.02:Менеджмент:part-time']['seats'] == 1

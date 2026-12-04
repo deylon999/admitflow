@@ -114,6 +114,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'mari-bachelor-places-2026', 'mari-specialist-places-2026',
         'mephi-bachelor-places-2026', 'mephi-specialist-places-2026',
         'mgppu-bachelor-places-2026', 'mgppu-specialist-places-2026',
+        'mgsu-bachelor-plan-2026', 'mgsu-specialist-plan-2026',
+        'miet-bachelor-plan-2026',
         'miit-bachelor-places-2026', 'miit-specialist-places-2026',
         'mirea-fulltime-bachelor-2026',
         'mirea-fulltime-specialist-2026',

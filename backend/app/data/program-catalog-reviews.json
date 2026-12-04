@@ -65612,6 +65612,1103 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "mgsu-bachelor-plan-2026",
+      "university_id": "miccedu-144",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "mgsu-bachelor-plan-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Национальный исследовательский Московский государственный строительный университет\"",
+      "university_url": "http://www.mgsu.ru",
+      "region": "г.Москва",
+      "url": "https://mgsu.ru/Abitur/bachelor",
+      "final_url": "https://mgsu.ru/Abitur/bachelor",
+      "original_sha256": "a0adb0e5a799f35c69a3796dfccdecfbb1668ce70bb7a0aa8c769d161661ae36",
+      "fetched_at": "2026-12-04T09:22:02.210137+00:00",
+      "checked_at": "2026-12-04T09:22:46.396343+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mgsu-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.04:Прикладная математика:full-time"
+        },
+        {
+          "source_key": "07.03.01:Архитектура:full-time"
+        },
+        {
+          "source_key": "07.03.02:Реконструкция и реставрация архитектурного наследия:full-time"
+        },
+        {
+          "source_key": "07.03.04:Градостроительство:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time"
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры:full-time"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство:part-time"
+        }
+      ],
+      "review_method": "Official MGSU 2026/27 head-organisation bachelor admission plan. Budget places are split into target, separate, special and general seats and reconcile to the published total. The paid-contract columns are published as \"-\" for every head programme, so paid places stay unset instead of being read as zero. Branch rows marked \"(МФ)\" are outside the head organisation and stay out.",
+      "programs": [
+        {
+          "source_key": "01.03.04:Прикладная математика:full-time",
+          "title": "Прикладная математика",
+          "code": "01.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "target_quota": 0,
+            "separate_quota": 3,
+            "special_quota": 3
+          },
+          "groups": [
+            {
+              "id": "cedcfff1-b717-562d-8d3f-6cecc9f49e44",
+              "official_id": "01.03.04:full-time:budget:general:3529644edff1922a",
+              "title": "Прикладная математика — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "aa7cb010-9d16-5177-ace4-a962af9a8c0e",
+              "official_id": "01.03.04:full-time:budget:special-quota:3529644edff1922a",
+              "title": "Прикладная математика — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "33a78928-b1ff-5c69-a803-06aed8a744f5",
+              "official_id": "01.03.04:full-time:budget:separate-quota:3529644edff1922a",
+              "title": "Прикладная математика — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "07.03.01:Архитектура:full-time",
+          "title": "Архитектура",
+          "code": "07.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 71,
+          "admission_totals": {
+            "budget_total": 71,
+            "target_quota": 5,
+            "separate_quota": 10,
+            "special_quota": 8
+          },
+          "groups": [
+            {
+              "id": "ae2ee2e4-e5dc-5a7b-96d6-f391152464f2",
+              "official_id": "07.03.01:full-time:budget:general:076a242e771824ac",
+              "title": "Архитектура — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 48
+            },
+            {
+              "id": "fb895712-fc89-5ac4-aa32-a6a0940f52a7",
+              "official_id": "07.03.01:full-time:budget:special-quota:076a242e771824ac",
+              "title": "Архитектура — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 8
+            },
+            {
+              "id": "176c3c05-aa84-5dc5-b45b-9d1fcbb13ea0",
+              "official_id": "07.03.01:full-time:budget:separate-quota:076a242e771824ac",
+              "title": "Архитектура — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 10
+            },
+            {
+              "id": "24b2e40e-cbeb-55de-8716-3ba101a79bb4",
+              "official_id": "07.03.01:full-time:budget:target-quota:076a242e771824ac",
+              "title": "Архитектура — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "07.03.02:Реконструкция и реставрация архитектурного наследия:full-time",
+          "title": "Реконструкция и реставрация архитектурного наследия",
+          "code": "07.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "target_quota": 1,
+            "separate_quota": 3,
+            "special_quota": 3
+          },
+          "groups": [
+            {
+              "id": "1f8efd42-2638-500a-b773-10a2bfe38796",
+              "official_id": "07.03.02:full-time:budget:general:73c1912454e3398d",
+              "title": "Реконструкция и реставрация архитектурного наследия — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 18
+            },
+            {
+              "id": "b91cbef5-005a-571f-9ea3-ab973747083d",
+              "official_id": "07.03.02:full-time:budget:special-quota:73c1912454e3398d",
+              "title": "Реконструкция и реставрация архитектурного наследия — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "2e7a809b-617d-5f2d-8958-65a845594f33",
+              "official_id": "07.03.02:full-time:budget:separate-quota:73c1912454e3398d",
+              "title": "Реконструкция и реставрация архитектурного наследия — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "d4cee183-7966-599c-88c4-7f5c7bee5182",
+              "official_id": "07.03.02:full-time:budget:target-quota:73c1912454e3398d",
+              "title": "Реконструкция и реставрация архитектурного наследия — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "07.03.04:Градостроительство:full-time",
+          "title": "Градостроительство",
+          "code": "07.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "target_quota": 9,
+            "separate_quota": 5,
+            "special_quota": 5
+          },
+          "groups": [
+            {
+              "id": "b397626b-9fbf-51e1-b466-3c34d9ebd4c9",
+              "official_id": "07.03.04:full-time:budget:general:0d0d5e6a46f1a1ff",
+              "title": "Градостроительство — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 31
+            },
+            {
+              "id": "5d8e1361-a1a6-52d9-89ca-4277fd8329fd",
+              "official_id": "07.03.04:full-time:budget:special-quota:0d0d5e6a46f1a1ff",
+              "title": "Градостроительство — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "793e386c-5e46-57d6-ad52-06ec4bf72bdb",
+              "official_id": "07.03.04:full-time:budget:separate-quota:0d0d5e6a46f1a1ff",
+              "title": "Градостроительство — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "cb147c6e-aa7d-5093-a6b4-0eb17af88a0f",
+              "official_id": "07.03.04:full-time:budget:target-quota:0d0d5e6a46f1a1ff",
+              "title": "Градостроительство — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 9
+            }
+          ]
+        },
+        {
+          "source_key": "08.03.01:Строительство:full-time",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 1304,
+          "admission_totals": {
+            "budget_total": 1304,
+            "target_quota": 55,
+            "separate_quota": 131,
+            "special_quota": 131
+          },
+          "groups": [
+            {
+              "id": "4585eb64-e3d4-5882-90c6-c5a50e115c4b",
+              "official_id": "08.03.01:full-time:budget:general:f0c2351255fa1bc9",
+              "title": "Строительство — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 987
+            },
+            {
+              "id": "b45392e7-8291-5219-a077-1506677c626b",
+              "official_id": "08.03.01:full-time:budget:special-quota:f0c2351255fa1bc9",
+              "title": "Строительство — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 131
+            },
+            {
+              "id": "edcb8fe1-6a66-56f7-8eac-00b680ec424e",
+              "official_id": "08.03.01:full-time:budget:separate-quota:f0c2351255fa1bc9",
+              "title": "Строительство — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 131
+            },
+            {
+              "id": "6ea3e8a8-b0f4-555f-879e-8266a3ae8dc6",
+              "official_id": "08.03.01:full-time:budget:target-quota:f0c2351255fa1bc9",
+              "title": "Строительство — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 55
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 191,
+          "admission_totals": {
+            "budget_total": 191,
+            "target_quota": 3,
+            "separate_quota": 20,
+            "special_quota": 20
+          },
+          "groups": [
+            {
+              "id": "769ed177-c18c-5a62-9c55-5d7a040dfc68",
+              "official_id": "09.03.02:full-time:budget:general:6e81c64a19e3a668",
+              "title": "Информационные системы и технологии — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 148
+            },
+            {
+              "id": "80228f58-0bba-5806-8fda-ab723a7e4bc3",
+              "official_id": "09.03.02:full-time:budget:special-quota:6e81c64a19e3a668",
+              "title": "Информационные системы и технологии — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 20
+            },
+            {
+              "id": "dccfe3b6-1049-5e8b-bdc8-667be677a1dd",
+              "official_id": "09.03.02:full-time:budget:separate-quota:6e81c64a19e3a668",
+              "title": "Информационные системы и технологии — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 20
+            },
+            {
+              "id": "fa58dd02-f565-5922-b3d9-9af0c5c7bd44",
+              "official_id": "09.03.02:full-time:budget:target-quota:6e81c64a19e3a668",
+              "title": "Информационные системы и технологии — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:full-time",
+          "title": "Автоматизация технологических процессов и производств",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 71,
+          "admission_totals": {
+            "budget_total": 71,
+            "target_quota": 3,
+            "separate_quota": 8,
+            "special_quota": 8
+          },
+          "groups": [
+            {
+              "id": "52bfd5cb-3468-5b00-a3dc-59e09ceef532",
+              "official_id": "15.03.04:full-time:budget:general:23609bf402148aac",
+              "title": "Автоматизация технологических процессов и производств — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 52
+            },
+            {
+              "id": "457bd56b-ecc8-506a-9c09-43c7e056ac83",
+              "official_id": "15.03.04:full-time:budget:special-quota:23609bf402148aac",
+              "title": "Автоматизация технологических процессов и производств — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 8
+            },
+            {
+              "id": "d4e08638-7280-517e-976f-3f2d49c5c039",
+              "official_id": "15.03.04:full-time:budget:separate-quota:23609bf402148aac",
+              "title": "Автоматизация технологических процессов и производств — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "4c43d4ae-8250-56bb-9c76-b9feaf57be2b",
+              "official_id": "15.03.04:full-time:budget:target-quota:23609bf402148aac",
+              "title": "Автоматизация технологических процессов и производств — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "target_quota": 4,
+            "separate_quota": 5,
+            "special_quota": 5
+          },
+          "groups": [
+            {
+              "id": "b92b8381-4cb1-5d77-be77-96ae8f6921ec",
+              "official_id": "20.03.01:full-time:budget:general:bdde97c6741a4809",
+              "title": "Техносферная безопасность — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 36
+            },
+            {
+              "id": "d69b0ec2-aeb9-57bf-a8d1-5f4d480c5bb5",
+              "official_id": "20.03.01:full-time:budget:special-quota:bdde97c6741a4809",
+              "title": "Техносферная безопасность — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "37087f43-2895-5aa4-942b-bd3b5818b896",
+              "official_id": "20.03.01:full-time:budget:separate-quota:bdde97c6741a4809",
+              "title": "Техносферная безопасность — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "b36c4e9a-46c0-5721-bfc7-ffa43b6be62b",
+              "official_id": "20.03.01:full-time:budget:target-quota:bdde97c6741a4809",
+              "title": "Техносферная безопасность — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры:full-time",
+          "title": "Землеустройство и кадастры",
+          "code": "21.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "target_quota": 0,
+            "separate_quota": 4,
+            "special_quota": 4
+          },
+          "groups": [
+            {
+              "id": "d0351015-7a17-51c1-a5f3-685f6ee9fe4c",
+              "official_id": "21.03.02:full-time:budget:general:1260f2c53805f4da",
+              "title": "Землеустройство и кадастры — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 32
+            },
+            {
+              "id": "032a7ae9-e11b-5165-b9c7-3a75c1f8d0fc",
+              "official_id": "21.03.02:full-time:budget:special-quota:1260f2c53805f4da",
+              "title": "Землеустройство и кадастры — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "912af275-6371-5cc9-a147-87f2d386fc99",
+              "official_id": "21.03.02:full-time:budget:separate-quota:1260f2c53805f4da",
+              "title": "Землеустройство и кадастры — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:full-time",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "target_quota": 0,
+            "separate_quota": 1,
+            "special_quota": 1
+          },
+          "groups": [
+            {
+              "id": "e0819353-e8c0-54c4-96c1-4d10726aabfa",
+              "official_id": "38.03.04:full-time:budget:special-quota:75347f7e30ab9046",
+              "title": "Государственное и муниципальное управление — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "77cac1f5-be00-5982-90c4-1466bfecf5da",
+              "official_id": "38.03.04:full-time:budget:separate-quota:75347f7e30ab9046",
+              "title": "Государственное и муниципальное управление — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "08.03.01:Строительство:part-time",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "target_quota": 0,
+            "separate_quota": 2,
+            "special_quota": 1
+          },
+          "groups": [
+            {
+              "id": "58781f99-ef6b-5796-8348-4c425a266d10",
+              "official_id": "08.03.01:part-time:budget:general:c05aa61e5b54ed6e",
+              "title": "Строительство — основные бюджетные места",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "004b8caf-32f1-5a3e-a82b-740722cc3a88",
+              "official_id": "08.03.01:part-time:budget:special-quota:c05aa61e5b54ed6e",
+              "title": "Строительство — особая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "7dca83e8-552b-5c2b-b680-7899b9cde3cf",
+              "official_id": "08.03.01:part-time:budget:separate-quota:c05aa61e5b54ed6e",
+              "title": "Строительство — отдельная квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "mgsu-specialist-plan-2026",
+      "university_id": "miccedu-144",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "mgsu-specialist-plan-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Национальный исследовательский Московский государственный строительный университет\"",
+      "university_url": "http://www.mgsu.ru",
+      "region": "г.Москва",
+      "url": "https://mgsu.ru/Abitur/special",
+      "final_url": "https://mgsu.ru/Abitur/special",
+      "original_sha256": "fbe91d987dcaf1f8c51fdaf1ac4346089585eef12bf2cb9c021d6b967e0d7e56",
+      "fetched_at": "2026-12-04T09:22:02.442405+00:00",
+      "checked_at": "2026-12-04T09:22:46.396343+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "mgsu-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и сооружений:full-time"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:full-time"
+        }
+      ],
+      "review_method": "Official MGSU 2026/27 head-organisation specialist admission plan. Budget places are split into target, separate, special and general seats and reconcile to the published total. The paid-contract columns are published as \"-\" for every head programme, so paid places stay unset instead of being read as zero. The zero-place extramural row stays out.",
+      "programs": [
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и сооружений:full-time",
+          "title": "Строительство уникальных зданий и сооружений",
+          "code": "08.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 281,
+          "admission_totals": {
+            "budget_total": 281,
+            "target_quota": 7,
+            "separate_quota": 34,
+            "special_quota": 29
+          },
+          "groups": [
+            {
+              "id": "9690eade-ffc1-55af-8224-156628e9d781",
+              "official_id": "08.05.01:full-time:budget:general:11f91931d84b46a4",
+              "title": "Строительство уникальных зданий и сооружений — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 211
+            },
+            {
+              "id": "8013b634-bf30-5a7f-88f0-653d502594a5",
+              "official_id": "08.05.01:full-time:budget:special-quota:11f91931d84b46a4",
+              "title": "Строительство уникальных зданий и сооружений — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 29
+            },
+            {
+              "id": "1dec8f1f-80b4-5feb-b1a3-730b19fc4ace",
+              "official_id": "08.05.01:full-time:budget:separate-quota:11f91931d84b46a4",
+              "title": "Строительство уникальных зданий и сооружений — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 34
+            },
+            {
+              "id": "3f3c0808-9e09-5fd3-82fe-7e41d641e86a",
+              "official_id": "08.05.01:full-time:budget:target-quota:11f91931d84b46a4",
+              "title": "Строительство уникальных зданий и сооружений — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 7
+            }
+          ]
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства:full-time",
+          "title": "Наземные транспортно-технологические средства",
+          "code": "23.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 49,
+          "admission_totals": {
+            "budget_total": 49,
+            "target_quota": 2,
+            "separate_quota": 5,
+            "special_quota": 5
+          },
+          "groups": [
+            {
+              "id": "a78e0f0d-4e46-5fde-9def-9f15a3bbc6d2",
+              "official_id": "23.05.01:full-time:budget:general:a8b7b8ea344b9170",
+              "title": "Наземные транспортно-технологические средства — основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 37
+            },
+            {
+              "id": "b22841da-614f-5c5c-b270-906be36bc3de",
+              "official_id": "23.05.01:full-time:budget:special-quota:a8b7b8ea344b9170",
+              "title": "Наземные транспортно-технологические средства — особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "3bacf3f4-0eb2-5010-b2e0-6408135af892",
+              "official_id": "23.05.01:full-time:budget:separate-quota:a8b7b8ea344b9170",
+              "title": "Наземные транспортно-технологические средства — отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "3cf29de5-256f-5823-a870-216bb4037dcd",
+              "official_id": "23.05.01:full-time:budget:target-quota:a8b7b8ea344b9170",
+              "title": "Наземные транспортно-технологические средства — целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "miet-bachelor-plan-2026",
+      "university_id": "miccedu-140",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "miet-bachelor-plan-2026",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования \"Национальный исследовательский университет \"Московский институт электронной техники\"",
+      "university_url": "http://www.miet.ru",
+      "region": "г.Москва",
+      "url": "https://miet.ru/page/188680",
+      "final_url": "https://miet.ru/page/188680",
+      "original_sha256": "dfe20ffca3e558f9731e02715f40cf50552289914781f0cb6121df29a192fbb1",
+      "fetched_at": "2026-12-04T09:22:03.015855+00:00",
+      "checked_at": "2026-12-04T09:22:46.396343+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "miet-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.04:Прикладная математика:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:part-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:full-time"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия:full-time"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность:full-time"
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:full-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:full-time"
+        },
+        {
+          "source_key": "11.03.03:Конструирование и технология электронных средств:full-time"
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника:full-time"
+        },
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технология материалов:full-time"
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах:full-time"
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time"
+        },
+        {
+          "source_key": "28.03.03:Наноматериалы:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:part-time"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика:full-time"
+        },
+        {
+          "source_key": "54.03.01:Дизайн:full-time"
+        }
+      ],
+      "review_method": "Official MIET bachelor admission-plan table explicitly captioned for 2026 even though the page title has already been advanced to the next campaign. It publishes budget places by study form and reconciles to 955 full-time plus 11 part-time places. Two continuation lines are assigned to the form column that makes that published total reconcile: 25 extra full-time places for 11.03.03 and 1 extra part-time place for 38.03.02. Paid places and quota splits are not published in this table, so they stay unset.",
+      "programs": [
+        {
+          "source_key": "01.03.04:Прикладная математика:full-time",
+          "title": "Прикладная математика",
+          "code": "01.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 80,
+          "admission_totals": {
+            "budget_total": 80
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:part-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 53,
+          "admission_totals": {
+            "budget_total": 53
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:full-time",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 54,
+          "admission_totals": {
+            "budget_total": 54
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия:full-time",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 110,
+          "admission_totals": {
+            "budget_total": 110
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность:full-time",
+          "title": "Информационная безопасность",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:full-time",
+          "title": "Радиотехника",
+          "code": "11.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:full-time",
+          "title": "Инфокоммуникационные технологии и системы связи",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 100,
+          "admission_totals": {
+            "budget_total": 100
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.03:Конструирование и технология электронных средств:full-time",
+          "title": "Конструирование и технология электронных средств",
+          "code": "11.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника:full-time",
+          "title": "Электроника и наноэлектроника",
+          "code": "11.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 153,
+          "admission_totals": {
+            "budget_total": 153
+          },
+          "groups": []
+        },
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии:full-time",
+          "title": "Биотехнические системы и технологии",
+          "code": "12.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технология материалов:full-time",
+          "title": "Материаловедение и технология материалов",
+          "code": "22.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах:full-time",
+          "title": "Управление в технических системах",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.05:Инноватика:full-time",
+          "title": "Инноватика",
+          "code": "27.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19
+          },
+          "groups": []
+        },
+        {
+          "source_key": "28.03.03:Наноматериалы:full-time",
+          "title": "Наноматериалы",
+          "code": "28.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:part-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.02:Лингвистика:full-time",
+          "title": "Лингвистика",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "54.03.01:Дизайн:full-time",
+          "title": "Дизайн",
+          "code": "54.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

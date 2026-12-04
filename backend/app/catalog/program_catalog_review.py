@@ -2395,6 +2395,205 @@ def mtuci_program_2026(doc, review):
 EXTRACTORS['mtuci-program-2026-v1'] = mtuci_program_2026
 
 
+MGSU_FORMS = {'Очная форма обучения:': 'full-time', 'Очно-заочная форма обучения:': 'part-time',
+              'Заочная форма обучения': 'extramural', 'Заочная форма обучения:': 'extramural'}
+MGSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+
+
+def mgsu_plan_2026(doc, review):
+    """MGSU's official 2026/27 head-organisation admission plan.
+
+    The plan publishes a reconciled budget split into target, separate, special
+    and general seats.  Its paid-contract columns are published as "-" for every
+    head programme, so paid places stay unset instead of being read as zero.
+    Branch rows marked "(МФ)" are outside the head organisation and stay out.
+    """
+    if review['university_id'] != 'miccedu-144' or review['level'] not in MGSU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if '2026-2027 учебном году' not in page_text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 2:
+        raise ValueError('catalog_source_structure_changed')
+    table = tables[0]
+    header = clean(table.get_text(' ', strip=True))
+    if 'Контрольные цифры приема' not in header or 'По договорам об оказании платных образовательных услуг' not in header:
+        raise ValueError('catalog_source_structure_changed')
+    middle = MGSU_LEVELS[review['level']]
+
+    def number(value):
+        value = clean(value)
+        if value in ('', '-', '—'):
+            return 0
+        if not re.fullmatch(r'\d{1,7}', value):
+            raise ValueError('catalog_invalid_places')
+        return int(value)
+
+    form = None
+    records = []
+    for row in table.find_all('tr'):
+        cells = [c.get_text(' ', strip=True) for c in row.find_all(['th', 'td'])]
+        if len(cells) == 1 and cells[0] in MGSU_FORMS:
+            form = MGSU_FORMS[cells[0]]
+            continue
+        if len(cells) != 9 or form is None:
+            continue
+        raw_code = cells[0]
+        if '(МФ)' in raw_code:
+            continue
+        if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', raw_code):
+            continue
+        if raw_code.split('.')[1] != middle:
+            continue
+        name = clean(cells[1])
+        total, target, separate, special, general, paid, foreign = map(number, cells[2:])
+        if total != target + separate + special + general:
+            raise ValueError('catalog_source_structure_changed')
+        if paid or foreign:
+            raise ValueError('catalog_source_structure_changed')
+        if total == 0:
+            continue
+        if not name:
+            raise ValueError('catalog_source_structure_changed')
+        key = f'{raw_code}:{name}:{form}'
+        if len(name) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total, target_quota=target,
+                      separate_quota=separate, special_quota=special)
+        record = _record(key, name, raw_code, form, totals)
+        record['funding'], record['seats'] = 'budget', total
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        token = hashlib.sha256(f'{name}:{form}'.encode('utf-8')).hexdigest()[:16]
+        for category, label, seats in (
+                ('general', 'основные бюджетные места', general),
+                ('special-quota', 'особая квота', special),
+                ('separate-quota', 'отдельная квота', separate),
+                ('target-quota', 'целевая квота', target)):
+            if seats == 0:
+                continue
+            official_id = f'{raw_code}:{form}:budget:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding='budget', category=category),
+                official_id=official_id, title=f'{name} — {label}', study_form=form,
+                funding='budget', category=category, seats=seats))
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['mgsu-plan-2026-v1'] = mgsu_plan_2026
+
+
+MIET_LEVELS = {'bachelor': '03'}
+
+
+def miet_plan_2026(doc, review):
+    """MIET's official 2026 bachelor admission-plan table.
+
+    The page title has already been advanced to the next campaign, but the
+    reviewed table is explicitly captioned for 2026 and reconciles to 955
+    full-time plus 11 part-time budget places.  Two continuation lines are
+    assigned to the form column that makes that published total reconcile.
+    No paid or quota split is published here, so only budget totals are kept.
+    """
+    if review['university_id'] != 'miccedu-140' or review['level'] not in MIET_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    page_text = clean(doc.get_text(' ', strip=True))
+    if 'ПЛАН ПРИЕМА НА ОБУЧЕНИЕ НА 1 КУРС' not in page_text or 'В 2026 ГОДУ' not in page_text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    table = tables[0]
+    header = clean(table.get_text(' ', strip=True))
+    for marker in ('Количество бюджетных мест', 'Очная форма обучения', 'Очно-заочная форма обучения'):
+        if marker not in header:
+            raise ValueError('catalog_source_structure_changed')
+    middle = MIET_LEVELS[review['level']]
+
+    def number(value):
+        value = clean(value)
+        if value in ('', '-', '—'):
+            return 0
+        if not re.fullmatch(r'\d{1,7}', value):
+            raise ValueError('catalog_invalid_places')
+        return int(value)
+
+    programs = []
+    declared = None
+    for row in table.find_all('tr'):
+        cells = [c.get_text(' ', strip=True) for c in row.find_all(['th', 'td'])]
+        if len(cells) == 6 and re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[1]):
+            programs.append(dict(code=cells[1], name=clean(cells[2]),
+                                 full=number(cells[4]), part=number(cells[5]), extras=[]))
+            continue
+        if len(cells) == 2 and re.fullmatch(r'\d{1,7}', cells[1]) and programs:
+            programs[-1]['extras'].append(int(cells[1]))
+            continue
+        if len(cells) == 3 and cells[0].startswith('Итого'):
+            declared = (number(cells[1]), number(cells[2]))
+    if declared is None or not programs:
+        raise ValueError('catalog_source_structure_changed')
+
+    extras = []
+    for index, program in enumerate(programs):
+        if program['code'].split('.')[1] != middle:
+            raise ValueError('catalog_source_structure_changed')
+        if len(program['name']) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        extras.extend((index, value) for value in program['extras'])
+    base_full = sum(program['full'] for program in programs)
+    base_part = sum(program['part'] for program in programs)
+    solutions = []
+    for mask in range(1 << len(extras)):
+        full, part = base_full, base_part
+        for bit, (_, value) in zip(range(len(extras)), extras):
+            if mask >> bit & 1:
+                part += value
+            else:
+                full += value
+        if (full, part) == declared:
+            solutions.append(mask)
+    if len(solutions) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    mask = solutions[0]
+    for bit, (index, value) in enumerate(extras):
+        if mask >> bit & 1:
+            programs[index]['part'] += value
+        else:
+            programs[index]['full'] += value
+
+    records = []
+    for program in programs:
+        for form, seats in (('full-time', program['full']), ('part-time', program['part'])):
+            if seats == 0:
+                continue
+            key = f'{program["code"]}:{program["name"]}:{form}'
+            if len(key) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            if any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            record = _record(key, program['name'], program['code'], form,
+                             dict(budget_total=seats))
+            record['funding'], record['seats'] = 'budget', seats
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['miet-plan-2026-v1'] = miet_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
