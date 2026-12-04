@@ -5,7 +5,8 @@ test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.beforeEach(({ browser, browserName }, info) => {
   expect(browser.browserType().name()).toBe(browserName);
   info.annotations.push({ type: 'browser-engine', description: browserName });
-  clock(0);
+  // The account suite shares this schema and exercises registration rate limits.
+  clock(2 * 86400);
 });
 
 const key = 'admitflow:guest-favorites:v1';

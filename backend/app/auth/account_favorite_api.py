@@ -29,17 +29,17 @@ class FavoriteList(CamelModel):
     limit: int = FAVORITE_LIMIT
 
 
-class ImportRequest(CamelModel):
+class FavoriteImportRequest(CamelModel):
     program_ids: list[PublicProgramId] = Field(min_length=1, max_length=FAVORITE_LIMIT)
 
 
-class ImportItem(CamelModel):
+class FavoriteImportItem(CamelModel):
     public_id: str
     status: Literal['added', 'already_saved', 'unavailable', 'limit_reached']
 
 
-class ImportResult(CamelModel):
-    items: list[ImportItem]
+class FavoriteImportResult(CamelModel):
+    items: list[FavoriteImportItem]
     limit: int = FAVORITE_LIMIT
 
 
@@ -75,8 +75,8 @@ def install(app, database, clock):
             for row in rows
         ])
 
-    @router.post('/import', response_model=ImportResult)
-    def import_favorites(body: ImportRequest, request: Request, db: Session = Depends(database)):
+    @router.post('/import', response_model=FavoriteImportResult)
+    def import_favorites(body: FavoriteImportRequest, request: Request, db: Session = Depends(database)):
         owner = write_owner(db, request)
         public_ids = list(dict.fromkeys(body.program_ids))
         by_id = {key.id: key.pid for key in published_keys(db, public_ids)}
@@ -94,9 +94,9 @@ def install(app, database, clock):
                 status = 'added'
                 saved.add(program_id)
                 db.add(Favorite(user_id=owner, program_id=program_id, public_id=public_id))
-            results.append(ImportItem(public_id=public_id, status=status))
+            results.append(FavoriteImportItem(public_id=public_id, status=status))
         db.commit()
-        return ImportResult(items=results)
+        return FavoriteImportResult(items=results)
 
     @router.put('/{public_id}', status_code=204, response_class=Response)
     def save_favorite(public_id: PublicProgramId, request: Request, db: Session = Depends(database)):
