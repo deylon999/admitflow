@@ -1,8 +1,13 @@
 """Public product catalog DTOs; unknown admission facts remain null."""
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
+
+from pydantic import Field
 
 from app.core.schema_base import CamelModel
+
+
+PublicProgramId = Annotated[str, Field(min_length=1, max_length=80, pattern=r'^[A-Za-z0-9_-]+$')]
 
 
 class Provenance(CamelModel):

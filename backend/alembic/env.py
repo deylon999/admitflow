@@ -1,4 +1,5 @@
 from app.auth import accounts  # Register independent account metadata.
+from app.auth import account_favorite_models  # Register favorites metadata.
 from app.auth import account_profile_models  # Register owner-bound profile metadata.
 from alembic import context
 

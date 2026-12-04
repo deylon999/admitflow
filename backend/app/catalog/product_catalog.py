@@ -170,6 +170,18 @@ def hydrate_programs(db, keys, legacy):
     return [result[r.id] for r in keys]
 
 
+def published_keys(db: Session, public_ids: list[str]):
+    if not public_ids:
+        return []
+    index, _ = program_index(db)
+    return db.execute(select(index).where(index.c.id.in_(public_ids), index.c.rid.is_not(None))).all()
+
+
+def catalogue_snapshot(db: Session):
+    if db.get_bind().dialect.name == 'postgresql':
+        db.connection(execution_options={'isolation_level': 'REPEATABLE READ'})
+
+
 def programs(db):
     """Full export for coverage and offline checks against pre-upgrade schemas."""
     schema = inspect(db.connection())
@@ -509,11 +521,6 @@ def paginate(rows, offset, limit):
 
 def install(app, database):
     database_session = contextmanager(database)
-
-    def catalogue_snapshot(db):
-        # Counts, page IDs, facts and links must see one publication snapshot.
-        if db.get_bind().dialect.name == 'postgresql':
-            db.connection(execution_options={'isolation_level': 'REPEATABLE READ'})
 
     def catalog_database(db: Session = Depends(database)):
         catalogue_snapshot(db)
