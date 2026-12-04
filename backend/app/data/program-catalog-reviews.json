@@ -77983,6 +77983,519 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "spbguvm-bachelor-places-2026",
+      "university_id": "miccedu-1714",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "spbguvm-bachelor-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Санкт-Петербургский государственный университет ветеринарной медицины\"",
+      "university_url": "https://spbguvm.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/04/%D0%9A%D0%A6%D0%9F-26.pdf",
+      "final_url": "https://spbguvm.ru/wp-content/uploads/2026/04/%D0%9A%D0%A6%D0%9F-26.pdf",
+      "original_sha256": "1c7b221817722bfc38ea099045080d4b4426fc8963b0842243db2f1bd3e1aa32",
+      "fetched_at": "2026-12-04T11:27:41.956051+00:00",
+      "checked_at": "2026-12-04T11:27:51.021899+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "spbguvm-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "06.03.01:Биология:full-time"
+        },
+        {
+          "source_key": "35.03.08:Водные биоресурсы и аквакультура:full-time"
+        },
+        {
+          "source_key": "36.03.01:Ветеринарно-санитарная экспертиза:full-time"
+        },
+        {
+          "source_key": "36.03.01:Ветеринарно-санитарная экспертиза:part-time"
+        },
+        {
+          "source_key": "36.03.01:Ветеринарно-санитарная экспертиза:extramural"
+        }
+      ],
+      "review_method": "Official SPbGUVM 2026/27 place plan (https://spbguvm.ru/wp-content/uploads/2026/04/КЦП-26.pdf). The PDF publishes, per programme and study form, the budget total split into special, separate, target and main places plus the paid total; every row closes, giving 5 bachelor records with 105 budget and 190 paid places. The two unlabelled full-time paid lines of Veterinary Medicine are summed into its paid total; master's rows are out of scope.",
+      "programs": [
+        {
+          "source_key": "06.03.01:Биология:full-time",
+          "title": "Биология",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0,
+            "paid_total": 40
+          },
+          "groups": [
+            {
+              "id": "46b278ba-d508-5fac-aa6a-f0a0afb58def",
+              "official_id": "06.03.01:full-time:budget:general:3be448df2bfea898",
+              "title": "Биология · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "062cfcc4-cfc0-5874-a2fa-c1e3fc59d5a0",
+              "official_id": "06.03.01:full-time:budget:special-quota:3be448df2bfea898",
+              "title": "Биология · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "d7013e10-b66e-5111-a41f-4f241cbcf78e",
+              "official_id": "06.03.01:full-time:budget:separate-quota:3be448df2bfea898",
+              "title": "Биология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "0af64f9e-e5e7-595e-bcc8-476d9f9980c6",
+              "official_id": "06.03.01:full-time:paid:general:3be448df2bfea898",
+              "title": "Биология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        },
+        {
+          "source_key": "35.03.08:Водные биоресурсы и аквакультура:full-time",
+          "title": "Водные биоресурсы и аквакультура",
+          "code": "35.03.08",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0,
+            "paid_total": 50
+          },
+          "groups": [
+            {
+              "id": "6694ad04-44df-5718-a28f-26a9334152c4",
+              "official_id": "35.03.08:full-time:budget:general:40e643c324fbb347",
+              "title": "Водные биоресурсы и аквакультура · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "5d6f5a44-ddef-5ccf-a12b-17aa645ab88c",
+              "official_id": "35.03.08:full-time:budget:special-quota:40e643c324fbb347",
+              "title": "Водные биоресурсы и аквакультура · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "b0492cf0-ae39-52f0-be3f-0b3221354f74",
+              "official_id": "35.03.08:full-time:budget:separate-quota:40e643c324fbb347",
+              "title": "Водные биоресурсы и аквакультура · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "d8e4c952-d519-5a59-b645-3cc1ee70fb17",
+              "official_id": "35.03.08:full-time:paid:general:40e643c324fbb347",
+              "title": "Водные биоресурсы и аквакультура · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "36.03.01:Ветеринарно-санитарная экспертиза:full-time",
+          "title": "Ветеринарно-санитарная экспертиза",
+          "code": "36.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 3,
+            "paid_total": 30
+          },
+          "groups": [
+            {
+              "id": "68cc9996-8745-5fa1-bda9-ec2ec8b0f2a4",
+              "official_id": "36.03.01:full-time:budget:general:d07b370fb79332df",
+              "title": "Ветеринарно-санитарная экспертиза · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 21
+            },
+            {
+              "id": "69f125c2-6b53-58de-8310-171ee3c0a2f4",
+              "official_id": "36.03.01:full-time:budget:special-quota:d07b370fb79332df",
+              "title": "Ветеринарно-санитарная экспертиза · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "1705d245-d528-5a7d-8171-a502368d8fcd",
+              "official_id": "36.03.01:full-time:budget:separate-quota:d07b370fb79332df",
+              "title": "Ветеринарно-санитарная экспертиза · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "2bf5e051-7f25-578a-82b9-b39e5f3acb81",
+              "official_id": "36.03.01:full-time:budget:target-quota:d07b370fb79332df",
+              "title": "Ветеринарно-санитарная экспертиза · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "1a742005-925c-580f-ad97-3e12effeeb13",
+              "official_id": "36.03.01:full-time:paid:general:d07b370fb79332df",
+              "title": "Ветеринарно-санитарная экспертиза · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "36.03.01:Ветеринарно-санитарная экспертиза:part-time",
+          "title": "Ветеринарно-санитарная экспертиза",
+          "code": "36.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "paid_total": 20
+          },
+          "groups": [
+            {
+              "id": "b33a1394-3be7-56bd-862c-8ffd5015ef84",
+              "official_id": "36.03.01:part-time:paid:general:5e36f66a41858485",
+              "title": "Ветеринарно-санитарная экспертиза · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "36.03.01:Ветеринарно-санитарная экспертиза:extramural",
+          "title": "Ветеринарно-санитарная экспертиза",
+          "code": "36.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 50
+          },
+          "groups": [
+            {
+              "id": "76cc6085-c38d-59a7-a294-d1a28c35cc55",
+              "official_id": "36.03.01:extramural:budget:general:f9944754820e7a51",
+              "title": "Ветеринарно-санитарная экспертиза · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "7706fa6b-4503-5144-9444-d2ad41af1da5",
+              "official_id": "36.03.01:extramural:budget:special-quota:f9944754820e7a51",
+              "title": "Ветеринарно-санитарная экспертиза · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "fc736489-d737-539e-8b3f-aa0b397acd66",
+              "official_id": "36.03.01:extramural:budget:separate-quota:f9944754820e7a51",
+              "title": "Ветеринарно-санитарная экспертиза · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "e2cc1440-4cb5-5657-8fe0-c884a37fc13b",
+              "official_id": "36.03.01:extramural:paid:general:f9944754820e7a51",
+              "title": "Ветеринарно-санитарная экспертиза · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "spbguvm-specialist-places-2026",
+      "university_id": "miccedu-1714",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "spbguvm-specialist-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Санкт-Петербургский государственный университет ветеринарной медицины\"",
+      "university_url": "https://spbguvm.ru",
+      "region": "г.Санкт-Петербург",
+      "url": "https://spbguvm.ru/wp-content/uploads/2026/04/%D0%9A%D0%A6%D0%9F-26.pdf",
+      "final_url": "https://spbguvm.ru/wp-content/uploads/2026/04/%D0%9A%D0%A6%D0%9F-26.pdf",
+      "original_sha256": "1c7b221817722bfc38ea099045080d4b4426fc8963b0842243db2f1bd3e1aa32",
+      "fetched_at": "2026-12-04T11:27:41.956051+00:00",
+      "checked_at": "2026-12-04T11:27:51.021899+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "spbguvm-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "36.05.01:Ветеринария:full-time"
+        },
+        {
+          "source_key": "36.05.01:Ветеринария:part-time"
+        },
+        {
+          "source_key": "36.05.01:Ветеринария:extramural"
+        }
+      ],
+      "review_method": "Official SPbGUVM 2026/27 place plan (https://spbguvm.ru/wp-content/uploads/2026/04/КЦП-26.pdf). The PDF publishes, per programme and study form, the budget total split into special, separate, target and main places plus the paid total; every row closes, giving 3 specialist records with 440 budget and 800 paid places. The two unlabelled full-time paid lines of Veterinary Medicine are summed into its paid total; master's rows are out of scope.",
+      "programs": [
+        {
+          "source_key": "36.05.01:Ветеринария:full-time",
+          "title": "Ветеринария",
+          "code": "36.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 386,
+          "admission_totals": {
+            "budget_total": 386,
+            "special_quota": 39,
+            "separate_quota": 39,
+            "target_quota": 149,
+            "paid_total": 500
+          },
+          "groups": [
+            {
+              "id": "ba888bda-5d2e-5b05-af10-5cfb86f5551c",
+              "official_id": "36.05.01:full-time:budget:general:701f9e61a877edd4",
+              "title": "Ветеринария · основные бюджетные места",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 159
+            },
+            {
+              "id": "a91a1a52-4f0a-58c0-b9a3-cdcf76fde47f",
+              "official_id": "36.05.01:full-time:budget:special-quota:701f9e61a877edd4",
+              "title": "Ветеринария · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 39
+            },
+            {
+              "id": "17135cc4-3ece-55ed-85a9-b8eb2440f9a2",
+              "official_id": "36.05.01:full-time:budget:separate-quota:701f9e61a877edd4",
+              "title": "Ветеринария · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 39
+            },
+            {
+              "id": "9334f2bf-af55-5470-8ef5-77fa68c57714",
+              "official_id": "36.05.01:full-time:budget:target-quota:701f9e61a877edd4",
+              "title": "Ветеринария · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 149
+            },
+            {
+              "id": "6bfb4b67-5610-55ee-8d4e-ed562ebafa2c",
+              "official_id": "36.05.01:full-time:paid:general:701f9e61a877edd4",
+              "title": "Ветеринария · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 500
+            }
+          ]
+        },
+        {
+          "source_key": "36.05.01:Ветеринария:part-time",
+          "title": "Ветеринария",
+          "code": "36.05.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 29,
+          "admission_totals": {
+            "budget_total": 29,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 2,
+            "paid_total": 100
+          },
+          "groups": [
+            {
+              "id": "e93d2b81-3554-579f-ba37-4178960ef527",
+              "official_id": "36.05.01:part-time:budget:general:bb43cec29f554393",
+              "title": "Ветеринария · основные бюджетные места",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 21
+            },
+            {
+              "id": "99d2db33-e57f-57fd-af14-902b0a497aec",
+              "official_id": "36.05.01:part-time:budget:special-quota:bb43cec29f554393",
+              "title": "Ветеринария · особая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "24d9aaec-7d03-5043-ac55-71f2aebef7eb",
+              "official_id": "36.05.01:part-time:budget:separate-quota:bb43cec29f554393",
+              "title": "Ветеринария · отдельная квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "1de53d56-7082-53f6-af1d-1eaf543a50ef",
+              "official_id": "36.05.01:part-time:budget:target-quota:bb43cec29f554393",
+              "title": "Ветеринария · целевая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "04ba87b6-5bcf-552b-ba7d-b12ba77d91b2",
+              "official_id": "36.05.01:part-time:paid:general:bb43cec29f554393",
+              "title": "Ветеринария · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            }
+          ]
+        },
+        {
+          "source_key": "36.05.01:Ветеринария:extramural",
+          "title": "Ветеринария",
+          "code": "36.05.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 13,
+            "paid_total": 200
+          },
+          "groups": [
+            {
+              "id": "081a21bc-eb16-5f29-aa2e-582f8314ea10",
+              "official_id": "36.05.01:extramural:budget:general:2d9ae5ceeaeb4b0f",
+              "title": "Ветеринария · основные бюджетные места",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "c90aed35-ca5a-5199-aa9e-642d8ff6f6ab",
+              "official_id": "36.05.01:extramural:budget:special-quota:2d9ae5ceeaeb4b0f",
+              "title": "Ветеринария · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "c177d318-e2b7-5174-bd87-f208c14a858f",
+              "official_id": "36.05.01:extramural:budget:separate-quota:2d9ae5ceeaeb4b0f",
+              "title": "Ветеринария · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "991db1ed-4b0e-57e1-beb4-0ee91324a75d",
+              "official_id": "36.05.01:extramural:budget:target-quota:2d9ae5ceeaeb4b0f",
+              "title": "Ветеринария · целевая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 13
+            },
+            {
+              "id": "95cbb50e-729c-5deb-9bd9-7e53bd2edb3a",
+              "official_id": "36.05.01:extramural:paid:general:2d9ae5ceeaeb4b0f",
+              "title": "Ветеринария · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 200
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

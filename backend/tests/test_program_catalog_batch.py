@@ -154,6 +154,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'smtu-bachelor-places-2026', 'smtu-specialist-places-2026',
         'spbftu-bachelor-places-2026',
         'spbguga-bachelor-places-2026', 'spbguga-specialist-places-2026',
+        'spbguvm-bachelor-places-2026', 'spbguvm-specialist-places-2026',
         'timiryazev-bachelor-programs-2026', 'timiryazev-specialist-programs-2026',
         'udsu-bachelor-places-2026', 'udsu-specialist-places-2026',
         'unecon-bachelor-places-2026', 'unecon-specialist-places-2026',

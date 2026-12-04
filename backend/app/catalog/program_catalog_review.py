@@ -3844,6 +3844,114 @@ def spbftu_places_2026(doc, review):
 EXTRACTORS['spbftu-places-2026-v1'] = spbftu_places_2026
 
 
+SPBGUVM_TITLES = {
+    '06.03.01': 'Биология',
+    '35.03.08': 'Водные биоресурсы и аквакультура',
+    '36.03.01': 'Ветеринарно-санитарная экспертиза',
+    '36.05.01': 'Ветеринария',
+}
+SPBGUVM_EXPECTED = {'bachelor': (5, 18, 105, 190), 'specialist': (3, 15, 440, 800)}
+
+
+def spbguvm_places_2026(body, review):
+    """SPbGUVM's 2026/27 bachelor and specialist place plan.
+
+    The official PDF publishes, per programme and study form, the budget total
+    split into special, separate, target and main places, and the paid total.
+    Wrapped programme names are tied to the last published code; the two
+    unlabelled full-time paid lines of Veterinary Medicine are summed into its
+    paid total. Master's rows are out of scope.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-1714' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    text = pdf.pages[0].extract_text(extraction_mode='layout')
+    if text is None or '2026/27 учебном году' not in text or 'Контрольные цифры приема' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    place_line = re.compile(r'(очно-заочная|очно-|очная|заочная)\s+'
+                            r'((?:\d{1,4}|-)(?:\s+(?:\d{1,4}|-)){5})\s*$')
+    code_line = re.compile(r'^\s*(\d{2}\.\d{2}\.\d{2})\b')
+    forms = {'очная': 'full-time', 'заочная': 'extramural',
+             'очно-': 'part-time', 'очно-заочная': 'part-time'}
+    aggregate = {}
+    code = None
+    for line in text.splitlines():
+        found = code_line.match(line)
+        if found:
+            code = found.group(1)
+        match = place_line.search(line)
+        if not match or code is None:
+            continue
+        form = forms[match.group(1)]
+        values = [0 if token == '-' else int(token) for token in match.group(2).split()]
+        if code.split('.')[1] not in ('03', '05'):
+            continue
+        key = (code, form)
+        if key in aggregate:
+            aggregate[key] = [left + right for left, right in zip(aggregate[key], values)]
+        else:
+            aggregate[key] = values
+    records = []
+    for (code, form), values in aggregate.items():
+        budget, special, separate, target, main, paid = values
+        title = SPBGUVM_TITLES.get(code)
+        if title is None or code.split('.')[1] != {'bachelor': '03', 'specialist': '05'}[review['level']]:
+            continue
+        if budget and budget != special + separate + target + main:
+            raise ValueError('catalog_source_structure_changed')
+        if budget == 0 and paid == 0:
+            continue
+        key = f'{code}:{title}:{form}'
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = {}
+        if budget:
+            totals.update(budget_total=budget, special_quota=special,
+                          separate_quota=separate, target_quota=target)
+        if paid:
+            totals['paid_total'] = paid
+        record = _record(key, title, code, form, totals)
+        if budget:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        campaign = campaign_id(review['university_id'], review['year'], review['level'])
+        token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
+        for category, label_text, funding, seats in (
+                ('general', 'основные бюджетные места', 'budget', main),
+                ('special-quota', 'особая квота', 'budget', special),
+                ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('target-quota', 'целевая квота', 'budget', target),
+                ('general', 'платные места', 'paid', paid)):
+            if seats == 0:
+                continue
+            official_id = f'{code}:{form}:{funding}:{category}:{token}'
+            record['groups'].append(dict(
+                id=competition_group_id(campaign, review['source_namespace'], official_id,
+                                        study_form=form, funding=funding, category=category),
+                official_id=official_id, title=f'{title} · {label_text}', study_form=form,
+                funding=funding, category=category, seats=seats))
+        records.append(record)
+    if (len(records), sum(len(record['groups']) for record in records),
+            sum((record['admission_totals'].get('budget_total') or 0) for record in records),
+            sum((record['admission_totals'].get('paid_total') or 0) for record in records)) != SPBGUVM_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['spbguvm-places-2026-v1'] = spbguvm_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
