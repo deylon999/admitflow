@@ -4468,6 +4468,112 @@ def bsu_kcp_2026(body, review):
 PDF_EXTRACTORS['bsu-kcp-2026-v1'] = bsu_kcp_2026
 
 
+VSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+VSU_EXPECTED = {'bachelor': (45, 1443), 'specialist': (10, 169)}
+
+
+def vsu_kcp_2026(body, review):
+    """Voronezh State University's 2026 full-time budget place plan.
+
+    The official KCP plan publishes one budget total per programme in the
+    full-time column. Titles are reconstructed from adjacent fragments and
+    wrapped lines. The document does not publish a separate quota split on these
+    rows, so no competition group is invented; extramural and paid places are
+    out of scope.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-45' or review['level'] not in VSU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 6:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for page in pdf.pages:
+        fragments = []
+
+        def visitor(text, cm, tm, font_dict, font_size):
+            if text.strip():
+                fragments.append((round(tm[5], 1), round(tm[4], 1), text.strip()))
+
+        page.extract_text(visitor_text=visitor)
+        lines = {}
+        for y, x, text in fragments:
+            lines.setdefault(y, []).append((x, text))
+        ordered = sorted(lines, reverse=True)
+        left_parts = []
+        index = 0
+        while index < len(ordered):
+            row = sorted(lines[ordered[index]])
+            code_text = None
+            number = None
+            for x, text in row:
+                if 170 <= x <= 190 and re.match(r'\d{2}\.\d{2}\.\d{2}\b', text):
+                    code_text = text
+                if 480 <= x <= 500 and re.fullmatch(r'\d{1,4}', text):
+                    number = int(text)
+            if not code_text or number is None:
+                left = [text for x, text in row if x < 170]
+                if left and not any(480 <= x <= 500 and re.fullmatch(r'\d{1,4}', text)
+                                    for x, text in row):
+                    left_parts.extend(left)
+                index += 1
+                continue
+            faculty = clean(' '.join(left_parts))
+            left_parts = []
+            code = code_text[:8]
+            name_parts = [code_text[8:].strip()]
+            for x, text in row:
+                if 190 < x < 480:
+                    name_parts.append(text)
+            next_index = index + 1
+            while next_index < len(ordered):
+                next_row = sorted(lines[ordered[next_index]])
+                if any(170 <= x <= 190 and re.match(r'\d{2}\.\d{2}\.\d{2}\b', text)
+                       for x, text in next_row):
+                    break
+                if any(480 <= x <= 500 and re.fullmatch(r'\d{1,4}', text)
+                       for x, text in next_row):
+                    break
+                added = False
+                for x, text in next_row:
+                    if 170 <= x < 480:
+                        name_parts.append(text)
+                        added = True
+                if not added:
+                    break
+                next_index += 1
+            title = clean(' '.join(name_parts))
+            index = next_index
+            if code.split('.')[1] != VSU_LEVELS[review['level']]:
+                continue
+            if not title or len(title) > 300 or number <= 0:
+                continue
+            key_base = f'{code}:{title}:{faculty}:full-time'
+            key = key_base
+            suffix = 2
+            while any(record['source_key'] == key for record in records):
+                key = f'{key_base} #{suffix}'
+                suffix += 1
+            if len(key) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            record = _record(key, title, code, 'full-time', dict(budget_total=number))
+            record['funding'], record['seats'] = 'budget', number
+            records.append(record)
+    if (len(records), sum(record['admission_totals']['budget_total'] for record in records)) != VSU_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['vsu-kcp-2026-v1'] = vsu_kcp_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

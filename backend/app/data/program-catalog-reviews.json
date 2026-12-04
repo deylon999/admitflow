@@ -96450,6 +96450,938 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "vsu-bachelor-full-time-kcp-2026",
+      "university_id": "miccedu-45",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "vsu-bachelor-full-time-kcp-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Воронежский государственный университет\"",
+      "university_url": "http://www.vsu.ru",
+      "region": "Воронежская область",
+      "url": "https://www.abitur.vsu.ru/sites/default/files/admission2026/10_kcp.pdf",
+      "final_url": "https://www.abitur.vsu.ru/sites/default/files/admission2026/10_kcp.pdf",
+      "original_sha256": "79c7619b1db3562962640ab7a0bd666f3163f0ddcb1a029b0b1470d526ee113e",
+      "fetched_at": "2026-12-04T13:27:18.642381+00:00",
+      "checked_at": "2026-12-04T13:27:27.383557+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "03.03.03:Радиофизика:К оличество мест для приема на обучение по различным условиям поступления в рамках контрольных цифр 1. Программы бакалавриата и специалитета Структурное подразделение:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:Передовая инженерная школа:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:«Российская электроника, ин- фокоммуникации и радио-:full-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:связь»*:full-time"
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование::full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология::full-time"
+        },
+        {
+          "source_key": "06.03.02:Почвоведение:Медико - биологический фа-:full-time"
+        },
+        {
+          "source_key": "05.03.02:География::full-time"
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование:Факультет географии, геоэко- логии и туризма:full-time"
+        },
+        {
+          "source_key": "05.03.01:Геология::full-time"
+        },
+        {
+          "source_key": "39.03.01:Социология::full-time"
+        },
+        {
+          "source_key": "41.03.04:Политология::full-time"
+        },
+        {
+          "source_key": "46.03.01:История::full-time"
+        },
+        {
+          "source_key": "01.03.01:Математика::full-time"
+        },
+        {
+          "source_key": "01.03.04:Прикладная математика::full-time"
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки::full-time"
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика::full-time"
+        },
+        {
+          "source_key": "01.03.03:Механика и математическое моделирование::full-time"
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и инф. технологии:Факультет прикладной мате-:full-time"
+        },
+        {
+          "source_key": "02.03.03:Мат. обеспечение и администрирование инф. систем:матики, информатики и меха-:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:ники:full-time"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика::full-time"
+        },
+        {
+          "source_key": "03.03.02:Физика:Факультет романо - германской филологии:full-time"
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника::full-time"
+        },
+        {
+          "source_key": "12.03.03:Фотоника и оптоинформатика::full-time"
+        },
+        {
+          "source_key": "14.03.02:Ядерные физика и технологии:Физический факультет:full-time"
+        },
+        {
+          "source_key": "45.03.01:Филология::full-time"
+        },
+        {
+          "source_key": "51.03.06:Библиотечно - информационная деятельность:Филологический факультет:full-time"
+        },
+        {
+          "source_key": "04.03.01:Химия::full-time"
+        },
+        {
+          "source_key": "04.03.02:Химия, физика и механика материалов::full-time"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология::full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент::full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:Экономический факультет:full-time"
+        },
+        {
+          "source_key": "42.03.02:Журналистика::full-time"
+        },
+        {
+          "source_key": "37.03.01:Психология::full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого - педагогическое образование:Факультет философии и пси- хологии:full-time"
+        },
+        {
+          "source_key": "47.03.01:Философия::full-time"
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки::full-time #2"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия::full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика::full-time"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность::full-time"
+        },
+        {
+          "source_key": "41.03.01:Зарубежное регионоведение::full-time"
+        },
+        {
+          "source_key": "41.03.05:Международные отношения:Факультет международных от- ношений:full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого - педагогическое образование::full-time"
+        },
+        {
+          "source_key": "44.03.05:Пед. образование (с двумя профилями подготовки):Борисоглебский филиал:full-time"
+        }
+      ],
+      "review_method": "Official Voronezh State University 2026 full-time budget place plan (https://www.abitur.vsu.ru/sites/default/files/admission2026/10_kcp.pdf). The plan publishes one budget total per programme in the full-time column; titles are reconstructed from adjacent fragments and wrapped lines, giving 45 bachelor programmes with 1443 budget places. The rows do not publish a separate quota split, so no competition group is invented; extramural and paid places are out of scope.",
+      "programs": [
+        {
+          "source_key": "03.03.03:Радиофизика:К оличество мест для приема на обучение по различным условиям поступления в рамках контрольных цифр 1. Программы бакалавриата и специалитета Структурное подразделение:full-time",
+          "title": "Радиофизика",
+          "code": "03.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:Передовая инженерная школа:full-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:«Российская электроника, ин- фокоммуникации и радио-:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 100,
+          "admission_totals": {
+            "budget_total": 100
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:связь»*:full-time",
+          "title": "Инфокоммуникационные технологии и системы связи",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование::full-time",
+          "title": "Экология и природопользование",
+          "code": "05.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология::full-time",
+          "title": "Биология",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 72,
+          "admission_totals": {
+            "budget_total": 72
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.02:Почвоведение:Медико - биологический фа-:full-time",
+          "title": "Почвоведение",
+          "code": "06.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.02:География::full-time",
+          "title": "География",
+          "code": "05.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование:Факультет географии, геоэко- логии и туризма:full-time",
+          "title": "Экология и природопользование",
+          "code": "05.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 29,
+          "admission_totals": {
+            "budget_total": 29
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.01:Геология::full-time",
+          "title": "Геология",
+          "code": "05.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 76,
+          "admission_totals": {
+            "budget_total": 76
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.01:Социология::full-time",
+          "title": "Социология",
+          "code": "39.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.04:Политология::full-time",
+          "title": "Политология",
+          "code": "41.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8
+          },
+          "groups": []
+        },
+        {
+          "source_key": "46.03.01:История::full-time",
+          "title": "История",
+          "code": "46.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "01.03.01:Математика::full-time",
+          "title": "Математика",
+          "code": "01.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "01.03.04:Прикладная математика::full-time",
+          "title": "Прикладная математика",
+          "code": "01.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки::full-time",
+          "title": "Математика и компьютерные науки",
+          "code": "02.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 47,
+          "admission_totals": {
+            "budget_total": 47
+          },
+          "groups": []
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика::full-time",
+          "title": "Прикладная математика и информатика",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 105,
+          "admission_totals": {
+            "budget_total": 105
+          },
+          "groups": []
+        },
+        {
+          "source_key": "01.03.03:Механика и математическое моделирование::full-time",
+          "title": "Механика и математическое моделирование",
+          "code": "01.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и инф. технологии:Факультет прикладной мате-:full-time",
+          "title": "Фундаментальная информатика и инф. технологии",
+          "code": "02.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 57,
+          "admission_totals": {
+            "budget_total": 57
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.03:Мат. обеспечение и администрирование инф. систем:матики, информатики и меха-:full-time",
+          "title": "Мат. обеспечение и администрирование инф. систем",
+          "code": "02.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 36,
+          "admission_totals": {
+            "budget_total": 36
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:ники:full-time",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 36,
+          "admission_totals": {
+            "budget_total": 36
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.02:Лингвистика::full-time",
+          "title": "Лингвистика",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 29,
+          "admission_totals": {
+            "budget_total": 29
+          },
+          "groups": []
+        },
+        {
+          "source_key": "03.03.02:Физика:Факультет романо - германской филологии:full-time",
+          "title": "Физика",
+          "code": "03.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника::full-time",
+          "title": "Электроника и наноэлектроника",
+          "code": "11.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "12.03.03:Фотоника и оптоинформатика::full-time",
+          "title": "Фотоника и оптоинформатика",
+          "code": "12.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "14.03.02:Ядерные физика и технологии:Физический факультет:full-time",
+          "title": "Ядерные физика и технологии",
+          "code": "14.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.01:Филология::full-time",
+          "title": "Филология",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22
+          },
+          "groups": []
+        },
+        {
+          "source_key": "51.03.06:Библиотечно - информационная деятельность:Филологический факультет:full-time",
+          "title": "Библиотечно - информационная деятельность",
+          "code": "51.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.03.01:Химия::full-time",
+          "title": "Химия",
+          "code": "04.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.03.02:Химия, физика и механика материалов::full-time",
+          "title": "Химия, физика и механика материалов",
+          "code": "04.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "18.03.01:Химическая технология::full-time",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент::full-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:Экономический факультет:full-time",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.02:Журналистика::full-time",
+          "title": "Журналистика",
+          "code": "42.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.03.01:Психология::full-time",
+          "title": "Психология",
+          "code": "37.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого - педагогическое образование:Факультет философии и пси- хологии:full-time",
+          "title": "Психолого - педагогическое образование",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "47.03.01:Философия::full-time",
+          "title": "Философия",
+          "code": "47.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки::full-time #2",
+          "title": "Математика и компьютерные науки",
+          "code": "02.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия::full-time",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 71,
+          "admission_totals": {
+            "budget_total": 71
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика::full-time",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 38,
+          "admission_totals": {
+            "budget_total": 38
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность::full-time",
+          "title": "Информационная безопасность",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 39,
+          "admission_totals": {
+            "budget_total": 39
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.01:Зарубежное регионоведение::full-time",
+          "title": "Зарубежное регионоведение",
+          "code": "41.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.05:Международные отношения:Факультет международных от- ношений:full-time",
+          "title": "Международные отношения",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого - педагогическое образование::full-time",
+          "title": "Психолого - педагогическое образование",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Пед. образование (с двумя профилями подготовки):Борисоглебский филиал:full-time",
+          "title": "Пед. образование (с двумя профилями подготовки)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 54,
+          "admission_totals": {
+            "budget_total": 54
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "vsu-specialist-full-time-kcp-2026",
+      "university_id": "miccedu-45",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "vsu-specialist-full-time-kcp-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Воронежский государственный университет\"",
+      "university_url": "http://www.vsu.ru",
+      "region": "Воронежская область",
+      "url": "https://www.abitur.vsu.ru/sites/default/files/admission2026/10_kcp.pdf",
+      "final_url": "https://www.abitur.vsu.ru/sites/default/files/admission2026/10_kcp.pdf",
+      "original_sha256": "79c7619b1db3562962640ab7a0bd666f3163f0ddcb1a029b0b1470d526ee113e",
+      "fetched_at": "2026-12-04T13:27:18.642381+00:00",
+      "checked_at": "2026-12-04T13:27:27.383557+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "30.05.02:Медицинская биофизика:культет:full-time"
+        },
+        {
+          "source_key": "21.05.02:Прикладная геология:Геологический факультет:full-time"
+        },
+        {
+          "source_key": "01.05.01:Фундаментальные математика и механика::full-time"
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность::full-time"
+        },
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия:Химический факультет:full-time"
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность:Юридический факультет:full-time"
+        },
+        {
+          "source_key": "56.05.05:Военная журналистика:Факультет журналистики:full-time"
+        },
+        {
+          "source_key": "37.05.02:Психология служебной деятельности::full-time"
+        },
+        {
+          "source_key": "33.05.01:Фармация::full-time"
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность::full-time #2"
+        }
+      ],
+      "review_method": "Official Voronezh State University 2026 full-time budget place plan (https://www.abitur.vsu.ru/sites/default/files/admission2026/10_kcp.pdf). The plan publishes one budget total per programme in the full-time column; titles are reconstructed from adjacent fragments and wrapped lines, giving 10 specialist programmes with 169 budget places. The rows do not publish a separate quota split, so no competition group is invented; extramural and paid places are out of scope.",
+      "programs": [
+        {
+          "source_key": "30.05.02:Медицинская биофизика:культет:full-time",
+          "title": "Медицинская биофизика",
+          "code": "30.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.02:Прикладная геология:Геологический факультет:full-time",
+          "title": "Прикладная геология",
+          "code": "21.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "01.05.01:Фундаментальные математика и механика::full-time",
+          "title": "Фундаментальные математика и механика",
+          "code": "01.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность::full-time",
+          "title": "Компьютерная безопасность",
+          "code": "10.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия:Химический факультет:full-time",
+          "title": "Фундаментальная и прикладная химия",
+          "code": "04.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность:Юридический факультет:full-time",
+          "title": "Судебная и прокурорская деятельность",
+          "code": "40.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "56.05.05:Военная журналистика:Факультет журналистики:full-time",
+          "title": "Военная журналистика",
+          "code": "56.05.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.05.02:Психология служебной деятельности::full-time",
+          "title": "Психология служебной деятельности",
+          "code": "37.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11
+          },
+          "groups": []
+        },
+        {
+          "source_key": "33.05.01:Фармация::full-time",
+          "title": "Фармация",
+          "code": "33.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность::full-time #2",
+          "title": "Компьютерная безопасность",
+          "code": "10.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

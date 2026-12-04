@@ -235,6 +235,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'udsu-bachelor-places-2026': ('miccedu-303', 2026),
         'udsu-specialist-places-2026': ('miccedu-303', 2026),
         'vstu-bachelor-places-2026': ('miccedu-35', 2026),
+        'vsu-bachelor-full-time-kcp-2026': ('miccedu-45', 2026),
+        'vsu-specialist-full-time-kcp-2026': ('miccedu-45', 2026),
         'vstu-specialist-places-2026': ('miccedu-35', 2026),
         'vgik-bachelor-places-2026': ('miccedu-1723', 2026),
         'vgik-specialist-places-2026': ('miccedu-1723', 2026),
@@ -1320,3 +1322,23 @@ def test_bsu_2026_reviews_keep_only_unambiguous_rows():
     assert exact['admission_totals'] == {
         'budget_total': 25, 'special_quota': 3, 'separate_quota': 3,
         'target_quota': 0}
+
+
+def test_vsu_2026_reviews_use_reconstructed_full_time_titles():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-45'}
+    assert set(reviews) == {'vsu-bachelor-full-time-kcp-2026',
+                            'vsu-specialist-full-time-kcp-2026'}
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'vsu-bachelor-full-time-kcp-2026': (45, 1443),
+        'vsu-specialist-full-time-kcp-2026': (10, 169),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 55
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 1612
+    assert {p['study_form'] for p in programmes} == {'full-time'}
+    assert all(p['groups'] == [] and p['funding'] == 'budget' for p in programmes)
+    first = next(p for p in programmes if p['code'] == '03.03.03')
+    assert first['seats'] == 42
+    assert len(first['title']) > 5
