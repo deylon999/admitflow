@@ -35,7 +35,7 @@ function useDiscoveryFilters() {
     return () => window.removeEventListener('popstate', changed);
   }, []);
   useEffect(() => {
-    if (canonical !== window.location.pathname + window.location.search) {
+    if (canonical !== window.location.pathname + window.location.search + window.location.hash) {
       navigate(canonical, { replace: true, scroll: false });
     }
   }, [canonical, search]);
@@ -128,6 +128,7 @@ export function ProgramDiscovery() {
   const offset = Number(filters.get('offset') ?? 0);
   const chips = [...filters].filter(([key]) => key !== 'offset');
   const [share, setShare] = useState(false);
+  const shareable = !region || resource.data?.regions.includes(region) === true;
 
   return <section className="af-program-discovery">
     <PageTitle kicker="ПОДБОР ПРОГРАММ" title="Направление сначала. Вуз — следом."
@@ -162,9 +163,10 @@ export function ProgramDiscovery() {
       {chips.map(([key, value]) => <button key={key + value} type="button" className="af-action af-action--outline"
         aria-label={'Убрать фильтр ' + chipLabel(key, value)} onClick={() => remove(key, value)}>{chipLabel(key, value)} ×</button>)}
       {chips.length > 0 && <button type="button" className="af-action af-action--outline" onClick={() => apply(new URLSearchParams())}>Сбросить фильтры</button>}
-      <button type="button" className="af-action af-action--outline" onClick={() => setShare(!share)} aria-expanded={share}>Ссылка на подборку</button>
+      <button type="button" className="af-action af-action--outline" disabled={!shareable}
+        onClick={() => setShare(!share)} aria-expanded={share}>Ссылка на подборку</button>
     </div>
-    {share && <label className="af-field"><span>ПУБЛИЧНАЯ ССЫЛКА</span>
+    {share && shareable && <label className="af-field"><span>ПУБЛИЧНАЯ ССЫЛКА</span>
       <input readOnly value={new URL(canonical, window.location.origin).href} onFocus={e => e.target.select()} />
     </label>}
     {owner ? <SavedFilters key={owner} owner={owner} filters={filters} apply={apply} onSaved={resource.retry} />

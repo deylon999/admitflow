@@ -33,7 +33,8 @@ async function profileConsent(page: Page) {
 
 test('discovery guest on mobile can use keyboard, filters, chips, history and reload', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/programs');
+  await page.goto('/programs?score=93&token=unexpected&q=guest%40example.org#unexpected-fragment');
+  await expect(page).toHaveURL(/\/programs$/);
   await expect(cards(page).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
   await search(page).focus();
