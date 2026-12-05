@@ -7,7 +7,9 @@ from pydantic import Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app.auth.account_api import AuthProblem, AuthRoute, csrf_context, csrf_invalid, current_account, unauthenticated, utc
+from app.auth.account_api import (
+    AuthProblem, AuthRoute, csrf_invalid, current_account, read_csrf_context, unauthenticated, utc,
+)
 from app.auth.account_favorite_models import AccountFavoriteProgram as Favorite
 from app.auth.accounts import AccountUser
 from app.catalog.product_catalog import catalogue_snapshot, hydrate_programs, published_keys
@@ -53,13 +55,14 @@ def install(app, database, clock):
 
     def write_owner(db: Session, request: Request):
         now = clock()
-        _, user = current_account(db, request, now)
+        account_session, user = current_account(db, request, now)
+        if read_csrf_context(db, request, now).session_id != account_session.id:
+            raise csrf_invalid()
         owner = db.scalar(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
         if owner is None:
             raise unauthenticated()
-        account_session, _ = current_account(db, request, now)
-        if csrf_context(db, request, now).session_id != account_session.id:
-            raise csrf_invalid()
+        # A concurrent revocation can finish while this request waits on the owner lock.
+        current_account(db, request, clock())
         return owner
 
     @router.get('', response_model=FavoriteList)

@@ -1,15 +1,17 @@
 """Native PostgreSQL tests for favorite writes, account isolation and public comparison."""
 from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, event, func, select
 from sqlalchemy.orm import Session
 
 from account_support import HEADERS, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
 from app.auth import account_favorite_api
 from app.auth.account_favorite_models import AccountFavoriteProgram as Favorite
 from app.auth.accounts import AccountUser
+from app.catalog import program_comparison
 from app.catalog.program_catalog_models import ProgramCatalogFact, ProgramCatalogPublication
 from test_account_login import login, verified
 from test_program_catalog_import import store  # noqa: F401
@@ -39,6 +41,8 @@ def test_crud_persists_across_sessions_and_cascades(auth_client, auth_app, publi
     user_id = signed_in(auth_client, auth_app)
     first, second = publications[:2]
     assert auth_client.get(BASE).json() == {'items': [], 'limit': 100}
+    assert first['id'] != first['programId']
+    assert auth_client.put(f"{BASE}/{first['programId']}", headers=csrf(auth_client)).status_code == 404
     for program in (first, first, second):
         assert auth_client.put(f"{BASE}/{program['id']}", headers=csrf(auth_client)).status_code == 204
     saved = auth_client.get(BASE)
@@ -47,6 +51,8 @@ def test_crud_persists_across_sessions_and_cascades(auth_client, auth_app, publi
     assert {row['programId'] for row in saved.json()['items']} == {first['programId'], second['programId']}
     with TestClient(auth_app, client=('192.0.2.31', 5000)) as device:
         assert login(device, email='favorites@example.org').status_code == 200
+        assert device.get(BASE).json() == saved.json()
+        assert device.delete(f"{BASE}/{first['id']}", headers=csrf(device)).status_code == 204
         assert device.get(BASE).json() == saved.json()
         for _ in range(2):
             assert device.delete(f"{BASE}/{first['programId']}", headers=csrf(device)).status_code == 204
@@ -79,8 +85,31 @@ def test_security_owner_and_csrf(auth_client, auth_app, publications):
     assert len(auth_client.get(BASE).json()['items']) == 1
 
 
+def test_invalid_csrf_never_takes_a_write_lock(auth_client, auth_app, publications):
+    signed_in(auth_client, auth_app)
+    proof = csrf(auth_client)
+    path = f"{BASE}/{publications[0]['id']}"
+    lock_queries = []
+
+    def record(_connection, _cursor, statement, _parameters, _context, _executemany):
+        if 'FOR UPDATE' in statement.upper():
+            lock_queries.append(statement)
+
+    engine = auth_app.state.engine
+    event.listen(engine, 'before_cursor_execute', record)
+    try:
+        forbidden = auth_client.put(path, headers=proof | {'X-CSRF-Token': 'wrong-proof'})
+        assert (forbidden.status_code, forbidden.json()['code']) == (403, 'csrf_invalid')
+        assert lock_queries == []
+        assert auth_client.put(path, headers=proof).status_code == 204
+        assert len(lock_queries) == 1 and 'account_users' in lock_queries[0]
+    finally:
+        event.remove(engine, 'before_cursor_execute', record)
+
+
 def test_import_deduplicates_and_preserves_partial_outcome(auth_client, auth_app, publications, monkeypatch):
     signed_in(auth_client, auth_app)
+    # Lower the write guard to exercise capacity with this small catalogue.
     monkeypatch.setattr(account_favorite_api, 'FAVORITE_LIMIT', 2)
     first, second, third = [row['id'] for row in publications[:3]]
     assert auth_client.put(f'{BASE}/{first}', headers=csrf(auth_client)).status_code == 204
@@ -113,8 +142,9 @@ def test_unpublished_program_is_unavailable_without_leaking_its_facts(
                                 .where(ProgramCatalogFact.public_id == program['id']))
         db.execute(delete(ProgramCatalogPublication).where(ProgramCatalogPublication.revision_id == revision_id))
     assert auth_client.put(url, headers=csrf(auth_client)).status_code == 404
-    assert auth_client.post(f'{BASE}/import', headers=csrf(auth_client),
-                            json={'programIds': [program['id']]}).json()['items'][0]['status'] == 'unavailable'
+    imported = auth_client.post(f'{BASE}/import', headers=csrf(auth_client), json={'programIds': [program['id']]})
+    assert imported.status_code == 200
+    assert imported.json() == {'limit': 100, 'items': [{'publicId': program['id'], 'status': 'unavailable'}]}
     assert auth_client.get(BASE).json()['items'][0]['program'] is None
     assert auth_client.get(COMPARE, params={'programId': [program['id'], alternative['id']]}).status_code == 404
     assert auth_client.delete(f"{BASE}/{program['programId']}", headers=csrf(auth_client)).status_code == 204
@@ -152,3 +182,21 @@ def test_comparison_rejects_bad_cardinality_and_duplicates(auth_client, publicat
     for selection in ([], ids[:1], ids + ['other'], [ids[0], ids[0]], [ids[0], 'bad/id']):
         assert auth_client.get(COMPARE, params={'programId': selection}).status_code == 422
     assert auth_client.get(COMPARE, params={'programId': [ids[0], 'unknown']}).status_code == 404
+
+
+@pytest.mark.parametrize('missing', ['revision', 'fact'])
+def test_comparison_reports_inconsistent_publication_as_retryable(auth_client, publications, monkeypatch, missing):
+    original = program_comparison.published_keys
+
+    def stale_keys(db, ids):
+        first, second = original(db, ids)
+        stale = SimpleNamespace(id=first.id, rid=first.rid, pid=first.pid)
+        setattr(stale, 'rid' if missing == 'revision' else 'pid', 'missing-in-snapshot')
+        return [stale, second]
+
+    monkeypatch.setattr(program_comparison, 'published_keys', stale_keys)
+    response = auth_client.get(COMPARE, params={'programId': [row['id'] for row in publications[:2]]})
+    assert response.status_code == 503
+    assert response.headers['retry-after'] == '5'
+    assert set(response.json()) == {'detail'}
+    assert 'missing-in-snapshot' not in response.text
