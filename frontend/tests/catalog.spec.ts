@@ -134,7 +134,9 @@ test('program code search, campaign isolation and unsupported subject', async ({
   await page.goto(university + '?year=2027');
   await expect(page.locator('.af-empty')).toContainText('Нет данных');
   await page.goto('/programs?subject=Информатика');
-  await expect(page.locator('.af-empty')).toContainText('Ничего не нашлось');
+  await expect(page.locator('.af-program-card h3 a')).toHaveCount(2);
+  await expect(page.locator('a[href="/programs/sgu-2026-4588"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/programs/sgu-2026-4576"]').first()).toBeVisible();
   const directory = await page.request.get('/api/v1/catalog/universities?limit=12');
   const emptyUniversity = (await directory.json()).items.find((item: { knownProgramCount: number }) => item.knownProgramCount === 0);
   expect(emptyUniversity).toBeTruthy();

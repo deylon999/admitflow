@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from datetime import datetime, time, timezone
 from functools import lru_cache
 import re
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import Depends, HTTPException, Query, Response
 from sqlalchemy import BigInteger, Integer, String, bindparam, case, cast, exists, func, inspect, literal, null, select, true, tuple_, union_all
@@ -15,6 +15,7 @@ from .accreditation_registry import SOURCE_URL as ACCREDITATION_URL, load_regist
 from .national_catalog import load_catalog
 from .exam_matching import ASSUMPTIONS, DISCLAIMER, STATUS_ORDER, MatchRequest, MatchResponse, assess, to_item
 from .exam_requirements import SUBJECTS, for_group
+from .discovery_types import DiscoveryPage, DiscoveryQuery
 from .product_catalog_schemas import (
     Accreditation, CatalogCompetitionGroup, CatalogProgram, CatalogUniversity, ExamOption, ExamRequirements, ExamSource, ExamTest, ProgramPage,
     Provenance, UniversityPage, UniversityNameSource, BranchInfo,
@@ -553,21 +554,17 @@ def install(app, database):
             raise HTTPException(404, 'Университет не найден.')
         return row
 
-    @app.get('/api/v1/catalog/programs', response_model=ProgramPage)
-    def program_list(
-        q: str = Query('', max_length=120), university_id: str = Query('', alias='universityId', max_length=80),
-        year: int | None = Query(None, ge=2000, le=2100), subject: str = Query('', max_length=120),
-        offset: int = Query(0, ge=0, le=100000), limit: int = Query(12, ge=1, le=50),
-        sort: Literal['name', 'name-desc'] = 'name',
-    ):
-        # Own the read session within the sync handler so checkout, querying
-        # and checkin stay on the same worker, before response serialization.
+    @app.get('/api/v1/catalog/programs', response_model=DiscoveryPage | ProgramPage)
+    def program_list(query: Annotated[DiscoveryQuery, Query()]):
+        # Keep the existing optimized path for ordinary catalogue clients.
         with database_session() as db:
             catalogue_snapshot(db)
-            page = program_page(db, q=q, university_id=university_id, year=year, subject=subject,
-                                offset=offset, limit=limit, sort=sort)
-        # program_page already constructs and validates the declared ProgramPage.
-        # Emit that DTO directly without a second validation/thread-pool dispatch.
+            if query.extended():
+                from .discovery import discovery_page
+                page = discovery_page(db, query)
+            else:
+                page = program_page(db, q=query.q, university_id=query.university_id, year=query.year,
+                                    offset=query.offset, limit=query.limit, sort=query.sort)
         return Response(page.model_dump_json(by_alias=True), media_type='application/json')
 
     @app.get('/api/v1/catalog/programs/{program_id}', response_model=CatalogProgram)

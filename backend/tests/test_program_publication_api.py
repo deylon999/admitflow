@@ -89,7 +89,9 @@ def test_sql_search_sort_total_and_pagination(client, postgres_engine, store):
     for term in ('%', '_', "' OR 1=1", 'missing'):
         assert client.get(BASE+'/programs', params={'q':term}).json()['total'] == 0
     assert client.get(BASE+'/programs?offset=100000').json()['items'] == []
-    assert client.get(BASE+'/programs?subject=math').json()['total'] == 0
+    subject_page = client.get(BASE+'/programs?subject=math').json()
+    assert subject_page['total'] == 2
+    assert {item['id'] for item in subject_page['items']} == {'sgu-2026-4576', 'sgu-2026-4588'}
 
 
 @pytest.mark.parametrize('status', ['verified','unverified','conflict'])
@@ -209,13 +211,14 @@ def test_conflicting_current_identity_is_quarantined(client, postgres_engine, st
 def test_facets_survive_empty_filtered_and_deep_pages(client, postgres_engine, store):
     import_reviewed(postgres_engine)
     publish(postgres_engine,store)
-    for params,total in [({'q':'missing'},0),({'subject':'math'},0),
+    for params,total in [({'q':'missing'},0),({'subject':'chemistry'},0),
                          ({'year':2025},0),({'offset':100000},4)]:
         response=client.get(BASE+'/programs',params=params)
         assert response.status_code==200
         page=response.json()
         assert page['items']==[] and page['total']==total and page['nextOffset'] is None
-        assert page['years']==[2027,2026] and page['subjects']==[]
+        assert page['years']==[2027,2026]
+        assert page['subjects'] == (['informatics', 'math', 'physics', 'russian'] if 'subject' in params else [])
     page=client.get(BASE+'/programs',params={'universityId':'miccedu-1766','year':2026}).json()
     assert page['years']==[2027] and page['total']==0
 
@@ -227,14 +230,15 @@ def test_programme_response_json_matches_independent_source_dto(client, postgres
     publish(postgres_engine, store)
     for params in ({}, {'year': 2026}, {'year': 2027, 'university_id': 'miccedu-1766'},
                    {'q': '09.03.04'}, {'q': 'Example', 'sort': 'name-desc'},
-                   {'year': 2027, 'subject': 'unknown'}, {'offset': 100000}):
+                   {'offset': 100000}):
         with Session(postgres_engine) as db:
             expected = source_program_page(db, **params).model_dump(mode='json', by_alias=True)
         wire = {('universityId' if key == 'university_id' else key): value for key,value in params.items()}
         response = client.get(BASE+'/programs', params=wire)
         assert response.status_code == 200
         assert response.headers['content-type'] == 'application/json'
-        assert response.json() == expected, params
+        assert response.json() == expected
+    assert client.get(BASE+'/programs', params={'subject': 'unknown'}).status_code == 422, params
 
 
 def test_casefold_literal_search_and_university_token_aggregation(client,postgres_engine,store):
