@@ -86,6 +86,25 @@ def test_new_structures_are_rejected_even_after_a_new_checksum_is_declared(befor
         extract_reviewed(changed, review)
 
 
+@pytest.mark.parametrize(('university_id', 'programmes', 'groups', 'budget', 'paid'), [
+    ('miccedu-267', 56, 196, 736, 1006),
+    ('miccedu-336', 116, 383, 1776, 3034),
+    ('miccedu-113416', 77, 247, 2125, 1771),
+])
+def test_friend_b_reviewed_head_campus_totals(university_id, programmes, groups, budget, paid):
+    reviews = [review for review in load_reviews()
+               if review['university_id'] == university_id and review['year'] == 2026]
+    records = [record for review in reviews for record in review['programs']]
+    contests = [group for record in records for group in record['groups']]
+    assert len(records) == programmes
+    assert len(contests) == len({group['id'] for group in contests}) == groups
+    assert sum(record['admission_totals']['budget_total'] or 0 for record in records) == budget
+    assert sum(record['admission_totals']['paid_total'] or 0 for record in records) == paid
+    if university_id == 'miccedu-113416':
+        assert all(group['category'] != 'general' or group['funding'] != 'budget'
+                   for group in contests)
+
+
 def test_review_package_keeps_actual_target_and_archive_years_separate():
     reviews = load_reviews()
     assert {r['key']: (r['university_id'], r['year']) for r in reviews} == {
@@ -285,6 +304,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'timiryazev-specialist-programs-2026': ('miccedu-1640', 2026),
         'smtu-bachelor-places-2026': ('miccedu-239', 2026),
         'smtu-specialist-places-2026': ('miccedu-239', 2026),
+        'cfuv-bachelor-extramural-places-2026': ('miccedu-113416', 2026),
+        'cfuv-bachelor-full-time-places-2026': ('miccedu-113416', 2026),
+        'cfuv-specialist-full-time-places-2026': ('miccedu-113416', 2026),
         'csu-bachelor-extramural-plan-2026': ('miccedu-324', 2026),
         'csu-bachelor-full-time-plan-2026': ('miccedu-324', 2026),
         'csu-bachelor-part-time-plan-2026': ('miccedu-324', 2026),
@@ -294,6 +316,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'lgtu-bachelor-full-time-kcp-2026': ('miccedu-117', 2026),
         'lgtu-bachelor-part-time-kcp-2026': ('miccedu-117', 2026),
         'lgtu-specialist-full-time-kcp-2026': ('miccedu-117', 2026),
+        'nosu-bachelor-extramural-places-2026': ('miccedu-267', 2026),
+        'nosu-bachelor-full-time-places-2026': ('miccedu-267', 2026),
+        'nosu-bachelor-part-time-places-2026': ('miccedu-267', 2026),
+        'nosu-specialist-full-time-places-2026': ('miccedu-267', 2026),
         'novgu-bachelor-extramural-plan-2026': ('miccedu-173', 2026),
         'novgu-bachelor-full-time-plan-2026': ('miccedu-173', 2026),
         'novgu-bachelor-part-time-plan-2026': ('miccedu-173', 2026),
@@ -323,6 +349,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'sseu-bachelor-part-time-plan-2026': ('miccedu-254', 2026),
         'sseu-specialist-full-time-plan-2026': ('miccedu-254', 2026),
         'sseu-specialist-part-time-plan-2026': ('miccedu-254', 2026),
+        'susu-bachelor-extramural-places-2026': ('miccedu-336', 2026),
+        'susu-bachelor-full-time-places-2026': ('miccedu-336', 2026),
+        'susu-bachelor-part-time-places-2026': ('miccedu-336', 2026),
+        'susu-specialist-extramural-places-2026': ('miccedu-336', 2026),
+        'susu-specialist-full-time-places-2026': ('miccedu-336', 2026),
         'syktsu-bachelor-extramural-kcp-2026': ('miccedu-281', 2026),
         'syktsu-bachelor-full-time-kcp-2026': ('miccedu-281', 2026),
         'syktsu-specialist-full-time-kcp-2026': ('miccedu-281', 2026),
