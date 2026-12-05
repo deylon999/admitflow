@@ -188,7 +188,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'uust-bachelor-places-2026', 'uust-specialist-places-2026',
         'vgik-bachelor-places-2026', 'vgik-specialist-places-2026',
         'vstu-bachelor-places-2026', 'vstu-specialist-places-2026',
-        'vsu-bachelor-full-time-kcp-2026', 'vsu-specialist-full-time-kcp-2026']
+        'vsu-bachelor-full-time-kcp-2026', 'vsu-specialist-full-time-kcp-2026',
+        'ystu-bachelor-full-time-kcp-2026', 'ystu-specialist-full-time-kcp-2026']
     for keys in (['sgu-seats-2026'], ['hse-design-2027']*2, []):
         with pytest.raises(ValueError):
             select_sources(2027, keys)

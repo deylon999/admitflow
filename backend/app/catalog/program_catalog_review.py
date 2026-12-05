@@ -5576,6 +5576,101 @@ def tstu_plan_2026(doc, review):
 EXTRACTORS['tstu-plan-2026-v1'] = tstu_plan_2026
 
 
+def _ystu_kcp_rows(body, review):
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_document') from error
+    rows = []
+    for page in pdf.pages:
+        text = page.extract_text() or ''
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        current = None
+        for line in lines:
+            match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s+(.*)$', line)
+            if match:
+                if current is not None:
+                    rows.append(current)
+                rest = clean(match.group(2))
+                total_match = re.match(r'^(.*?)\s+(\d{1,4})$', rest)
+                if total_match:
+                    rest, total = total_match.group(1), int(total_match.group(2))
+                else:
+                    total = None
+                current = dict(code=match.group(1), parts=[rest], total=total)
+                continue
+            if current is None or line.startswith(('ИТОГО', 'ИНСТИТУТ', 'Код', 'Наименование',
+                                                    'подготовки', 'Направленность', 'Контрольные',
+                                                    'количество', 'ОЧНАЯ', 'ПЛАН', 'Утверждаю',
+                                                    'Ректор', '_________________', '«')):
+                continue
+            if re.fullmatch(r'\d{1,4}', line):
+                if current['total'] is None:
+                    current['total'] = int(line)
+                continue
+            current['parts'].append(line)
+        if current is not None:
+            rows.append(current)
+    result = []
+    for row in rows:
+        title = clean(' '.join(row['parts']))
+        if row['total'] is None or not title:
+            raise ValueError('catalog_source_structure_changed')
+        result.append((row['code'], title, row['total']))
+    return result
+
+
+def ystu_kcp_2026(body, review):
+    """Yaroslavl State Technical University's approved 2026 KCP full-time plan.
+
+    The signed plan publishes a single budget total for every full-time
+    bachelor/specialist programme and closes at the published institute and
+    university totals. Quotas and paid places are not part of this KCP
+    document and stay unknown; no competition groups are invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+    if review['university_id'] != 'miccedu-341' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026 or review.get('study_form') != 'full-time':
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_document') from error
+    text = clean(' '.join((page.extract_text() or '') for page in pdf.pages))
+    if 'ПЛАН ПРИЕМА' not in text or '2026' not in text or 'ОЧНАЯ ФОРМА ОБУЧЕНИЯ' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    rows = _ystu_kcp_rows(body, review)
+    if 'ИТОГО по всем институтам 680' not in text:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for code, title, total in rows:
+        suffix = code.split('.')[1]
+        level = {'03': 'bachelor', '05': 'specialist'}.get(suffix)
+        if level != review['level']:
+            continue
+        if len(title) > 300:
+            title = title[:277].rsplit(' ', 1)[0] + '…'
+        source_key = f'{code}:{title[:220]}:full-time'
+        if len(source_key) > 300 or any(r['source_key'] == source_key for r in records):
+            continue
+        record = _record(source_key, title, code, 'full-time',
+                         dict(budget_total=total))
+        record['funding'], record['seats'] = 'budget', total
+        records.append(record)
+    if not records or sum(r['seats'] for r in records) <= 0:
+        raise ValueError('catalog_incomplete_document')
+    if sum(row[2] for row in rows) != 680:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['ystu-kcp-2026-v1'] = ystu_kcp_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

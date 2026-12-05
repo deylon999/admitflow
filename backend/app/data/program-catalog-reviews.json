@@ -119146,6 +119146,396 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "ystu-bachelor-full-time-kcp-2026",
+      "university_id": "miccedu-341",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ярославский государственный технический университет\"",
+      "university_url": "http://ystu.ru",
+      "region": "Ярославская область",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "ystu-bachelor-full-time-kcp-2026",
+      "study_form": "full-time",
+      "url": "https://www.ystu.ru/files/2026/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%9A%D0%A6%D0%9F_%D0%91%D0%B8%D0%A1_%D0%BE%D1%87%D0%BD%D0%BE.pdf",
+      "final_url": "https://www.ystu.ru/files/2026/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%9A%D0%A6%D0%9F_%D0%91%D0%B8%D0%A1_%D0%BE%D1%87%D0%BD%D0%BE.pdf",
+      "original_sha256": "56f91b99f8012f28c011fc426e44f52ba0c0ef502f61d2c536d1163816bbde50",
+      "fetched_at": "2026-12-05T12:56:40.385302+00:00",
+      "checked_at": "2026-12-05T12:56:40.385302+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "ystu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "18.03.01:Химическая технология Химическая технология органических веществ; Химическая технология природных энергоносителей и углеродных материалов; Инновационные технологии композиционных материалов и покрытий; Химическая техноло:full-time"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология Фармацевтическая биотехнология:full-time"
+        },
+        {
+          "source_key": "13.03.03:Энергетическое машиностроение Авиационные поршневые двигатели и их автоматические системы управления:full-time"
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование Технологическое оборудование химических и нефтехимических производств:full-time"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств Цифровая технология машиностроения:full-time"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов Новые материалы и прогрессивные технологии в машиностроении:full-time"
+        },
+        {
+          "source_key": "26.03.02:Кораблестроение, океанотехника и системотехника объектов морской инфраструктуры Технология производства судов и судового оборудования:full-time"
+        },
+        {
+          "source_key": "27.03.01:Стандартизация и метрология Стандартизация, метрология и контроль качества продукции и услуг:full-time"
+        },
+        {
+          "source_key": "07.03.01:Архитектура Архитектурное проектирование; Дизайн городской среды:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство Промышленное и гражданское строительство; Автомобильные дороги Генпланирование, строительство и управление инфраструктурными объектами:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии Информационные системы и технологии; Системы искусственного интеллекта; Системы информационной безопасности:full-time"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Программная инженерия:full-time"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность Организация и технологии защиты информации:full-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи Телекоммуникационные системы:full-time"
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах Цифровые производственные системы и робототехнические комплексы:full-time"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством Управление качеством:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика Бизнес-аналитика; Учет, анализ, финансы, кредит:full-time"
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение (по отраслям) Цифровые технологии в производстве и образовании:full-time"
+        }
+      ],
+      "review_method": "Official Yaroslavl State Technical University approved 2026 full-time KCP plan (https://www.ystu.ru/files/2026/...). The signed plan publishes only a budget total for each bachelor/specialist programme and closes at the published 680-place university total. Quotas and paid places are outside this KCP document and remain unknown; no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "18.03.01:Химическая технология Химическая технология органических веществ; Химическая технология природных энергоносителей и углеродных материалов; Инновационные технологии композиционных материалов и покрытий; Химическая техноло:full-time",
+          "title": "Химическая технология Химическая технология органических веществ; Химическая технология природных энергоносителей и углеродных материалов; Инновационные технологии композиционных материалов и покрытий; Химическая технология синтетических биологически активных веществ,…",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 90,
+          "admission_totals": {
+            "budget_total": 90
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.01:Биотехнология Фармацевтическая биотехнология:full-time",
+          "title": "Биотехнология Фармацевтическая биотехнология",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.03:Энергетическое машиностроение Авиационные поршневые двигатели и их автоматические системы управления:full-time",
+          "title": "Энергетическое машиностроение Авиационные поршневые двигатели и их автоматические системы управления",
+          "code": "13.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование Технологическое оборудование химических и нефтехимических производств:full-time",
+          "title": "Технологические машины и оборудование Технологическое оборудование химических и нефтехимических производств",
+          "code": "15.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств Цифровая технология машиностроения:full-time",
+          "title": "Конструкторско-технологическое обеспечение машиностроительных производств Цифровая технология машиностроения",
+          "code": "15.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов Новые материалы и прогрессивные технологии в машиностроении:full-time",
+          "title": "Материаловедение и технологии материалов Новые материалы и прогрессивные технологии в машиностроении",
+          "code": "22.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "26.03.02:Кораблестроение, океанотехника и системотехника объектов морской инфраструктуры Технология производства судов и судового оборудования:full-time",
+          "title": "Кораблестроение, океанотехника и системотехника объектов морской инфраструктуры Технология производства судов и судового оборудования",
+          "code": "26.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.01:Стандартизация и метрология Стандартизация, метрология и контроль качества продукции и услуг:full-time",
+          "title": "Стандартизация и метрология Стандартизация, метрология и контроль качества продукции и услуг",
+          "code": "27.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "07.03.01:Архитектура Архитектурное проектирование; Дизайн городской среды:full-time",
+          "title": "Архитектура Архитектурное проектирование; Дизайн городской среды",
+          "code": "07.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:Строительство Промышленное и гражданское строительство; Автомобильные дороги Генпланирование, строительство и управление инфраструктурными объектами:full-time",
+          "title": "Строительство Промышленное и гражданское строительство; Автомобильные дороги Генпланирование, строительство и управление инфраструктурными объектами",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 93,
+          "admission_totals": {
+            "budget_total": 93
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии Информационные системы и технологии; Системы искусственного интеллекта; Системы информационной безопасности:full-time",
+          "title": "Информационные системы и технологии Информационные системы и технологии; Системы искусственного интеллекта; Системы информационной безопасности",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 98,
+          "admission_totals": {
+            "budget_total": 98
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Программная инженерия:full-time",
+          "title": "Программная инженерия Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 49,
+          "admission_totals": {
+            "budget_total": 49
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность Организация и технологии защиты информации:full-time",
+          "title": "Информационная безопасность Организация и технологии защиты информации",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи Телекоммуникационные системы:full-time",
+          "title": "Инфокоммуникационные технологии и системы связи Телекоммуникационные системы",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах Цифровые производственные системы и робототехнические комплексы:full-time",
+          "title": "Управление в технических системах Цифровые производственные системы и робототехнические комплексы",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством Управление качеством:full-time",
+          "title": "Управление качеством Управление качеством",
+          "code": "27.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика Бизнес-аналитика; Учет, анализ, финансы, кредит:full-time",
+          "title": "Экономика Бизнес-аналитика; Учет, анализ, финансы, кредит",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение (по отраслям) Цифровые технологии в производстве и образовании:full-time",
+          "title": "Профессиональное обучение (по отраслям) Цифровые технологии в производстве и образовании",
+          "code": "44.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "ystu-specialist-full-time-kcp-2026",
+      "university_id": "miccedu-341",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ярославский государственный технический университет\"",
+      "university_url": "http://ystu.ru",
+      "region": "Ярославская область",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "ystu-specialist-full-time-kcp-2026",
+      "study_form": "full-time",
+      "url": "https://www.ystu.ru/files/2026/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%9A%D0%A6%D0%9F_%D0%91%D0%B8%D0%A1_%D0%BE%D1%87%D0%BD%D0%BE.pdf",
+      "final_url": "https://www.ystu.ru/files/2026/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%9A%D0%A6%D0%9F_%D0%91%D0%B8%D0%A1_%D0%BE%D1%87%D0%BD%D0%BE.pdf",
+      "original_sha256": "56f91b99f8012f28c011fc426e44f52ba0c0ef502f61d2c536d1163816bbde50",
+      "fetched_at": "2026-12-05T12:56:40.385302+00:00",
+      "checked_at": "2026-12-05T12:56:40.385302+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "ystu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия Фармацевтическая химия; Нефтехимия:full-time"
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства Подъемно-транспортные, строительные, дорожные средства и оборудование:full-time"
+        },
+        {
+          "source_key": "21.05.01:Прикладная геодезия Инженерная геодезия:full-time"
+        }
+      ],
+      "review_method": "Official Yaroslavl State Technical University approved 2026 full-time KCP plan (https://www.ystu.ru/files/2026/...). The signed plan publishes only a budget total for each bachelor/specialist programme and closes at the published 680-place university total. Quotas and paid places are outside this KCP document and remain unknown; no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия Фармацевтическая химия; Нефтехимия:full-time",
+          "title": "Фундаментальная и прикладная химия Фармацевтическая химия; Нефтехимия",
+          "code": "04.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:Наземные транспортно-технологические средства Подъемно-транспортные, строительные, дорожные средства и оборудование:full-time",
+          "title": "Наземные транспортно-технологические средства Подъемно-транспортные, строительные, дорожные средства и оборудование",
+          "code": "23.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.01:Прикладная геодезия Инженерная геодезия:full-time",
+          "title": "Прикладная геодезия Инженерная геодезия",
+          "code": "21.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

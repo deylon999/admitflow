@@ -290,6 +290,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'tstu-bachelor-extramural-plan-2026': ('miccedu-286', 2026),
         'tstu-specialist-full-time-plan-2026': ('miccedu-286', 2026),
         'tstu-specialist-extramural-plan-2026': ('miccedu-286', 2026),
+        'ystu-bachelor-full-time-kcp-2026': ('miccedu-341', 2026),
+        'ystu-specialist-full-time-kcp-2026': ('miccedu-341', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -1654,3 +1656,35 @@ def test_tstu_2026_reviews_reconcile_profile_quotas_and_paid_forms():
     assert paid_only['funding'] == 'paid' and paid_only['seats'] == 30
     assert paid_only['admission_totals'] == {'paid_total': 30}
     assert len(paid_only['groups']) == 1
+
+
+def test_ystu_2026_kcp_reviews_keep_only_published_budget_totals():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-341'}
+    assert set(reviews) == {
+        'ystu-bachelor-full-time-kcp-2026', 'ystu-specialist-full-time-kcp-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'ystu-bachelor-full-time-kcp-2026': (18, 588, 0, 0),
+        'ystu-specialist-full-time-kcp-2026': (3, 92, 0, 0),
+    }
+    for review in reviews.values():
+        assert review['study_form'] == 'full-time'
+        assert {p['study_form'] for p in review['programs']} == {'full-time'}
+        assert all(set(p['admission_totals']) == {'budget_total'}
+                   for p in review['programs'])
+        assert all(p['groups'] == [] for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 21
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 680
+    assert all(p['funding'] == 'budget' and p['seats'] == p['admission_totals']['budget_total']
+               for p in programmes)
+    exact = next(p for p in programmes
+                 if p['code'] == '04.05.01' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {'budget_total': 25}
+    assert exact['seats'] == 25 and exact['groups'] == []
