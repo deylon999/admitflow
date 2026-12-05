@@ -104,6 +104,8 @@ def create_app(settings: Settings | None = None, *, registration_mailer=None):
     auth_clock = install_accounts(app, database, config, engine, mailer=registration_mailer)
     from .auth.account_profile_api import install as install_account_profiles
     install_account_profiles(app, database, auth_clock)
+    from .auth.account_favorite_api import install as install_account_favorites
+    install_account_favorites(app, database, auth_clock)
 
     def clock():
         return utcnow()
@@ -126,6 +128,8 @@ def create_app(settings: Settings | None = None, *, registration_mailer=None):
 
     from app.catalog.product_catalog import install as install_product_catalog
     install_product_catalog(app, database)
+    from .catalog.program_comparison import install as install_comparison
+    install_comparison(app, database)
     return app
 
 

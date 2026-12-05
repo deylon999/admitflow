@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-22",
-  "currentTask": null,
+  "updatedAt": "2026-12-05",
+  "currentTask": "T343",
   "nextTask": null,
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S239",
-  "resumeAction": "PR #44 is merged. T319 remains in review. Run python scripts/roadmap.py --task T319 for the archived p95 measurements, Linux limits, and exact-count and publication evidence.",
+  "lastSession": "S245",
+  "resumeAction": "KAN-225: выполнить API, интерфейс и браузерную проверку в трёх последовательных PR.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
