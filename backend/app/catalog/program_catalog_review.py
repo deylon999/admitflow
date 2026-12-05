@@ -5464,6 +5464,460 @@ def isuct_plan_2026(doc, review):
 EXTRACTORS['isuct-plan-2026-v1'] = isuct_plan_2026
 
 
+SAMGTU_COLUMNS = {
+    'budget': (270, 330),
+    'separate': (340, 405),
+    'special': (408, 465),
+    'target': (468, 530),
+    'paid_full': (535, 625),
+    'paid_part': (628, 712),
+    'paid_extramural': (715, 810),
+}
+SAMGTU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+SAMGTU_FORMS = {'full-time': 'paid_full', 'part-time': 'paid_part',
+                'extramural': 'paid_extramural'}
+SAMGTU_TOTALS = {
+    'bachelor': (47, 1760, 189, 189, 239, 1065, 863, 926),
+    'specialist': (9, 200, 24, 24, 14, 225, 18, 430),
+}
+SAMGTU_BREAK = ('ИТОГО',)
+SAMGTU_SKIP = ('Приложение', 'Количество мест', 'в рамках', 'контрольных',
+               'учебный год', 'в ФГБОУ', 'Бакалавриат', 'СПЕЦИАЛИТЕТ',
+               'МАГИСТРАТУРА', 'Код', 'Наименование', 'Из них',
+               'По договорам', 'мест', 'бюджетных', 'квоты', 'платных',
+               'образовательных', 'услуг', 'Очная', 'Очно', 'заочная', 'Заочная')
+
+
+def _samgtu_places(value):
+    if not value:
+        return 0
+    if not re.fullmatch(r'\d{1,6}', value):
+        raise ValueError('catalog_invalid_places')
+    return int(value)
+
+
+def _samgtu_rows(pdf):
+    """Recover the rotated-cell table from the official plan page fragments."""
+    items = []
+    for page_index in range(1, 6):
+        fragments = []
+
+        def visit(text, cm, tm, font_dict, font_size):
+            if text.strip():
+                fragments.append((round(tm[5], 1), round(tm[4], 1), text))
+
+        pdf.pages[page_index].extract_text(visitor_text=visit)
+        fragments.sort(key=lambda fragment: (-fragment[0], fragment[1]))
+        items.extend((page_index, y, x, text) for y, x, text in fragments)
+    anchors = [index for index, (page, y, x, text) in enumerate(items)
+               if re.fullmatch(r'\d{2}\.\d{2}\.\d{2}\.?', text.strip())]
+    rows = []
+    for position, anchor_index in enumerate(anchors):
+        page, y, x, text = items[anchor_index]
+        code = text.strip().rstrip('.')
+        end = anchors[position + 1] if position + 1 < len(anchors) else len(items)
+        title_parts = []
+        for ipage, iy, ix, itext in items[anchor_index + 1:end]:
+            if not 100 <= ix < 270:
+                continue
+            value = itext.strip()
+            if value.startswith(SAMGTU_BREAK):
+                break
+            if value.startswith(SAMGTU_SKIP):
+                continue
+            title_parts.append(itext)
+        title = clean(' '.join(title_parts))
+        numbers = {}
+        for key, (left, right) in SAMGTU_COLUMNS.items():
+            value = ''.join(part for ipage, iy, ix, part in items[anchor_index:end]
+                            if ipage == page and abs(iy - y) <= 0.6 and left <= ix < right)
+            numbers[key] = _samgtu_places(value.strip())
+        rows.append(dict(code=code, title=title, **numbers))
+    return rows
+
+
+def samgtu_kcp_2026(body, review):
+    """Samara State Technical University's official 2026 head-university plan.
+
+    The rotated PDF publishes one row per direction with full-time budget,
+    separate, special and target places plus paid places for each study form.
+    The table itself does not split the budget columns by form; the same
+    official plan's online catalogue shows no budget places in part-time or
+    extramural forms, so those forms publish paid places only. Pages one, eight
+    and nine have no text layer and are not used: page one is the cover and the
+    later pages are branch appendices, which are outside this head-university
+    review.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-252' or review['level'] not in SAMGTU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in SAMGTU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 9:
+        raise ValueError('catalog_source_structure_changed')
+    heading = ' '.join(page.extract_text() or '' for page in pdf.pages[1:6])
+    if ('2026/27' not in heading
+            or 'Самарский государственный технический университет' not in heading):
+        raise ValueError('catalog_campaign_mismatch')
+    rows = _samgtu_rows(pdf)
+    suffix = SAMGTU_LEVELS[review['level']]
+    scoped = [row for row in rows if row['code'].split('.')[1] == suffix]
+    observed = (len(scoped), sum(row['budget'] for row in scoped),
+                sum(row['separate'] for row in scoped),
+                sum(row['special'] for row in scoped),
+                sum(row['target'] for row in scoped),
+                sum(row['paid_full'] for row in scoped),
+                sum(row['paid_part'] for row in scoped),
+                sum(row['paid_extramural'] for row in scoped))
+    if observed != SAMGTU_TOTALS[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for row in scoped:
+        if form == 'full-time':
+            budget = row['budget']
+            paid = row['paid_full']
+            if not budget and not paid:
+                continue
+            general = budget - row['separate'] - row['special'] - row['target']
+            if general < 0:
+                raise ValueError('catalog_source_structure_changed')
+            special, separate, target = row['special'], row['separate'], row['target']
+            totals = dict(budget_total=budget, paid_total=paid,
+                          special_quota=special, separate_quota=separate,
+                          target_quota=target)
+        else:
+            budget = 0
+            paid = row[SAMGTU_FORMS[form]]
+            if not paid:
+                continue
+            general = special = separate = target = 0
+            totals = dict(budget_total=0, paid_total=paid)
+        key = f'{row["code"]}:{row["title"]}:{form}'
+        if (not row['title'] or len(row['title']) > 300 or len(key) > 300
+                or any(record['source_key'] == key for record in records)):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, row['title'], row['code'], form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        else:
+            continue
+        _attach_place_groups(record, review, row['code'], form, row['title'],
+                             general=general, special=special,
+                             separate=separate, target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['samgtu-kcp-2026-v1'] = samgtu_kcp_2026
+
+
+SSEU_FORMS = {'full-time': (0, 'очной форме обучения'),
+              'extramural': (1, 'заочной форме обучения'),
+              'part-time': (2, 'очно-заочной форме обучения')}
+SSEU_TOTALS = {
+    ('bachelor', 'full-time'): (11, 116, 822, 35),
+    ('bachelor', 'extramural'): (1, 0, 101, 0),
+    ('bachelor', 'part-time'): (9, 63, 559, 10),
+    ('specialist', 'full-time'): (3, 3, 297, 0),
+    ('specialist', 'part-time'): (2, 0, 177, 0),
+}
+SSEU_ROW = re.compile(r'^(.*?)\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$')
+
+
+def _sseu_rows(page):
+    rows = []
+    buffer = []
+    started = False
+    for line in (clean(value) for value in (page.extract_text() or '').splitlines()):
+        if line.startswith('Укрупненная группа'):
+            started = True
+            buffer = []
+            continue
+        if not started or not line:
+            continue
+        if line.startswith('"') or '", в т.ч.' in line:
+            continue
+        if line.startswith(('ПРИНЯТЫ', 'ПРИЛОЖЕНИЕ', 'Документ подписан',
+                            'Информация о владельце', 'ФИО:', 'Должность:',
+                            'Дата подписания:', 'Уникальный программный ключ:')):
+            break
+        match = SSEU_ROW.match(line)
+        if match:
+            prefix, *numbers = match.groups()
+            title = clean(' '.join(buffer + ([prefix] if prefix else [])))
+            rows.append((title, *map(int, numbers)))
+            buffer = []
+        else:
+            buffer.append(line)
+    return rows
+
+
+def sseu_plan_2026(body, review):
+    """Samara State Economic University's official 2026 head-university plan.
+
+    The signed appendix publishes the head university's bachelor and specialist
+    directions for each study form with a budget total, paid total and the
+    foreign-citizen part of paid places. Quotas are explicitly not detailed, so
+    no quota split or competition group is invented. Master's and branch pages
+    are outside this review.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-254' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in SSEU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    index, marker = SSEU_FORMS[form]
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 7:
+        raise ValueError('catalog_source_structure_changed')
+    heading = pdf.pages[index].extract_text() or ''
+    if ('2026-2027' not in heading or marker not in heading
+            or 'ФГАОУ ВО «СГЭУ»' not in heading or 'Сызранском филиале' in heading):
+        raise ValueError('catalog_campaign_mismatch')
+    rows = _sseu_rows(pdf.pages[index])
+    specialist = review['level'] == 'specialist'
+    scoped = [row for row in rows if ('(специалитет)' in row[0]) == specialist]
+    expected = SSEU_TOTALS.get((review['level'], form))
+    if expected is None:
+        raise ValueError('catalog_incomplete_document')
+    observed = (len(scoped), sum(row[1] for row in scoped),
+                sum(row[2] for row in scoped), sum(row[4] for row in scoped))
+    if observed != expected:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for title, budget, paid, _paid_prof, foreign in scoped:
+        if not budget and not paid:
+            continue
+        key = f'{title}:{form}'
+        if (not title or len(title) > 300 or len(key) > 300
+                or any(record['source_key'] == key for record in records)):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, paid_total=paid)
+        if foreign:
+            totals['paid_foreign'] = foreign
+        record = _record(key, title, None, form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        else:
+            continue
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['sseu-plan-2026-v1'] = sseu_plan_2026
+
+
+PENZGTU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+PENZGTU_FORMS = {'full-time': 'Очная', 'part-time': 'Очно-заоч.',
+                 'extramural': 'Заочная'}
+PENZGTU_TOTALS = {
+    ('bachelor', 'full-time'): (12, 359),
+    ('specialist', 'full-time'): (1, 25),
+    ('bachelor', 'part-time'): (1, 20),
+    ('bachelor', 'extramural'): (9, 126),
+}
+
+
+def _penzgtu_table(payload):
+    if not isinstance(payload, dict) or not isinstance(payload.get('blocks'), list):
+        raise ValueError('catalog_source_structure_changed')
+    html = None
+    for block in payload['blocks']:
+        if not isinstance(block, dict) or block.get('block_type') != 'tabs_content':
+            continue
+        content = block.get('content')
+        if not isinstance(content, dict) or not isinstance(content.get('tabs'), list):
+            continue
+        for tab in content['tabs']:
+            if isinstance(tab, dict) and isinstance(tab.get('content'), str) \
+                    and 'Количество бюджетных мест' in tab['content']:
+                html = tab['content']
+    if html is None or '2026/2027' not in html:
+        raise ValueError('catalog_campaign_mismatch')
+    table = BeautifulSoup(html, 'html.parser').find('table')
+    if table is None:
+        raise ValueError('catalog_source_structure_changed')
+    rows = table.find_all('tr')
+    header = [clean(cell.get_text(' ', strip=True))
+              for cell in rows[0].find_all(['th', 'td'], recursive=False)]
+    if header != ['Код', 'Направление', 'Очная', 'Очно-заоч.', 'Заочная']:
+        raise ValueError('catalog_source_structure_changed')
+    result = []
+    for tr in rows[1:]:
+        cells = [clean(cell.get_text(' ', strip=True))
+                 for cell in tr.find_all(['th', 'td'], recursive=False)]
+        if len(cells) != 5:
+            raise ValueError('catalog_source_structure_changed')
+        code, title, *values = cells
+        if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            raise ValueError('catalog_program_identity_ambiguous')
+        result.append((code, title, dict(zip(('Очная', 'Очно-заоч.', 'Заочная'), values))))
+    return result
+
+
+def penzgtu_kcp_2026(payload, review):
+    """Penza State Technological University's official 2026 budget plan.
+
+    The admission-rules page publishes a text table of budget places by
+    direction and study form for 2026/2027. The page's paid-place appendix is a
+    scan without a text layer, so paid totals are omitted rather than guessed;
+    the same table does not publish quota details, so no competition group is
+    invented.
+    """
+    if review['university_id'] != 'miccedu-192' or review['level'] not in PENZGTU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in PENZGTU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    suffix = PENZGTU_LEVELS[review['level']]
+    column = PENZGTU_FORMS[form]
+    records = []
+    for code, title, values in _penzgtu_table(payload):
+        if code.split('.')[1] != suffix:
+            continue
+        value = values[column]
+        if value in ('—', '-', ''):
+            continue
+        if not re.fullmatch(r'\d{1,6}', value):
+            raise ValueError('catalog_invalid_places')
+        seats = int(value)
+        if not seats:
+            continue
+        key = f'{code}:{title}:{form}'
+        if (not title or len(title) > 300 or len(key) > 300
+                or any(record['source_key'] == key for record in records)):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, title, code, form, dict(budget_total=seats))
+        record['funding'], record['seats'] = 'budget', seats
+        records.append(record)
+    observed = (len(records), sum(record['admission_totals']['budget_total']
+                                  for record in records))
+    if observed != PENZGTU_TOTALS[(review['level'], form)]:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+JSON_EXTRACTORS['penzgtu-kcp-2026-v1'] = penzgtu_kcp_2026
+
+
+PGUAS_LEVELS = {'bachelor': '03', 'specialist': '05'}
+PGUAS_FORMS = {'Очная форма': 'full-time', 'Очно-заочная форма': 'part-time',
+               'Заочная форма': 'extramural'}
+PGUAS_TOTALS = {
+    ('bachelor', 'full-time'): (15, 527, 443),
+    ('specialist', 'full-time'): (2, 73, 60),
+    ('bachelor', 'part-time'): (3, 4, 140),
+    ('bachelor', 'extramural'): (4, 40, 200),
+    ('specialist', 'extramural'): (1, 25, 50),
+}
+
+
+def pguas_enroll_2026(payload, review):
+    """Penza State University of Architecture and Construction's 2026 plan.
+
+    The official 2026 competition-list API publishes one row per head-university
+    speciality and study form with general-competition, special, separate,
+    target and paid places. The table is the live published plan and closes to
+    its own totals; branch rows are absent from this endpoint.
+    """
+    if review['university_id'] != 'miccedu-195' or review['level'] not in PGUAS_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    reverse = {value: key for key, value in PGUAS_FORMS.items()}
+    if form not in reverse:
+        raise ValueError('catalog_university_scope_mismatch')
+    if (not isinstance(payload, dict) or payload.get('state') != 1
+            or not isinstance(payload.get('data'), list)):
+        raise ValueError('catalog_source_structure_changed')
+    suffix = PGUAS_LEVELS[review['level']]
+    source_form = reverse[form]
+    records = []
+    for item in payload['data']:
+        if (not isinstance(item, dict) or not isinstance(item.get('form'), dict)
+                or item['form'].get('formName') != source_form):
+            continue
+        code = item.get('specialtyCode')
+        title = clean(item.get('specialtyName') or '')
+        if not isinstance(code, str) or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            continue
+        if code.split('.')[1] != suffix:
+            continue
+        numbers = {}
+        for field in ('budgetNo', 'quotaNo', 'specQuotaNo', 'targetNo', 'paidNo'):
+            value = item.get(field) or 0
+            if type(value) is not int or value < 0:
+                raise ValueError('catalog_source_structure_changed')
+            numbers[field] = value
+        general = numbers['budgetNo']
+        special = numbers['quotaNo']
+        separate = numbers['specQuotaNo']
+        target = numbers['targetNo']
+        paid = numbers['paidNo']
+        budget = general + special + separate + target
+        if not budget and not paid:
+            continue
+        key = f'{code}:{title}:{form}'
+        if (not title or len(title) > 300 or len(key) > 300
+                or any(record['source_key'] == key for record in records)):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, paid_total=paid,
+                      special_quota=special, separate_quota=separate,
+                      target_quota=target)
+        record = _record(key, title, code, form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        else:
+            continue
+        _attach_place_groups(record, review, code, form, title,
+                             general=general, special=special,
+                             separate=separate, target=target, paid=paid)
+        records.append(record)
+    observed = (len(records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['paid_total'] for record in records))
+    if observed != PGUAS_TOTALS[(review['level'], form)]:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+JSON_EXTRACTORS['pguas-enroll-2026-v1'] = pguas_enroll_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

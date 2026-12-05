@@ -285,6 +285,12 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'timiryazev-specialist-programs-2026': ('miccedu-1640', 2026),
         'smtu-bachelor-places-2026': ('miccedu-239', 2026),
         'smtu-specialist-places-2026': ('miccedu-239', 2026),
+        'samgtu-bachelor-extramural-kcp-2026': ('miccedu-252', 2026),
+        'samgtu-bachelor-full-time-kcp-2026': ('miccedu-252', 2026),
+        'samgtu-bachelor-part-time-kcp-2026': ('miccedu-252', 2026),
+        'samgtu-specialist-extramural-kcp-2026': ('miccedu-252', 2026),
+        'samgtu-specialist-full-time-kcp-2026': ('miccedu-252', 2026),
+        'samgtu-specialist-part-time-kcp-2026': ('miccedu-252', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -1606,3 +1612,44 @@ def test_isuct_2026_review_uses_only_the_full_time_block():
     assert foreign['funding'] == 'paid' and foreign['seats'] == 50
     assert foreign['admission_totals']['budget_total'] == 0
     assert all('ОЧНО-ЗАОЧНАЯ' not in p['title'] for p in programmes)
+
+
+def test_samgtu_2026_reviews_split_forms_and_keep_published_quotas():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-252'}
+    assert set(reviews) == {
+        'samgtu-bachelor-full-time-kcp-2026', 'samgtu-bachelor-part-time-kcp-2026',
+        'samgtu-bachelor-extramural-kcp-2026', 'samgtu-specialist-full-time-kcp-2026',
+        'samgtu-specialist-part-time-kcp-2026', 'samgtu-specialist-extramural-kcp-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'samgtu-bachelor-full-time-kcp-2026': (45, 1760, 1065, 192),
+        'samgtu-bachelor-part-time-kcp-2026': (6, 0, 863, 6),
+        'samgtu-bachelor-extramural-kcp-2026': (11, 0, 926, 11),
+        'samgtu-specialist-full-time-kcp-2026': (9, 200, 225, 33),
+        'samgtu-specialist-part-time-kcp-2026': (1, 0, 18, 1),
+        'samgtu-specialist-extramural-kcp-2026': (2, 0, 430, 2),
+    }
+    for review in reviews.values():
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 74
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 1960
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 3527
+    assert sum(len(p['groups']) for p in programmes) == 245
+    exact = next(p for p in programmes
+                 if p['code'] == '01.03.02' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 30, 'paid_total': 10, 'special_quota': 3,
+        'separate_quota': 3, 'target_quota': 2}
+    assert len(exact['groups']) == 5
+    paid_only = next(p for p in programmes
+                     if p['code'] == '09.03.04' and p['study_form'] == 'extramural')
+    assert paid_only['funding'] == 'paid' and paid_only['seats'] == 110
+    assert paid_only['admission_totals']['budget_total'] == 0
+    assert len(paid_only['groups']) == 1
