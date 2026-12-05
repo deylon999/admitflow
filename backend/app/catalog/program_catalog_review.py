@@ -6557,6 +6557,508 @@ def pguas_enroll_2026(payload, review):
 JSON_EXTRACTORS['pguas-enroll-2026-v1'] = pguas_enroll_2026
 
 
+TSTU_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time',
+              'Заочная': 'extramural'}
+
+
+def tstu_plan_2026(doc, review):
+    """Tver State Technical University's official 2026 admission plan.
+
+    The bachelor/specialist page publishes one block per profile and study
+    form with the budget total, target, special and separate quotas and paid
+    places. Absent quota lines mean zero for that profile; the budget total
+    must close to the published quotas and the general-competition remainder.
+    Only profiles with a published budget or paid total are kept.
+    """
+    if review['university_id'] != 'miccedu-286' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'part-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Прием' not in text or '2026' not in text or 'Форма обучения' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    panel = doc.find(id='pills-aboutPlan')
+    if panel is None:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for block in panel.select('div.row.mt-3.border.rounded-lg'):
+        heading = block.find('h5')
+        if heading is None:
+            continue
+        code_title = clean(heading.get_text(' ', strip=True))
+        match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$', code_title)
+        if match is None:
+            raise ValueError('catalog_source_structure_changed')
+        code, direction = match.groups()
+        suffix = code.split('.')[1]
+        row_level = {'03': 'bachelor', '05': 'specialist'}.get(suffix)
+        if row_level != review['level']:
+            continue
+        for inner in block.select('div.col-md-11.mx-3.pl-5'):
+            paragraph = inner.find('p')
+            if paragraph is None or 'Форма обучения' not in paragraph.get_text():
+                continue
+            profile_text = clean(paragraph.get_text(' ', strip=True))
+            form_match = re.search(r'Форма обучения:\s*(\S+)', profile_text)
+            if form_match is None or form_match.group(1) not in TSTU_FORMS:
+                raise ValueError('catalog_source_structure_changed')
+            row_form = TSTU_FORMS[form_match.group(1)]
+            if row_form != form:
+                continue
+            profile_match = re.search(r'Профиль:\s*(.*?)\.\s*Форма обучения:', profile_text)
+            profile = clean(profile_match.group(1)) if profile_match else ''
+            title = clean(f'{direction} — {profile}' if profile else direction)
+            items = [clean(item.get_text(' ', strip=True)) for item in inner.select('ul > li')]
+            budget = None
+            target = special = separate = paid = 0
+            for item in items:
+                values = re.findall(r'(\d+) мест', item)
+                if not values:
+                    continue
+                value = int(values[0])
+                if item.startswith('Бюджет (всего)'):
+                    budget = value
+                elif item.startswith('Договор'):
+                    paid = value
+                elif 'целевая квота' in item:
+                    target = value
+                elif 'особая квота' in item:
+                    special = value
+                elif 'отдельная квота' in item:
+                    separate = value
+                else:
+                    raise ValueError('catalog_source_structure_changed')
+            if budget is None and not paid:
+                continue
+            source_key = f'{code}:{title}:{form}'
+            if len(source_key) > 300 or len(title) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            if any(record['source_key'] == source_key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            if budget is None:
+                totals = dict(paid_total=paid)
+                record = _record(source_key, title, code, form, totals)
+                record['funding'], record['seats'] = 'paid', paid
+                _attach_place_groups(record, review, code, form, title, paid=paid)
+            else:
+                if special + separate + target > budget:
+                    raise ValueError('catalog_source_structure_changed')
+                general = budget - special - separate - target
+                totals = dict(budget_total=budget, paid_total=paid,
+                              special_quota=special, separate_quota=separate,
+                              target_quota=target)
+                record = _record(source_key, title, code, form, totals)
+                if budget > 0:
+                    record['funding'], record['seats'] = 'budget', budget
+                elif paid > 0:
+                    record['funding'], record['seats'] = 'paid', paid
+                else:
+                    continue
+                _attach_place_groups(record, review, code, form, title,
+                                     general=general, special=special,
+                                     separate=separate, target=target, paid=paid)
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['tstu-plan-2026-v1'] = tstu_plan_2026
+
+
+def _ystu_kcp_rows(body, review):
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_document') from error
+    rows = []
+    for page in pdf.pages:
+        text = page.extract_text() or ''
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        current = None
+        for line in lines:
+            match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s+(.*)$', line)
+            if match:
+                if current is not None:
+                    rows.append(current)
+                rest = clean(match.group(2))
+                total_match = re.match(r'^(.*?)\s+(\d{1,4})$', rest)
+                if total_match:
+                    rest, total = total_match.group(1), int(total_match.group(2))
+                else:
+                    total = None
+                current = dict(code=match.group(1), parts=[rest], total=total)
+                continue
+            if current is None or line.startswith(('ИТОГО', 'ИНСТИТУТ', 'Код', 'Наименование',
+                                                    'подготовки', 'Направленность', 'Контрольные',
+                                                    'количество', 'ОЧНАЯ', 'ПЛАН', 'Утверждаю',
+                                                    'Ректор', '_________________', '«')):
+                continue
+            if re.fullmatch(r'\d{1,4}', line):
+                if current['total'] is None:
+                    current['total'] = int(line)
+                continue
+            current['parts'].append(line)
+        if current is not None:
+            rows.append(current)
+    result = []
+    for row in rows:
+        title = clean(' '.join(row['parts']))
+        if row['total'] is None or not title:
+            raise ValueError('catalog_source_structure_changed')
+        result.append((row['code'], title, row['total']))
+    return result
+
+
+def ystu_kcp_2026(body, review):
+    """Yaroslavl State Technical University's approved 2026 KCP full-time plan.
+
+    The signed plan publishes a single budget total for every full-time
+    bachelor/specialist programme and closes at the published institute and
+    university totals. Quotas and paid places are not part of this KCP
+    document and stay unknown; no competition groups are invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+    if review['university_id'] != 'miccedu-341' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026 or review.get('study_form') != 'full-time':
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_document') from error
+    text = clean(' '.join((page.extract_text() or '') for page in pdf.pages))
+    if 'ПЛАН ПРИЕМА' not in text or '2026' not in text or 'ОЧНАЯ ФОРМА ОБУЧЕНИЯ' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    rows = _ystu_kcp_rows(body, review)
+    if 'ИТОГО по всем институтам 680' not in text:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for code, title, total in rows:
+        suffix = code.split('.')[1]
+        level = {'03': 'bachelor', '05': 'specialist'}.get(suffix)
+        if level != review['level']:
+            continue
+        if len(title) > 300:
+            title = title[:277].rsplit(' ', 1)[0] + '…'
+        source_key = f'{code}:{title[:220]}:full-time'
+        if len(source_key) > 300 or any(r['source_key'] == source_key for r in records):
+            continue
+        record = _record(source_key, title, code, 'full-time',
+                         dict(budget_total=total))
+        record['funding'], record['seats'] = 'budget', total
+        records.append(record)
+    if not records or sum(r['seats'] for r in records) <= 0:
+        raise ValueError('catalog_incomplete_document')
+    if sum(row[2] for row in rows) != 680:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['ystu-kcp-2026-v1'] = ystu_kcp_2026
+
+
+LGTU_FORMS = {
+    'бакалавриат-очная форма': ('bachelor', 'full-time'),
+    'специалитет-очная форма': ('specialist', 'full-time'),
+    'бакалавриат-очно-заочная форма': ('bachelor', 'part-time'),
+    'бакалавриат-заочная форма': ('bachelor', 'extramural'),
+}
+
+
+def _lgtu_norm(text):
+    return re.sub(r'\s*[-–—]\s*', '-', clean(text)).lower()
+
+
+def _lgtu_title(value):
+    value = clean(value)
+    value = re.sub(r'\b\d{1,4}\b', ' ', value)
+    for marker in ('Специалитет –', 'Бакалавриат –'):
+        if marker in value:
+            value = value[:value.index(marker)]
+    return clean(value)
+
+
+def lgtu_kcp_2026(body, review):
+    """Lipetsk State Technical University's official 2026 budget-place plan.
+
+    The document publishes full-time, part-time and extramural sections with
+    total, general-competition, special, separate and target places. A merged
+    target cell can cover several profile rows; those rows cannot be split
+    without inventing a quota and are skipped. Paid places come from a separate
+    document and are not mixed into this budget review.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+    if review['university_id'] != 'miccedu-117' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'part-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_document') from error
+    text = clean(' '.join((page.extract_text() or '') for page in pdf.pages))
+    if '2026/27 учебном году' not in text or 'Бакалавриат' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    bands = {'total': (460, 500), 'general': (525, 560), 'special': (610, 640),
+             'separate': (675, 710), 'target': (750, 785)}
+    rows = []
+    last_scope = None
+    for page in pdf.pages:
+        fragments = []
+
+        def visit(fragment, cm, tm, font_dict, font_size):
+            if fragment.strip():
+                fragments.append((round(tm[5], 1), round(tm[4], 1), fragment.strip()))
+
+        page.extract_text(visitor_text=visit)
+        lines = []
+        for y, x, fragment in sorted(fragments, key=lambda f: (-f[0], f[1])):
+            if lines and abs(lines[-1][0] - y) <= 2.2:
+                lines[-1][1].append((x, fragment))
+            else:
+                lines.append((y, [(x, fragment)]))
+        headings = []
+        codes = []
+        for y, chunks in lines:
+            joined = ' '.join(item for _, item in chunks)
+            key = _lgtu_norm(joined)
+            for prefix, scope in LGTU_FORMS.items():
+                if key.startswith(prefix):
+                    headings.append((y, scope))
+                    break
+            piece = ''.join(item for x, item in chunks if 85 <= x < 135).replace(' ', '')
+            if re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', piece):
+                codes.append((y, piece))
+        page_rows = []
+        for y, code in codes:
+            above = [heading for heading in headings if heading[0] >= y]
+            scope = above[-1][1] if above else last_scope
+            page_rows.append(dict(y=y, code=code, scope=scope, values={}, title=''))
+        if headings:
+            last_scope = headings[-1][1]
+        page_rows.sort(key=lambda row: -row['y'])
+        for index, row in enumerate(page_rows):
+            lower = (page_rows[index + 1]['y'] + 5) if index + 1 < len(page_rows) else -10 ** 6
+            upper = row['y'] + 8
+            for key, (low, high) in bands.items():
+                for yy, xx, fragment in fragments:
+                    if low <= xx <= high and fragment.isdigit() and lower < yy <= upper:
+                        row['values'][key] = row['values'].get(key, 0) + int(fragment)
+        text_lines = [line.strip() for line in (page.extract_text() or '').splitlines() if line.strip()]
+        text_codes = []
+        current = None
+        for line in text_lines:
+            match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s*(.*)$', line)
+            if match:
+                current = dict(code=match.group(1), title=match.group(2))
+                text_codes.append(current)
+                continue
+            if current is not None:
+                current['title'] = f"{current['title']} {line}".strip()
+        if len(text_codes) != len(page_rows):
+            raise ValueError('catalog_source_structure_changed')
+        for row, text_row in zip(page_rows, text_codes):
+            if row['code'] != text_row['code']:
+                raise ValueError('catalog_source_structure_changed')
+            row['title'] = _lgtu_title(text_row['title'])
+        rows.extend(page_rows)
+    records = []
+    for row in rows:
+        scope = row['scope']
+        if scope != (review['level'], form):
+            continue
+        values = row['values']
+        total = values.get('total', 0)
+        general = values.get('general', 0)
+        special = values.get('special', 0)
+        separate = values.get('separate', 0)
+        target = values.get('target', 0)
+        if total <= 0:
+            continue
+        if total != general + special + separate + target:
+            continue
+        if target != total - general - special - separate:
+            continue
+        title = row['title']
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f"{row['code']}:{title}:{form}"
+        if len(source_key) > 300 or any(r['source_key'] == source_key for r in records):
+            continue
+        totals = dict(budget_total=total, special_quota=special,
+                      separate_quota=separate, target_quota=target)
+        record = _record(source_key, title, row['code'], form, totals)
+        record['funding'], record['seats'] = 'budget', total
+        _attach_place_groups(record, review, row['code'], form, title,
+                             general=general, special=special,
+                             separate=separate, target=target)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['lgtu-kcp-2026-v1'] = lgtu_kcp_2026
+
+
+TSUTMB_FORMS = (('full-time', 'total_ft', 'paid_ft'),
+                ('part-time', 'total_pt', 'paid_pt'),
+                ('extramural', 'total_ext', 'paid_ext'))
+TSUTMB_TITLE_STOP = ('ИТОГО', 'ИНСТИТУТ', 'информация будет', 'Ректор', 'Утверждаю')
+
+
+def _tsutmb_title(text):
+    return clean(re.sub(r'\b\d{1,4}\b', ' ', text))
+
+
+def tsutmb_plan_2026(body, review):
+    """Derzhavin Tambov State University's official 2026 place plan.
+
+    The "without quotas" appendix publishes only the budget total and paid
+    places for each programme and study form, so quota groups are not invented.
+    Profile sub-rows and titles split across pages are skipped when the
+    published programme identity cannot be reconstructed unambiguously.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+    if review['university_id'] != 'miccedu-284' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'part-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_document') from error
+    full_text = clean(' '.join((page.extract_text() or '') for page in pdf.pages))
+    if '2026' not in full_text or 'без указания квот' not in full_text:
+        raise ValueError('catalog_campaign_mismatch')
+    bands = {'total_ft': (200, 222), 'total_pt': (240, 262), 'total_ext': (278, 296),
+             'paid_ft': (718, 742), 'paid_pt': (753, 778), 'paid_ext': (788, 812)}
+    code_re = re.compile(r'\b\d{2}\.\d{2}\.\d{2}\b')
+    rows = []
+    pending = []
+    for page in pdf.pages:
+        fragments = []
+
+        def visit(fragment, cm, tm, font_dict, font_size):
+            if fragment.strip():
+                fragments.append((round(tm[5], 1), round(tm[4], 1), fragment.strip()))
+
+        page.extract_text(visitor_text=visit)
+        coords = []
+        lines = []
+        for y, x, fragment in sorted(fragments, key=lambda f: (-f[0], f[1])):
+            if lines and abs(lines[-1][0] - y) <= 2.2:
+                lines[-1][1].append((x, fragment))
+            else:
+                lines.append((y, [(x, fragment)]))
+        for y, chunks in lines:
+            piece = ''.join(item for x, item in chunks if 135 <= x < 195).replace(' ', '')
+            if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', piece):
+                continue
+            values = {}
+            for key, (low, high) in bands.items():
+                digits = ''.join(item for xx, item in chunks
+                                 if low <= xx <= high and item.isdigit())
+                values[key] = int(digits) if digits else 0
+            coords.append((piece, values))
+        text_lines = [line.strip() for line in (page.extract_text() or '').splitlines() if line.strip()]
+        first_code = next((i for i, line in enumerate(text_lines) if code_re.search(line)), None)
+        if first_code is None:
+            continue
+        header_end = max(i for i in range(first_code) if text_lines[i].startswith('обучения'))
+        data_lines = text_lines[header_end + 1:]
+        if pending:
+            data_lines = pending + data_lines
+            pending = []
+        titles = []
+        buffer = []
+        just_emitted = False
+        in_subrows = False
+        for line in data_lines:
+            match = code_re.search(line)
+            if match:
+                titles.append((match.group(0), clean(' '.join(buffer + [line[:match.start()]]))))
+                buffer = []
+                just_emitted = True
+                in_subrows = False
+                continue
+            if just_emitted:
+                if line.startswith(('профиль', 'специализация')):
+                    just_emitted = False
+                    in_subrows = True
+                    if re.search(r'\d', line):
+                        in_subrows = False
+                    continue
+                just_emitted = False
+                buffer.append(line)
+                continue
+            if in_subrows:
+                if re.search(r'\d', line):
+                    in_subrows = False
+                continue
+            buffer.append(line)
+        if buffer:
+            pending = buffer
+        if len(coords) != len(titles) or [c for c, _ in coords] != [t for t, _ in titles]:
+            raise ValueError('catalog_source_structure_changed')
+        for (code, values), (_, title) in zip(coords, titles):
+            rows.append((code, title, values))
+    records = []
+    for code, raw_title, values in rows:
+        suffix = code.split('.')[1]
+        level = {'03': 'bachelor', '05': 'specialist'}.get(suffix)
+        if level != review['level']:
+            continue
+        title = _tsutmb_title(raw_title)
+        if (not title or len(title) > 300 or any(stop in title for stop in TSUTMB_TITLE_STOP)
+                or any(char.isdigit() for char in title)
+                or title.startswith(('профиль', 'специализация', 'деятельности»',
+                                     'тренировка»', 'образование (', 'технологиях)'))
+                or title.count('профиль') + title.count('специализация') > 1
+                or title.endswith(('и', 'в', 'на', 'с', 'по', 'для', 'служебной',
+                                   'Спортивная', 'Педагогическое', 'профиль',
+                                   'специализация', 'деятельности»', 'тренировка»'))):
+            continue
+        total_key = next(key for row_form, key, _ in TSUTMB_FORMS if row_form == form)
+        paid_key = next(key for row_form, _, key in TSUTMB_FORMS if row_form == form)
+        budget = values[total_key]
+        paid = values[paid_key]
+        if not budget and not paid:
+            continue
+        source_key = f'{code}:{title}:{form}'
+        if len(source_key) > 300 or any(record['source_key'] == source_key for record in records):
+            continue
+        totals = dict(budget_total=budget, paid_total=paid)
+        record = _record(source_key, title, code, form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        _attach_place_groups(record, review, code, form, title, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['tsutmb-plan-2026-v1'] = tsutmb_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
