@@ -190,6 +190,7 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'ispu-specialist-full-time-places-2026': ('miccedu-78', 2026),
         'isu-bachelor-places-2026': ('miccedu-83', 2026),
         'isu-specialist-places-2026': ('miccedu-83', 2026),
+        'isuct-bachelor-full-time-plan-2026': ('miccedu-77', 2026),
         'ivgu-bachelor-full-time-kcp-2026': ('miccedu-76', 2026),
         'ivgu-bachelor-part-time-kcp-2026': ('miccedu-76', 2026),
         'ivgu-specialist-full-time-kcp-2026': ('miccedu-76', 2026),
@@ -1582,3 +1583,26 @@ def test_kgasu_2026_reviews_use_programme_rows_not_profile_subtotals():
                      if p['code'] == '08.03.01' and p['study_form'] == 'part-time')
     assert paid_only['admission_totals']['paid_total'] == 335
     assert paid_only['admission_totals']['budget_total'] == 25
+
+
+def test_isuct_2026_review_uses_only_the_full_time_block():
+    review, = [r for r in load_reviews() if r['university_id'] == 'miccedu-77']
+    assert review['key'] == 'isuct-bachelor-full-time-plan-2026'
+    assert review['study_form'] == 'full-time'
+    programmes = review['programs']
+    assert len(programmes) == 15
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 506
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 265
+    assert sum(len(p['groups']) for p in programmes) == 55
+    assert {p['study_form'] for p in programmes} == {'full-time'}
+    exact = next(p for p in programmes if p['code'] == '18.03.01'
+                 and p['title'].startswith('Химическая технология —'))
+    assert exact['admission_totals'] == {
+        'budget_total': 160, 'paid_total': 30, 'special_quota': 16,
+        'separate_quota': 16, 'target_quota': 37}
+    assert len(exact['groups']) == 5
+    foreign = next(p for p in programmes if p['code'] == '04.03.01'
+                   and 'для иностранных граждан' in p['title'])
+    assert foreign['funding'] == 'paid' and foreign['seats'] == 50
+    assert foreign['admission_totals']['budget_total'] == 0
+    assert all('ОЧНО-ЗАОЧНАЯ' not in p['title'] for p in programmes)

@@ -115906,6 +115906,843 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "isuct-bachelor-full-time-plan-2026",
+      "university_id": "miccedu-77",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "isuct-bachelor-full-time-plan-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ивановский государственный химико-технологический университет\"",
+      "university_url": "https://www.isuct.ru",
+      "region": "Ивановская область",
+      "url": "https://www.isuct.ru/admission/enrollment-campaign/plan-bachelor",
+      "final_url": "https://www.isuct.ru/admission/enrollment-campaign/plan-bachelor",
+      "original_sha256": "abd15c98b2b267b357a5cf11305f679f9878154445eaca78c69e492aef2ad515",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "isuct-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "04.03.01:Химия:Медицинская и фармацевтическая химия (сетевая программа совместно с ФГБОУ ВО \"Ивановский государственный медицинский университет\" и ФГБУН \"Институт химии растворов им. Г.А. Крестова Российской академии наук\"):full-time"
+        },
+        {
+          "source_key": "04.03.01:Химия (для иностранных граждан) (образовательная программа, реализуемая на английском языке):Химическая экспертиза и функциональные материалы:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника:Микроэлектроника и твердотельная электроника:full-time"
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование:Технологические машины и оборудование химических и нефтехимических производств:full-time"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:Автоматизация технологических процессов и производств:full-time"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:Химическая технология неорганических веществ:full-time"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология (для иностранных граждан) (образовательная программа, реализуемая на английском языке):Химическая технология:full-time"
+        },
+        {
+          "source_key": "19.03.02:Продукты питания из растительного сырья:Технология жиров, эфирных масел и парфюмерно-косметических продуктов:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:Инженерная защита окружающей среды:full-time"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов:Современные композиционные материалы в энергетике и нефтехимии:full-time"
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах:Системы и средства автоматизации технологических процессов:full-time"
+        },
+        {
+          "source_key": "29.03.02:Технологии и проектирование текстильных изделий:Текстильное материаловедение и товарная экспертиза:full-time"
+        },
+        {
+          "source_key": "29.03.04:Технология художественной обработки материалов:Технология художественной обработки материалов:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:Цифровые технологии и управление бизнесом:full-time"
+        }
+      ],
+      "review_method": "Official Ivanovo State University of Chemistry and Technology 2026 full-time bachelor place plan (https://www.isuct.ru/admission/enrollment-campaign/plan-bachelor). Every row publishes the budget total, special, separate and target places plus paid places; general competition seats are the budget total minus the three quotas. The second block mixes part-time and extramural paid places without separating the forms and is out of scope.",
+      "programs": [
+        {
+          "source_key": "04.03.01:Химия:Медицинская и фармацевтическая химия (сетевая программа совместно с ФГБОУ ВО \"Ивановский государственный медицинский университет\" и ФГБУН \"Институт химии растворов им. Г.А. Крестова Российской академии наук\"):full-time",
+          "title": "Химия — Медицинская и фармацевтическая химия (сетевая программа совместно с ФГБОУ ВО \"Ивановский государственный медицинский университет\" и ФГБУН \"Институт химии растворов им. Г.А. Крестова Российской академии наук\"); Химическая экспертиза и химия функциональных материалов",
+          "code": "04.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "paid_total": 30,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "dfb40163-6a18-5c5a-8add-f0f42fd5e979",
+              "official_id": "04.03.01:full-time:budget:general:abfa404969e2af60",
+              "title": "Химия — Медицинская и фармацевтическая химия (сетевая программа совместно с ФГБОУ ВО \"Ивановский государственный медицинский университет\" и ФГБУН \"Институт химии растворов им. Г.А. Крестова Российской академии наук\"); Химическая экспертиза и химия функциональных материалов · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 39
+            },
+            {
+              "id": "af1df0f6-4a11-5b1b-9c48-6fbc16750760",
+              "official_id": "04.03.01:full-time:budget:special-quota:abfa404969e2af60",
+              "title": "Химия — Медицинская и фармацевтическая химия (сетевая программа совместно с ФГБОУ ВО \"Ивановский государственный медицинский университет\" и ФГБУН \"Институт химии растворов им. Г.А. Крестова Российской академии наук\"); Химическая экспертиза и химия функциональных материалов · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "1d86c303-b1db-5e79-b0d4-08239bf7069f",
+              "official_id": "04.03.01:full-time:budget:separate-quota:abfa404969e2af60",
+              "title": "Химия — Медицинская и фармацевтическая химия (сетевая программа совместно с ФГБОУ ВО \"Ивановский государственный медицинский университет\" и ФГБУН \"Институт химии растворов им. Г.А. Крестова Российской академии наук\"); Химическая экспертиза и химия функциональных материалов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "7e2b61e3-a3c7-57c4-8e41-82a0a313be7c",
+              "official_id": "04.03.01:full-time:budget:target-quota:abfa404969e2af60",
+              "title": "Химия — Медицинская и фармацевтическая химия (сетевая программа совместно с ФГБОУ ВО \"Ивановский государственный медицинский университет\" и ФГБУН \"Институт химии растворов им. Г.А. Крестова Российской академии наук\"); Химическая экспертиза и химия функциональных материалов · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "948af229-73c7-5cf1-b924-8e5539b0a1f5",
+              "official_id": "04.03.01:full-time:paid:general:abfa404969e2af60",
+              "title": "Химия — Медицинская и фармацевтическая химия (сетевая программа совместно с ФГБОУ ВО \"Ивановский государственный медицинский университет\" и ФГБУН \"Институт химии растворов им. Г.А. Крестова Российской академии наук\"); Химическая экспертиза и химия функциональных материалов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "04.03.01:Химия (для иностранных граждан) (образовательная программа, реализуемая на английском языке):Химическая экспертиза и функциональные материалы:full-time",
+          "title": "Химия (для иностранных граждан) (образовательная программа, реализуемая на английском языке) — Химическая экспертиза и функциональные материалы",
+          "code": "04.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 50,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "503b595b-f0bd-589e-ae1a-990768e32e8d",
+              "official_id": "04.03.01:full-time:paid:general:9270aedae2d8951a",
+              "title": "Химия (для иностранных граждан) (образовательная программа, реализуемая на английском языке) — Химическая экспертиза и функциональные материалы · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии — Информационные системы и технологии; Анализ данных и цифровые технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 81,
+          "admission_totals": {
+            "budget_total": 81,
+            "paid_total": 40,
+            "special_quota": 9,
+            "separate_quota": 9,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "9a285702-9c98-5ca3-9e2b-d5e4fd83cc53",
+              "official_id": "09.03.02:full-time:budget:general:d47e65dadd5ae77a",
+              "title": "Информационные системы и технологии — Информационные системы и технологии; Анализ данных и цифровые технологии · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 63
+            },
+            {
+              "id": "a7b9efc7-1ba8-5dee-869b-e21fb338c51d",
+              "official_id": "09.03.02:full-time:budget:special-quota:d47e65dadd5ae77a",
+              "title": "Информационные системы и технологии — Информационные системы и технологии; Анализ данных и цифровые технологии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 9
+            },
+            {
+              "id": "92827086-dbe4-5118-af15-bf10240457e8",
+              "official_id": "09.03.02:full-time:budget:separate-quota:d47e65dadd5ae77a",
+              "title": "Информационные системы и технологии — Информационные системы и технологии; Анализ данных и цифровые технологии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 9
+            },
+            {
+              "id": "e138ba8f-cbf2-5d49-9ea5-910afcf7027c",
+              "official_id": "09.03.02:full-time:paid:general:d47e65dadd5ae77a",
+              "title": "Информационные системы и технологии — Информационные системы и технологии; Анализ данных и цифровые технологии · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        },
+        {
+          "source_key": "11.03.04:Электроника и наноэлектроника:Микроэлектроника и твердотельная электроника:full-time",
+          "title": "Электроника и наноэлектроника — Микроэлектроника и твердотельная электроника",
+          "code": "11.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27,
+            "paid_total": 0,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "2a627720-82d9-5257-8142-e48335f42c3d",
+              "official_id": "11.03.04:full-time:budget:general:0617da37a1d5136b",
+              "title": "Электроника и наноэлектроника — Микроэлектроника и твердотельная электроника · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 21
+            },
+            {
+              "id": "1fe185d3-9f05-5d0f-afab-a7bab982a73d",
+              "official_id": "11.03.04:full-time:budget:special-quota:0617da37a1d5136b",
+              "title": "Электроника и наноэлектроника — Микроэлектроника и твердотельная электроника · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "86598ba6-0084-5e95-9079-c411d577661a",
+              "official_id": "11.03.04:full-time:budget:separate-quota:0617da37a1d5136b",
+              "title": "Электроника и наноэлектроника — Микроэлектроника и твердотельная электроника · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.02:Технологические машины и оборудование:Технологические машины и оборудование химических и нефтехимических производств:full-time",
+          "title": "Технологические машины и оборудование — Технологические машины и оборудование химических и нефтехимических производств",
+          "code": "15.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 0,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 16
+          },
+          "groups": [
+            {
+              "id": "c2e5751b-619c-565c-8ce0-b65dbddf056c",
+              "official_id": "15.03.02:full-time:budget:general:ccf80924e124c1a6",
+              "title": "Технологические машины и оборудование — Технологические машины и оборудование химических и нефтехимических производств · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "7a10cd10-79cf-5fc3-873c-b05a36cf2ad0",
+              "official_id": "15.03.02:full-time:budget:special-quota:ccf80924e124c1a6",
+              "title": "Технологические машины и оборудование — Технологические машины и оборудование химических и нефтехимических производств · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "b1d7da21-74f9-5564-81f9-c08fd7834368",
+              "official_id": "15.03.02:full-time:budget:separate-quota:ccf80924e124c1a6",
+              "title": "Технологические машины и оборудование — Технологические машины и оборудование химических и нефтехимических производств · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "08563b82-f769-5901-ac50-8f8bd8f2375e",
+              "official_id": "15.03.02:full-time:budget:target-quota:ccf80924e124c1a6",
+              "title": "Технологические машины и оборудование — Технологические машины и оборудование химических и нефтехимических производств · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 16
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:Автоматизация технологических процессов и производств:full-time",
+          "title": "Автоматизация технологических процессов и производств — Автоматизация технологических процессов и производств",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 10
+          },
+          "groups": [
+            {
+              "id": "15097bb3-8217-5ce3-a21f-b7ee6f7e9198",
+              "official_id": "15.03.04:full-time:budget:general:6da587fcced948cd",
+              "title": "Автоматизация технологических процессов и производств — Автоматизация технологических процессов и производств · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "b32ab8c9-6588-5b28-9a9f-45d3f15d94c5",
+              "official_id": "15.03.04:full-time:budget:special-quota:6da587fcced948cd",
+              "title": "Автоматизация технологических процессов и производств — Автоматизация технологических процессов и производств · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "854c3089-f467-560e-be0e-46888181c269",
+              "official_id": "15.03.04:full-time:budget:separate-quota:6da587fcced948cd",
+              "title": "Автоматизация технологических процессов и производств — Автоматизация технологических процессов и производств · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "6d18b974-69bd-5520-99d5-9cbc66520e54",
+              "official_id": "15.03.04:full-time:budget:target-quota:6da587fcced948cd",
+              "title": "Автоматизация технологических процессов и производств — Автоматизация технологических процессов и производств · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 10
+            },
+            {
+              "id": "a9750704-a1cd-5717-bd50-40eb40a10d91",
+              "official_id": "15.03.04:full-time:paid:general:6da587fcced948cd",
+              "title": "Автоматизация технологических процессов и производств — Автоматизация технологических процессов и производств · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:Химическая технология неорганических веществ:full-time",
+          "title": "Химическая технология — Химическая технология неорганических веществ; Технология керамики и стекла; Технологии полимерных, композиционных материалов и защитных покрытий; Химическая, био- и нанотехнологии текстиля; Химическая технология химико-фармацевтических препаратов и…",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 160,
+          "admission_totals": {
+            "budget_total": 160,
+            "paid_total": 30,
+            "special_quota": 16,
+            "separate_quota": 16,
+            "target_quota": 37
+          },
+          "groups": [
+            {
+              "id": "3d78754c-4c3e-5407-ba69-9d35be2ebafd",
+              "official_id": "18.03.01:full-time:budget:general:be000cf199c6071a",
+              "title": "Химическая технология — Химическая технология неорганических веществ; Технология керамики и стекла; Технологии полимерных, композиционных материалов и защитных покрытий; Химическая, био- и нанотехнологии текстиля; Химическая технология химико-фармацевтических препаратов и… · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 91
+            },
+            {
+              "id": "74c10d14-17d9-537d-950a-d9e34fa01536",
+              "official_id": "18.03.01:full-time:budget:special-quota:be000cf199c6071a",
+              "title": "Химическая технология — Химическая технология неорганических веществ; Технология керамики и стекла; Технологии полимерных, композиционных материалов и защитных покрытий; Химическая, био- и нанотехнологии текстиля; Химическая технология химико-фармацевтических препаратов и… · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 16
+            },
+            {
+              "id": "0ec84b99-ae17-57b2-8461-216cf27b2458",
+              "official_id": "18.03.01:full-time:budget:separate-quota:be000cf199c6071a",
+              "title": "Химическая технология — Химическая технология неорганических веществ; Технология керамики и стекла; Технологии полимерных, композиционных материалов и защитных покрытий; Химическая, био- и нанотехнологии текстиля; Химическая технология химико-фармацевтических препаратов и… · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 16
+            },
+            {
+              "id": "ccaf91fc-dfa1-572b-8f4c-a71a3accad42",
+              "official_id": "18.03.01:full-time:budget:target-quota:be000cf199c6071a",
+              "title": "Химическая технология — Химическая технология неорганических веществ; Технология керамики и стекла; Технологии полимерных, композиционных материалов и защитных покрытий; Химическая, био- и нанотехнологии текстиля; Химическая технология химико-фармацевтических препаратов и… · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 37
+            },
+            {
+              "id": "61b98386-67c8-584c-840f-bdbdf5921679",
+              "official_id": "18.03.01:full-time:paid:general:be000cf199c6071a",
+              "title": "Химическая технология — Химическая технология неорганических веществ; Технология керамики и стекла; Технологии полимерных, композиционных материалов и защитных покрытий; Химическая, био- и нанотехнологии текстиля; Химическая технология химико-фармацевтических препаратов и… · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "18.03.01:Химическая технология (для иностранных граждан) (образовательная программа, реализуемая на английском языке):Химическая технология:full-time",
+          "title": "Химическая технология (для иностранных граждан) (образовательная программа, реализуемая на английском языке) — Химическая технология",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c65e216b-801e-555e-b53e-6617b878ba0f",
+              "official_id": "18.03.01:full-time:paid:general:f36106c13b3d73dd",
+              "title": "Химическая технология (для иностранных граждан) (образовательная программа, реализуемая на английском языке) — Химическая технология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "19.03.02:Продукты питания из растительного сырья:Технология жиров, эфирных масел и парфюмерно-косметических продуктов:full-time",
+          "title": "Продукты питания из растительного сырья — Технология жиров, эфирных масел и парфюмерно-косметических продуктов",
+          "code": "19.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 20,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "51b42622-7f4b-50e1-88a3-e25698a7ab3f",
+              "official_id": "19.03.02:full-time:budget:general:bcf19e82bec61124",
+              "title": "Продукты питания из растительного сырья — Технология жиров, эфирных масел и парфюмерно-косметических продуктов · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 23
+            },
+            {
+              "id": "33e1b35c-cc27-5bfb-a26c-91373808fbd5",
+              "official_id": "19.03.02:full-time:budget:special-quota:bcf19e82bec61124",
+              "title": "Продукты питания из растительного сырья — Технология жиров, эфирных масел и парфюмерно-косметических продуктов · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "293dfd2a-d524-5258-ad45-820632b55c8d",
+              "official_id": "19.03.02:full-time:budget:separate-quota:bcf19e82bec61124",
+              "title": "Продукты питания из растительного сырья — Технология жиров, эфирных масел и парфюмерно-косметических продуктов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "39476071-7eed-5734-88e2-2ae572cbb33d",
+              "official_id": "19.03.02:full-time:budget:target-quota:bcf19e82bec61124",
+              "title": "Продукты питания из растительного сырья — Технология жиров, эфирных масел и парфюмерно-косметических продуктов · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "580a4aba-d3ca-5e6f-b871-41de6dbd80bd",
+              "official_id": "19.03.02:full-time:paid:general:bcf19e82bec61124",
+              "title": "Продукты питания из растительного сырья — Технология жиров, эфирных масел и парфюмерно-косметических продуктов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:Инженерная защита окружающей среды:full-time",
+          "title": "Техносферная безопасность — Инженерная защита окружающей среды",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 0,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "f3a1e77e-5852-5156-8d30-adf1016bd915",
+              "official_id": "20.03.01:full-time:budget:general:50b2bb315d80bf26",
+              "title": "Техносферная безопасность — Инженерная защита окружающей среды · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "326a70ca-69ff-5db1-bc84-44a3531cff3f",
+              "official_id": "20.03.01:full-time:budget:special-quota:50b2bb315d80bf26",
+              "title": "Техносферная безопасность — Инженерная защита окружающей среды · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "3413fbf3-e8c6-52f0-900d-c9d2c9db679a",
+              "official_id": "20.03.01:full-time:budget:separate-quota:50b2bb315d80bf26",
+              "title": "Техносферная безопасность — Инженерная защита окружающей среды · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов:Современные композиционные материалы в энергетике и нефтехимии:full-time",
+          "title": "Материаловедение и технологии материалов — Современные композиционные материалы в энергетике и нефтехимии",
+          "code": "22.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 0,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "a34c56b8-3b91-5cb6-ac8c-058c975b9d85",
+              "official_id": "22.03.01:full-time:budget:general:8e08bd858f8b2bda",
+              "title": "Материаловедение и технологии материалов — Современные композиционные материалы в энергетике и нефтехимии · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "01f811f8-edc0-5463-8aaa-aaf369f61ee8",
+              "official_id": "22.03.01:full-time:budget:special-quota:8e08bd858f8b2bda",
+              "title": "Материаловедение и технологии материалов — Современные композиционные материалы в энергетике и нефтехимии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "a51bd88b-b648-5329-b893-5ba5ee298b15",
+              "official_id": "22.03.01:full-time:budget:separate-quota:8e08bd858f8b2bda",
+              "title": "Материаловедение и технологии материалов — Современные композиционные материалы в энергетике и нефтехимии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "0f80e7ab-2729-5690-9975-c84290cd27ab",
+              "official_id": "22.03.01:full-time:budget:target-quota:8e08bd858f8b2bda",
+              "title": "Материаловедение и технологии материалов — Современные композиционные материалы в энергетике и нефтехимии · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.04:Управление в технических системах:Системы и средства автоматизации технологических процессов:full-time",
+          "title": "Управление в технических системах — Системы и средства автоматизации технологических процессов",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "a4752887-9d8e-5d6f-aff2-93812a20b9eb",
+              "official_id": "27.03.04:full-time:budget:general:fe8da863049d7c7d",
+              "title": "Управление в технических системах — Системы и средства автоматизации технологических процессов · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "f9e0e818-fcb1-5195-8790-00d6507012bf",
+              "official_id": "27.03.04:full-time:budget:special-quota:fe8da863049d7c7d",
+              "title": "Управление в технических системах — Системы и средства автоматизации технологических процессов · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "e7eddd5c-6067-5c1e-adec-a1d4e6cbdcf9",
+              "official_id": "27.03.04:full-time:budget:separate-quota:fe8da863049d7c7d",
+              "title": "Управление в технических системах — Системы и средства автоматизации технологических процессов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "7a9c05c3-8cc1-52c5-95c4-4363d6ed01fb",
+              "official_id": "27.03.04:full-time:budget:target-quota:fe8da863049d7c7d",
+              "title": "Управление в технических системах — Системы и средства автоматизации технологических процессов · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "d2603a24-317d-5638-8ddf-2293fb18fd3a",
+              "official_id": "27.03.04:full-time:paid:general:fe8da863049d7c7d",
+              "title": "Управление в технических системах — Системы и средства автоматизации технологических процессов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "29.03.02:Технологии и проектирование текстильных изделий:Текстильное материаловедение и товарная экспертиза:full-time",
+          "title": "Технологии и проектирование текстильных изделий — Текстильное материаловедение и товарная экспертиза",
+          "code": "29.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 4
+          },
+          "groups": [
+            {
+              "id": "3762b394-8cee-5353-9098-646ee849b08b",
+              "official_id": "29.03.02:full-time:budget:general:e1346a43676a0ca3",
+              "title": "Технологии и проектирование текстильных изделий — Текстильное материаловедение и товарная экспертиза · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 12
+            },
+            {
+              "id": "f847b6b9-4ca9-55c6-9f53-69db329920a6",
+              "official_id": "29.03.02:full-time:budget:special-quota:e1346a43676a0ca3",
+              "title": "Технологии и проектирование текстильных изделий — Текстильное материаловедение и товарная экспертиза · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "e4ba7951-e30c-5224-8980-ae6820eb71aa",
+              "official_id": "29.03.02:full-time:budget:separate-quota:e1346a43676a0ca3",
+              "title": "Технологии и проектирование текстильных изделий — Текстильное материаловедение и товарная экспертиза · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "3de7eef0-31c0-5578-836e-e2d51d252230",
+              "official_id": "29.03.02:full-time:budget:target-quota:e1346a43676a0ca3",
+              "title": "Технологии и проектирование текстильных изделий — Текстильное материаловедение и товарная экспертиза · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            },
+            {
+              "id": "f7439c40-c0b3-595c-b176-491e54ee458a",
+              "official_id": "29.03.02:full-time:paid:general:e1346a43676a0ca3",
+              "title": "Технологии и проектирование текстильных изделий — Текстильное материаловедение и товарная экспертиза · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "29.03.04:Технология художественной обработки материалов:Технология художественной обработки материалов:full-time",
+          "title": "Технология художественной обработки материалов — Технология художественной обработки материалов",
+          "code": "29.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "d637e48d-b68a-52cc-a1cb-c889222f2b45",
+              "official_id": "29.03.04:full-time:budget:general:bb0a8bf2b77e1bd3",
+              "title": "Технология художественной обработки материалов — Технология художественной обработки материалов · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "38d588dc-346b-5c59-b71f-f168ae9328a9",
+              "official_id": "29.03.04:full-time:budget:special-quota:bb0a8bf2b77e1bd3",
+              "title": "Технология художественной обработки материалов — Технология художественной обработки материалов · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "3ab890f0-9e3c-5f6e-a196-7ee0b4832428",
+              "official_id": "29.03.04:full-time:budget:separate-quota:bb0a8bf2b77e1bd3",
+              "title": "Технология художественной обработки материалов — Технология художественной обработки материалов · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "b4fd5b80-6eb7-5f0d-a3b6-3d99e7005c96",
+              "official_id": "29.03.04:full-time:paid:general:bb0a8bf2b77e1bd3",
+              "title": "Технология художественной обработки материалов — Технология художественной обработки материалов · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:Цифровые технологии и управление бизнесом:full-time",
+          "title": "Менеджмент — Цифровые технологии и управление бизнесом; Международный производственный бизнес (сетевая программа совместно с ФГБОУ ВО «Государственный университет управления» г. Москва)",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "38193b8e-e50e-5a45-9aa3-6bee7cbbbf85",
+              "official_id": "38.03.02:full-time:paid:general:4a0bf1620a967420",
+              "title": "Менеджмент — Цифровые технологии и управление бизнесом; Международный производственный бизнес (сетевая программа совместно с ФГБОУ ВО «Государственный университет управления» г. Москва) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

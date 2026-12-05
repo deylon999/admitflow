@@ -5397,6 +5397,73 @@ def kgasu_kcp_2026(doc, review):
 EXTRACTORS['kgasu-kcp-2026-v1'] = kgasu_kcp_2026
 
 
+def isuct_plan_2026(doc, review):
+    """IGCTU's official 2026 full-time bachelor place plan.
+
+    Every row publishes the budget total, special, separate and target places
+    plus paid places. General competition seats are the budget total minus the
+    three quotas. The page's second block mixes part-time and extramural paid
+    places without separating the forms and is out of this review's scope.
+    """
+    if review['university_id'] != 'miccedu-77' or review['level'] != 'bachelor':
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026 or review.get('study_form') != 'full-time':
+        raise ValueError('catalog_campaign_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Приемная кампания 2026' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 2:
+        raise ValueError('catalog_source_structure_changed')
+    header = clean(tables[0].find('tr').get_text(' ', strip=True))
+    if 'Количество бюджетных мест' not in header or 'Количество платных мест' not in header:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for tr in tables[0].find_all('tr')[1:]:
+        cells = tr.find_all(['th', 'td'], recursive=False)
+        if len(cells) != 6:
+            raise ValueError('catalog_source_structure_changed')
+        paragraphs = [clean(p.get_text(' ', strip=True)) for p in cells[0].find_all('p')]
+        paragraphs = [p for p in paragraphs if p]
+        match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$', paragraphs[0])
+        if match is None:
+            raise ValueError('catalog_source_structure_changed')
+        code, direction = match.groups()
+        programmes = [p for p in paragraphs[1:] if p.lower() != 'бакалавр']
+        if not programmes:
+            raise ValueError('catalog_source_structure_changed')
+        title = clean(f'{direction} — {"; ".join(programmes)}')
+        if len(title) > 280:
+            title = title[:277].rsplit(' ', 1)[0] + '…'
+        source_key = f'{code}:{direction}:{programmes[0]}:full-time'
+        if len(source_key) > 300 or any(record['source_key'] == source_key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        budget, special, separate, target, paid = [_places(cell) for cell in cells[1:6]]
+        if budget < special + separate + target:
+            raise ValueError('catalog_source_structure_changed')
+        general = budget - special - separate - target
+        totals = dict(budget_total=budget, paid_total=paid,
+                      special_quota=special, separate_quota=separate,
+                      target_quota=target)
+        record = _record(source_key, title, code, 'full-time', totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        else:
+            continue
+        _attach_place_groups(record, review, code, 'full-time', title,
+                             general=general, special=special, separate=separate,
+                             target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['isuct-plan-2026-v1'] = isuct_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

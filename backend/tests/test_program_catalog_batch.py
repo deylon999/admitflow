@@ -110,6 +110,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'ispu-bachelor-extramural-places-2026', 'ispu-bachelor-full-time-places-2026',
         'ispu-specialist-full-time-places-2026',
         'isu-bachelor-places-2026', 'isu-specialist-places-2026',
+        'isuct-bachelor-full-time-plan-2026',
         'itmo-ai-2026', 'itmo-aiengineer-2026', 'itmo-bioengineering-2026',
         'itmo-chemengineering-2026', 'itmo-cloud-2026', 'itmo-computer-systems-2026',
         'itmo-design-2026', 'itmo-devops-2026', 'itmo-ecotechnology-2026',
