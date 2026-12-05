@@ -12,13 +12,15 @@ from app.auth.account_discovery_models import AccountDiscoveryPreference
 from app.auth.account_profile_models import AccountProfile
 from app.auth.accounts import AccountUser
 from app.catalog.accreditation_registry import load_registry
-from app.catalog.discovery_types import DiscoveryFilters
+from app.catalog.discovery_types import DiscoveryFilters, Sort
 from app.catalog.national_catalog import load_catalog
 from app.catalog.product_catalog import catalogue_snapshot
 from app.core.schema_base import CamelModel
 
 
 class SavedFilters(DiscoveryFilters):
+    sort: Sort = 'relevance'
+
     @field_validator('q')
     @classmethod
     def public_text(cls, value):
@@ -26,7 +28,7 @@ class SavedFilters(DiscoveryFilters):
         if not value:
             return ''
         if (re.search(r"[^\w .,&+()'«»\-]", value) or re.search(r'[a-z0-9_-]{20,}', value, re.I)
-                or re.fullmatch(r'[\d +,-]+', value)):
+                or (re.fullmatch(r'[\d .,+-]+', value) and not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', value))):
             raise ValueError('public_search_only')
         return value
 

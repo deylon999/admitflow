@@ -92,5 +92,6 @@ class DiscoveryRank(CamelModel):
 
 
 class DiscoveryPage(ProgramPage):
+    personalization_available: bool = True
     regions: list[str]
     ranking: list[DiscoveryRank]

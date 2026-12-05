@@ -370,4 +370,4 @@
 - [ ] T341 Account profile: EGE scores, settings, privacy and owner isolation — **нужна проверка / завершение**
 - [ ] T342 Unified account access, login return and expired-session handling across routes — **нужна проверка / завершение**
 - [ ] T343 KAN-225: избранные программы и сравнение — **нужна проверка / завершение**
-- [ ] T344 KAN-224: персональная подборка программ — **в работе**
+- [ ] T344 KAN-224: персональная подборка программ — **нужна проверка / завершение**

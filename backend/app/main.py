@@ -131,7 +131,7 @@ def create_app(settings: Settings | None = None, *, registration_mailer=None):
     install_watchlist(app, database, owner, write_owner, config.secure_cookie, clock, lambda: uuid4())
 
     from app.catalog.product_catalog import install as install_product_catalog
-    install_product_catalog(app, database)
+    install_product_catalog(app, database, auth_enabled=config.auth_enabled)
     from .catalog.program_comparison import install as install_comparison
     install_comparison(app, database)
     return app
