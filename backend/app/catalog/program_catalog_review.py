@@ -8721,6 +8721,116 @@ def kant_places_2026(body, review):
 PDF_EXTRACTORS['kant-places-2026-v1'] = kant_places_2026
 
 
+KUZSTU_HEADER = (
+    'Код', 'Направление подготовки/специальность',
+    'КЦП (очная форма)', 'КЦП (очно-заочная форма)', 'КЦП (заочная форма)',
+    'Количество мест по договорам с оплатой стоимости обучения (очная форма)',
+    'Количество мест по договорам с оплатой стоимости обучения (очно-заочная форма)',
+    'Количество мест по договорам с оплатой стоимости обучения (заочная форма)',
+)
+
+
+def kuzstu_places_2026(doc, review):
+    level_code, form = _friend_b_scope(review, 'miccedu-111')
+    title = clean(doc.title.get_text()) if doc.title else ''
+    if ('Бакалавриат/специалитет (головной вуз)' not in title
+            or 'в 2026/27 учебном году (головной вуз)' not in clean(doc.get_text(' ', strip=True))):
+        raise ValueError('catalog_campaign_mismatch')
+    tables = [list(map(_friend_b_cells, table.find_all('tr'))) for table in doc.find_all('table')]
+    if len(tables) != 2 or not tables[0] or tables[0][0] != KUZSTU_HEADER:
+        raise ValueError('catalog_source_structure_changed')
+    rows = tables[0][1:-1]
+    footer = tables[0][-1]
+    if any(len(row) != 8 for row in rows) or footer[0] != 'Итого:' or len(footer) != 7:
+        raise ValueError('catalog_source_structure_changed')
+    totals = [0] * 6
+    observed = set()
+    index = NOSU_FORMS.index(form)
+    records = []
+    for raw_code, name, *places in rows:
+        code = raw_code.removesuffix('.')
+        if not re.fullmatch(r'\d{2}\.0[35]\.\d{2}', code) or not name or code in observed:
+            raise ValueError('catalog_source_structure_changed')
+        observed.add(code)
+        values = tuple(map(_friend_b_number, places))
+        totals = [total + (value or 0) for total, value in zip(totals, values, strict=True)]
+        budget, paid = values[index], values[index + 3]
+        if code[3:5] != level_code or not (budget or paid):
+            continue
+        record = _friend_b_program(code, name, form, budget, paid, None, None, None)
+        _attach_place_groups(record, review, code, form, name, paid=paid)
+        records.append(record)
+    if totals != list(map(_friend_b_number, footer[1:])):
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['kuzstu-places-2026-v1'] = kuzstu_places_2026
+
+
+VOGU_PLACES_HEADER = (
+    'Код', 'Направление подготовки',
+    'Количество мест в рамках контрольных цифр приема за счет бюджетных ассигнований федерального бюджета',
+    'Количество мест по договорам об образовании, заключаемым при приеме на обучение за счет средств физических и (или) юридических лиц',
+)
+
+
+def vogu_places_2026(body, review):
+    import pdfplumber
+
+    level_code, form = _friend_b_scope(review, 'miccedu-39')
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        if len(pdf.pages) != 6:
+            raise ValueError('catalog_source_structure_changed')
+        header = clean(pdf.pages[0].extract_text() or '')
+        if ('Вологодский государственный университет' not in header
+                or 'на 2026-2027 учебный год' not in header or '02.00-67/0011' not in header):
+            raise ValueError('catalog_campaign_mismatch')
+        tables = [_friend_b_pdf_rows(page, 4) for page in pdf.pages[1:]]
+    if any(table[:2] != [VOGU_PLACES_HEADER, ('1', '2', '3', '4')] for table in tables):
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    section = None
+    for code, name, budget_text, paid_text in (row for table in tables for row in table[2:]):
+        if not (name or budget_text or paid_text):
+            heading = re.fullmatch(r'Направление подготовки (бакалавриата|специалитета|магистратуры) Форма обучения: (\S+)', code)
+            if not heading or heading[2] not in SUSU_FORMS or section is not None:
+                raise ValueError('catalog_source_structure_changed')
+            section = ({'бакалавриата': '03', 'специалитета': '05', 'магистратуры': '04'}[heading[1]],
+                       SUSU_FORMS[heading[2]])
+            section_rows = []
+            continue
+        if not section:
+            raise ValueError('catalog_source_structure_changed')
+        budget, paid = map(_friend_b_number, (budget_text, paid_text))
+        if not code and name == 'ИТОГО:':
+            if (budget, paid) != (sum(row[2] or 0 for row in section_rows),
+                                  sum(row[3] or 0 for row in section_rows)):
+                raise ValueError('catalog_source_structure_changed')
+            if section == (level_code, form):
+                for code, name, budget, paid in section_rows:
+                    if re.search(r'\d$', name) or not (budget or paid):
+                        continue
+                    record = _friend_b_program(code, name, form, budget, paid, None, None, None)
+                    _attach_place_groups(record, review, code, form, name, paid=paid)
+                    records.append(record)
+            section = None
+            continue
+        if not re.fullmatch(r'\d{2}\.0[345]\.\d{2}', code) or code[3:5] != section[0] or not name:
+            raise ValueError('catalog_source_structure_changed')
+        section_rows.append((code, name, budget, paid))
+    if section is not None:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['vogu-places-2026-v1'] = vogu_places_2026
+
+
 def togu_places_2026(doc, review):
     """Pacific National University's official 2026 bachelor/specialist places.
 
