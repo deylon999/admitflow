@@ -363,6 +363,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'togu-bachelor-part-time-places-2026': ('miccedu-288', 2026),
         'togu-specialist-extramural-places-2026': ('miccedu-288', 2026),
         'togu-specialist-full-time-places-2026': ('miccedu-288', 2026),
+        'vyatka-bachelor-full-time-kcp-2026': ('miccedu-50', 2026),
+        'vyatka-specialist-full-time-kcp-2026': ('miccedu-50', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -2383,3 +2385,54 @@ def test_togu_2026_reviews_keep_published_place_columns():
     assert not any(p['code'] == '44.03.05' and p['study_form'] == 'extramural'
                    and 'История. Обществознание' in p['title']
                    for p in programmes)
+
+
+def test_vyatka_2026_reviews_read_full_time_place_columns():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-50'}
+    assert set(reviews) == {
+        'vyatka-bachelor-full-time-kcp-2026',
+        'vyatka-specialist-full-time-kcp-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['target_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['special_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['separate_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'vyatka-bachelor-full-time-kcp-2026': (41, 1239, 123, 140, 140, 573, 166),
+        'vyatka-specialist-full-time-kcp-2026': (6, 113, 7, 13, 13, 122, 23),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['content_type'] == 'application/pdf'
+        assert review['url'] == review['final_url']
+        assert 'scanned first page' in review['review_method']
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        assert {p['study_form'] for p in review['programs']} == {'full-time'}
+        assert all(len(p['source_key']) <= 300 and len(p['title']) <= 300
+                   for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 47
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 1352
+    assert sum(p['admission_totals']['target_quota'] for p in programmes) == 130
+    assert sum(p['admission_totals']['special_quota'] for p in programmes) == 153
+    assert sum(p['admission_totals']['separate_quota'] for p in programmes) == 153
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 695
+    assert sum(len(p['groups']) for p in programmes) == 189
+    exact = next(p for p in programmes if p['code'] == '08.03.01')
+    assert exact['admission_totals'] == {
+        'budget_total': 66, 'paid_total': 10, 'target_quota': 1,
+        'special_quota': 7, 'separate_quota': 7}
+    assert [(g['category'], g['seats']) for g in exact['groups']] == [
+        ('general', 51), ('special-quota', 7), ('separate-quota', 7),
+        ('target-quota', 1), ('general', 10)]
+    specialist = next(p for p in programmes if p['code'] == '10.05.02')
+    assert specialist['admission_totals'] == {
+        'budget_total': 30, 'paid_total': 10, 'target_quota': 1,
+        'special_quota': 3, 'separate_quota': 3}
+    assert [(g['category'], g['seats']) for g in specialist['groups']] == [
+        ('general', 23), ('special-quota', 3), ('separate-quota', 3),
+        ('target-quota', 1), ('general', 10)]

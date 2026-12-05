@@ -7923,6 +7923,110 @@ def togu_places_2026(doc, review):
 EXTRACTORS['togu-places-2026-v1'] = togu_places_2026
 
 
+VYATKA_LEVELS = {'bachelor': '03', 'specialist': '05'}
+VYATKA_EXPECTED = {
+    'bachelor': (41, 1239, 123, 140, 140, 573, 166),
+    'specialist': (6, 113, 7, 13, 13, 122, 23),
+}
+
+
+def _vyatka_places(value):
+    value = clean(value)
+    if value in ('', '-', '—'):
+        return 0
+    if not re.fullmatch(r'\d{1,6}', value):
+        return None
+    return int(value)
+
+
+def vyatka_plan_2026(body, review):
+    """Vyatka State University's official 2026 full-time place plan.
+
+    The PDF publishes one row per programme with total KCP places, target,
+    special and separate quotas and contract places. The scanned first page
+    (bachelor rows 1-7) has no text layer and is not published; the part-time,
+    extramural and distance-learning sections and master's rows are outside
+    this full-time review. Every published row closes to its quotas plus the
+    general-competition remainder.
+    """
+    import pdfplumber
+
+    if review['university_id'] != 'miccedu-50' or review['level'] not in VYATKA_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026 or review.get('study_form') != 'full-time':
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = pdfplumber.open(BytesIO(body))
+    except Exception as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    try:
+        if len(pdf.pages) < 6:
+            raise ValueError('catalog_source_structure_changed')
+        records = []
+        for page in pdf.pages[:6]:
+            for table in page.extract_tables():
+                for row in table:
+                    cells = [clean(cell) if cell else '' for cell in row]
+                    if len(cells) == 8 and re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[1]):
+                        code = cells[1]
+                        title = clean(cells[2])
+                        budget, target, special, separate, paid = [
+                            _vyatka_places(value) for value in cells[3:8]]
+                    elif len(cells) == 4 and re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[1]):
+                        code = cells[1]
+                        title = clean(cells[2])
+                        budget = target = special = separate = 0
+                        paid = _vyatka_places(cells[3])
+                    else:
+                        continue
+                    if None in (budget, target, special, separate, paid):
+                        continue
+                    if code.split('.')[1] != VYATKA_LEVELS[review['level']]:
+                        continue
+                    if budget < target + special + separate:
+                        raise ValueError('catalog_source_structure_changed')
+                    if not budget and not paid:
+                        continue
+                    general = budget - target - special - separate
+                    key = f'{code}:{title}:full-time'
+                    if len(title) > 250:
+                        title = title[:249].rstrip() + '…'
+                        key = f'{code}:{title}:full-time'
+                    if (not title or len(title) > 300 or len(key) > 300
+                            or any(record['source_key'] == key for record in records)):
+                        raise ValueError('catalog_program_identity_ambiguous')
+                    totals = dict(budget_total=budget, paid_total=paid,
+                                  special_quota=special, separate_quota=separate,
+                                  target_quota=target)
+                    record = _record(key, title, code, 'full-time', totals)
+                    if budget:
+                        record['funding'], record['seats'] = 'budget', budget
+                    else:
+                        record['funding'], record['seats'] = 'paid', paid
+                    _attach_place_groups(record, review, code, 'full-time', title,
+                                         general=general, special=special,
+                                         separate=separate, target=target, paid=paid)
+                    records.append(record)
+    finally:
+        pdf.close()
+    expected = VYATKA_EXPECTED[review['level']]
+    observed = (len(records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['target_quota'] for record in records),
+                sum(record['admission_totals']['special_quota'] for record in records),
+                sum(record['admission_totals']['separate_quota'] for record in records),
+                sum(record['admission_totals']['paid_total'] for record in records),
+                sum(len(record['groups']) for record in records))
+    if observed != expected:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['vyatka-plan-2026-v1'] = vyatka_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
