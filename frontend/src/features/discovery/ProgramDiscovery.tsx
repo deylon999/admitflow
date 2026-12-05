@@ -3,12 +3,11 @@ import { loginHref } from '../../app/access';
 import { navigate } from '../../app/navigation';
 import { FavoriteFeedback } from '../favorites/FavoriteButton';
 import { CatalogCard, Pagination, SourceNote } from '../../catalog/parts';
-import { useDebounced } from '../../catalog/state';
+import { useCatalog, useDebounced } from '../../catalog/state';
 import { YearField } from '../../catalog/fields';
 import { enableAccount } from '../../shared/account';
 import { EXAM_SUBJECTS, subjectTitle } from '../../shared/examSubjects';
 import { ResourceState } from '../../shared/ResourceState';
-import { useResource } from '../../shared/resource';
 import { Action, EmptyMessage, PageTitle, Pill } from '../../shared/UI';
 import { useAccount } from '../../shared/useAccount';
 import { discoveryResults } from './discoveryApi';
@@ -119,7 +118,7 @@ export function ProgramDiscovery() {
   if (!query.has('sort')) query.set('sort', 'relevance');
   const currentQuery = query.toString();
   const request = useDebounced(currentQuery);
-  const resource = useResource((owner ? 'account/program-discovery' : 'catalog/programs') + '?' + request,
+  const resource = useCatalog((owner ? 'program-discovery' : 'programs') + '?' + request,
     discoveryResults, owner ?? undefined);
   const personalizationAvailable = resource.data?.personalizationAvailable === true;
   useEffect(() => { if (personalizationAvailable) enableAccount(true); }, [personalizationAvailable]);
