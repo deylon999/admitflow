@@ -6,8 +6,8 @@
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S245",
-  "resumeAction": "Ревью KAN-225 в порядке PR #55, #56, #57. Последний SHA и проверки в PR #57.",
+  "lastSession": "S246",
+  "resumeAction": "Ревью исправлений KAN-225 в PR #57. PR #55 находится в main, изменения #56 — в backend-ветке. Проверки последнего SHA и локальной интеграции с #50 записаны в PR #57.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
@@ -17,6 +17,7 @@
     "2026-11-14 real SMTP setup: no provider host/credentials/verified sender/HTTPS staging/controlled inbox supplied; drafts21/22 and frontend stack prepared, live register/resend/recovery receipt pending."
   ],
   "lastCompleted": [
+    "S246: замечания к #57 исправлены. Закреплены ID четырёх программ, проверены CSRF, идентификаторы и ошибки сравнения. Интеграционный E2E с #50 прошёл в трёх браузерах на 77 карточках.",
     "T343 готова к ревью тремя PR. Миграция 0018, избранное и сравнение с provenance, явный перенос. 404 frontend и 11/11 в каждом из трёх браузеров на PostgreSQL.",
     "Backend organization PRs #38–#42 await owner review in dependency order. All verification data and initial Checks are in the final report. The next independent roadmap task is T319.",
     "T340 All five implementation stages are ready for review. Final code 8b4d481: Linux PostgreSQL 1278 passed, 387 native cases and one inherited MICCEDU skip. Frontend 387 and PostgreSQL browser auth 6/6/6. Final comparisons, Compose and CLI verified. Hosted runs and PR links are recorded in the organization report.",
