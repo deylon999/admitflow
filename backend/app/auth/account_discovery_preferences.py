@@ -26,7 +26,7 @@ class SavedFilters(DiscoveryFilters):
         if not value:
             return ''
         if (re.search(r"[^\w .,&+()'«»\-]", value) or re.search(r'[a-z0-9_-]{20,}', value, re.I)
-                or re.fullmatch(r'[\d +,-]+', value)):
+                or (re.fullmatch(r'[\d .,+-]+', value) and not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', value))):
             raise ValueError('public_search_only')
         return value
 

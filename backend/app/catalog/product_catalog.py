@@ -520,7 +520,7 @@ def paginate(rows, offset, limit):
     return rows[offset:end], end if end < len(rows) else None
 
 
-def install(app, database):
+def install(app, database, *, auth_enabled=False):
     database_session = contextmanager(database)
 
     def catalog_database(db: Session = Depends(database)):
@@ -562,6 +562,7 @@ def install(app, database):
             if query.extended():
                 from .discovery import discovery_page
                 page = discovery_page(db, query)
+                page.personalization_available = auth_enabled
             else:
                 page = program_page(db, q=query.q, university_id=query.university_id, year=query.year,
                                     offset=query.offset, limit=query.limit, sort=query.sort)
