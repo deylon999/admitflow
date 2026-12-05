@@ -354,6 +354,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'psu-bachelor-full-time-kcp-2026': ('miccedu-198', 2026),
         'psu-specialist-extramural-kcp-2026': ('miccedu-198', 2026),
         'psu-specialist-full-time-kcp-2026': ('miccedu-198', 2026),
+        'togu-bachelor-extramural-places-2026': ('miccedu-288', 2026),
+        'togu-bachelor-full-time-places-2026': ('miccedu-288', 2026),
+        'togu-bachelor-part-time-places-2026': ('miccedu-288', 2026),
+        'togu-specialist-extramural-places-2026': ('miccedu-288', 2026),
+        'togu-specialist-full-time-places-2026': ('miccedu-288', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -2267,3 +2272,65 @@ def test_psu_2026_reviews_exclude_the_branch_and_note_the_unallocated_remainder(
     assert all(set(p['admission_totals']) == {'paid_total'}
                for p in reviews['psu-bachelor-extramural-kcp-2026']['programs'])
     assert all('СГПИ' not in p['title'] for p in programmes)
+
+
+def test_togu_2026_reviews_keep_published_place_columns():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-288'}
+    assert set(reviews) == {
+        'togu-bachelor-full-time-places-2026', 'togu-bachelor-part-time-places-2026',
+        'togu-bachelor-extramural-places-2026', 'togu-specialist-full-time-places-2026',
+        'togu-specialist-extramural-places-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'togu-bachelor-full-time-places-2026': (59, 1179, 725, 233),
+        'togu-bachelor-part-time-places-2026': (4, 32, 56, 13),
+        'togu-bachelor-extramural-places-2026': (25, 315, 424, 93),
+        'togu-specialist-full-time-places-2026': (7, 98, 95, 27),
+        'togu-specialist-extramural-places-2026': (5, 40, 154, 14),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url']
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert all(set(p['admission_totals']) == {
+            'budget_total', 'paid_total', 'target_quota',
+            'special_quota', 'separate_quota'} for p in review['programs'])
+        assert all(len(p['source_key']) <= 300 and len(p['title']) <= 300
+                   for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 100
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 1664
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 1454
+    assert sum(len(p['groups']) for p in programmes) == 380
+    exact = next(p for p in programmes
+                 if p['code'] == '05.03.06' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 25, 'paid_total': 5, 'target_quota': 2,
+        'special_quota': 3, 'separate_quota': 3}
+    assert [(g['category'], g['seats']) for g in exact['groups']] == [
+        ('general', 17), ('special-quota', 3), ('separate-quota', 3),
+        ('target-quota', 2), ('general', 5)]
+    paid_only = next(p for p in programmes
+                     if p['code'] == '01.03.04' and p['study_form'] == 'full-time')
+    assert paid_only['admission_totals'] == {
+        'budget_total': 0, 'paid_total': 50, 'target_quota': 0,
+        'special_quota': 0, 'separate_quota': 0}
+    assert paid_only['funding'] == 'paid' and paid_only['seats'] == 50
+    assert len(paid_only['groups']) == 1
+    assert not any(p['code'] == '38.03.01' and p['study_form'] == 'full-time'
+                   for p in programmes)
+    assert not any(p['code'] == '40.03.01' and p['study_form'] == 'full-time'
+                   for p in programmes)
+    assert not any(p['code'] == '41.03.01' and p['study_form'] == 'full-time'
+                   for p in programmes)
+    assert not any(p['code'] == '44.03.05' and p['study_form'] == 'extramural'
+                   and 'История. Обществознание' in p['title']
+                   for p in programmes)
