@@ -4840,7 +4840,7 @@ EXTRACTORS['petrsu-kcp-2026-v1'] = petrsu_kcp_2026
 
 
 def _attach_place_groups(record, review, code, form, title,
-                         general=0, special=0, separate=0, target=0, paid=0):
+                         general=0, special=0, separate=0, target=0, paid=0, foreign=0):
     campaign = campaign_id(review['university_id'], review['year'], review['level'])
     token = hashlib.sha256(title.encode('utf-8')).hexdigest()[:16]
     for category, label, funding, seats in (
@@ -4848,7 +4848,8 @@ def _attach_place_groups(record, review, code, form, title,
             ('special-quota', 'особая квота', 'budget', special),
             ('separate-quota', 'отдельная квота', 'budget', separate),
             ('target-quota', 'целевая квота', 'budget', target),
-            ('general', 'платные места', 'paid', paid)):
+            ('general', 'платные места', 'paid', paid),
+            ('foreign-paid', 'иностранные граждане, платные места', 'paid', foreign)):
         if not seats:
             continue
         official_id = f'{code}:{form}:{funding}:{category}:{token}'
@@ -8441,16 +8442,7 @@ def _friend_b_paid_record(review, code, title, form, paid, foreign=None):
     record = _friend_b_program(code, title, form, None, paid, None, None, None)
     if foreign is not None:
         record['admission_totals']['paid_foreign'] = foreign
-    _attach_place_groups(record, review, code, form, title, paid=paid)
-    if foreign:
-        token = hashlib.sha256(title.encode()).hexdigest()[:16]
-        official_id = f'{code}:{form}:paid:foreign-paid:{token}'
-        campaign = campaign_id(review['university_id'], review['year'], review['level'])
-        record['groups'].append(dict(
-            id=competition_group_id(campaign, review['source_namespace'], official_id, study_form=form,
-                                    funding='paid', category='foreign-paid'),
-            official_id=official_id, title=f'{title} · иностранные граждане, платные места',
-            study_form=form, funding='paid', category='foreign-paid', seats=foreign))
+    _attach_place_groups(record, review, code, form, title, paid=paid, foreign=foreign)
     return record
 
 
@@ -9206,6 +9198,423 @@ def surgu_places_2026(body, review):
 
 
 PDF_EXTRACTORS['surgu-places-2026-v1'] = surgu_places_2026
+
+
+def sarcons_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-1730')
+    if form != 'full-time':
+        raise ValueError('catalog_university_scope_mismatch')
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        if len(pdf.pages) != 1:
+            raise ValueError('catalog_source_structure_changed')
+        rows = _friend_b_pdf_rows(pdf.pages[0], 7)
+    if 'в 2026 году.' not in rows[0][0] or rows[4][0] != 'Очная форма обучения:':
+        raise ValueError('catalog_campaign_mismatch')
+    if rows[2][3:] != ('Места по общему конкурсу', 'Места в пределах отдельной квоты',
+                        'Места в пределах особой квоты', 'Места в пределах целевой квоты'):
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for code, title, *values in rows[5:15]:
+        if not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code):
+            continue
+        budget, general, separate, special, target = map(int, values)
+        if budget != general + separate + special + target:
+            continue
+        record = _friend_b_program(code, title, form, budget, None, separate, special, target)
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def mordgpi_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-126')
+    if (level, form) != ('03', 'full-time'):
+        raise ValueError('catalog_university_scope_mismatch')
+    records = []
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        header = clean(pdf.pages[0].extract_text() or '')
+        if len(pdf.pages) != 2 or 'в 2026/2027 учебном году (очная форма обучения)' not in header:
+            raise ValueError('catalog_campaign_mismatch')
+        for index, page in enumerate(pdf.pages):
+            rows = _friend_b_pdf_rows(page, 13)
+            if index == 0 and (rows[2][7], rows[2][10]) != (
+                'на места в пределах особой квоты', 'на места в пределах отдельной квоты',
+            ):
+                raise ValueError('catalog_source_structure_changed')
+            for row in rows:
+                code, title = row[0], row[2]
+                if not re.fullmatch(r'\d{2}\.03\.\d{2}', code):
+                    continue
+                budget, special, separate = map(_ncsa_slots, (row[4], row[7], row[10]))
+                if not title or not budget or (special or 0) + (separate or 0) > budget:
+                    continue
+                record = _friend_b_program(code, title, form, budget, None, separate, special, None)
+                _attach_place_groups(record, review, code, form, title,
+                                     special=special, separate=separate)
+                records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def v_gau_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-1677')
+    columns = {'full-time': 2, 'extramural': 8, 'part-time': 14}
+    records = []
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        page = pdf.pages[0]
+        header = clean(page.extract_text() or '')
+        if len(pdf.pages) != 2 or not all(text in header for text in (
+            'Верхневолжский государственный агробиотехнологический университет',
+            'Количество мест для набора в 2026 году',
+        )):
+            raise ValueError('catalog_campaign_mismatch')
+        rows = _friend_b_pdf_rows(page, 20)
+    for expected_form, column in zip(
+        ('Очная форма обучения', 'Заочная форма обучения', 'Очно-заочная форма обучения'),
+        columns.values(), strict=True,
+    ):
+        if rows[0][column] != expected_form or rows[3][column + 1:column + 5] != (
+            'яинавонсо еищбО', 'оварп еобосО', 'атовк яаньледтО', 'атовк яавелеЦ',
+        ):
+            raise ValueError('catalog_source_structure_changed')
+    column = columns[form]
+    for row in rows[4:]:
+        code, _, title = row[1].partition(' ')
+        if not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code):
+            continue
+        budget, general, special, separate, target, paid = map(
+            _ncsa_slots, row[column:column + 6]
+        )
+        if not (budget or paid) or (budget or 0) != sum(
+            value or 0 for value in (general, special, separate, target)
+        ):
+            continue
+        record = _friend_b_program(code, title, form, budget, paid, separate, special, target)
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def uvauga_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-1760')
+    if form not in ('full-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    records = []
+    offset = 0 if form == 'full-time' else 1
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        header = clean(pdf.pages[0].extract_text() or '')
+        if len(pdf.pages) != 2 or ('в Ульяновский институт гражданской авиации в 2026 году'
+                                     not in header):
+            raise ValueError('catalog_campaign_mismatch')
+        for page in pdf.pages:
+            rows = _friend_b_pdf_rows(page, 13)
+            if rows[1][3:] != ('очное', 'заочное') * 5 or rows[0][3::2] != (
+                'Контрольные цифры приема',
+                'Места в рамках контрольных цифр приема (основные бюджетные места)',
+                'Места в пределах особой квоты', 'Места в пределах отдельной квоты',
+                'Места в пределах целевой квоты',
+            ):
+                raise ValueError('catalog_source_structure_changed')
+            code = None
+            for heading, title, _, *values in rows[2:]:
+                if title.startswith('Итого') or heading == 'Всего':
+                    continue
+                if heading:
+                    code = heading.split(' ', 1)[0]
+                    if not re.fullmatch(r'\d{2}\.0[35]\.\d{2}', code):
+                        raise ValueError('catalog_source_structure_changed')
+                if code is None or not title:
+                    raise ValueError('catalog_source_structure_changed')
+                if code.split('.')[1] != level:
+                    continue
+                budget, general, special, separate, target = map(_ncsa_slots, values[offset::2])
+                if not budget or budget != sum(
+                    value or 0 for value in (general, special, separate, target)
+                ):
+                    continue
+                record = _friend_b_program(code, title, form, budget, None,
+                                           separate, special, target)
+                _attach_place_groups(record, review, code, form, title, general=general,
+                                     special=special, separate=separate, target=target)
+                records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['sarcons-places-2026-v1'] = sarcons_places_2026
+PDF_EXTRACTORS['mordgpi-places-2026-v1'] = mordgpi_places_2026
+PDF_EXTRACTORS['v-gau-places-2026-v1'] = v_gau_places_2026
+PDF_EXTRACTORS['uvauga-places-2026-v1'] = uvauga_places_2026
+
+
+def kurskmed_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-1786')
+    if form != 'full-time':
+        raise ValueError('catalog_university_scope_mismatch')
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        page = pdf.pages[0]
+        header = clean(page.extract_text() or '')
+        if len(pdf.pages) != 2 or not all(text in header for text in (
+            'ФГБОУ ВО КГМУ Минздрава России', '(платные места) в 2026 году',
+            'только очная форма обучения',
+        )):
+            raise ValueError('catalog_campaign_mismatch')
+        rows = _friend_b_pdf_rows(page, 8)
+    if rows[2][3:7] != ('Особая квота', 'Отдельная квота', 'Целевая квота', 'Основные места'):
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for title, code, *values in rows:
+        if not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code):
+            continue
+        budget, special, separate, target, general, paid = map(int, values)
+        if budget != special + separate + target + general:
+            continue
+        record = _friend_b_program(code, title, form, budget, paid, separate, special, target)
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def siblu_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-1958')
+    if form == 'part-time' or (level == '05' and form != 'full-time'):
+        raise ValueError('catalog_university_scope_mismatch')
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        page = pdf.pages[0]
+        header = clean(page.extract_text() or '')
+        if len(pdf.pages) != 1 or not all(text in header for text in (
+            'Сибирский юридический университет', 'приема на 2026/2027 учебный год',
+        )):
+            raise ValueError('catalog_campaign_mismatch')
+        tables = page.extract_tables()
+    if len(tables) != 2:
+        raise ValueError('catalog_source_structure_changed')
+    table = tables[0 if level == '03' else 1]
+    width = 11 if level == '03' else 9
+    if any(len(row) != width for row in table):
+        raise ValueError('catalog_source_structure_changed')
+    rows = [tuple(clean(cell or '') for cell in row) for row in table]
+    if (rows[0][2] != 'Очная форма обучения'
+            or rows[2][3:6] != ('отдельная квота', 'особая квота', 'целевая квота')):
+        raise ValueError('catalog_source_structure_changed')
+    if form == 'extramural' and (rows[0][6] != 'Заочная форма обучения'
+            or rows[2][7:10] != ('целевая квота', 'особая квота', 'отдельная квота')):
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for code, title, *values in rows[3:]:
+        if not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code):
+            raise ValueError('catalog_source_structure_changed')
+        if form == 'full-time':
+            budget, separate, special, target = map(_ncsa_slots, values[:4])
+        else:
+            budget, target, special, separate = map(_ncsa_slots, values[4:8])
+        if not budget or budget < sum(value or 0 for value in (target, special, separate)):
+            continue
+        record = _friend_b_program(code, title, form, budget, None, separate, special, target)
+        _attach_place_groups(record, review, code, form, title, special=special,
+                             separate=separate, target=target)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def ibispb_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-1824')
+    columns = {'full-time': 4, 'part-time': 5, 'extramural': 6}
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        page = pdf.pages[0]
+        header = clean(page.extract_text() or '')
+        if len(pdf.pages) != 1 or not all(text in header for text in (
+            'Международный банковский институт имени Анатолия Собчака', '2026-2027 учебном году',
+        )):
+            raise ValueError('catalog_campaign_mismatch')
+        rows = _friend_b_pdf_rows(page, 7)
+    if (rows[4][2] != 'ОФО (очная форма обучения)' or rows[4][5:] != (
+        'ОЗФО (очно-заочная форма)', 'ЗФО (заочная форма обучения)',
+    ) or rows[5][4:] != ('Договор',) * 3):
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for index, row in enumerate(rows):
+        code, title = row[:2]
+        if not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code):
+            continue
+        paid = int(row[columns[form]])
+        budget = general = special = separate = target = None
+        if form == 'full-time':
+            budget_text = re.fullmatch(r'(\d+)(?:, из них:?)?', row[2])
+            if not budget_text:
+                raise ValueError('catalog_source_structure_changed')
+            budget = int(budget_text[1])
+            if budget:
+                quotas = [re.fullmatch(r'(Целевая|Отдельная|Особая|Общий конкурс)\s*-\s*(\d+)',
+                                      item[3]) for item in rows[index:index + 4]]
+                if [match[1] if match else '' for match in quotas] != [
+                    'Целевая', 'Отдельная', 'Особая', 'Общий конкурс',
+                ]:
+                    raise ValueError('catalog_source_structure_changed')
+                target, separate, special, general = [int(match[2]) for match in quotas]
+                if budget != target + separate + special + general:
+                    continue
+        if not (budget or paid):
+            continue
+        record = _friend_b_program(code, title, form, budget, paid, separate, special, target)
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['kurskmed-places-2026-v1'] = kurskmed_places_2026
+PDF_EXTRACTORS['siblu-places-2026-v1'] = siblu_places_2026
+PDF_EXTRACTORS['ibispb-places-2026-v1'] = ibispb_places_2026
+
+
+def donntu_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-666669186')
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        page = pdf.pages[0]
+        if len(pdf.pages) != 2 or 'Донецкий национальный технический университет' not in clean(
+            page.extract_text() or ''
+        ):
+            raise ValueError('catalog_university_scope_mismatch')
+        bachelors = _friend_b_pdf_rows(page, 12)
+        specialists = _friend_b_pdf_rows(pdf.pages[1], 12)
+    if '2026/2027 учебный год' not in bachelors[0][2]:
+        raise ValueError('catalog_campaign_mismatch')
+    if (bachelors[1][3], bachelors[1][7], bachelors[1][11].replace(' ', '')[::-1]) != (
+        'очная ф.о.', 'заочная ф.о.', 'очно-заочнаяф.о.',
+    ):
+        raise ValueError('catalog_source_structure_changed')
+    headings = tuple(value.replace(' ', '')[::-1] for value in bachelors[2][3:11])
+    if headings != ('основныеместа', 'отдельнаяквота', 'особаяквота', 'целеваяквота') * 2:
+        raise ValueError('catalog_source_structure_changed')
+    rows = bachelors[4:] if level == '03' else specialists[1:]
+    records = []
+    for code, title, total, *values in rows:
+        if not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code):
+            continue
+        places = tuple(map(_ncsa_slots, values))
+        if _ncsa_slots(total) != sum(value or 0 for value in places):
+            continue
+        if form == 'part-time':
+            budget, general, separate, special, target = places[-1], None, None, None, None
+        else:
+            offset = 0 if form == 'full-time' else 4
+            general, separate, special, target = places[offset:offset + 4]
+            budget = sum(value or 0 for value in (general, separate, special, target))
+        if not budget:
+            continue
+        record = _friend_b_program(code, title, form, budget, None, separate, special, target)
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def kubsau_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-1782')
+    expected_level = {'03': 'Бакалавриат', '05': 'Специалитет'}[level]
+    records = []
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        if len(pdf.pages) != 14:
+            raise ValueError('catalog_source_structure_changed')
+        header = clean(pdf.pages[0].extract_text() or '')
+        if ('2026/27 учебный год' not in header
+                or 'КУБАНСКИЙ ГОСУДАРСТВЕННЫЙ АГРАРНЫЙ УНИВЕРСИТЕТ' not in header):
+            raise ValueError('catalog_campaign_mismatch')
+        start, stop, width, heading = {
+            'full-time': (0, 9, 13, 'I. Очная форма обучения'),
+            'part-time': (9, 10, 6, 'II. Очно-заочная форма обучения'),
+            'extramural': (10, 14, 11, 'III. Заочная форма обучения'),
+        }[form]
+        if heading not in clean(pdf.pages[start].extract_text() or ''):
+            raise ValueError('catalog_source_structure_changed')
+        rows = []
+        for page in pdf.pages[start:stop]:
+            table = _friend_b_pdf_rows(page, width)
+            if form == 'part-time':
+                if not table[0][-1].startswith('Количество мест по договорам'):
+                    raise ValueError('catalog_source_structure_changed')
+                rows.extend(table[1:])
+            else:
+                column = 7 if form == 'full-time' else 6
+                if table[2][column:column + 2] != ('особая квота', 'отдельная квота'):
+                    raise ValueError('catalog_source_structure_changed')
+                if form == 'full-time' and table[1][11:] != (
+                    'основные места', 'выделенные места для иностранных граждан',
+                ):
+                    raise ValueError('catalog_source_structure_changed')
+                rows.extend(table[3:])
+    for index, row in enumerate(rows):
+        if not re.fullmatch(r'\d+\.', row[0]):
+            continue
+        direction, title, level_name, *values = row[2:] if form == 'full-time' else row[1:]
+        if level_name != expected_level:
+            continue
+        match = re.match(rf'^(\d{{2}}\s*\.{level}\s*\.\s*\d{{2}})(?=\s|$)', direction)
+        if not match or not title:
+            continue
+        code = match[1].replace(' ', '')
+        if form == 'full-time' and index + 1 < len(rows):
+            continuation = rows[index + 1]
+            if continuation[:3] == ('', '', '') and continuation[3] and not any(continuation[4:]):
+                title = f'{title} {continuation[3]}'
+        if form == 'part-time':
+            total, paid = map(_ncsa_slots, values)
+            budget = special = separate = target = general = foreign = None
+        else:
+            total, budget, special, separate, target, general, paid, *rest = map(_ncsa_slots, values)
+            foreign = rest[0] if rest else None
+        if (not total or total != sum(value or 0 for value in (budget, paid, foreign))
+                or (budget or 0) != sum(value or 0 for value in (special, separate, target, general))):
+            continue
+        record = _friend_b_program(code, title, form, budget, paid, separate, special, target)
+        if foreign is not None:
+            record['admission_totals']['paid_foreign'] = foreign
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target, paid=paid, foreign=foreign)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['donntu-places-2026-v1'] = donntu_places_2026
+PDF_EXTRACTORS['kubsau-places-2026-v1'] = kubsau_places_2026
 
 
 def togu_places_2026(doc, review):
