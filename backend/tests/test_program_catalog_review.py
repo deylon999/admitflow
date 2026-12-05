@@ -183,6 +183,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'orel-bachelor-part-time-plan-2026': ('miccedu-191', 2026),
         'orel-specialist-extramural-plan-2026': ('miccedu-191', 2026),
         'orel-specialist-full-time-plan-2026': ('miccedu-191', 2026),
+        'novgu-bachelor-extramural-plan-2026': ('miccedu-173', 2026),
+        'novgu-bachelor-full-time-plan-2026': ('miccedu-173', 2026),
+        'novgu-bachelor-part-time-plan-2026': ('miccedu-173', 2026),
+        'novgu-specialist-full-time-plan-2026': ('miccedu-173', 2026),
         'nsu-bachelor-places-2026': ('miccedu-174', 2026),
         'nsu-specialist-places-2026': ('miccedu-174', 2026),
         'petrsu-bachelor-extramural-kcp-2026': ('miccedu-199', 2026),
@@ -1659,3 +1663,42 @@ def test_orel_2026_reviews_reconcile_head_university_totals():
                      if p['code'] == '19.03.02' and p['study_form'] == 'part-time')
     assert (paid_only['funding'], paid_only['seats']) == ('paid', 15)
     assert paid_only['admission_totals']['budget_total'] == 0
+
+
+def test_novgu_2026_reviews_reconcile_the_published_budget_totals():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-173'}
+    assert set(reviews) == {
+        'novgu-bachelor-full-time-plan-2026',
+        'novgu-bachelor-part-time-plan-2026',
+        'novgu-bachelor-extramural-plan-2026',
+        'novgu-specialist-full-time-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'novgu-bachelor-full-time-plan-2026': (52, 1252, 180),
+        'novgu-bachelor-part-time-plan-2026': (1, 15, 3),
+        'novgu-bachelor-extramural-plan-2026': (13, 153, 42),
+        'novgu-specialist-full-time-plan-2026': (5, 252, 16),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url']
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert all('paid_total' not in p['admission_totals'] for p in review['programs'])
+        assert all(len(p['source_key']) <= 300 and len(p['title']) <= 300
+                   for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 71
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 1672
+    assert sum(len(p['groups']) for p in programmes) == 241
+    exact = next(p for p in programmes
+                 if p['code'] == '01.03.01' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 15, 'target_quota': 0,
+        'special_quota': 2, 'separate_quota': 2}
+    assert [(g['category'], g['seats']) for g in exact['groups']] == [
+        ('general', 11), ('special-quota', 2), ('separate-quota', 2)]

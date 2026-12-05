@@ -163,6 +163,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'muctr-bachelor-places-2026', 'muctr-specialist-places-2026',
         'narfu-bachelor-places-2026', 'narfu-specialist-places-2026',
         'nntu-bachelor-places-2026', 'nntu-specialist-places-2026',
+        'novgu-bachelor-extramural-plan-2026', 'novgu-bachelor-full-time-plan-2026',
+        'novgu-bachelor-part-time-plan-2026', 'novgu-specialist-full-time-plan-2026',
         'nstu-bachelor-extramural-plan-2026', 'nstu-bachelor-full-time-plan-2026',
         'nstu-bachelor-part-time-plan-2026', 'nstu-specialist-full-time-plan-2026',
         'nstu-specialist-part-time-plan-2026',
