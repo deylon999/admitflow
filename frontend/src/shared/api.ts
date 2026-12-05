@@ -49,6 +49,8 @@ const authMessages: Record<string, string> = {
     rate_limited: 'Слишком много запросов. Повторите позже.',
     consent_required: 'Для хранения профиля и баллов нужно согласие на обработку персональных данных.',
     not_found: 'Запись не найдена.',
+    program_unavailable: 'Программа больше недоступна.',
+    favorites_limit: 'В избранном уже 100 программ.',
 };
 export class ApiError extends Error {
     constructor(public status: number, message?: string, public requiresSession = status === 401, public code?: string, public retryAfter?: number) {

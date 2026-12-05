@@ -2,12 +2,12 @@ import { test, expect } from '@playwright/test';
 import { routeAccess } from '../src/app/access';
 import { routes } from './routes';
 
-test('the source inventory contains exactly 29 unique routes',()=>{
-  expect(routes).toHaveLength(29);expect(new Set(routes).size).toBe(29);
+test('the source inventory contains exactly 30 unique routes',()=>{
+  expect(routes).toHaveLength(30);expect(new Set(routes).size).toBe(30);
 });
-test('all 29 routes have an explicit access class and account routes are closed',()=>{
+test('all 30 routes have an explicit access class and account routes are closed',()=>{
   const classes = routes.map(route => routeAccess(new URL(route, 'https://admitflow.example').pathname));
-  expect(classes).toHaveLength(29);
+  expect(classes).toHaveLength(30);
   expect(classes.every(value => ['public', 'guest', 'account', 'auth'].includes(value))).toBe(true);
   for (const route of ['/app/profile', '/app/settings'])
     expect(routeAccess(route)).toBe('account');
@@ -27,7 +27,7 @@ for(const route of runtimeRoutes)test(`route ${route}: React loads with the appr
   await expect(page.locator('#root h1, #root h2').first()).toBeVisible();
   await expect(page.locator('#root')).not.toBeEmpty();
   if(route.startsWith('/universities')||route.startsWith('/programs')) await expect(page.locator('.af-program-card, .af-catalog-detail h1').first()).toBeVisible();
-  expect(errors).toEqual([]);if(route.startsWith('/universities')||route.startsWith('/programs')||['/app','/app/forecast','/app/watchlist','/app/watchlist/add','/app/history','/app/notifications','/app/sources','/app/competitions/mtuci-se'].includes(route))expect(backend.length).toBeGreaterThan(0);else expect(backend).toEqual([]);
+  expect(errors).toEqual([]);if(route.startsWith('/universities')||route.startsWith('/programs')||['/app','/app/forecast','/app/compare','/app/watchlist','/app/watchlist/add','/app/history','/app/notifications','/app/sources','/app/competitions/mtuci-se'].includes(route))expect(backend.length).toBeGreaterThan(0);else expect(backend).toEqual([]);
   await page.reload();
   await expect(page.locator('#root h1, #root h2').first()).toBeVisible();
   await page.evaluate(() => {

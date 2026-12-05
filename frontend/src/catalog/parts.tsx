@@ -1,4 +1,5 @@
 import { RouteLink } from '../app/RouteLink';
+import { FavoriteButton } from '../features/favorites/FavoriteButton';
 import { Surface } from '../shared/UI';
 import type { CatalogPage, CatalogProgram, ExamRequirements, ExamTest, Provenance, University } from './types';
 
@@ -27,7 +28,7 @@ export function branchDescription(university: University) {
   return ['Филиал', branch?.parentUniversityName, branch?.city].filter(Boolean).join(' · ');
 }
 
-export function CatalogCard({ university, program }: { university?: University; program?: CatalogProgram }) {
+export function CatalogCard({ university, program, favorites }: { university?: University; program?: CatalogProgram; favorites?: boolean }) {
   const name = program?.universityName ?? (university ? universityTitle(university) : '');
   const href = program ? programPath(program.id) : universityPath(university!.id);
   return <article className={`af-program-card af-catalog-card${program ? '' : ' af-university-card'}`}>
@@ -46,6 +47,7 @@ export function CatalogCard({ university, program }: { university?: University; 
       <small>{program ? formName(program.studyForm) : university?.accreditation ? 'Аккредитация действует' : 'Мониторинг'}</small>
     </div>
     <div className="af-program-card__actions">
+      {favorites && program && <FavoriteButton program={program} />}
       <RouteLink to={href} className="af-small-link" tabIndex={program ? undefined : 0}>{program ? 'Направление ↗' : 'Университет ↗'}</RouteLink>
     </div>
   </article>;

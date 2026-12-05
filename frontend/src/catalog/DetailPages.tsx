@@ -1,3 +1,4 @@
+import { FavoriteButton, FavoriteFeedback } from '../features/favorites/FavoriteButton';
 import { Action, EmptyMessage, PageTitle, Pill, Surface } from '../shared/UI';
 import { RouteLink } from '../app/RouteLink';
 import { YearField } from './fields';
@@ -60,7 +61,8 @@ export function ProgramDetail({ id }: { id: string }) {
       {item && <>
         <PageTitle kicker={`${item.universityName} / ${item.code ?? unknown} / ${item.year}`} title={item.title}
           description={`${item.region} · ${form === unknown ? form : `${form} форма`} · ${fundingName(item.funding)} · ${seatText(item.seats)}`}
-          action={<Action to={universityPath(item.universityId)}>Университет ↗</Action>} />
+          action={<><FavoriteButton program={item} /><Action to={universityPath(item.universityId)}>Университет ↗</Action></>} />
+        {!archive && <FavoriteFeedback />}
         <div className="af-split-grid">
           <Surface tone="blue" className="af-spotlight">
             <span className="af-eyebrow">ПРОГНОЗ ПРОХОДНОГО</span>

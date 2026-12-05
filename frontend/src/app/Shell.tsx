@@ -6,6 +6,7 @@ const navigation = [
   { to: '/app/forecast', icon: '◇', label: 'Подбор по ЕГЭ' },
   { to: '/universities', icon: '▥', label: 'Вузы' },
   { to: '/programs', icon: '▤', label: 'Направления' },
+  { to: '/app/favorites', icon: '★', label: 'Избранное' },
   { to: '/app/watchlist', icon: '♡', label: 'Мои направления' },
   { to: '/app/competitions', icon: '☷', label: 'Конкурсные списки' },
   { to: '/app/compare', icon: '⇄', label: 'Сравнение' },
@@ -63,7 +64,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
           </nav>
           <div className="af-sidebar__help">
             <b>Не уверен в выборе?</b>
-            <p>Сравни направления и посмотри, что влияет на прогноз.</p>
+            <p>Сопоставь условия приёма в разных программах.</p>
             <RouteLink to="/app/compare">Сравнить варианты ↗</RouteLink>
           </div>
         </aside>
@@ -73,7 +74,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
         </main>
       </div>
       <nav className="af-mobile-nav" aria-label="Мобильная навигация">
-        {navigation.slice(0, 5).map(item => (
+        {navigation.slice(0, 6).map(item => (
           <RouteLink to={item.to} key={item.to} className={path === item.to ? 'is-active' : ''}>
             <span>{item.icon}</span>
             <small>{item.label.split(' ')[0]}</small>

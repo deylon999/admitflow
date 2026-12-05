@@ -6,30 +6,35 @@ type State<T> = {
     error?: Error;
     loading: boolean;
 };
-export function useResource<T>(path: string, decode: Decoder<T>) {
+export function useResource<T>(path: string, decode: Decoder<T>, ownerKey?: string | null) {
+    const key = ownerKey ? path + '\0' + ownerKey : path;
     const [attempt, setAttempt] = useState(0);
-    const [state, setState] = useState<State<T>>({ key: path, loading: true });
+    const [state, setState] = useState<State<T>>({ key, loading: true });
     useEffect(() => {
+        if (ownerKey === null) {
+            setState({ key, loading: false });
+            return;
+        }
         let active = true;
         const controller = new AbortController();
         const changed = () => {
             if (!sessionBound(path)) return;
             active = false;
             controller.abort();
-            setState({ key: path, loading: true });
+            setState({ key, loading: true });
             setAttempt(n => n + 1);
         };
         const expired = () => {
             if (!sessionBound(path)) return;
             active = false;
             controller.abort();
-            setState({ key: path, loading: false, error: new ApiError(401) });
+            setState({ key, loading: false, error: new ApiError(401) });
         };
         const accountReset = () => {
             if (apiScope(path) !== 'account') return;
             active = false;
             controller.abort();
-            setState({ key: path, loading: false, error: new ApiError(401, 'Состояние аккаунта изменилось.', false) });
+            setState({ key, loading: false, error: new ApiError(401, 'Состояние аккаунта изменилось.', false) });
         };
         const accountReady = () => {
             if (apiScope(path) === 'account') setAttempt(n => n + 1);
@@ -38,13 +43,13 @@ export function useResource<T>(path: string, decode: Decoder<T>) {
         window.addEventListener(accountChanged, accountReady);
         window.addEventListener(sessionChanged, changed);
         window.addEventListener(sessionExpired, expired);
-        setState(old => ({ key: path, data: old.key === path ? old.data : undefined, loading: true }));
+        setState(old => ({ key, data: old.key === key ? old.data : undefined, loading: true }));
         request(path, decode, { signal: controller.signal }).then(data => {
             if (active)
-                setState({ key: path, data, loading: false });
+                setState({ key, data, loading: false });
         }, error => {
             if (active)
-                setState(old => ({ key: path, data: old.key === path && !(error instanceof ApiError && [401, 403, 404, 410].includes(error.status)) ? old.data : undefined, error, loading: false }));
+                setState(old => ({ key, data: old.key === key && !(error instanceof ApiError && [401, 403, 404, 410].includes(error.status)) ? old.data : undefined, error, loading: false }));
         });
         return () => {
             active = false;
@@ -54,6 +59,6 @@ export function useResource<T>(path: string, decode: Decoder<T>) {
             window.removeEventListener(sessionChanged, changed);
             window.removeEventListener(sessionExpired, expired);
         };
-    }, [path, decode, attempt]);
-    return { ...(state.key === path ? state : { key: path, loading: true }), retry: () => setAttempt(n => n + 1) };
+    }, [path, key, decode, attempt, ownerKey]);
+    return { ...(ownerKey !== null && state.key === key ? state : { key, loading: ownerKey !== null }), retry: () => setAttempt(n => n + 1) };
 }

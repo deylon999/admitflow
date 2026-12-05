@@ -22,7 +22,8 @@
 | Добавить направление | `/app/watchlist/add` | Live groups → lookup → подтверждение подписки |
 | Конкурсный список | `/app/competitions/mtuci-se` | Live ID lookup/не найдено; demo только при opt-in |
 | Анализ конкуренции | `/app/competitions/mtuci-se/competitors` | Исторический design ID: Unsupported/opt-in Demo; реальные group ID используют существующий summary API |
-| Сравнение | `/app/compare` | Нет feature API; opt-in demo, без серверного успеха |
+| Избранные программы | `/app/favorites` | Гость в браузере или аккаунтное API |
+| Сравнение | `/app/compare` | Публичные программы, восстановление из `?compare=id1,id2` |
 | История | `/app/history` | Live private changes; loading/empty/error/retry |
 | Уведомления | `/app/notifications` | Live private changes, без вымышленных событий |
 | Настройки | `/app/settings` | Live API: тема, уведомления, согласия и удаление данных; demo отдельно |
@@ -32,7 +33,7 @@
 | Успешное сохранение | `/app/states/success` | Нет feature API; opt-in demo, без серверного успеха |
 | 404 | `/not-found` | Реализован |
 
-**29 URL в комплекте, включая 4 сценарных/ошибочных и 3 страницы авторизации.**
+**30 URL в комплекте, включая 4 сценарных/ошибочных и 3 страницы авторизации.**
 
 Все страницы открываются в React-приложении. Устаревшие статические HTML-превью
 удалены; эталон дизайна хранится в исходном sibling-проекте и Git-истории.

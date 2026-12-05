@@ -9,6 +9,8 @@ import { LandingPage } from './features/public/LandingPage';
 import { AuthPage, EmailActionPage } from './pages/AccountPages';
 import { DemoAuthPage } from './pages/AuthPages';
 import { enableAccount } from './shared/account';
+import { FavoritesProvider } from './features/favorites/FavoritesContext';
+import './features/favorites/favorites.css';
 import { accountSessionEnabled } from './app/access';
 import './catalog/catalog.css';
 import './styles.css';
@@ -21,7 +23,10 @@ export default function App() {
   const [tracked, onToggle] = useTracked();
   const demo = new URLSearchParams(routeKey.split('?')[1]).get('mode') === 'demo';
   const accountEnabled = accountSessionEnabled(pathname, demo);
-  useEffect(() => { enableAccount(accountEnabled); }, [accountEnabled]);
+  useEffect(() => {
+    if (pathname === '/programs' || pathname.startsWith('/programs/')) return;
+    enableAccount(accountEnabled);
+  }, [pathname, accountEnabled]);
 
   if (pathname === '/') return <LandingPage />;
   if (pathname === '/auth/login' || pathname === '/auth/register' || pathname === '/auth/recovery') {
@@ -30,8 +35,9 @@ export default function App() {
   }
   if (pathname === '/auth/verify' || pathname === '/auth/reset') return demo ? <Unsupported><p>Техническая ссылка доступна в рабочем режиме.</p></Unsupported> : <EmailActionPage key={`${pathname}:${route.version}`} reset={pathname === '/auth/reset'}/>;
   const content = pathname === '/app' || pathname.startsWith('/app/')
-    ? <PrivateRoute key={pathname} path={pathname} tracked={tracked} onToggle={onToggle} />
+    ? <PrivateRoute key={pathname} path={pathname} search={routeKey.slice(pathname.length)} tracked={tracked} onToggle={onToggle} />
     : <PublicRoute path={pathname} />;
   // Catalog, university, program, EGE and private routes share one persistent sidebar.
-  return <AppShell path={pathname}>{content}</AppShell>;
+  const favoriteActions = pathname === '/app/favorites' || pathname === '/programs' || pathname.startsWith('/programs/');
+  return <AppShell path={pathname}><FavoritesProvider active={favoriteActions}>{content}</FavoritesProvider></AppShell>;
 }
