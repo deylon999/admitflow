@@ -345,6 +345,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'vlsu-specialist-part-time-kcp-2026': ('miccedu-30', 2026),
         'ystu-bachelor-full-time-kcp-2026': ('miccedu-341', 2026),
         'ystu-specialist-full-time-kcp-2026': ('miccedu-341', 2026),
+        'kostroma-bachelor-extramural-plan-2026': ('miccedu-104', 2026),
+        'kostroma-bachelor-full-time-plan-2026': ('miccedu-104', 2026),
+        'kostroma-bachelor-part-time-plan-2026': ('miccedu-104', 2026),
+        'kostroma-specialist-extramural-plan-2026': ('miccedu-104', 2026),
+        'kostroma-specialist-full-time-plan-2026': ('miccedu-104', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -2161,3 +2166,58 @@ def test_novgu_2026_reviews_reconcile_the_published_budget_totals():
         'special_quota': 2, 'separate_quota': 2}
     assert [(g['category'], g['seats']) for g in exact['groups']] == [
         ('general', 11), ('special-quota', 2), ('separate-quota', 2)]
+
+
+def test_kostroma_2026_reviews_reconcile_head_university_totals():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-104'}
+    assert set(reviews) == {
+        'kostroma-bachelor-full-time-plan-2026',
+        'kostroma-specialist-full-time-plan-2026',
+        'kostroma-bachelor-part-time-plan-2026',
+        'kostroma-bachelor-extramural-plan-2026',
+        'kostroma-specialist-extramural-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'kostroma-bachelor-full-time-plan-2026': (36, 658, 430, 120),
+        'kostroma-specialist-full-time-plan-2026': (1, 0, 25, 1),
+        'kostroma-bachelor-part-time-plan-2026': (1, 0, 35, 1),
+        'kostroma-bachelor-extramural-plan-2026': (12, 110, 212, 35),
+        'kostroma-specialist-extramural-plan-2026': (1, 0, 28, 1),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url']
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert all(len(p['source_key']) <= 300 and len(p['title']) <= 300
+                   for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 51
+    assert sum((p['admission_totals'] or {}).get('budget_total') or 0
+               for p in programmes) == 768
+    assert sum((p['admission_totals'] or {}).get('paid_total') or 0
+               for p in programmes) == 730
+    assert sum(len(p['groups']) for p in programmes) == 158
+    assert not any(p['code'] in ('15.03.00', '38.03.00') for p in programmes)
+    assert len([p for p in programmes
+                if p['code'] == '44.03.05' and p['study_form'] == 'full-time']) == 9
+    exact = next(p for p in programmes
+                 if p['code'] == '01.03.02' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 16, 'special_quota': 2, 'target_quota': 3,
+        'separate_quota': 2, 'paid_total': 10}
+    assert [(g['funding'], g['category'], g['seats']) for g in exact['groups']] == [
+        ('budget', 'general', 9), ('budget', 'special-quota', 2),
+        ('budget', 'separate-quota', 2), ('budget', 'target-quota', 3),
+        ('paid', 'general', 10)]
+    paid_only = next(p for p in programmes
+                     if p['code'] == '38.05.01' and p['study_form'] == 'full-time')
+    assert paid_only['admission_totals'] == {'paid_total': 25}
+    assert (paid_only['funding'], paid_only['seats']) == ('paid', 25)

@@ -7318,6 +7318,208 @@ def novgu_conditions_2026(body, review):
 PDF_EXTRACTORS['novgu-conditions-2026-v1'] = novgu_conditions_2026
 
 
+KOSTROMA_FORMS = {'full-time': 'ОЧНАЯ ФОРМА ОБУЧЕНИЯ',
+                  'part-time': 'ОЧНО-ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ',
+                  'extramural': 'ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ'}
+KOSTROMA_LEVELS = {'03': 'bachelor', '05': 'specialist'}
+KOSTROMA_TOTAL = {'full-time': (716, 80, 194, 80, 455),
+                  'part-time': (35,),
+                  'extramural': (110, 13, 6, 13, 240)}
+KOSTROMA_EXPECTED = {
+    ('bachelor', 'full-time'): (36, 658, 430, 73, 182, 73),
+    ('specialist', 'full-time'): (1, 0, 25, 0, 0, 0),
+    ('bachelor', 'part-time'): (1, 0, 35, 0, 0, 0),
+    ('bachelor', 'extramural'): (12, 110, 212, 13, 6, 13),
+    ('specialist', 'extramural'): (1, 0, 28, 0, 0, 0),
+}
+KOSTROMA_VALUE = r'(\d{1,4}|[-–—])'
+KOSTROMA_ROW5 = re.compile(
+    r'^(?:(.*?)\s+)?' + r'\s+'.join([KOSTROMA_VALUE] * 5) + r'\s*$')
+KOSTROMA_ROW1 = re.compile(r'^(?:(.*?)\s+)?' + KOSTROMA_VALUE + r'\s*$')
+KOSTROMA_CODE = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\b')
+
+
+def _kostroma_number(value):
+    return 0 if value in ('-', '–', '—') else int(value)
+
+
+def _kostroma_title(value):
+    # Line breaks split hyphenated words; only join letters around the dash.
+    value = re.sub(r'(?<=[А-Яа-яA-Za-z])\s*-\s*(?=[А-Яа-яA-Za-z])', '-', value)
+    return clean(value)
+
+
+def _kostroma_key(code, title, form):
+    base = f'{code}:{title}:{form}'
+    if len(base) <= 300:
+        return base
+    digest = hashlib.sha256(base.encode()).hexdigest()[:12]
+    title = title[:300 - len(code) - len(form) - len(digest) - 3].rstrip()
+    return f'{code}:{title}~{digest}:{form}'
+
+
+def _kostroma_rows(pdf, form):
+    """Programme rows from the 2026 head-university KCP tables.
+
+    Each PDF is a single study form; the part-time document publishes only paid
+    places. Rows whose budget is aggregated in an enlarged-group row (``xx.xx.00``)
+    keep only their published paid places, and the group total itself is not
+    copied to a programme.
+    """
+    marker = KOSTROMA_FORMS[form]
+    pages = []
+    for page in pdf.pages:
+        text = page.extract_text() or ''
+        if 'детализации целевой квоты' in text:
+            continue
+        if 'Количество мест для приема на обучение' in text:
+            pages.append(text)
+    text = '\n'.join(pages)
+    if (marker not in text or 'Костромской государственный университет' not in text
+            or '2026/2027' not in text):
+        raise ValueError('catalog_campaign_mismatch')
+    row_pattern = KOSTROMA_ROW1 if form == 'part-time' else KOSTROMA_ROW5
+    total = None
+    for line in text.splitlines():
+        line = clean(line)
+        if line.startswith('ВСЕГО ПО'):
+            match = row_pattern.match(line)
+            if not match:
+                raise ValueError('catalog_source_structure_changed')
+            total = tuple(_kostroma_number(value) for value in match.groups()[1:])
+            break
+    if total is None or total != KOSTROMA_TOTAL[form]:
+        raise ValueError('catalog_source_structure_changed')
+    rows = []
+    for page_text in pages:
+        code = None
+        parts = []
+        for raw in page_text.splitlines():
+            line = clean(raw)
+            if not line:
+                continue
+            if line.startswith(('ИНСТИТУТ', 'ВСЕГО ПО', 'ЮРИДИЧЕСКИЙ ИНСТИТУТ')):
+                code = None
+                parts = []
+                continue
+            match = KOSTROMA_CODE.match(line)
+            if match:
+                code = match.group(1)
+                rest = clean(line[match.end():])
+                parts = []
+                if rest:
+                    inline = row_pattern.match(rest)
+                    if inline:
+                        rows.append({'code': code, 'title': inline.group(1) or '',
+                                     'values': [_kostroma_number(value)
+                                                for value in inline.groups()[1:]]})
+                    else:
+                        parts = [rest]
+                continue
+            if code is None:
+                continue
+            match = row_pattern.match(line)
+            if match:
+                prefix = match.group(1) or ''
+                rows.append({'code': code,
+                             'title': ' '.join(parts + ([prefix] if prefix else [])),
+                             'values': [_kostroma_number(value)
+                                        for value in match.groups()[1:]]})
+                parts = []
+                continue
+            if re.fullmatch(r'[\d\s\-–—]+', line):
+                continue
+            parts.append(line)
+    return rows, total
+
+
+def kostroma_plan_2026(body, review):
+    """Kostroma State University's official 2026 head-university place plan.
+
+    The tables publish budget, special-rights, target and separate quotas plus
+    paid places. Enlarged-group rows (``15.03.00`` and ``38.03.00``) aggregate
+    the budget of several programmes; only the explicitly published paid places
+    of those programmes are retained, so those budget seats are not published
+    here. Multi-profile rows are kept as separate programme identities.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-104' or review['level'] not in KOSTROMA_LEVELS.values():
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in KOSTROMA_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or not pdf.pages:
+        raise ValueError('catalog_source_structure_changed')
+    rows, total = _kostroma_rows(pdf, form)
+    records = []
+    for row in rows:
+        if row['code'].split('.')[1] not in KOSTROMA_LEVELS:
+            continue
+        if KOSTROMA_LEVELS[row['code'].split('.')[1]] != review['level']:
+            continue
+        if form == 'part-time':
+            budget = special = target = separate = 0
+            paid = row['values'][0]
+        else:
+            budget, special, target, separate, paid = row['values']
+        if not budget and not paid:
+            continue
+        if budget < special + target + separate:
+            raise ValueError('catalog_source_structure_changed')
+        title = _kostroma_title(row['title'])
+        if not title:
+            raise ValueError('catalog_program_identity_ambiguous')
+        key = _kostroma_key(row['code'], title, form)
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        if budget:
+            totals = dict(budget_total=budget, special_quota=special,
+                          target_quota=target, separate_quota=separate,
+                          paid_total=paid)
+            record = _record(key, title, row['code'], form, totals)
+            record['funding'], record['seats'] = 'budget', budget
+            _attach_place_groups(record, review, row['code'], form, title,
+                                 general=budget - special - target - separate,
+                                 special=special, separate=separate,
+                                 target=target, paid=paid)
+        else:
+            totals = dict(paid_total=paid)
+            record = _record(key, title, row['code'], form, totals)
+            record['funding'], record['seats'] = 'paid', paid
+            _attach_place_groups(record, review, row['code'], form, title, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    expected = KOSTROMA_EXPECTED.get((review['level'], form))
+    actual = (len(records),
+              sum((record['admission_totals'] or {}).get('budget_total') or 0
+                  for record in records),
+              sum((record['admission_totals'] or {}).get('paid_total') or 0
+                  for record in records),
+              sum((record['admission_totals'] or {}).get('special_quota') or 0
+                  for record in records),
+              sum((record['admission_totals'] or {}).get('target_quota') or 0
+                  for record in records),
+              sum((record['admission_totals'] or {}).get('separate_quota') or 0
+                  for record in records))
+    if expected != actual:
+        raise ValueError('catalog_source_structure_changed')
+    if [item['source_key'] for item in review['selection']] != [record['source_key'] for record in records]:
+        raise ValueError('catalog_review_facts_mismatch')
+    return records
+
+
+PDF_EXTRACTORS['kostroma-plan-2026-v1'] = kostroma_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
