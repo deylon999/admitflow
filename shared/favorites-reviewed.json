@@ -1,0 +1,86 @@
+[
+  {
+    "reviewKey": "hse-design-2027",
+    "sourceKey": "/ba/program/fashion",
+    "id": "4184800b-7007-5006-8350-c7f8568955dd",
+    "programId": "d93d6db6-f4dd-5da1-8b03-43c9445fef25",
+    "campaignId": "7c52857a-2cc3-586d-9ffd-f930e729326e",
+    "universityId": "miccedu-1766",
+    "year": 2027,
+    "code": null,
+    "title": "Мода",
+    "studyForm": null,
+    "funding": null,
+    "seats": null,
+    "competitionGroups": [],
+    "provenance": {
+      "kind": "admissions",
+      "url": "https://design.hse.ru/ba/join",
+      "originalSha256": "8518a05c7a817ae2a69f2f3a8f32810a97ffca8fa59b618a7e3a9cd935fc6609",
+      "verifiedAt": "2026-11-20T21:38:19.273139Z"
+    }
+  },
+  {
+    "reviewKey": "hse-design-2027",
+    "sourceKey": "/ba/program/art",
+    "id": "3076a6b7-ae9f-528c-b266-2e89a9ff3592",
+    "programId": "a0ce4501-e5a1-5df8-a6aa-66be945db387",
+    "campaignId": "7c52857a-2cc3-586d-9ffd-f930e729326e",
+    "universityId": "miccedu-1766",
+    "year": 2027,
+    "code": null,
+    "title": "Современное искусство",
+    "studyForm": null,
+    "funding": null,
+    "seats": null,
+    "competitionGroups": [],
+    "provenance": {
+      "kind": "admissions",
+      "url": "https://design.hse.ru/ba/join",
+      "originalSha256": "8518a05c7a817ae2a69f2f3a8f32810a97ffca8fa59b618a7e3a9cd935fc6609",
+      "verifiedAt": "2026-11-20T21:38:19.273139Z"
+    }
+  },
+  {
+    "reviewKey": "sgu-seats-2026",
+    "sourceKey": "06.03.01",
+    "id": "6974adf5-21d8-5251-8fe1-d6ca9f480474",
+    "programId": "e2841b7e-1d97-5079-b67e-e15b693e1cc4",
+    "campaignId": "sgu-2026-bachelor",
+    "universityId": "sgu-saratov",
+    "year": 2026,
+    "code": "06.03.01",
+    "title": "Биология",
+    "studyForm": "full-time",
+    "funding": null,
+    "seats": null,
+    "competitionGroups": [],
+    "provenance": {
+      "kind": "admissions",
+      "url": "https://www.sgu.ru/node/240763",
+      "originalSha256": "61f7c938d2d11cc815cf591482e82a2ecd79557e62db32796af82fdb47c3821d",
+      "verifiedAt": "2026-11-20T21:38:19.580099Z"
+    }
+  },
+  {
+    "reviewKey": "sgu-seats-2026",
+    "sourceKey": "05.03.02",
+    "id": "f6c3ba89-6b11-5d25-80bb-0220ee52ba65",
+    "programId": "c17e2bfd-59cb-5353-a30e-ff6549855449",
+    "campaignId": "sgu-2026-bachelor",
+    "universityId": "sgu-saratov",
+    "year": 2026,
+    "code": "05.03.02",
+    "title": "География",
+    "studyForm": "full-time",
+    "funding": null,
+    "seats": null,
+    "competitionGroups": [],
+    "provenance": {
+      "kind": "admissions",
+      "url": "https://www.sgu.ru/node/240763",
+      "originalSha256": "61f7c938d2d11cc815cf591482e82a2ecd79557e62db32796af82fdb47c3821d",
+      "verifiedAt": "2026-11-20T21:38:19.580099Z"
+    }
+  }
+]

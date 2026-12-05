@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import favoritePrograms from '../../shared/favorites-reviewed.json' with { type: 'json' };
 import { clock, login, register, submitLogin } from './auth-live-support';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
@@ -10,19 +11,37 @@ test.beforeEach(({ browser, browserName }, info) => {
 });
 
 const key = 'admitflow:guest-favorites:v1';
-type PublicProgram = {
-  id: string;
-  title: string;
-  provenance: { kind: string; url: string; verifiedAt: string };
-};
+type PublicProgram = typeof favoritePrograms[number];
 
 async function programs(page: Page): Promise<PublicProgram[]> {
-  const response = await page.request.get('/api/v1/catalog/programs?limit=50');
-  expect(response.ok()).toBe(true);
-  const items = (await response.json()).items as PublicProgram[];
-  const published = items.filter(item => item.provenance.kind === 'admissions');
-  expect(published.map(row => row.title).sort()).toEqual(['Биология', 'География', 'Мода', 'Современное искусство']);
-  return published;
+  await Promise.all(favoritePrograms.map(async expected => {
+    const response = await page.request.get(`/api/v1/catalog/programs/${expected.id}`);
+    expect(response.status(), expected.id).toBe(200);
+    const row = await response.json();
+    expect(row).toMatchObject({
+      id: expected.id, programId: expected.programId, campaignId: expected.campaignId,
+      title: expected.title, universityId: expected.universityId, year: expected.year,
+      code: expected.code, studyForm: expected.studyForm, funding: expected.funding, seats: expected.seats,
+      provenance: expected.provenance,
+    });
+    expect(row.competitionGroups).toEqual(expected.competitionGroups);
+  }));
+  return favoritePrograms;
+}
+
+if (process.env.FAVORITES_TEST_EXTRA_REVIEW) {
+  test('PostgreSQL expanded catalogue has at least 50 programs and published competition groups', async ({ page }) => {
+    const response = await page.request.get('/api/v1/catalog/programs?limit=50');
+    expect(response.status()).toBe(200);
+    const result = await response.json();
+    expect(result.total).toBeGreaterThanOrEqual(50);
+    expect(result.items).toHaveLength(50);
+    const targetIds = new Set(favoritePrograms.map(row => row.id));
+    expect(result.items.some((row: { id: string; provenance: { kind: string }; competitionGroups: unknown[] }) =>
+      !targetIds.has(row.id) && row.provenance.kind === 'admissions' && row.competitionGroups.length > 0,
+    )).toBe(true);
+    await programs(page);
+  });
 }
 
 const save = (page: Page, row: PublicProgram) => page.getByRole('button', { name: `В избранное: ${row.title}`, exact: true });
@@ -39,9 +58,13 @@ async function accountList(page: Page) {
 test('PostgreSQL favorites: three guest programs, reload, explicit refusal, transfer, remove and clear', async ({ page }) => {
   test.setTimeout(60_000);
   const [first, second, third] = await programs(page);
-  await page.goto('/programs');
-  await save(page, first).click();
-  await save(page, second).click();
+  for (const row of [first, second]) {
+    const filter = new URLSearchParams({ q: row.title, universityId: row.universityId, year: String(row.year) });
+    await page.goto('/programs?' + filter.toString());
+    const card = page.getByRole('article').filter({ has: page.locator(`h3 a[href="/programs/${row.id}"]`) });
+    await expect(card.getByRole('heading', { name: row.title, exact: true })).toBeVisible();
+    await card.getByRole('button', { name: `В избранное: ${row.title}`, exact: true }).click();
+  }
   await page.goto(`/programs/${third.id}`);
   await save(page, third).click();
   await page.reload();
@@ -84,6 +107,7 @@ test('PostgreSQL favorites: three guest programs, reload, explicit refusal, tran
   await page.getByRole('link', { name: 'Открыть избранное ↗' }).click();
   await page.getByRole('button', { name: `Удалить из избранного: ${first.title}` }).click();
   await expect(links(page)).toHaveCount(2);
+  expect((await accountList(page)).sort()).toEqual([second.id, third.id].sort());
   await page.getByRole('button', { name: 'Очистить избранное' }).click();
   await expect(empty(page)).toBeVisible();
   expect(await accountList(page)).toEqual([]);
@@ -175,21 +199,32 @@ test('PostgreSQL comparison: 2–4 published programs, accessible mobile, histor
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/app/compare');
   await expect(page.getByRole('heading', { name: 'Выбери минимум 2 программы' })).toBeVisible();
-  const choice = (row: PublicProgram) => page.getByRole('checkbox', { name: new RegExp(row.title) });
+  const choose = async (row: PublicProgram) => {
+    await page.getByRole('searchbox', { name: 'Поиск по названию или коду' }).fill(row.title);
+    const choice = page.locator(`input[type="checkbox"][value="${row.id}"]`);
+    await expect(choice).toHaveAccessibleName(new RegExp(`^${row.title} · ${row.year}`));
+    return choice;
+  };
   const table = page.getByRole('table', { name: 'Сравнение программ' });
-  await choice(rows[0]).focus();
+  const first = await choose(rows[0]);
+  await first.focus();
   await page.keyboard.press('Space');
-  await expect(choice(rows[0])).toBeChecked();
-  await choice(rows[1]).check();
+  await expect(first).toBeChecked();
+  await (await choose(rows[1])).check();
   await expect(table.getByRole('columnheader')).toHaveCount(3);
   expect(new URL(page.url()).searchParams.get('compare')).toBe(rows.slice(0, 2).map(row => row.id).join(','));
-  await choice(rows[2]).check();
+  await (await choose(rows[2])).check();
   await expect(table.getByRole('columnheader')).toHaveCount(4);
-  await choice(rows[3]).check();
+  await (await choose(rows[3])).check();
   await expect(table.getByRole('columnheader')).toHaveCount(5);
   await expect(table.getByText('Нет данных').first()).toBeVisible();
-  await expect(table.locator('time').first()).toHaveAttribute('datetime', rows[0].provenance.verifiedAt);
-  await expect(table.getByRole('link', { name: 'Источник ↗' }).first()).toHaveAttribute('href', rows[0].provenance.url);
+  const headers = table.locator('thead th a');
+  await expect(headers).toHaveText(rows.map(row => row.title));
+  for (const [index, row] of rows.entries()) {
+    await expect(headers.nth(index)).toHaveAttribute('href', `/programs/${row.id}`);
+    await expect(table.locator('time').nth(index)).toHaveAttribute('datetime', row.provenance.verifiedAt);
+    await expect(table.getByRole('link', { name: 'Источник ↗' }).nth(index)).toHaveAttribute('href', row.provenance.url);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   const region = page.getByRole('region', { name: 'Прокручиваемая таблица сравнения' });
   await expect(region).toHaveAttribute('tabindex', '0');
