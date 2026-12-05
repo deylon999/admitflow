@@ -7662,6 +7662,149 @@ def psu_kcp_2026(body, review):
 PDF_EXTRACTORS['psu-kcp-2026-v1'] = psu_kcp_2026
 
 
+BURYAT_BSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+BURYAT_BSU_FORMS = {'full-time': (1, 'ОЧНАЯ ФОРМА ОБУЧЕНИЯ'),
+                    'part-time': (2, 'ОЧНО-ЗАОЧНАЯ ФОРМА'),
+                    'extramural': (3, 'ЗАОЧНАЯ ФОРМА')}
+BURYAT_BSU_CODE = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$')
+BURYAT_BSU_EXPECTED = {
+    ('bachelor', 'full-time'): (50, 820, 95, 127, 95, 749, 185),
+    ('bachelor', 'part-time'): (7, 0, 0, 0, 0, 145, 7),
+    ('bachelor', 'extramural'): (10, 64, 8, 0, 8, 277, 19),
+    ('specialist', 'full-time'): (5, 150, 15, 25, 15, 235, 12),
+}
+
+
+def _buryat_bsu_places(value):
+    value = clean(value)
+    if value in ('', '-', '—'):
+        return 0
+    if not re.fullmatch(r'\d{1,6}', value):
+        return None
+    return int(value)
+
+
+def buryat_bsu_plan_2026(doc, review):
+    """Buryat State University's official 2026 head-university place plan.
+
+    The page publishes one row per programme and study form. Columns are the
+    2025 passing score, budget total, special, target and separate quotas,
+    contract places and the republic-funded contract column. The additional
+    set for foreign citizens is outside the main KCP. Budget places close to
+    the three quotas plus the general-competition remainder; contract places
+    become paid groups. The page states no university total, so the extractor
+    checks every row and a stable per-block total.
+    """
+    if review['university_id'] != 'miccedu-27' or review['level'] not in BURYAT_BSU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in BURYAT_BSU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    table_index, marker = BURYAT_BSU_FORMS[form]
+    tables = doc.find_all('table')
+    if len(tables) != 4:
+        raise ValueError('catalog_source_structure_changed')
+    if table_index >= len(tables):
+        raise ValueError('catalog_source_structure_changed')
+    heading = tables[table_index].find_previous(
+        string=lambda value: value and marker in value.upper())
+    if heading is None:
+        raise ValueError('catalog_campaign_mismatch')
+    suffix = BURYAT_BSU_LEVELS[review['level']]
+    records = []
+    current = None
+    for tr in tables[table_index].find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True))
+                 for cell in tr.find_all(['td', 'th'], recursive=False)]
+        if len(cells) == 1:
+            match = BURYAT_BSU_CODE.match(cells[0])
+            if match:
+                current = (match.group(1), clean(re.sub(r'\s*\(срок обучения.*$', '',
+                                                         match.group(2))))
+            continue
+        if len(cells) < 8:
+            continue
+        match = BURYAT_BSU_CODE.match(cells[0])
+        if match:
+            code = match.group(1)
+            direction = clean(re.sub(r'\s*\(срок обучения.*$', '', match.group(2)))
+            program = clean(cells[1])
+            values = cells[2:]
+            current = (code, direction)
+        else:
+            if current is None:
+                continue
+            code, direction = current
+            program = clean(cells[0])
+            values = cells[1:]
+        if len(values) == 10:
+            budget, special, target, separate, contract, republic = [
+                _buryat_bsu_places(value) for value in values[3:9]]
+        elif len(values) == 9:
+            budget, special, target, separate, contract = [
+                _buryat_bsu_places(value) for value in values[3:8]]
+            republic = 0
+        elif len(values) == 8:
+            budget, special, target, separate, contract, republic = [
+                _buryat_bsu_places(value) for value in values[1:7]]
+        else:
+            continue
+        if None in (budget, special, target, separate, contract, republic):
+            continue
+        if code.split('.')[1] != suffix:
+            continue
+        if budget < special + target + separate:
+            raise ValueError('catalog_source_structure_changed')
+        paid = contract + republic
+        if not budget and not paid:
+            continue
+        title = direction if not program or program == direction else clean(
+            f'{direction}: {program}')
+        if len(title) > 300:
+            title = title[:299].rstrip() + '…'
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300:
+            overflow = len(key) - 300
+            title = title[:max(1, len(title) - overflow - 1)].rstrip() + '…'
+            key = f'{code}:{title}:{form}'
+        if (not title or len(title) > 300 or len(key) > 300
+                or any(record['source_key'] == key for record in records)):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, paid_total=paid,
+                      special_quota=special, separate_quota=separate,
+                      target_quota=target)
+        record = _record(key, title, code, form, totals)
+        if budget:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        _attach_place_groups(record, review, code, form, title,
+                             general=budget - special - target - separate,
+                             special=special, separate=separate,
+                             target=target, paid=paid)
+        records.append(record)
+    expected = BURYAT_BSU_EXPECTED.get((review['level'], form))
+    if expected is None:
+        raise ValueError('catalog_incomplete_document')
+    observed = (len(records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['special_quota'] for record in records),
+                sum(record['admission_totals']['target_quota'] for record in records),
+                sum(record['admission_totals']['separate_quota'] for record in records),
+                sum(record['admission_totals']['paid_total'] for record in records),
+                sum(len(record['groups']) for record in records))
+    if observed != expected:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['buryat-bsu-plan-2026-v1'] = buryat_bsu_plan_2026
+
+
 TOGU_FORMS = {'full-time': 'full-time', 'part-time': 'part-time',
               'extramural': 'extramural'}
 TOGU_LEVELS = {'(Б)': 'bachelor', '(С)': 'specialist'}
