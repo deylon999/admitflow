@@ -167,6 +167,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'nstu-bachelor-part-time-plan-2026', 'nstu-specialist-full-time-plan-2026',
         'nstu-specialist-part-time-plan-2026',
         'nsu-bachelor-places-2026', 'nsu-specialist-places-2026',
+        'penzgtu-bachelor-extramural-kcp-2026', 'penzgtu-bachelor-full-time-kcp-2026',
+        'penzgtu-bachelor-part-time-kcp-2026', 'penzgtu-specialist-full-time-kcp-2026',
         'petrsu-bachelor-extramural-kcp-2026', 'petrsu-bachelor-full-time-kcp-2026',
         'petrsu-bachelor-part-time-kcp-2026', 'petrsu-specialist-extramural-kcp-2026',
         'petrsu-specialist-full-time-kcp-2026',

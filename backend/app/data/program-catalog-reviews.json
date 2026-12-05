@@ -121185,6 +121185,482 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "penzgtu-bachelor-full-time-kcp-2026",
+      "university_id": "miccedu-192",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "penzgtu-bachelor-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Пензенский государственный технологический университет\"",
+      "university_url": "http://www.penzgtu.ru",
+      "region": "Пензенская область",
+      "url": "https://www.penzgtu.ru/api/v1/pages/admissions/admission_rules/bachelors",
+      "final_url": "https://www.penzgtu.ru/api/v1/pages/admissions/admission_rules/bachelors",
+      "original_sha256": "05df31c26c8f8bc95e4446cc15dbf89e4319d375f025177bd3a70bb1c0c27dbe",
+      "fetched_at": "2026-12-05T12:57:07.560095+00:00",
+      "checked_at": "2026-12-05T12:57:07.560095+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "penzgtu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:full-time"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия:full-time"
+        },
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии:full-time"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение:full-time"
+        },
+        {
+          "source_key": "18.03.02:Энерго- и ресурсосберегающие процессы:full-time"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология:full-time"
+        },
+        {
+          "source_key": "19.03.04:Технология продукции и организация общ. питания:full-time"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:full-time"
+        },
+        {
+          "source_key": "43.03.01:Сервис:full-time"
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение (все профили, очная):full-time"
+        }
+      ],
+      "review_method": "Официальная таблица контрольных цифр приёма 2026/27 на странице правил приёма, головной вуз. Платные места опубликованы только сканом без текстового слоя и не переносились; квоты в таблице не детализированы.",
+      "programs": [
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:full-time",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия:full-time",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии:full-time",
+          "title": "Биотехнические системы и технологии",
+          "code": "12.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение:full-time",
+          "title": "Конструкторско-технологическое обеспечение",
+          "code": "15.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "18.03.02:Энерго- и ресурсосберегающие процессы:full-time",
+          "title": "Энерго- и ресурсосберегающие процессы",
+          "code": "18.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.01:Биотехнология:full-time",
+          "title": "Биотехнология",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.04:Технология продукции и организация общ. питания:full-time",
+          "title": "Технология продукции и организация общ. питания",
+          "code": "19.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:full-time",
+          "title": "Управление качеством",
+          "code": "27.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.01:Сервис:full-time",
+          "title": "Сервис",
+          "code": "43.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение (все профили, очная):full-time",
+          "title": "Профессиональное обучение (все профили, очная)",
+          "code": "44.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 84,
+          "admission_totals": {
+            "budget_total": 84
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "penzgtu-bachelor-part-time-kcp-2026",
+      "university_id": "miccedu-192",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "penzgtu-bachelor-part-time-kcp-2026",
+      "study_form": "part-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Пензенский государственный технологический университет\"",
+      "university_url": "http://www.penzgtu.ru",
+      "region": "Пензенская область",
+      "url": "https://www.penzgtu.ru/api/v1/pages/admissions/admission_rules/bachelors",
+      "final_url": "https://www.penzgtu.ru/api/v1/pages/admissions/admission_rules/bachelors",
+      "original_sha256": "05df31c26c8f8bc95e4446cc15dbf89e4319d375f025177bd3a70bb1c0c27dbe",
+      "fetched_at": "2026-12-05T12:57:07.560095+00:00",
+      "checked_at": "2026-12-05T12:57:07.560095+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "penzgtu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "44.03.04:Профессиональное обучение (все профили, очная):part-time"
+        }
+      ],
+      "review_method": "Официальная таблица контрольных цифр приёма 2026/27 на странице правил приёма, головной вуз. Платные места опубликованы только сканом без текстового слоя и не переносились; квоты в таблице не детализированы.",
+      "programs": [
+        {
+          "source_key": "44.03.04:Профессиональное обучение (все профили, очная):part-time",
+          "title": "Профессиональное обучение (все профили, очная)",
+          "code": "44.03.04",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "penzgtu-bachelor-extramural-kcp-2026",
+      "university_id": "miccedu-192",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "penzgtu-bachelor-extramural-kcp-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Пензенский государственный технологический университет\"",
+      "university_url": "http://www.penzgtu.ru",
+      "region": "Пензенская область",
+      "url": "https://www.penzgtu.ru/api/v1/pages/admissions/admission_rules/bachelors",
+      "final_url": "https://www.penzgtu.ru/api/v1/pages/admissions/admission_rules/bachelors",
+      "original_sha256": "05df31c26c8f8bc95e4446cc15dbf89e4319d375f025177bd3a70bb1c0c27dbe",
+      "fetched_at": "2026-12-05T12:57:07.560095+00:00",
+      "checked_at": "2026-12-05T12:57:07.560095+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "penzgtu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:extramural"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов:extramural"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение:extramural"
+        },
+        {
+          "source_key": "19.03.01:Биотехнология:extramural"
+        },
+        {
+          "source_key": "19.03.04:Технология продукции и организация общ. питания:extramural"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:extramural"
+        },
+        {
+          "source_key": "27.03.05:Инноватика:extramural"
+        },
+        {
+          "source_key": "43.03.01:Сервис:extramural"
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение (все профили, очная):extramural"
+        }
+      ],
+      "review_method": "Официальная таблица контрольных цифр приёма 2026/27 на странице правил приёма, головной вуз. Платные места опубликованы только сканом без текстового слоя и не переносились; квоты в таблице не детализированы.",
+      "programs": [
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:extramural",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов:extramural",
+          "title": "Автоматизация технологических процессов",
+          "code": "15.03.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение:extramural",
+          "title": "Конструкторско-технологическое обеспечение",
+          "code": "15.03.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.01:Биотехнология:extramural",
+          "title": "Биотехнология",
+          "code": "19.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.04:Технология продукции и организация общ. питания:extramural",
+          "title": "Технология продукции и организация общ. питания",
+          "code": "19.03.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:extramural",
+          "title": "Управление качеством",
+          "code": "27.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.05:Инноватика:extramural",
+          "title": "Инноватика",
+          "code": "27.03.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.01:Сервис:extramural",
+          "title": "Сервис",
+          "code": "43.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.04:Профессиональное обучение (все профили, очная):extramural",
+          "title": "Профессиональное обучение (все профили, очная)",
+          "code": "44.03.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "penzgtu-specialist-full-time-kcp-2026",
+      "university_id": "miccedu-192",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "penzgtu-specialist-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Пензенский государственный технологический университет\"",
+      "university_url": "http://www.penzgtu.ru",
+      "region": "Пензенская область",
+      "url": "https://www.penzgtu.ru/api/v1/pages/admissions/admission_rules/bachelors",
+      "final_url": "https://www.penzgtu.ru/api/v1/pages/admissions/admission_rules/bachelors",
+      "original_sha256": "05df31c26c8f8bc95e4446cc15dbf89e4319d375f025177bd3a70bb1c0c27dbe",
+      "fetched_at": "2026-12-05T12:57:07.560095+00:00",
+      "checked_at": "2026-12-05T12:57:07.560095+00:00",
+      "publication_date": null,
+      "content_type": "application/json",
+      "extractor_version": "penzgtu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.05.01:Спец.: Автоматизированные системы спец. назначения:full-time"
+        }
+      ],
+      "review_method": "Официальная таблица контрольных цифр приёма 2026/27 на странице правил приёма, головной вуз. Платные места опубликованы только сканом без текстового слоя и не переносились; квоты в таблице не детализированы.",
+      "programs": [
+        {
+          "source_key": "09.05.01:Спец.: Автоматизированные системы спец. назначения:full-time",
+          "title": "Спец.: Автоматизированные системы спец. назначения",
+          "code": "09.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
