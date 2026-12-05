@@ -72,7 +72,7 @@ React v3 показывает регион, год, форму, финансир
 | --- | --- | --- |
 | [#58 · SQL](https://github.com/deylon999/admitflow/pull/58), `d2eaefcb9e26f66b7f25bf698b436ac0b440aa99` | `feat/kan-225-favorites-e2e` | [Checks · success](https://github.com/deylon999/admitflow/actions/runs/47504629696) |
 | [#59 · предпочтения](https://github.com/deylon999/admitflow/pull/59), `879e57214b8828a2f65248fc19b3dac8be0196e8` | `feat/kan-224-sql-discovery` | [Checks · success](https://github.com/deylon999/admitflow/actions/runs/47504754207) |
-| [Интерфейс и сквозные проверки](https://github.com/deylon999/admitflow/pulls?q=is%3Apr+head%3Afeat%2Fkan-224-discovery-ui) | `feat/kan-224-saved-preferences` | [Checks ветки](https://github.com/deylon999/admitflow/actions/workflows/ci.yml?query=branch%3Afeat%2Fkan-224-discovery-ui) |
+| [#60 · интерфейс и сквозные проверки](https://github.com/deylon999/admitflow/pull/60), `8870d27955ffc1c5cbf8efaef806e89022a1eea0` | `feat/kan-224-saved-preferences` | [Checks последнего коммита](https://github.com/deylon999/admitflow/pull/60/checks) |
 
 ## Границы достоверности
 
