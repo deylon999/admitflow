@@ -118833,6 +118833,1398 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "vlsu-bachelor-full-time-kcp-2026",
+      "university_id": "miccedu-30",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "vlsu-bachelor-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Владимирский государственный университет имени Александра Григорьевича и Николая Григорьевича Столетовых»",
+      "university_url": "https://www.vlsu.ru",
+      "region": "Владимирская область",
+      "url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "final_url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "original_sha256": "d38b7a69e7b797f5101b8e391e8d8463698fb899be0b2fa8fff18a6afa461793",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vlsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика:full-time"
+        },
+        {
+          "source_key": "01.03.05:Статистика:full-time"
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки:full-time"
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и информационные технологии:full-time"
+        },
+        {
+          "source_key": "04.03.01:Химия:full-time"
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование:full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология:full-time"
+        },
+        {
+          "source_key": "06.03.02:Почвоведение:full-time"
+        },
+        {
+          "source_key": "07.03.01:Архитектура:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:full-time"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия:full-time"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность:full-time"
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:full-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:full-time"
+        },
+        {
+          "source_key": "11.03.03:Конструирование и технология электронных средств:full-time"
+        },
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии:full-time"
+        },
+        {
+          "source_key": "12.03.05:Лазерная техника и лазерные технологии:full-time"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:full-time"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств:full-time"
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника:full-time"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:full-time"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:full-time"
+        },
+        {
+          "source_key": "37.03.01:Психология:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика:full-time"
+        },
+        {
+          "source_key": "38.03.06:Торговое дело:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:full-time"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью:full-time"
+        },
+        {
+          "source_key": "42.03.02:Журналистика:full-time"
+        },
+        {
+          "source_key": "43.03.01:Сервис:full-time"
+        },
+        {
+          "source_key": "43.03.02:Туризм:full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование:full-time"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика:full-time"
+        },
+        {
+          "source_key": "46.03.01:История:full-time"
+        },
+        {
+          "source_key": "49.03.01:Физическая культура:full-time"
+        },
+        {
+          "source_key": "51.03.04:Музеология и охрана объектов культурного и природного наследия:full-time"
+        },
+        {
+          "source_key": "52.03.01:Хореографическое искусство:full-time"
+        },
+        {
+          "source_key": "54.03.04:Реставрация:full-time"
+        }
+      ],
+      "review_method": "Official Vladimir State University 2026/2027 place plan, appendix 1 to order 004/11 of 20.01.2026 (https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf). The appendix publishes full-time budget and contract places and part-time/extramural contract places. Only directions with a single published place row are included; directions split into several profile rows and the Murom branch (МИВлГУ) remain unconfirmed. Quotas are not split, so no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика:full-time",
+          "title": "Прикладная математика и информатика",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "01.03.05:Статистика:full-time",
+          "title": "Статистика",
+          "code": "01.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки:full-time",
+          "title": "Математика и компьютерные науки",
+          "code": "02.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и информационные технологии:full-time",
+          "title": "Фундаментальная информатика и информационные технологии",
+          "code": "02.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.03.01:Химия:full-time",
+          "title": "Химия",
+          "code": "04.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование:full-time",
+          "title": "Экология и природопользование",
+          "code": "05.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология:full-time",
+          "title": "Биология",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.02:Почвоведение:full-time",
+          "title": "Почвоведение",
+          "code": "06.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "07.03.01:Архитектура:full-time",
+          "title": "Архитектура",
+          "code": "07.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35,
+            "paid_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:Строительство:full-time",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 78,
+          "admission_totals": {
+            "budget_total": 78,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника:full-time",
+          "title": "Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:full-time",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:full-time",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия:full-time",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 65
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность:full-time",
+          "title": "Информационная безопасность",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:full-time",
+          "title": "Радиотехника",
+          "code": "11.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи:full-time",
+          "title": "Инфокоммуникационные технологии и системы связи",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.03:Конструирование и технология электронных средств:full-time",
+          "title": "Конструирование и технология электронных средств",
+          "code": "11.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "paid_total": 6
+          },
+          "groups": []
+        },
+        {
+          "source_key": "12.03.04:Биотехнические системы и технологии:full-time",
+          "title": "Биотехнические системы и технологии",
+          "code": "12.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "12.03.05:Лазерная техника и лазерные технологии:full-time",
+          "title": "Лазерная техника и лазерные технологии",
+          "code": "12.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:full-time",
+          "title": "Автоматизация технологических процессов и производств",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 70
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств:full-time",
+          "title": "Конструкторско-технологическое обеспечение машиностроительных производств",
+          "code": "15.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 2
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.06:Мехатроника и робототехника:full-time",
+          "title": "Мехатроника и робототехника",
+          "code": "15.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 70
+          },
+          "groups": []
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:full-time",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:full-time",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:full-time",
+          "title": "Эксплуатация транспортно-технологических машин и комплексов",
+          "code": "23.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:full-time",
+          "title": "Управление качеством",
+          "code": "27.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.03.01:Психология:full-time",
+          "title": "Психология",
+          "code": "37.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 19
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика:full-time",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.06:Торговое дело:full-time",
+          "title": "Торговое дело",
+          "code": "38.03.06",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:full-time",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 52
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью:full-time",
+          "title": "Реклама и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.02:Журналистика:full-time",
+          "title": "Журналистика",
+          "code": "42.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11,
+            "paid_total": 4
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.01:Сервис:full-time",
+          "title": "Сервис",
+          "code": "43.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.02:Туризм:full-time",
+          "title": "Туризм",
+          "code": "43.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование:full-time",
+          "title": "Психолого-педагогическое образование",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.02:Лингвистика:full-time",
+          "title": "Лингвистика",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "paid_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "46.03.01:История:full-time",
+          "title": "История",
+          "code": "46.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "49.03.01:Физическая культура:full-time",
+          "title": "Физическая культура",
+          "code": "49.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "51.03.04:Музеология и охрана объектов культурного и природного наследия:full-time",
+          "title": "Музеология и охрана объектов культурного и природного наследия",
+          "code": "51.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "52.03.01:Хореографическое искусство:full-time",
+          "title": "Хореографическое искусство",
+          "code": "52.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "54.03.04:Реставрация:full-time",
+          "title": "Реставрация",
+          "code": "54.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 10
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "vlsu-bachelor-part-time-kcp-2026",
+      "university_id": "miccedu-30",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "vlsu-bachelor-part-time-kcp-2026",
+      "study_form": "part-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Владимирский государственный университет имени Александра Григорьевича и Николая Григорьевича Столетовых»",
+      "university_url": "https://www.vlsu.ru",
+      "region": "Владимирская область",
+      "url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "final_url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "original_sha256": "d38b7a69e7b797f5101b8e391e8d8463698fb899be0b2fa8fff18a6afa461793",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vlsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "08.03.01:Строительство:part-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:part-time"
+        },
+        {
+          "source_key": "54.03.01:Дизайн:part-time"
+        }
+      ],
+      "review_method": "Official Vladimir State University 2026/2027 place plan, appendix 1 to order 004/11 of 20.01.2026 (https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf). This review covers the part-time bachelor contract places. Only directions with a single published place row are included; merged profile rows and the Murom branch remain unconfirmed.",
+      "programs": [
+        {
+          "source_key": "08.03.01:Строительство:part-time",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 400,
+          "admission_totals": {
+            "paid_total": 400
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:part-time",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 116,
+          "admission_totals": {
+            "paid_total": 116
+          },
+          "groups": []
+        },
+        {
+          "source_key": "54.03.01:Дизайн:part-time",
+          "title": "Дизайн",
+          "code": "54.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "vlsu-bachelor-extramural-kcp-2026",
+      "university_id": "miccedu-30",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "vlsu-bachelor-extramural-kcp-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Владимирский государственный университет имени Александра Григорьевича и Николая Григорьевича Столетовых»",
+      "university_url": "https://www.vlsu.ru",
+      "region": "Владимирская область",
+      "url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "final_url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "original_sha256": "d38b7a69e7b797f5101b8e391e8d8463698fb899be0b2fa8fff18a6afa461793",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vlsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "08.03.01:Строительство:extramural"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:extramural"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:extramural"
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:extramural"
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:extramural"
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств:extramural"
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:extramural"
+        },
+        {
+          "source_key": "19.03.02:Продукты питания из растительного сырья:extramural"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:extramural"
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:extramural"
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:extramural"
+        },
+        {
+          "source_key": "27.03.01:Стандартизация и метрология:extramural"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:extramural"
+        },
+        {
+          "source_key": "39.03.01:Социология:extramural"
+        },
+        {
+          "source_key": "39.03.02:Социальная работа:extramural"
+        },
+        {
+          "source_key": "39.03.03:Организация работы с молодёжью:extramural"
+        },
+        {
+          "source_key": "43.03.02:Туризм:extramural"
+        },
+        {
+          "source_key": "47.03.01:Философия:extramural"
+        },
+        {
+          "source_key": "47.03.03:Религиоведение:extramural"
+        },
+        {
+          "source_key": "49.03.01:Физическая культура:extramural"
+        },
+        {
+          "source_key": "49.03.02:Физическая культура для лиц с отклонениями в состоянии здоровья (адаптивная физическая культура):extramural"
+        },
+        {
+          "source_key": "51.03.01:Культурология:extramural"
+        }
+      ],
+      "review_method": "Official Vladimir State University 2026/2027 place plan, appendix 1 to order 004/11 of 20.01.2026 (https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf). This review covers the extramural bachelor contract places. Only directions with a single published place row are included; merged profile rows and the Murom branch remain unconfirmed.",
+      "programs": [
+        {
+          "source_key": "08.03.01:Строительство:extramural",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии:extramural",
+          "title": "Информационные системы и технологии",
+          "code": "09.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 150,
+          "admission_totals": {
+            "paid_total": 150
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика:extramural",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 120,
+          "admission_totals": {
+            "paid_total": 120
+          },
+          "groups": []
+        },
+        {
+          "source_key": "11.03.01:Радиотехника:extramural",
+          "title": "Радиотехника",
+          "code": "11.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:Автоматизация технологических процессов и производств:extramural",
+          "title": "Автоматизация технологических процессов и производств",
+          "code": "15.03.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 120,
+          "admission_totals": {
+            "paid_total": 120
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:Конструкторско-технологическое обеспечение машиностроительных производств:extramural",
+          "title": "Конструкторско-технологическое обеспечение машиностроительных производств",
+          "code": "15.03.05",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 56,
+          "admission_totals": {
+            "paid_total": 56
+          },
+          "groups": []
+        },
+        {
+          "source_key": "18.03.01:Химическая технология:extramural",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.02:Продукты питания из растительного сырья:extramural",
+          "title": "Продукты питания из растительного сырья",
+          "code": "19.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность:extramural",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:Технология транспортных процессов:extramural",
+          "title": "Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:Эксплуатация транспортно-технологических машин и комплексов:extramural",
+          "title": "Эксплуатация транспортно-технологических машин и комплексов",
+          "code": "23.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.01:Стандартизация и метрология:extramural",
+          "title": "Стандартизация и метрология",
+          "code": "27.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством:extramural",
+          "title": "Управление качеством",
+          "code": "27.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.01:Социология:extramural",
+          "title": "Социология",
+          "code": "39.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.02:Социальная работа:extramural",
+          "title": "Социальная работа",
+          "code": "39.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.03:Организация работы с молодёжью:extramural",
+          "title": "Организация работы с молодёжью",
+          "code": "39.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.02:Туризм:extramural",
+          "title": "Туризм",
+          "code": "43.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "47.03.01:Философия:extramural",
+          "title": "Философия",
+          "code": "47.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "47.03.03:Религиоведение:extramural",
+          "title": "Религиоведение",
+          "code": "47.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "49.03.01:Физическая культура:extramural",
+          "title": "Физическая культура",
+          "code": "49.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "49.03.02:Физическая культура для лиц с отклонениями в состоянии здоровья (адаптивная физическая культура):extramural",
+          "title": "Физическая культура для лиц с отклонениями в состоянии здоровья (адаптивная физическая культура)",
+          "code": "49.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "51.03.01:Культурология:extramural",
+          "title": "Культурология",
+          "code": "51.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "paid_total": 35
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "vlsu-specialist-full-time-kcp-2026",
+      "university_id": "miccedu-30",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "vlsu-specialist-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Владимирский государственный университет имени Александра Григорьевича и Николая Григорьевича Столетовых»",
+      "university_url": "https://www.vlsu.ru",
+      "region": "Владимирская область",
+      "url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "final_url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "original_sha256": "d38b7a69e7b797f5101b8e391e8d8463698fb899be0b2fa8fff18a6afa461793",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vlsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "10.05.04:Информационно-аналитические системы безопасности:full-time"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:full-time"
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность:full-time"
+        },
+        {
+          "source_key": "44.05.01:Педагогика и психология девиантного поведения:full-time"
+        }
+      ],
+      "review_method": "Official Vladimir State University 2026/2027 place plan, appendix 1 to order 004/11 of 20.01.2026 (https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf). This review covers the full-time specialist block. Only directions with a single published place row are included; merged profile rows and the Murom branch remain unconfirmed.",
+      "programs": [
+        {
+          "source_key": "10.05.04:Информационно-аналитические системы безопасности:full-time",
+          "title": "Информационно-аналитические системы безопасности",
+          "code": "10.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 6
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:full-time",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность:full-time",
+          "title": "Судебная и прокурорская деятельность",
+          "code": "40.05.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 41,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 41
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.05.01:Педагогика и психология девиантного поведения:full-time",
+          "title": "Педагогика и психология девиантного поведения",
+          "code": "44.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22,
+            "paid_total": 10
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "vlsu-specialist-part-time-kcp-2026",
+      "university_id": "miccedu-30",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "vlsu-specialist-part-time-kcp-2026",
+      "study_form": "part-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Владимирский государственный университет имени Александра Григорьевича и Николая Григорьевича Столетовых»",
+      "university_url": "https://www.vlsu.ru",
+      "region": "Владимирская область",
+      "url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "final_url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "original_sha256": "d38b7a69e7b797f5101b8e391e8d8463698fb899be0b2fa8fff18a6afa461793",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vlsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность:part-time"
+        },
+        {
+          "source_key": "52.05.01:Актерское искусство:part-time"
+        }
+      ],
+      "review_method": "Official Vladimir State University 2026/2027 place plan, appendix 1 to order 004/11 of 20.01.2026 (https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf). This review covers the part-time specialist contract places. Only directions with a single published place row are included; merged profile rows and the Murom branch remain unconfirmed.",
+      "programs": [
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность:part-time",
+          "title": "Судебная и прокурорская деятельность",
+          "code": "40.05.04",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 38,
+          "admission_totals": {
+            "paid_total": 38
+          },
+          "groups": []
+        },
+        {
+          "source_key": "52.05.01:Актерское искусство:part-time",
+          "title": "Актерское искусство",
+          "code": "52.05.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "vlsu-specialist-extramural-kcp-2026",
+      "university_id": "miccedu-30",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "vlsu-specialist-extramural-kcp-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Владимирский государственный университет имени Александра Григорьевича и Николая Григорьевича Столетовых»",
+      "university_url": "https://www.vlsu.ru",
+      "region": "Владимирская область",
+      "url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "final_url": "https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf",
+      "original_sha256": "d38b7a69e7b797f5101b8e391e8d8463698fb899be0b2fa8fff18a6afa461793",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "vlsu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "38.05.02:Таможенное дело:extramural"
+        }
+      ],
+      "review_method": "Official Vladimir State University 2026/2027 place plan, appendix 1 to order 004/11 of 20.01.2026 (https://prkom.vlsu.ru/files/rules/2026/kcp_vo_2026.pdf). This review covers the extramural specialist contract places. Only directions with a single published place row are included; merged profile rows and the Murom branch remain unconfirmed.",
+      "programs": [
+        {
+          "source_key": "38.05.02:Таможенное дело:extramural",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "paid_total": 16
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

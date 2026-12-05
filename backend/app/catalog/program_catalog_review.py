@@ -5607,6 +5607,197 @@ def csu_kcp_2026(body, review):
 PDF_EXTRACTORS['csu-kcp-2026-v1'] = csu_kcp_2026
 
 
+VLSU_SECTIONS = {
+    'Бакалавриат': 'bachelor',
+    'Специалитет': 'specialist',
+    'Магистратура': 'master',
+    'Бакалавриат МИВлГУ': 'branch',
+    'Специалитет МИВлГУ': 'branch',
+    'Магистратура МИВлГУ': 'branch',
+}
+VLSU_FORMS = ('full-time', 'part-time', 'extramural')
+VLSU_EXPECTED = {
+    'bachelor': (1205, 906, 561, 1381),
+    'specialist': (41, 97, 58, 63),
+    'master': (321, 480, 165, 635),
+}
+VLSU_SUBSET = {
+    ('bachelor', 'full-time'): (42, 795, 635),
+    ('bachelor', 'part-time'): (3, 0, 536),
+    ('bachelor', 'extramural'): (22, 0, 1026),
+    ('specialist', 'full-time'): (4, 41, 85),
+    ('specialist', 'part-time'): (2, 0, 58),
+    ('specialist', 'extramural'): (1, 0, 16),
+}
+VLSU_NUMBER = re.compile(r'((?:\d{1,4}|-)(?:\s+(?:\d{1,4}|-)){3})(?:\s+ДТ)?\s*$')
+VLSU_CODE = re.compile(r'(\d{2}\.\d{2}\.\d{2})')
+VLSU_DIRECTION_END = 30
+
+
+def _vlsu_text(value):
+    value = re.sub(r'(?<=[А-Яа-яA-Za-z])\s*-\s*(?=[А-Яа-яA-Za-z])', '-', value)
+    return clean(value)
+
+
+def _vlsu_direction(line):
+    value = line[:VLSU_DIRECTION_END]
+    if len(line) > VLSU_DIRECTION_END and line[VLSU_DIRECTION_END] not in (' ', ''):
+        value = value.rsplit(' ', 1)[0]
+    return clean(value)
+
+
+def _vlsu_entries(pdf):
+    entries = []
+    section = None
+    for page in pdf.pages:
+        lines = (page.extract_text(extraction_mode='layout') or '').splitlines()
+        anchors = []
+        for index, line in enumerate(lines):
+            marker = line.strip()
+            if marker in VLSU_SECTIONS:
+                section = VLSU_SECTIONS[marker]
+            found = VLSU_NUMBER.search(line)
+            if not found:
+                continue
+            direction = _vlsu_direction(line)
+            profile = clean(VLSU_CODE.sub(' ', line[VLSU_DIRECTION_END:70]))
+            if not direction and not profile:
+                continue
+            numbers = [None if token == '-' else int(token)
+                       for token in found.group(1).split()]
+            codes = VLSU_CODE.findall(line)
+            anchors.append({'line': index, 'numbers': numbers, 'section': section,
+                            'code': codes[0] if codes else None})
+        if not anchors:
+            continue
+        page_entries = []
+        current = None
+        for index, line in enumerate(lines):
+            text = _vlsu_direction(line)
+            if not text:
+                continue
+            if text[0].isupper():
+                if current:
+                    page_entries.append(current)
+                current = {'start': index, 'end': index, 'parts': [text]}
+            elif current:
+                current['end'] = index
+                current['parts'].append(text)
+        if current:
+            page_entries.append(current)
+        for anchor in anchors:
+            nearest = min(
+                page_entries,
+                key=lambda entry: 0 if entry['start'] <= anchor['line'] <= entry['end']
+                else min(abs(anchor['line'] - entry['start']),
+                         abs(anchor['line'] - entry['end'])))
+            nearest.setdefault('anchors', []).append(anchor)
+        for entry in page_entries:
+            if not entry.get('anchors'):
+                continue
+            codes = [anchor['code'] for anchor in entry['anchors'] if anchor['code']]
+            if not codes:
+                for index in range(max(0, entry['start'] - 1),
+                                   min(len(lines), entry['end'] + 2)):
+                    codes += VLSU_CODE.findall(lines[index])
+            if not codes:
+                for distance in range(1, 6):
+                    for index in (entry['start'] - distance, entry['end'] + distance):
+                        if 0 <= index < len(lines):
+                            codes += VLSU_CODE.findall(lines[index])
+                    if codes:
+                        break
+            if not codes:
+                continue
+            entries.append({'code': codes[0],
+                            'title': _vlsu_text(clean(' '.join(entry['parts']))),
+                            'section': entry['anchors'][0]['section'],
+                            'anchors': entry['anchors']})
+    return entries
+
+
+def vlsu_kcp_2026(body, review):
+    """Vladimir State University's official 2026/2027 place plan.
+
+    The appendix publishes full-time budget and contract places and part-time
+    and extramural contract places. Only directions with a single published
+    place row are included; directions split into several profile rows and the
+    Murom branch remain unconfirmed. Quotas are not split in this document, so
+    no competition groups are invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-30' or review['level'] not in (
+            'bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in VLSU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 9:
+        raise ValueError('catalog_source_structure_changed')
+    entries = _vlsu_entries(pdf)
+    totals = {}
+    for level in VLSU_EXPECTED:
+        counts = [0, 0, 0, 0]
+        for entry in entries:
+            if entry['section'] != level:
+                continue
+            for anchor in entry['anchors']:
+                for index, value in enumerate(anchor['numbers']):
+                    counts[index] += value or 0
+        totals[level] = tuple(counts)
+    if totals != VLSU_EXPECTED:
+        raise ValueError('catalog_source_structure_changed')
+    index = VLSU_FORMS.index(form)
+    records = []
+    for entry in entries:
+        if entry['section'] != review['level'] or len(entry['anchors']) != 1:
+            continue
+        numbers = entry['anchors'][0]['numbers']
+        if len(numbers) != 4:
+            raise ValueError('catalog_source_structure_changed')
+        if form == 'full-time':
+            budget, paid = numbers[0], numbers[1]
+            admission_totals = dict(budget_total=budget, paid_total=paid)
+        else:
+            budget, paid = 0, numbers[index + 1]
+            admission_totals = dict(paid_total=paid)
+        if not budget and not paid:
+            continue
+        title = entry['title']
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f"{entry['code']}:{title}:{form}"
+        if len(source_key) > 300 or any(
+                record['source_key'] == source_key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(source_key, title, entry['code'], form, admission_totals)
+        if budget:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        records.append(record)
+    expected = VLSU_SUBSET.get((review['level'], form))
+    actual = (len(records),
+              sum((record['admission_totals'] or {}).get('budget_total') or 0
+                  for record in records),
+              sum((record['admission_totals'] or {}).get('paid_total') or 0
+                  for record in records))
+    if expected != actual:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['vlsu-kcp-2026-v1'] = vlsu_kcp_2026
+
+
 
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):

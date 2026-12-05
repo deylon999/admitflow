@@ -290,6 +290,12 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'csu-bachelor-part-time-plan-2026': ('miccedu-324', 2026),
         'csu-specialist-extramural-plan-2026': ('miccedu-324', 2026),
         'csu-specialist-full-time-plan-2026': ('miccedu-324', 2026),
+        'vlsu-bachelor-extramural-kcp-2026': ('miccedu-30', 2026),
+        'vlsu-bachelor-full-time-kcp-2026': ('miccedu-30', 2026),
+        'vlsu-bachelor-part-time-kcp-2026': ('miccedu-30', 2026),
+        'vlsu-specialist-extramural-kcp-2026': ('miccedu-30', 2026),
+        'vlsu-specialist-full-time-kcp-2026': ('miccedu-30', 2026),
+        'vlsu-specialist-part-time-kcp-2026': ('miccedu-30', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -1639,4 +1645,33 @@ def test_csu_2026_reviews_reconcile_published_totals_and_exclude_branches():
                  if p['code'] == '01.03.02')
     assert first['admission_totals'] == {'budget_total': 64, 'paid_total': 20}
     assert (first['funding'], first['seats']) == ('budget', 64)
+
+def test_vlsu_2026_reviews_keep_only_single_row_directions():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-30'}
+    assert set(reviews) == {
+        'vlsu-bachelor-full-time-kcp-2026', 'vlsu-bachelor-part-time-kcp-2026',
+        'vlsu-bachelor-extramural-kcp-2026', 'vlsu-specialist-full-time-kcp-2026',
+        'vlsu-specialist-part-time-kcp-2026', 'vlsu-specialist-extramural-kcp-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'vlsu-bachelor-full-time-kcp-2026': (42, 0, 795, 635),
+        'vlsu-bachelor-part-time-kcp-2026': (3, 0, 0, 536),
+        'vlsu-bachelor-extramural-kcp-2026': (22, 0, 0, 1026),
+        'vlsu-specialist-full-time-kcp-2026': (4, 0, 41, 85),
+        'vlsu-specialist-part-time-kcp-2026': (2, 0, 0, 58),
+        'vlsu-specialist-extramural-kcp-2026': (1, 0, 0, 16),
+    }
+    for review in reviews.values():
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert all(p['groups'] == [] for p in review['programs'])
+        assert all('МИВлГУ' not in p['title'] for p in review['programs'])
+    full_time = next(p for p in reviews['vlsu-bachelor-full-time-kcp-2026']['programs']
+                     if p['code'] == '01.03.02')
+    assert full_time['admission_totals'] == {'budget_total': 18, 'paid_total': 7}
+    assert all(set(p['admission_totals']) == {'paid_total'}
+               for p in reviews['vlsu-bachelor-part-time-kcp-2026']['programs'])
 
