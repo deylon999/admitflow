@@ -120604,6 +120604,587 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "sseu-bachelor-full-time-plan-2026",
+      "university_id": "miccedu-254",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "sseu-bachelor-full-time-plan-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования \"Самарский государственный экономический университет\" (СГЭУ)",
+      "university_url": "https://www.sseu.ru",
+      "region": "Самарская область",
+      "url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "final_url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "original_sha256": "75356eb1b765a9ccda9c47b4319d278e2e30685ef1d1cd4e13ea67536d0e6731",
+      "fetched_at": "2026-12-05T12:56:42.863467+00:00",
+      "checked_at": "2026-12-05T12:56:42.863467+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "sseu-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "Экономика:full-time"
+        },
+        {
+          "source_key": "Менеджмент:full-time"
+        },
+        {
+          "source_key": "Государственное и муниципальное управление:full-time"
+        },
+        {
+          "source_key": "Бизнес-информатика:full-time"
+        },
+        {
+          "source_key": "Сервис:full-time"
+        },
+        {
+          "source_key": "Туризм:full-time"
+        },
+        {
+          "source_key": "Юриспруденция:full-time"
+        },
+        {
+          "source_key": "Прикладная информатика:full-time"
+        },
+        {
+          "source_key": "Реклама и связи с общественностью:full-time"
+        },
+        {
+          "source_key": "Статистика:full-time"
+        },
+        {
+          "source_key": "Управление качеством:full-time"
+        }
+      ],
+      "review_method": "Официальное приложение 7 к правилам приёма 2026/27, головной вуз. Источник публикует бюджет и платные места без детализации квот, поэтому группы не создавались; магистратура и Сызранский филиал не включены.",
+      "programs": [
+        {
+          "source_key": "Экономика:full-time",
+          "title": "Экономика",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 131
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Менеджмент:full-time",
+          "title": "Менеджмент",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 77
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Государственное и муниципальное управление:full-time",
+          "title": "Государственное и муниципальное управление",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 41,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 41
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Бизнес-информатика:full-time",
+          "title": "Бизнес-информатика",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Сервис:full-time",
+          "title": "Сервис",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "paid_total": 75
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Туризм:full-time",
+          "title": "Туризм",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16,
+            "paid_total": 90,
+            "paid_foreign": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Юриспруденция:full-time",
+          "title": "Юриспруденция",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 78
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Прикладная информатика:full-time",
+          "title": "Прикладная информатика",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28,
+            "paid_total": 47,
+            "paid_foreign": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Реклама и связи с общественностью:full-time",
+          "title": "Реклама и связи с общественностью",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 49,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 49
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Статистика:full-time",
+          "title": "Статистика",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 34,
+          "admission_totals": {
+            "budget_total": 34,
+            "paid_total": 176,
+            "paid_foreign": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Управление качеством:full-time",
+          "title": "Управление качеством",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "sseu-bachelor-part-time-plan-2026",
+      "university_id": "miccedu-254",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "sseu-bachelor-part-time-plan-2026",
+      "study_form": "part-time",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования \"Самарский государственный экономический университет\" (СГЭУ)",
+      "university_url": "https://www.sseu.ru",
+      "region": "Самарская область",
+      "url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "final_url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "original_sha256": "75356eb1b765a9ccda9c47b4319d278e2e30685ef1d1cd4e13ea67536d0e6731",
+      "fetched_at": "2026-12-05T12:56:42.863467+00:00",
+      "checked_at": "2026-12-05T12:56:42.863467+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "sseu-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "Экономика:part-time"
+        },
+        {
+          "source_key": "Менеджмент:part-time"
+        },
+        {
+          "source_key": "Сервис:part-time"
+        },
+        {
+          "source_key": "Туризм:part-time"
+        },
+        {
+          "source_key": "Прикладная информатика:part-time"
+        },
+        {
+          "source_key": "Социология:part-time"
+        },
+        {
+          "source_key": "Организация работы с молодежью:part-time"
+        },
+        {
+          "source_key": "Реклама и связи с общественностью:part-time"
+        },
+        {
+          "source_key": "Землеустройство и кадастры:part-time"
+        }
+      ],
+      "review_method": "Официальное приложение 7 к правилам приёма 2026/27, головной вуз. Источник публикует бюджет и платные места без детализации квот, поэтому группы не создавались; магистратура и Сызранский филиал не включены.",
+      "programs": [
+        {
+          "source_key": "Экономика:part-time",
+          "title": "Экономика",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 138,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 138
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Менеджмент:part-time",
+          "title": "Менеджмент",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 55,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 55
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Сервис:part-time",
+          "title": "Сервис",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Туризм:part-time",
+          "title": "Туризм",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 90,
+            "paid_foreign": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Прикладная информатика:part-time",
+          "title": "Прикладная информатика",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Социология:part-time",
+          "title": "Социология",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Организация работы с молодежью:part-time",
+          "title": "Организация работы с молодежью",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Реклама и связи с общественностью:part-time",
+          "title": "Реклама и связи с общественностью",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 41,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 41
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Землеустройство и кадастры:part-time",
+          "title": "Землеустройство и кадастры",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 40
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "sseu-bachelor-extramural-plan-2026",
+      "university_id": "miccedu-254",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "sseu-bachelor-extramural-plan-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования \"Самарский государственный экономический университет\" (СГЭУ)",
+      "university_url": "https://www.sseu.ru",
+      "region": "Самарская область",
+      "url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "final_url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "original_sha256": "75356eb1b765a9ccda9c47b4319d278e2e30685ef1d1cd4e13ea67536d0e6731",
+      "fetched_at": "2026-12-05T12:56:42.863467+00:00",
+      "checked_at": "2026-12-05T12:56:42.863467+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "sseu-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "Сервис:extramural"
+        }
+      ],
+      "review_method": "Официальное приложение 7 к правилам приёма 2026/27, головной вуз. Источник публикует бюджет и платные места без детализации квот, поэтому группы не создавались; магистратура и Сызранский филиал не включены.",
+      "programs": [
+        {
+          "source_key": "Сервис:extramural",
+          "title": "Сервис",
+          "code": null,
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 101,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 101
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "sseu-specialist-full-time-plan-2026",
+      "university_id": "miccedu-254",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "sseu-specialist-full-time-plan-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования \"Самарский государственный экономический университет\" (СГЭУ)",
+      "university_url": "https://www.sseu.ru",
+      "region": "Самарская область",
+      "url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "final_url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "original_sha256": "75356eb1b765a9ccda9c47b4319d278e2e30685ef1d1cd4e13ea67536d0e6731",
+      "fetched_at": "2026-12-05T12:56:42.863467+00:00",
+      "checked_at": "2026-12-05T12:56:42.863467+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "sseu-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "Экономическая безопасность (специалитет):full-time"
+        },
+        {
+          "source_key": "Правовое обеспечение национальной безопасности (специалитет):full-time"
+        },
+        {
+          "source_key": "Судебная и прокурорская деятельность (специалитет):full-time"
+        }
+      ],
+      "review_method": "Официальное приложение 7 к правилам приёма 2026/27, головной вуз. Источник публикует бюджет и платные места без детализации квот, поэтому группы не создавались; магистратура и Сызранский филиал не включены.",
+      "programs": [
+        {
+          "source_key": "Экономическая безопасность (специалитет):full-time",
+          "title": "Экономическая безопасность (специалитет)",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 66,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 66
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Правовое обеспечение национальной безопасности (специалитет):full-time",
+          "title": "Правовое обеспечение национальной безопасности (специалитет)",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 154,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 154
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Судебная и прокурорская деятельность (специалитет):full-time",
+          "title": "Судебная и прокурорская деятельность (специалитет)",
+          "code": null,
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 77
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "sseu-specialist-part-time-plan-2026",
+      "university_id": "miccedu-254",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "sseu-specialist-part-time-plan-2026",
+      "study_form": "part-time",
+      "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования \"Самарский государственный экономический университет\" (СГЭУ)",
+      "university_url": "https://www.sseu.ru",
+      "region": "Самарская область",
+      "url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "final_url": "https://www.sseu.ru/sveden/files/aik/Pril_7_Kol-vo_mest_PP_2026-2027_s_dog.pdf",
+      "original_sha256": "75356eb1b765a9ccda9c47b4319d278e2e30685ef1d1cd4e13ea67536d0e6731",
+      "fetched_at": "2026-12-05T12:56:42.863467+00:00",
+      "checked_at": "2026-12-05T12:56:42.863467+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "sseu-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "Экономическая безопасность (специалитет):part-time"
+        },
+        {
+          "source_key": "Правовое обеспечение национальной безопасности (специалитет):part-time"
+        }
+      ],
+      "review_method": "Официальное приложение 7 к правилам приёма 2026/27, головной вуз. Источник публикует бюджет и платные места без детализации квот, поэтому группы не создавались; магистратура и Сызранский филиал не включены.",
+      "programs": [
+        {
+          "source_key": "Экономическая безопасность (специалитет):part-time",
+          "title": "Экономическая безопасность (специалитет)",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 67,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 67
+          },
+          "groups": []
+        },
+        {
+          "source_key": "Правовое обеспечение национальной безопасности (специалитет):part-time",
+          "title": "Правовое обеспечение национальной безопасности (специалитет)",
+          "code": null,
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 110,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 110
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
