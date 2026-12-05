@@ -296,6 +296,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'vlsu-specialist-extramural-kcp-2026': ('miccedu-30', 2026),
         'vlsu-specialist-full-time-kcp-2026': ('miccedu-30', 2026),
         'vlsu-specialist-part-time-kcp-2026': ('miccedu-30', 2026),
+        'syktsu-bachelor-extramural-kcp-2026': ('miccedu-281', 2026),
+        'syktsu-bachelor-full-time-kcp-2026': ('miccedu-281', 2026),
+        'syktsu-specialist-full-time-kcp-2026': ('miccedu-281', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -1675,3 +1678,33 @@ def test_vlsu_2026_reviews_keep_only_single_row_directions():
     assert all(set(p['admission_totals']) == {'paid_total'}
                for p in reviews['vlsu-bachelor-part-time-kcp-2026']['programs'])
 
+def test_syktsu_2026_reviews_reconcile_quota_groups():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-281'}
+    assert set(reviews) == {
+        'syktsu-bachelor-full-time-kcp-2026', 'syktsu-bachelor-extramural-kcp-2026',
+        'syktsu-specialist-full-time-kcp-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['target_quota'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'syktsu-bachelor-full-time-kcp-2026': (41, 145, 736, 148),
+        'syktsu-bachelor-extramural-kcp-2026': (9, 30, 149, 9),
+        'syktsu-specialist-full-time-kcp-2026': (3, 11, 102, 52),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert all('paid_total' not in p['admission_totals'] for p in programmes)
+    assert all(sum(g['seats'] for g in p['groups'] if g['funding'] == 'budget') ==
+               p['admission_totals']['budget_total'] for p in programmes)
+    assert all(g['category'] in {'general', 'special-quota', 'separate-quota', 'target-quota'}
+               for p in programmes for g in p['groups'])
+    bachelor = next(p for p in reviews['syktsu-bachelor-full-time-kcp-2026']['programs']
+                    if p['code'] == '01.03.02')
+    assert bachelor['admission_totals'] == {
+        'budget_total': 30, 'separate_quota': 4, 'special_quota': 3, 'target_quota': 2}
+    assert [(g['category'], g['seats']) for g in bachelor['groups']] == [
+        ('general', 21), ('special-quota', 3), ('separate-quota', 4), ('target-quota', 2)]
+    specialist = next(p for p in reviews['syktsu-specialist-full-time-kcp-2026']['programs']
+                      if p['code'] == '31.05.01')
+    assert specialist['title'] == 'Лечебное дело'
+    assert specialist['admission_totals'] == {
+        'budget_total': 58, 'separate_quota': 7, 'special_quota': 6, 'target_quota': 42}

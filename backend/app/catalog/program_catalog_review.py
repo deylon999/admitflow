@@ -5463,6 +5463,7 @@ def isuct_plan_2026(doc, review):
 
 EXTRACTORS['isuct-plan-2026-v1'] = isuct_plan_2026
 
+
 CSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
 CSU_FORMS = ('full-time', 'part-time', 'extramural')
 CSU_EXPECTED = {
@@ -5798,6 +5799,308 @@ def vlsu_kcp_2026(body, review):
 PDF_EXTRACTORS['vlsu-kcp-2026-v1'] = vlsu_kcp_2026
 
 
+SYKTSU_BACHELOR_EXPECTED = {
+    'full-time': (41, 736),
+    'extramural': (9, 149),
+}
+SYKTSU_BACHELOR_COLUMNS = (
+    ('total', 334), ('ft_kcp', 374), ('ft_separate', 417), ('ft_special', 461),
+    ('ft_target', 507), ('ft_general', 553), ('ext_kcp', 594),
+    ('ext_separate', 645), ('ext_special', 690), ('ext_target', 735),
+    ('ext_general', 780),
+)
+
+
+def _syktsu_column(x):
+    return min(SYKTSU_BACHELOR_COLUMNS, key=lambda column: abs(column[1] - x))[0]
+
+
+def _syktsu_merge(items):
+    lines = []
+    for y, x, text in sorted(items, key=lambda item: (-item[0], item[1])):
+        if lines and abs(lines[-1][0] - y) <= 1.5:
+            lines[-1][1].append((x, text))
+        else:
+            lines.append([y, [(x, text)]])
+    output = []
+    for _y, chunks in lines:
+        chunks.sort()
+        text = ''
+        last_x = 0
+        last_chunk = ''
+        for x, chunk in chunks:
+            if not text:
+                text = chunk
+            elif text.endswith(' ') or chunk.startswith(' '):
+                text = text.rstrip() + ' ' + chunk.lstrip()
+            elif x - (last_x + len(last_chunk) * 5.5) > 2:
+                text += ' ' + chunk
+            else:
+                text += chunk
+            last_x, last_chunk = x, chunk
+        output.append(clean(text))
+    merged = []
+    for line in output:
+        if (merged and re.fullmatch(r'[а-яё]{1,3}[).,;]?', line)
+                and merged[-1][-1:].islower()):
+            merged[-1] += line
+        else:
+            merged.append(line)
+    return clean(' '.join(merged))
+
+
+def _syktsu_overlap(first, second):
+    if not first:
+        return second
+    if not second:
+        return first
+    first, second = clean(first), clean(second)
+    for length in range(min(len(first), len(second)), 0, -1):
+        if first[-length:].casefold() == second[:length].casefold():
+            return first + second[length:]
+    return first + ' ' + second
+
+
+def _syktsu_fix(value):
+    value = re.sub(r'(?<=[А-Яа-яA-Za-z])\s*-\s*(?=[А-Яа-яA-Za-z])', '-', value)
+    return clean(value)
+
+
+def _syktsu_bachelor_rows(pdf):
+    rows = []
+    code = None
+    for page in pdf.pages:
+        fragments = []
+
+        def visit(text, cm, tm, font_dict, font_size):
+            if text.strip():
+                fragments.append((round(tm[5], 1), round(tm[4], 1), text))
+
+        page.extract_text(visitor_text=visit)
+        indices = [(y, int(text.strip())) for y, x, text in fragments
+                   if x < 60 and re.fullmatch(r'\d{1,3}', text.strip())]
+        indices.sort(key=lambda item: -item[0])
+        for position, (line_y, position_number) in enumerate(indices):
+            next_y = indices[position + 1][0] if position + 1 < len(indices) else -1e9
+            block = [item for item in fragments
+                     if next_y < item[0] <= line_y + 1.5]
+            row_code = None
+            direction = []
+            profile = []
+            numeric = {}
+            for y, x, text in block:
+                value = text.strip()
+                if re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', value) and 60 <= x < 110:
+                    row_code = value
+                elif 110 <= x < 205:
+                    direction.append((y, x, text))
+                elif 205 <= x < 320:
+                    profile.append((y, x, text))
+                elif x >= 320 and re.fullmatch(r'\d{1,4}', value):
+                    column = _syktsu_column(x)
+                    numeric.setdefault((column, y), []).append((x, value))
+            numbers = {}
+            for (column, _y), values in numeric.items():
+                values.sort()
+                numbers[column] = int(''.join(value for _x, value in values))
+            if row_code:
+                code = row_code
+            rows.append({'page': page, 'position': position_number, 'code': code,
+                         'direction': _syktsu_merge(direction),
+                         'profile': _syktsu_merge(profile), 'numbers': numbers})
+    grouped = {}
+    for row in rows:
+        grouped.setdefault(row['code'], []).append(row)
+    for group in grouped.values():
+        merged = ''
+        for row in group:
+            merged = _syktsu_overlap(merged, row['direction'])
+        for row in group:
+            title = _syktsu_fix(merged)
+            profile = _syktsu_fix(row['profile'])
+            if (profile and profile.casefold() != merged.casefold()
+                    and profile.casefold() not in merged.casefold()):
+                title = clean(f'{merged} — {profile}')
+            row['title'] = title
+    return rows
+
+
+def syktsu_bachelor_kcp_2026(body, review):
+    """Syktyvkar State University's official 2026/2027 bachelor KCP plan.
+
+    The PDF publishes full-time and extramural budget places with separate,
+    special and target quotas. Paid places are published in a separate contract
+    document and are not merged here. Every published row closes to its quota
+    sum and becomes one programme with competition groups.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-281' or review['level'] != 'bachelor':
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 3:
+        raise ValueError('catalog_source_structure_changed')
+    rows = _syktsu_bachelor_rows(pdf)
+    prefix = 'ft' if form == 'full-time' else 'ext'
+    selected = []
+    for row in rows:
+        numbers = row['numbers']
+        total = numbers.get(f'{prefix}_kcp', 0)
+        if not total:
+            continue
+        quotas = (numbers.get(f'{prefix}_separate', 0),
+                  numbers.get(f'{prefix}_special', 0),
+                  numbers.get(f'{prefix}_target', 0),
+                  numbers.get(f'{prefix}_general', 0))
+        if total != sum(quotas):
+            raise ValueError('catalog_source_structure_changed')
+        selected.append((row, total, quotas))
+    actual = (len(selected), sum(total for _row, total, _quotas in selected))
+    if actual != SYKTSU_BACHELOR_EXPECTED[form]:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for row, total, (separate, special, target, general) in selected:
+        title = row['title']
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f"{row['code']}:{title}:{form}"
+        if len(source_key) > 300 or any(
+                record['source_key'] == source_key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(source_key, title, row['code'], form,
+                         dict(budget_total=total, separate_quota=separate,
+                              special_quota=special, target_quota=target))
+        record['funding'], record['seats'] = 'budget', total
+        _attach_place_groups(record, review, row['code'], form, title,
+                             general=general, special=special,
+                             separate=separate, target=target)
+        records.append(record)
+    return records
+
+
+PDF_EXTRACTORS['syktsu-bachelor-kcp-2026-v1'] = syktsu_bachelor_kcp_2026
+
+
+SYKTSU_SPECIALIST_EXPECTED = (3, 102)
+
+
+def _syktsu_specialist_rows(pdf):
+    page = pdf.pages[0]
+    fragments = []
+
+    def visit(text, cm, tm, font_dict, font_size):
+        if text.strip():
+            fragments.append((round(tm[5], 1), round(tm[4], 1), text))
+
+    page.extract_text(visitor_text=visit)
+    indices = [(y, int(text.strip())) for y, x, text in fragments
+               if x < 60 and re.fullmatch(r'\d{1,3}', text.strip())]
+    indices.sort(key=lambda item: -item[0])
+    rows = []
+    for position, (line_y, _position_number) in enumerate(indices):
+        next_y = indices[position + 1][0] if position + 1 < len(indices) else -1e9
+        block = [item for item in fragments if next_y < item[0] <= line_y + 1.5]
+        code = None
+        name = []
+        specialization = []
+        numbers = {}
+        for y, x, text in block:
+            value = text.strip()
+            if re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', value) and 60 <= x < 110:
+                code = value
+            elif 110 <= x < 250:
+                name.append((y, x, text))
+            elif 250 <= x < 380:
+                specialization.append((y, x, text))
+            elif x >= 380 and re.fullmatch(r'\d{1,4}', value):
+                if x < 430:
+                    numbers['total'] = int(value)
+                elif x < 490:
+                    numbers['budget'] = int(value)
+                elif x < 560:
+                    numbers['separate'] = int(value)
+                elif x < 640:
+                    numbers['special'] = int(value)
+                elif x < 710:
+                    numbers['target'] = int(value)
+                else:
+                    numbers['general'] = int(value)
+        if code is None:
+            raise ValueError('catalog_source_structure_changed')
+        rows.append({'code': code, 'name': _syktsu_merge(name),
+                     'specialization': _syktsu_merge(specialization),
+                     'numbers': numbers})
+    return rows
+
+
+def syktsu_specialist_kcp_2026(body, review):
+    """Syktyvkar State University's official 2026/2027 specialist KCP plan.
+
+    The PDF publishes one full-time row per specialty with budget places and
+    separate, special and target quotas. Paid places are published separately
+    and are not merged. Every row closes to its quota sum and becomes one
+    programme with competition groups.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-281' or review['level'] != 'specialist':
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026 or review.get('study_form') != 'full-time':
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    rows = _syktsu_specialist_rows(pdf)
+    total = sum(row['numbers']['budget'] for row in rows)
+    if (len(rows), total) != SYKTSU_SPECIALIST_EXPECTED:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for row in rows:
+        numbers = row['numbers']
+        if numbers['budget'] != (numbers.get('separate', 0)
+                                 + numbers.get('special', 0)
+                                 + numbers.get('target', 0)
+                                 + numbers.get('general', 0)):
+            raise ValueError('catalog_source_structure_changed')
+        title = _syktsu_fix(row['name'])
+        specialization = _syktsu_fix(row['specialization'])
+        if specialization and specialization.casefold() not in title.casefold():
+            title = clean(f'{title} — {specialization}')
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f"{row['code']}:{title}:full-time"
+        if len(source_key) > 300 or any(
+                record['source_key'] == source_key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(source_key, title, row['code'], 'full-time',
+                         dict(budget_total=numbers['budget'],
+                              separate_quota=numbers.get('separate', 0),
+                              special_quota=numbers.get('special', 0),
+                              target_quota=numbers.get('target', 0)))
+        record['funding'], record['seats'] = 'budget', numbers['budget']
+        _attach_place_groups(record, review, row['code'], 'full-time', title,
+                             general=numbers.get('general', 0),
+                             special=numbers.get('special', 0),
+                             separate=numbers.get('separate', 0),
+                             target=numbers.get('target', 0))
+        records.append(record)
+    return records
+
+
+PDF_EXTRACTORS['syktsu-specialist-kcp-2026-v1'] = syktsu_specialist_kcp_2026
 
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
