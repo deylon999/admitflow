@@ -7059,6 +7059,265 @@ def tsutmb_plan_2026(body, review):
 PDF_EXTRACTORS['tsutmb-plan-2026-v1'] = tsutmb_plan_2026
 
 
+OREL_FORMS = {'ОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'full-time',
+              'ОЧНО-ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'part-time',
+              'ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'extramural'}
+OREL_LEVELS = {'бакалавриат': 'bachelor', 'специалитет': 'specialist'}
+OREL_CODE = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$')
+OREL_ROW = re.compile(
+    r'^(Бакалавриат|Специалитет)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)$',
+    re.IGNORECASE)
+
+
+def _orel_key(code, title, form):
+    base = f'{code}:{title}:{form}'
+    if len(base) <= 300:
+        return base
+    digest = hashlib.sha256(base.encode()).hexdigest()[:12]
+    title = title[:300 - len(code) - len(form) - len(digest) - 3].rstrip()
+    return f'{code}:{title}~{digest}:{form}'
+
+
+def _orel_rows(text):
+    """Head-university rows only; the PDF appends branch tables after the head lists."""
+    form = None
+    current = None
+    rows = []
+    for raw in text.splitlines():
+        line = clean(raw)
+        if not line:
+            continue
+        upper = line.upper()
+        if 'ФИЛИАЛ' in upper:
+            break
+        if upper in OREL_FORMS:
+            form = OREL_FORMS[upper]
+            current = None
+            continue
+        match = OREL_CODE.match(line)
+        if match:
+            current = {'code': match.group(1), 'parts': [match.group(2)], 'form': form}
+            continue
+        match = OREL_ROW.match(line)
+        if match and current and form:
+            level = OREL_LEVELS[match.group(1).lower()]
+            numbers = [int(value) for value in match.groups()[1:]]
+            budget, target, special, separate, paid, paid_foreign, total = numbers
+            if budget + paid != total:
+                raise ValueError('catalog_source_structure_changed')
+            if target + special + separate > budget:
+                raise ValueError('catalog_source_structure_changed')
+            title = clean(' '.join(current['parts'])).removeprefix('направленность (профиль): ')
+            if not title:
+                raise ValueError('catalog_program_identity_ambiguous')
+            if len(title) > 300:
+                title = title[:299].rstrip() + '…'
+            rows.append({'code': current['code'], 'title': title, 'level': level,
+                         'form': form, 'budget': budget, 'target': target, 'special': special,
+                         'separate': separate, 'paid': paid, 'paid_foreign': paid_foreign,
+                         'general': budget - target - special - separate})
+            current = None
+            continue
+        if current:
+            current['parts'].append(line)
+    if not rows:
+        raise ValueError('catalog_incomplete_document')
+    return rows
+
+
+def orel_plan_2026(body, review):
+    """Orel State University's official 2026 head-university admission plan.
+
+    The PDF gives budget total, target, special and separate quotas, paid total
+    and paid places for foreign citizens for each level and study form. Branch
+    tables follow the head-university tables and are not part of this review.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-191' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in OREL_FORMS.values():
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or not pdf.pages:
+        raise ValueError('catalog_source_structure_changed')
+    text = '\n'.join(page.extract_text() or '' for page in pdf.pages)
+    if ('Орловский государственный университет' not in text or 'в 2026 году' not in text
+            or 'программы бакалавриата и программы специалитета' not in text):
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    for row in _orel_rows(text):
+        if row['level'] != review['level'] or row['form'] != form:
+            continue
+        key = _orel_key(row['code'], row['title'], form)
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=row['budget'], paid_total=row['paid'],
+                      target_quota=row['target'], special_quota=row['special'],
+                      separate_quota=row['separate'], paid_foreign=row['paid_foreign'])
+        record = _record(key, row['title'], row['code'], form, totals)
+        if row['budget'] > 0:
+            record['funding'], record['seats'] = 'budget', row['budget']
+        elif row['paid'] > 0:
+            record['funding'], record['seats'] = 'paid', row['paid']
+        else:
+            continue
+        _attach_place_groups(record, review, row['code'], form, row['title'],
+                             general=row['general'], special=row['special'],
+                             separate=row['separate'], target=row['target'], paid=row['paid'])
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    if [item['source_key'] for item in review['selection']] != [record['source_key'] for record in records]:
+        raise ValueError('catalog_review_facts_mismatch')
+    return records
+
+
+PDF_EXTRACTORS['orel-plan-2026-v1'] = orel_plan_2026
+
+
+NOVGU_FORMS = {'full-time': 0, 'part-time': 1, 'extramural': 2}
+NOVGU_LEVELS = {'03': 'bachelor', '05': 'specialist'}
+NOVGU_COLUMNS = [350.4, 401.1, 453.0, 505.0, 552.2,
+                 598.1, 643.7, 695.7, 752.5, 801.3,
+                 840.3, 886.4, 938.4, 990.4, 1042.4]
+
+
+def _novgu_key(code, title, form):
+    base = f'{code}:{title}:{form}'
+    if len(base) <= 300:
+        return base
+    digest = hashlib.sha256(base.encode()).hexdigest()[:12]
+    title = title[:300 - len(code) - len(form) - len(digest) - 3].rstrip()
+    return f'{code}:{title}~{digest}:{form}'
+
+
+def _novgu_values(cells):
+    values = [0] * len(NOVGU_COLUMNS)
+    for x, text in cells:
+        tokens = text.split()
+        if not tokens or not all(re.fullmatch(r'\d+', token) for token in tokens):
+            continue
+        start = min(range(len(NOVGU_COLUMNS)), key=lambda index: abs(NOVGU_COLUMNS[index] - x))
+        if abs(NOVGU_COLUMNS[start] - x) > 25:
+            continue
+        for offset, token in enumerate(tokens):
+            if start + offset < len(values):
+                values[start + offset] = int(token)
+    return values
+
+
+def _novgu_rows(body):
+    """Budget place rows from the 2026 conditions PDF; paid places are absent by design."""
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or not pdf.pages:
+        raise ValueError('catalog_source_structure_changed')
+    text = clean('\n'.join(page.extract_text() or '' for page in pdf.pages))
+    if '2026' not in text or 'КОЛИЧЕСТВО МЕСТ' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    rows = []
+    code = None
+    parts = []
+    for page in pdf.pages:
+        fragments = []
+
+        def visit(value, cm, tm, font_dict, font_size):
+            value = value.strip()
+            if value:
+                fragments.append((round(tm[4], 1), round(tm[5], 1), value))
+
+        page.extract_text(visitor_text=visit)
+        lines = {}
+        for x, y, value in fragments:
+            lines.setdefault(round(y), []).append((x, value))
+        for y in sorted(lines):
+            cells = sorted(lines[y])
+            code_cells = [(x, value) for x, value in cells if x < 100 and re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', value)]
+            if code_cells:
+                code = code_cells[0][1]
+                parts = [value for x, value in cells if 100 <= x < 330]
+            elif code is None:
+                continue
+            parts.extend(value for x, value in cells if 100 <= x < 330)
+            values = _novgu_values(cells)
+            if any(values) and parts:
+                rows.append({'code': code, 'title': clean(' '.join(parts)), 'values': values})
+                parts = []
+    # The final numeric row is the document's own total. Validate it before removing it.
+    if len(rows) < 2:
+        raise ValueError('catalog_incomplete_document')
+    total = rows[-1]['values']
+    sums = [sum(row['values'][index] for row in rows[:-1]) for index in range(15)]
+    if total == sums:
+        rows.pop()
+    else:
+        raise ValueError('catalog_source_structure_changed')
+    return rows
+
+
+def novgu_conditions_2026(body, review):
+    """Novgorod State University's official 2026 budget and quota conditions.
+
+    The PDF publishes KCP, special, separate and target quotas plus the general
+    competition for each form. Paid/contract places are published separately and
+    are not guessed here; every row closes to KCP = quotas + general competition.
+    """
+    if review['university_id'] != 'miccedu-173' or review['level'] not in NOVGU_LEVELS.values():
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in NOVGU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    records = []
+    for row in _novgu_rows(body):
+        if row['code'].split('.')[1] not in NOVGU_LEVELS:
+            continue
+        if NOVGU_LEVELS[row['code'].split('.')[1]] != review['level']:
+            continue
+        offset = NOVGU_FORMS[form] * 5
+        budget, special, separate, target, general = row['values'][offset:offset + 5]
+        if budget <= 0:
+            continue
+        if budget != special + separate + target + general:
+            raise ValueError('catalog_source_structure_changed')
+        title = row['title']
+        if len(title) > 300:
+            title = title[:299].rstrip() + '…'
+        key = _novgu_key(row['code'], title, form)
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, target_quota=target,
+                      special_quota=special, separate_quota=separate)
+        record = _record(key, title, row['code'], form, totals)
+        record['funding'], record['seats'] = 'budget', budget
+        _attach_place_groups(record, review, row['code'], form, title,
+                             general=general, special=special, separate=separate,
+                             target=target, paid=0)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    if [item['source_key'] for item in review['selection']] != [record['source_key'] for record in records]:
+        raise ValueError('catalog_review_facts_mismatch')
+    return records
+
+
+PDF_EXTRACTORS['novgu-conditions-2026-v1'] = novgu_conditions_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
