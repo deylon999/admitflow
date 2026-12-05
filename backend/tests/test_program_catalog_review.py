@@ -178,6 +178,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'nstu-bachelor-part-time-plan-2026': ('miccedu-177', 2026),
         'nstu-specialist-full-time-plan-2026': ('miccedu-177', 2026),
         'nstu-specialist-part-time-plan-2026': ('miccedu-177', 2026),
+        'orel-bachelor-extramural-plan-2026': ('miccedu-191', 2026),
+        'orel-bachelor-full-time-plan-2026': ('miccedu-191', 2026),
+        'orel-bachelor-part-time-plan-2026': ('miccedu-191', 2026),
+        'orel-specialist-extramural-plan-2026': ('miccedu-191', 2026),
+        'orel-specialist-full-time-plan-2026': ('miccedu-191', 2026),
         'nsu-bachelor-places-2026': ('miccedu-174', 2026),
         'nsu-specialist-places-2026': ('miccedu-174', 2026),
         'petrsu-bachelor-extramural-kcp-2026': ('miccedu-199', 2026),
@@ -1606,3 +1611,51 @@ def test_isuct_2026_review_uses_only_the_full_time_block():
     assert foreign['funding'] == 'paid' and foreign['seats'] == 50
     assert foreign['admission_totals']['budget_total'] == 0
     assert all('ОЧНО-ЗАОЧНАЯ' not in p['title'] for p in programmes)
+
+
+def test_orel_2026_reviews_reconcile_head_university_totals():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-191'}
+    assert set(reviews) == {
+        'orel-bachelor-full-time-plan-2026',
+        'orel-bachelor-part-time-plan-2026',
+        'orel-bachelor-extramural-plan-2026',
+        'orel-specialist-full-time-plan-2026',
+        'orel-specialist-extramural-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'orel-bachelor-full-time-plan-2026': (55, 834, 544, 226),
+        'orel-bachelor-part-time-plan-2026': (1, 0, 15, 1),
+        'orel-bachelor-extramural-plan-2026': (8, 27, 215, 14),
+        'orel-specialist-full-time-plan-2026': (11, 107, 97, 40),
+        'orel-specialist-extramural-plan-2026': (1, 0, 20, 1),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url']
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert all(len(p['source_key']) <= 300 and len(p['title']) <= 300
+                   for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 76
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 968
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 891
+    assert sum(len(p['groups']) for p in programmes) == 282
+    exact = next(p for p in programmes
+                 if p['code'] == '01.03.02' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 13, 'paid_total': 5, 'target_quota': 1,
+        'special_quota': 2, 'separate_quota': 2, 'paid_foreign': 0}
+    assert [(g['funding'], g['category'], g['seats']) for g in exact['groups']] == [
+        ('budget', 'general', 8), ('budget', 'special-quota', 2),
+        ('budget', 'separate-quota', 2), ('budget', 'target-quota', 1),
+        ('paid', 'general', 5)]
+    paid_only = next(p for p in programmes
+                     if p['code'] == '19.03.02' and p['study_form'] == 'part-time')
+    assert (paid_only['funding'], paid_only['seats']) == ('paid', 15)
+    assert paid_only['admission_totals']['budget_total'] == 0

@@ -5464,6 +5464,130 @@ def isuct_plan_2026(doc, review):
 EXTRACTORS['isuct-plan-2026-v1'] = isuct_plan_2026
 
 
+OREL_FORMS = {'ОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'full-time',
+              'ОЧНО-ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'part-time',
+              'ЗАОЧНАЯ ФОРМА ОБУЧЕНИЯ': 'extramural'}
+OREL_LEVELS = {'бакалавриат': 'bachelor', 'специалитет': 'specialist'}
+OREL_CODE = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$')
+OREL_ROW = re.compile(
+    r'^(Бакалавриат|Специалитет)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)$',
+    re.IGNORECASE)
+
+
+def _orel_key(code, title, form):
+    base = f'{code}:{title}:{form}'
+    if len(base) <= 300:
+        return base
+    digest = hashlib.sha256(base.encode()).hexdigest()[:12]
+    title = title[:300 - len(code) - len(form) - len(digest) - 3].rstrip()
+    return f'{code}:{title}~{digest}:{form}'
+
+
+def _orel_rows(text):
+    """Head-university rows only; the PDF appends branch tables after the head lists."""
+    form = None
+    current = None
+    rows = []
+    for raw in text.splitlines():
+        line = clean(raw)
+        if not line:
+            continue
+        upper = line.upper()
+        if 'ФИЛИАЛ' in upper:
+            break
+        if upper in OREL_FORMS:
+            form = OREL_FORMS[upper]
+            current = None
+            continue
+        match = OREL_CODE.match(line)
+        if match:
+            current = {'code': match.group(1), 'parts': [match.group(2)], 'form': form}
+            continue
+        match = OREL_ROW.match(line)
+        if match and current and form:
+            level = OREL_LEVELS[match.group(1).lower()]
+            numbers = [int(value) for value in match.groups()[1:]]
+            budget, target, special, separate, paid, paid_foreign, total = numbers
+            if budget + paid != total:
+                raise ValueError('catalog_source_structure_changed')
+            if target + special + separate > budget:
+                raise ValueError('catalog_source_structure_changed')
+            title = clean(' '.join(current['parts'])).removeprefix('направленность (профиль): ')
+            if not title:
+                raise ValueError('catalog_program_identity_ambiguous')
+            if len(title) > 300:
+                title = title[:299].rstrip() + '…'
+            rows.append({'code': current['code'], 'title': title, 'level': level,
+                         'form': form, 'budget': budget, 'target': target, 'special': special,
+                         'separate': separate, 'paid': paid, 'paid_foreign': paid_foreign,
+                         'general': budget - target - special - separate})
+            current = None
+            continue
+        if current:
+            current['parts'].append(line)
+    if not rows:
+        raise ValueError('catalog_incomplete_document')
+    return rows
+
+
+def orel_plan_2026(body, review):
+    """Orel State University's official 2026 head-university admission plan.
+
+    The PDF gives budget total, target, special and separate quotas, paid total
+    and paid places for foreign citizens for each level and study form. Branch
+    tables follow the head-university tables and are not part of this review.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-191' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in OREL_FORMS.values():
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or not pdf.pages:
+        raise ValueError('catalog_source_structure_changed')
+    text = '\n'.join(page.extract_text() or '' for page in pdf.pages)
+    if ('Орловский государственный университет' not in text or 'в 2026 году' not in text
+            or 'программы бакалавриата и программы специалитета' not in text):
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    for row in _orel_rows(text):
+        if row['level'] != review['level'] or row['form'] != form:
+            continue
+        key = _orel_key(row['code'], row['title'], form)
+        if any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=row['budget'], paid_total=row['paid'],
+                      target_quota=row['target'], special_quota=row['special'],
+                      separate_quota=row['separate'], paid_foreign=row['paid_foreign'])
+        record = _record(key, row['title'], row['code'], form, totals)
+        if row['budget'] > 0:
+            record['funding'], record['seats'] = 'budget', row['budget']
+        elif row['paid'] > 0:
+            record['funding'], record['seats'] = 'paid', row['paid']
+        else:
+            continue
+        _attach_place_groups(record, review, row['code'], form, row['title'],
+                             general=row['general'], special=row['special'],
+                             separate=row['separate'], target=row['target'], paid=row['paid'])
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    if [item['source_key'] for item in review['selection']] != [record['source_key'] for record in records]:
+        raise ValueError('catalog_review_facts_mismatch')
+    return records
+
+
+PDF_EXTRACTORS['orel-plan-2026-v1'] = orel_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
