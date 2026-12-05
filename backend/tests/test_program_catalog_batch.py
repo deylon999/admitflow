@@ -127,6 +127,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'kgsu-bachelor-part-time-plan-2026', 'kgsu-specialist-extramural-plan-2026',
         'kgsu-specialist-full-time-plan-2026',
         'leti-bachelor-places-2026', 'leti-specialist-places-2026',
+        'lgtu-bachelor-extramural-kcp-2026', 'lgtu-bachelor-full-time-kcp-2026',
+        'lgtu-bachelor-part-time-kcp-2026', 'lgtu-specialist-full-time-kcp-2026',
         'madi-bachelor-places-2026', 'madi-specialist-places-2026',
         'magtu-bachelor-places-2026', 'magtu-specialist-places-2026',
         'marhi-bachelor-plan-2026',

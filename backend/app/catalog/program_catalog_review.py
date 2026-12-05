@@ -5671,6 +5671,154 @@ def ystu_kcp_2026(body, review):
 PDF_EXTRACTORS['ystu-kcp-2026-v1'] = ystu_kcp_2026
 
 
+LGTU_FORMS = {
+    'бакалавриат-очная форма': ('bachelor', 'full-time'),
+    'специалитет-очная форма': ('specialist', 'full-time'),
+    'бакалавриат-очно-заочная форма': ('bachelor', 'part-time'),
+    'бакалавриат-заочная форма': ('bachelor', 'extramural'),
+}
+
+
+def _lgtu_norm(text):
+    return re.sub(r'\s*[-–—]\s*', '-', clean(text)).lower()
+
+
+def _lgtu_title(value):
+    value = clean(value)
+    value = re.sub(r'\b\d{1,4}\b', ' ', value)
+    for marker in ('Специалитет –', 'Бакалавриат –'):
+        if marker in value:
+            value = value[:value.index(marker)]
+    return clean(value)
+
+
+def lgtu_kcp_2026(body, review):
+    """Lipetsk State Technical University's official 2026 budget-place plan.
+
+    The document publishes full-time, part-time and extramural sections with
+    total, general-competition, special, separate and target places. A merged
+    target cell can cover several profile rows; those rows cannot be split
+    without inventing a quota and are skipped. Paid places come from a separate
+    document and are not mixed into this budget review.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+    if review['university_id'] != 'miccedu-117' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'part-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_document') from error
+    text = clean(' '.join((page.extract_text() or '') for page in pdf.pages))
+    if '2026/27 учебном году' not in text or 'Бакалавриат' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    bands = {'total': (460, 500), 'general': (525, 560), 'special': (610, 640),
+             'separate': (675, 710), 'target': (750, 785)}
+    rows = []
+    last_scope = None
+    for page in pdf.pages:
+        fragments = []
+
+        def visit(fragment, cm, tm, font_dict, font_size):
+            if fragment.strip():
+                fragments.append((round(tm[5], 1), round(tm[4], 1), fragment.strip()))
+
+        page.extract_text(visitor_text=visit)
+        lines = []
+        for y, x, fragment in sorted(fragments, key=lambda f: (-f[0], f[1])):
+            if lines and abs(lines[-1][0] - y) <= 2.2:
+                lines[-1][1].append((x, fragment))
+            else:
+                lines.append((y, [(x, fragment)]))
+        headings = []
+        codes = []
+        for y, chunks in lines:
+            joined = ' '.join(item for _, item in chunks)
+            key = _lgtu_norm(joined)
+            for prefix, scope in LGTU_FORMS.items():
+                if key.startswith(prefix):
+                    headings.append((y, scope))
+                    break
+            piece = ''.join(item for x, item in chunks if 85 <= x < 135).replace(' ', '')
+            if re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', piece):
+                codes.append((y, piece))
+        page_rows = []
+        for y, code in codes:
+            above = [heading for heading in headings if heading[0] >= y]
+            scope = above[-1][1] if above else last_scope
+            page_rows.append(dict(y=y, code=code, scope=scope, values={}, title=''))
+        if headings:
+            last_scope = headings[-1][1]
+        page_rows.sort(key=lambda row: -row['y'])
+        for index, row in enumerate(page_rows):
+            lower = (page_rows[index + 1]['y'] + 5) if index + 1 < len(page_rows) else -10 ** 6
+            upper = row['y'] + 8
+            for key, (low, high) in bands.items():
+                for yy, xx, fragment in fragments:
+                    if low <= xx <= high and fragment.isdigit() and lower < yy <= upper:
+                        row['values'][key] = row['values'].get(key, 0) + int(fragment)
+        text_lines = [line.strip() for line in (page.extract_text() or '').splitlines() if line.strip()]
+        text_codes = []
+        current = None
+        for line in text_lines:
+            match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s*(.*)$', line)
+            if match:
+                current = dict(code=match.group(1), title=match.group(2))
+                text_codes.append(current)
+                continue
+            if current is not None:
+                current['title'] = f"{current['title']} {line}".strip()
+        if len(text_codes) != len(page_rows):
+            raise ValueError('catalog_source_structure_changed')
+        for row, text_row in zip(page_rows, text_codes):
+            if row['code'] != text_row['code']:
+                raise ValueError('catalog_source_structure_changed')
+            row['title'] = _lgtu_title(text_row['title'])
+        rows.extend(page_rows)
+    records = []
+    for row in rows:
+        scope = row['scope']
+        if scope != (review['level'], form):
+            continue
+        values = row['values']
+        total = values.get('total', 0)
+        general = values.get('general', 0)
+        special = values.get('special', 0)
+        separate = values.get('separate', 0)
+        target = values.get('target', 0)
+        if total <= 0:
+            continue
+        if total != general + special + separate + target:
+            continue
+        if target != total - general - special - separate:
+            continue
+        title = row['title']
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f"{row['code']}:{title}:{form}"
+        if len(source_key) > 300 or any(r['source_key'] == source_key for r in records):
+            continue
+        totals = dict(budget_total=total, special_quota=special,
+                      separate_quota=separate, target_quota=target)
+        record = _record(source_key, title, row['code'], form, totals)
+        record['funding'], record['seats'] = 'budget', total
+        _attach_place_groups(record, review, row['code'], form, title,
+                             general=general, special=special,
+                             separate=separate, target=target)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['lgtu-kcp-2026-v1'] = lgtu_kcp_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
