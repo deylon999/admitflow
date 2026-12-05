@@ -201,6 +201,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'gstou-specialist-places-2026': ('miccedu-61', 2026),
         'kemsu-bachelor-places-2026': ('miccedu-99', 2026),
         'kemsu-specialist-places-2026': ('miccedu-99', 2026),
+        'kgsu-bachelor-extramural-plan-2026': ('miccedu-112', 2026),
+        'kgsu-bachelor-full-time-plan-2026': ('miccedu-112', 2026),
+        'kgsu-bachelor-part-time-plan-2026': ('miccedu-112', 2026),
+        'kgsu-specialist-extramural-plan-2026': ('miccedu-112', 2026),
+        'kgsu-specialist-full-time-plan-2026': ('miccedu-112', 2026),
         'magtu-bachelor-places-2026': ('miccedu-120', 2026),
         'magtu-specialist-places-2026': ('miccedu-120', 2026),
         'muctr-bachelor-places-2026': ('miccedu-223', 2026),
@@ -1430,3 +1435,43 @@ def test_petrsu_2026_reviews_use_total_minus_paid_as_budget():
                      if p['code'] == '21.05.04' and p['study_form'] == 'extramural')
     assert paid_only['funding'] == 'paid' and paid_only['seats'] == 29
     assert paid_only['admission_totals']['budget_total'] == 0
+
+
+def test_kgsu_2026_reviews_reconcile_target_lists_and_paid_forms():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-112'}
+    assert set(reviews) == {
+        'kgsu-bachelor-full-time-plan-2026', 'kgsu-specialist-full-time-plan-2026',
+        'kgsu-bachelor-part-time-plan-2026', 'kgsu-bachelor-extramural-plan-2026',
+        'kgsu-specialist-extramural-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'kgsu-bachelor-full-time-plan-2026': (43, 832, 261, 180),
+        'kgsu-specialist-full-time-plan-2026': (7, 129, 68, 23),
+        'kgsu-bachelor-part-time-plan-2026': (3, 0, 92, 3),
+        'kgsu-bachelor-extramural-plan-2026': (29, 0, 1230, 29),
+        'kgsu-specialist-extramural-plan-2026': (3, 0, 68, 3),
+    }
+    for review in reviews.values():
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 85
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 961
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 1719
+    assert sum(len(p['groups']) for p in programmes) == 238
+    exact = next(p for p in programmes
+                 if p['code'] == '01.03.01' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 19, 'paid_total': 5, 'special_quota': 2,
+        'separate_quota': 2, 'target_quota': 4}
+    assert len(exact['groups']) == 5
+    paid_only = next(p for p in programmes
+                     if p['code'] == '09.03.04' and p['study_form'] == 'extramural')
+    assert paid_only['funding'] == 'paid' and paid_only['seats'] == 80
+    assert paid_only['admission_totals']['budget_total'] == 0
+    assert len(paid_only['groups']) == 1

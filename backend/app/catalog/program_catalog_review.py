@@ -4839,6 +4839,155 @@ def petrsu_kcp_2026(doc, review):
 EXTRACTORS['petrsu-kcp-2026-v1'] = petrsu_kcp_2026
 
 
+def _attach_place_groups(record, review, code, form, title,
+                         general=0, special=0, separate=0, target=0, paid=0):
+    campaign = campaign_id(review['university_id'], review['year'], review['level'])
+    token = hashlib.sha256(title.encode('utf-8')).hexdigest()[:16]
+    for category, label, funding, seats in (
+            ('general', 'общий конкурс', 'budget', general),
+            ('special-quota', 'особая квота', 'budget', special),
+            ('separate-quota', 'отдельная квота', 'budget', separate),
+            ('target-quota', 'целевая квота', 'budget', target),
+            ('general', 'платные места', 'paid', paid)):
+        if not seats:
+            continue
+        official_id = f'{code}:{form}:{funding}:{category}:{token}'
+        record['groups'].append(dict(
+            id=competition_group_id(campaign, review['source_namespace'],
+                                    official_id, study_form=form,
+                                    funding=funding, category=category),
+            official_id=official_id, title=f'{title} · {label}',
+            study_form=form, funding=funding, category=category, seats=seats))
+
+
+def _places(cell):
+    value = clean(cell.get_text(' ', strip=True))
+    if not value or value in ('-', '–', '—'):
+        return 0
+    if not re.fullmatch(r'\d{1,6}', value):
+        raise ValueError('catalog_invalid_places')
+    return int(value)
+
+
+KGSU_FORMS = {'очная форма обучения': 'full-time',
+              'очно-заочная форма обучения': 'part-time',
+              'заочная форма обучения': 'extramural'}
+
+
+def _kgsu_target(cell):
+    text = clean(cell.get_text(' ', strip=True))
+    if not text or text in ('-', '–', '—'):
+        return 0
+    mentions = re.findall(r'(\d{1,4})\s*мест[ао]?\b', text)
+    with_dash = re.findall(r'[-–—]\s*(\d{1,4})\s*мест[ао]?\b', text)
+    if not mentions or len(mentions) != len(with_dash):
+        raise ValueError('catalog_source_structure_changed')
+    return sum(int(value) for value in with_dash)
+
+
+def _kgsu_rows(table, full_time):
+    rows = []
+    code = None
+    for tr in table.find_all('tr'):
+        cells = tr.find_all(['th', 'td'], recursive=False)
+        if len(cells) == 3:
+            continue
+        if full_time:
+            if len(cells) == 12:
+                value = clean(cells[0].get_text(' ', strip=True))
+                if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', value):
+                    if code is None:
+                        continue
+                    raise ValueError('catalog_source_structure_changed')
+                code = value
+                fields = cells[1:]
+            elif len(cells) == 11 and code:
+                fields = cells
+            else:
+                continue
+        else:
+            if len(cells) == 7:
+                value = clean(cells[0].get_text(' ', strip=True))
+                if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', value):
+                    if code is None:
+                        continue
+                    raise ValueError('catalog_source_structure_changed')
+                code = value
+                fields = cells[1:]
+            elif len(cells) == 6 and code:
+                fields = cells
+            else:
+                continue
+        title = clean(fields[0].get_text(' ', strip=True))
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if full_time:
+            special = _places(fields[1])
+            separate = _places(fields[2])
+            target = _kgsu_target(fields[3])
+            general = _places(fields[4])
+            paid = _places(fields[5])
+        else:
+            special = separate = target = general = 0
+            paid = _places(fields[1])
+        rows.append((code, title, special, separate, target, general, paid))
+    return rows
+
+
+def kgsu_plan_2026(doc, review):
+    """Kurgan State University's official 2026 admission plan by study form.
+
+    The full-time tables publish four budget columns (special, separate, target
+    and general competition) plus paid places. The target-quota cell lists the
+    customer places; their sum is the target quota. Part-time and extramural
+    tables publish paid places only. A merged code cell repeats the direction
+    for the next profile, so rows without a code inherit the previous one. The
+    separate additional-admission plan is a later wave and is not merged here.
+    """
+    if review['university_id'] != 'miccedu-112' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    title = clean(doc.title.get_text(' ', strip=True)) if doc.title else ''
+    forms = [form for label, form in KGSU_FORMS.items()
+             if f'План приема {review["year"]} ({label})' in title]
+    if len(forms) != 1:
+        raise ValueError('catalog_campaign_mismatch')
+    form = forms[0]
+    if review.get('study_form') != form:
+        raise ValueError('catalog_university_scope_mismatch')
+    records = []
+    for table in doc.find_all('table'):
+        for code, title_text, special, separate, target, general, paid in _kgsu_rows(
+                table, form == 'full-time'):
+            if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+                continue
+            budget = special + separate + target + general
+            key = f'{code}:{title_text}:{form}'
+            if len(key) > 300 or any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=budget, paid_total=paid,
+                          special_quota=special, separate_quota=separate,
+                          target_quota=target)
+            record = _record(key, title_text, code, form, totals)
+            if budget > 0:
+                record['funding'], record['seats'] = 'budget', budget
+            elif paid > 0:
+                record['funding'], record['seats'] = 'paid', paid
+            else:
+                continue
+            _attach_place_groups(record, review, code, form, title_text,
+                                 general=general, special=special, separate=separate,
+                                 target=target, paid=paid)
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['kgsu-plan-2026-v1'] = kgsu_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
