@@ -5,7 +5,8 @@ import { accountInvalidated, ApiError } from '../../shared/api';
 import { useResource } from '../../shared/resource';
 import { useAccount } from '../../shared/useAccount';
 import { changeGuestFavorites, useGuestFavorites } from './guestFavorites';
-import { clearFavorites, deleteFavorite, favoriteList, setFavorite } from './favoritesApi';
+import { clearFavorites, deleteFavorite, favoriteList, importGuestFavorites, setFavorite } from './favoritesApi';
+import { GuestTransferOffer } from './GuestTransferOffer';
 import { favoriteLimit } from './selection';
 
 type AccountList = ReturnType<typeof favoriteList>['items'];
@@ -49,14 +50,16 @@ export function FavoritesProvider({ active, children }: { active: boolean; child
     return () => { window.removeEventListener(accountInvalidated, reset); cancel(); };
   }, []);
 
-  function mutate(operation: (signal: AbortSignal) => Promise<unknown>) {
+  function mutate<T>(operation: (signal: AbortSignal) => Promise<T>, finish?: (result: T) => void) {
     if (pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
     setMessage(undefined);
-    void operation(controller.signal).then(() => {
-      if (!controller.signal.aborted) list.retry();
+    void operation(controller.signal).then(result => {
+      if (controller.signal.aborted) return;
+      finish?.(result);
+      list.retry();
     }).catch((error: unknown) => {
       if (!controller.signal.aborted) {
         setMessage(error instanceof Error ? error.message : 'Не удалось обновить избранное.');
@@ -107,5 +110,13 @@ export function FavoritesProvider({ active, children }: { active: boolean; child
     const error = account.status === 'error' ? account.error : undefined;
     state = { status: error ? 'error' : 'checking', ids: [], loading: !error, error, retry: retryAccount };
   }
-  return <Context value={state}>{children}</Context>;
+  return <Context value={state}>
+    <GuestTransferOffer owner={owner} ids={guest.ids} busy={busy} error={message} warning={guest.warning}
+      transfer={(ids, finish) => mutate(signal => importGuestFavorites(ids, signal), result => {
+        const accepted = new Set(result.filter(item => item.status === 'added' || item.status === 'already_saved').map(item => item.id));
+        changeGuestFavorites(current => current.filter(id => !accepted.has(id)));
+        finish(result);
+      })} />
+    {children}
+  </Context>;
 }

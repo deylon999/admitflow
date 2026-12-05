@@ -102,7 +102,7 @@ export function ComparisonPage({ search }: { search: string }) {
         {catalog.data && <>
           {candidates.length ? <fieldset className="af-choice-row af-published-choices">
             <legend>Опубликованные программы</legend>
-            {candidates.map(item => <label key={item.id}><input type="checkbox" checked={ids.includes(item.id)}
+            {candidates.map(item => <label key={item.id}><input type="checkbox" value={item.id} checked={ids.includes(item.id)}
               disabled={ids.length === comparisonLimit && !ids.includes(item.id)} onChange={() => toggle(item.id)} />
               <span>{item.title} · {item.year}<small>{item.universityName}</small></span></label>)}
           </fieldset> : <p>На этой странице нет опубликованных программ.</p>}

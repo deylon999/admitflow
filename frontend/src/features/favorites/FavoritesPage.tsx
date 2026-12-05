@@ -60,6 +60,7 @@ export function FavoritesPage() {
   return <section className="af-favorites-page">
     <PageTitle title="Избранные программы" description={favorites.status === 'guest' ? 'Гостевой список хранится в этом браузере.' : undefined}
       action={<>
+        {favorites.status === 'guest' && <Action to="/auth/login?next=%2Fapp%2Ffavorites" variant="outline">Войти в аккаунт ↗</Action>}
         <Action to="/app/compare" variant="outline">Сравнить программы ↗</Action>
         {favorites.ids.length > 0 && <button type="button" className="af-action af-action--outline"
           disabled={favorites.loading || favorites.busy} onClick={favorites.clear}>Очистить избранное</button>}

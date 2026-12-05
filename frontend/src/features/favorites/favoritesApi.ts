@@ -63,3 +63,19 @@ export const deleteFavorite = (programId: string, signal: AbortSignal) =>
   change(`${base}/${encodeURIComponent(programId)}`, 'DELETE', noContent, signal);
 export const clearFavorites = (signal: AbortSignal) =>
   change(base, 'DELETE', noContent, signal);
+
+export type ImportOutcome = { id: string; status: 'added' | 'already_saved' | 'unavailable' | 'limit_reached' };
+
+export function importGuestFavorites(ids: string[], signal: AbortSignal) {
+  return change(base + '/import', 'POST', value => {
+    const root = object(value);
+    const items: ImportOutcome[] = array(root.items, value => {
+      const row = object(value);
+      return { id: publicId(row.publicId), status: oneOf(row.status, ['added', 'already_saved', 'unavailable', 'limit_reached']) };
+    });
+    const expected = [...new Set(ids)];
+    if (root.limit !== favoriteLimit || items.length !== expected.length
+        || items.some((row, index) => row.id !== expected[index])) invalid();
+    return items;
+  }, signal, { programIds: ids });
+}
