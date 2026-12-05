@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-05",
-  "currentTask": "T344",
+  "currentTask": null,
   "nextTask": null,
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
   "lastSession": "S247",
-  "resumeAction": "KAN-224: SQL, сохранённые фильтры с согласием и React v3 в стеке на PR #57.",
+  "resumeAction": "Проверить последовательный стек KAN-224 после обновления зависимостей #57 и #50. Команды, SHA и результаты собраны в docs/KAN-224-IMPLEMENTATION-REPORT.md.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
@@ -17,6 +17,7 @@
     "2026-11-14 real SMTP setup: no provider host/credentials/verified sender/HTTPS staging/controlled inbox supplied; drafts21/22 and frontend stack prepared, live register/resend/recovery receipt pending."
   ],
   "lastCompleted": [
+    "T344 на ревью. Подборка, согласие и React v3 проверены на PostgreSQL 17.11, Chromium, Firefox и WebKit, включая расширение KAN-218.",
     "S246: замечания к #57 исправлены. Закреплены ID четырёх программ, проверены CSRF, идентификаторы и ошибки сравнения. Интеграционный E2E с #50 прошёл в трёх браузерах на 77 карточках.",
     "T343 готова к ревью тремя PR. Миграция 0018, избранное и сравнение с provenance, явный перенос. 404 frontend и 11/11 в каждом из трёх браузеров на PostgreSQL.",
     "Backend organization PRs #38–#42 await owner review in dependency order. All verification data and initial Checks are in the final report. The next independent roadmap task is T319.",
@@ -35,6 +36,7 @@
     "Verified main at 29c5902 and cleanup PR32. Mapped ORM registration, lazy auth installation, SMTP, runtime patch points and CLI. Scope is four auth modules; remaining subsystems keep their paths."
   ],
   "environment": [
+    "S247: миграция 0019 без расхождений ORM. Прогон на 5 077 карточках выполнил 8 SQL-запросов для страницы из 1 и 50 карточек.",
     "S245: PostgreSQL 17.11 через Docker, Alembic 0018 без drift, 48 целевых backend, 404 frontend, браузеры 11/11/11. Полные прогоны привязаны к Checks трёх PR.",
     "S239: PG17.11 scale benchmark clean b19dd7a,100k current/200k old facts, all8 response hashes equal baseline; firstp95 661ms, university259ms, Python1.49MB. Native selection138pass/1 Windows resource import failure; full Linux CI in PR. Official-original import/API replay passed, public pilot2027 remains1/785.",
     "S233: full frontend architecture with 387 Chromium tests, 10 catalogue repeat checks, 3 lifecycle tests and 490 exact main comparisons per stage. Five inherited mobile overflows documented.",
