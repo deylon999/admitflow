@@ -5464,6 +5464,118 @@ def isuct_plan_2026(doc, review):
 EXTRACTORS['isuct-plan-2026-v1'] = isuct_plan_2026
 
 
+TSTU_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time',
+              'Заочная': 'extramural'}
+
+
+def tstu_plan_2026(doc, review):
+    """Tver State Technical University's official 2026 admission plan.
+
+    The bachelor/specialist page publishes one block per profile and study
+    form with the budget total, target, special and separate quotas and paid
+    places. Absent quota lines mean zero for that profile; the budget total
+    must close to the published quotas and the general-competition remainder.
+    Only profiles with a published budget or paid total are kept.
+    """
+    if review['university_id'] != 'miccedu-286' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'part-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Прием' not in text or '2026' not in text or 'Форма обучения' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    panel = doc.find(id='pills-aboutPlan')
+    if panel is None:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for block in panel.select('div.row.mt-3.border.rounded-lg'):
+        heading = block.find('h5')
+        if heading is None:
+            continue
+        code_title = clean(heading.get_text(' ', strip=True))
+        match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$', code_title)
+        if match is None:
+            raise ValueError('catalog_source_structure_changed')
+        code, direction = match.groups()
+        suffix = code.split('.')[1]
+        row_level = {'03': 'bachelor', '05': 'specialist'}.get(suffix)
+        if row_level != review['level']:
+            continue
+        for inner in block.select('div.col-md-11.mx-3.pl-5'):
+            paragraph = inner.find('p')
+            if paragraph is None or 'Форма обучения' not in paragraph.get_text():
+                continue
+            profile_text = clean(paragraph.get_text(' ', strip=True))
+            form_match = re.search(r'Форма обучения:\s*(\S+)', profile_text)
+            if form_match is None or form_match.group(1) not in TSTU_FORMS:
+                raise ValueError('catalog_source_structure_changed')
+            row_form = TSTU_FORMS[form_match.group(1)]
+            if row_form != form:
+                continue
+            profile_match = re.search(r'Профиль:\s*(.*?)\.\s*Форма обучения:', profile_text)
+            profile = clean(profile_match.group(1)) if profile_match else ''
+            title = clean(f'{direction} — {profile}' if profile else direction)
+            items = [clean(item.get_text(' ', strip=True)) for item in inner.select('ul > li')]
+            budget = None
+            target = special = separate = paid = 0
+            for item in items:
+                values = re.findall(r'(\d+) мест', item)
+                if not values:
+                    continue
+                value = int(values[0])
+                if item.startswith('Бюджет (всего)'):
+                    budget = value
+                elif item.startswith('Договор'):
+                    paid = value
+                elif 'целевая квота' in item:
+                    target = value
+                elif 'особая квота' in item:
+                    special = value
+                elif 'отдельная квота' in item:
+                    separate = value
+                else:
+                    raise ValueError('catalog_source_structure_changed')
+            if budget is None and not paid:
+                continue
+            source_key = f'{code}:{title}:{form}'
+            if len(source_key) > 300 or len(title) > 300:
+                raise ValueError('catalog_program_identity_ambiguous')
+            if any(record['source_key'] == source_key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            if budget is None:
+                totals = dict(paid_total=paid)
+                record = _record(source_key, title, code, form, totals)
+                record['funding'], record['seats'] = 'paid', paid
+                _attach_place_groups(record, review, code, form, title, paid=paid)
+            else:
+                if special + separate + target > budget:
+                    raise ValueError('catalog_source_structure_changed')
+                general = budget - special - separate - target
+                totals = dict(budget_total=budget, paid_total=paid,
+                              special_quota=special, separate_quota=separate,
+                              target_quota=target)
+                record = _record(source_key, title, code, form, totals)
+                if budget > 0:
+                    record['funding'], record['seats'] = 'budget', budget
+                elif paid > 0:
+                    record['funding'], record['seats'] = 'paid', paid
+                else:
+                    continue
+                _attach_place_groups(record, review, code, form, title,
+                                     general=general, special=special,
+                                     separate=separate, target=target, paid=paid)
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['tstu-plan-2026-v1'] = tstu_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

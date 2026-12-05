@@ -285,6 +285,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'timiryazev-specialist-programs-2026': ('miccedu-1640', 2026),
         'smtu-bachelor-places-2026': ('miccedu-239', 2026),
         'smtu-specialist-places-2026': ('miccedu-239', 2026),
+        'tstu-bachelor-full-time-plan-2026': ('miccedu-286', 2026),
+        'tstu-bachelor-part-time-plan-2026': ('miccedu-286', 2026),
+        'tstu-bachelor-extramural-plan-2026': ('miccedu-286', 2026),
+        'tstu-specialist-full-time-plan-2026': ('miccedu-286', 2026),
+        'tstu-specialist-extramural-plan-2026': ('miccedu-286', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -1606,3 +1611,46 @@ def test_isuct_2026_review_uses_only_the_full_time_block():
     assert foreign['funding'] == 'paid' and foreign['seats'] == 50
     assert foreign['admission_totals']['budget_total'] == 0
     assert all('ОЧНО-ЗАОЧНАЯ' not in p['title'] for p in programmes)
+
+
+def test_tstu_2026_reviews_reconcile_profile_quotas_and_paid_forms():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-286'}
+    assert set(reviews) == {
+        'tstu-bachelor-full-time-plan-2026', 'tstu-bachelor-part-time-plan-2026',
+        'tstu-bachelor-extramural-plan-2026', 'tstu-specialist-full-time-plan-2026',
+        'tstu-specialist-extramural-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum((p['admission_totals'] or {}).get('budget_total') or 0
+                      for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'tstu-bachelor-full-time-plan-2026': (28, 616, 401, 109),
+        'tstu-bachelor-part-time-plan-2026': (4, 0, 190, 4),
+        'tstu-bachelor-extramural-plan-2026': (13, 51, 675, 22),
+        'tstu-specialist-full-time-plan-2026': (2, 45, 15, 9),
+        'tstu-specialist-extramural-plan-2026': (1, 14, 25, 4),
+    }
+    for review in reviews.values():
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 48
+    assert sum((p['admission_totals'] or {}).get('budget_total') or 0
+               for p in programmes) == 726
+    assert sum((p['admission_totals'] or {}).get('paid_total') or 0
+               for p in programmes) == 1306
+    assert sum(len(p['groups']) for p in programmes) == 148
+    exact = next(p for p in programmes
+                 if p['code'] == '04.03.01' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 20, 'paid_total': 5, 'special_quota': 2,
+        'separate_quota': 2, 'target_quota': 2}
+    assert len(exact['groups']) == 5
+    paid_only = next(p for p in programmes
+                     if p['code'] == '08.03.01' and p['study_form'] == 'part-time'
+                     and 'Автомобильные дороги' in p['title'])
+    assert paid_only['funding'] == 'paid' and paid_only['seats'] == 30
+    assert paid_only['admission_totals'] == {'paid_total': 30}
+    assert len(paid_only['groups']) == 1
