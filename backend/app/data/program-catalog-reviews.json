@@ -203305,6 +203305,2769 @@
           "source_key": "23.05.01:full-time:c622741bbd620b34c36c"
         }
       ]
+    },
+    {
+      "key": "bgu-bachelor-extramural-places-2026",
+      "university_id": "miccedu-12",
+      "year": 2026,
+      "level": "bachelor",
+      "study_form": "extramural",
+      "source_namespace": "bgu-bachelor-extramural-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Байкальский государственный университет»",
+      "university_url": "http://bgu.ru",
+      "region": "Иркутская область",
+      "url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "final_url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "original_sha256": "da322a7669c346480411110bfa69d9a4aec7d3ef6af21c9fc748d1042fd29fa2",
+      "fetched_at": "2026-12-05T20:59:20.428783+00:00",
+      "checked_at": "2026-12-05T21:00:19.385905+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "bgu-places-2026-v1",
+      "completeness": "partial",
+      "review_method": "Official 2026/27 admissions plan. Verified head-campus, programme level, form and published place columns. Ambiguous or conflicting rows excluded.",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "programs": [
+        {
+          "source_key": "09.03.03:extramural:2e21c6e800c811dd9cdc",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 60,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "8d7a24cf-72c7-5e9b-8e7e-d98f3454f98a",
+              "official_id": "09.03.03:extramural:paid:general:abf3f8afad466b36",
+              "title": "Прикладная информатика · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 60
+            }
+          ]
+        },
+        {
+          "source_key": "21.03.02:extramural:1d9c84a19190637972f8",
+          "title": "Землеустройство и кадастры",
+          "code": "21.03.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 60,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "de12dce1-3a8f-5432-b462-ce3844697151",
+              "official_id": "21.03.02:extramural:paid:general:a1206d931a679f13",
+              "title": "Землеустройство и кадастры · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 60
+            }
+          ]
+        },
+        {
+          "source_key": "39.03.02:extramural:b737f8cf1118f75bec64",
+          "title": "Социальная работа",
+          "code": "39.03.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "0a46c6bb-6b22-53c0-9cdb-4c0d4cfe60e4",
+              "official_id": "39.03.02:extramural:paid:general:6732511b9f7470d3",
+              "title": "Социальная работа · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:extramural:f5788971d497d50f1f5f",
+          "title": "Реклама и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 29,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "d7587199-79e8-5a40-8828-dedbd4487b03",
+              "official_id": "42.03.01:extramural:paid:general:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 29
+            }
+          ]
+        },
+        {
+          "source_key": "43.03.02:extramural:4a4cfd26c57cca78a242",
+          "title": "Туризм",
+          "code": "43.03.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "7688089e-1894-588a-b849-9d8218d28a75",
+              "official_id": "43.03.02:extramural:paid:general:e6eab597d1f78965",
+              "title": "Туризм · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "50.03.01:extramural:af413c12ecf5dbbb2f0c",
+          "title": "Искусства и гуманитарные науки",
+          "code": "50.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "c00f3668-c70a-5d7f-96f8-b9616241c0e0",
+              "official_id": "50.03.01:extramural:paid:general:5c86920880e99134",
+              "title": "Искусства и гуманитарные науки · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ],
+      "selection": [
+        {
+          "source_key": "09.03.03:extramural:2e21c6e800c811dd9cdc"
+        },
+        {
+          "source_key": "21.03.02:extramural:1d9c84a19190637972f8"
+        },
+        {
+          "source_key": "39.03.02:extramural:b737f8cf1118f75bec64"
+        },
+        {
+          "source_key": "42.03.01:extramural:f5788971d497d50f1f5f"
+        },
+        {
+          "source_key": "43.03.02:extramural:4a4cfd26c57cca78a242"
+        },
+        {
+          "source_key": "50.03.01:extramural:af413c12ecf5dbbb2f0c"
+        }
+      ]
+    },
+    {
+      "key": "bgu-bachelor-full-time-places-2026",
+      "university_id": "miccedu-12",
+      "year": 2026,
+      "level": "bachelor",
+      "study_form": "full-time",
+      "source_namespace": "bgu-bachelor-full-time-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Байкальский государственный университет»",
+      "university_url": "http://bgu.ru",
+      "region": "Иркутская область",
+      "url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "final_url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "original_sha256": "da322a7669c346480411110bfa69d9a4aec7d3ef6af21c9fc748d1042fd29fa2",
+      "fetched_at": "2026-12-05T20:59:20.428783+00:00",
+      "checked_at": "2026-12-05T21:00:19.512360+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "bgu-places-2026-v1",
+      "completeness": "partial",
+      "review_method": "Official 2026/27 admissions plan. Verified head-campus, programme level, form and published place columns. Ambiguous or conflicting rows excluded.",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "programs": [
+        {
+          "source_key": "08.03.01:full-time:a1800b0f3d1ef08e3e2c",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 20,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "45c3f5f0-1e93-50c6-82b1-8a1e436f1365",
+              "official_id": "08.03.01:full-time:paid:general:cc14ffe117b6d47b",
+              "title": "Строительство · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.03:full-time:2e21c6e800c811dd9cdc",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 45,
+            "paid_total": 20,
+            "separate_quota": 2,
+            "special_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "8e982858-ce58-557b-8105-b5f0bc33e108",
+              "official_id": "09.03.03:full-time:budget:general:abf3f8afad466b36",
+              "title": "Прикладная информатика · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 41
+            },
+            {
+              "id": "dc30e749-3dea-53b0-917d-ea882321fba8",
+              "official_id": "09.03.03:full-time:budget:special-quota:abf3f8afad466b36",
+              "title": "Прикладная информатика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "ffb5b0f3-0cfe-5e38-b9ad-26430a6dc7c5",
+              "official_id": "09.03.03:full-time:budget:separate-quota:abf3f8afad466b36",
+              "title": "Прикладная информатика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "6826a20c-6319-569f-b501-a1150b1d8a0a",
+              "official_id": "09.03.03:full-time:paid:general:abf3f8afad466b36",
+              "title": "Прикладная информатика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.02:full-time:139374ef858a312af029",
+          "title": "Управление качеством",
+          "code": "27.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "0c49e22e-5c23-555d-b5d7-bd0bddb1b162",
+              "official_id": "27.03.02:full-time:paid:general:321f05a22605b332",
+              "title": "Управление качеством · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "35.03.01:full-time:95cdf2373d2861203d69",
+          "title": "Лесное дело",
+          "code": "35.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 25,
+            "separate_quota": 4,
+            "special_quota": 2,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "069c2565-2f6a-590e-8b00-9dfbd4495017",
+              "official_id": "35.03.01:full-time:budget:general:d285241636206cb5",
+              "title": "Лесное дело · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 18
+            },
+            {
+              "id": "53a9427f-c5d4-5177-b8f4-0245a68885c8",
+              "official_id": "35.03.01:full-time:budget:special-quota:d285241636206cb5",
+              "title": "Лесное дело · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "5b7f0e36-54c7-5536-b285-362694a3dd29",
+              "official_id": "35.03.01:full-time:budget:separate-quota:d285241636206cb5",
+              "title": "Лесное дело · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "d6bf4fef-0f73-5b23-8181-928bb4c1a5a2",
+              "official_id": "35.03.01:full-time:budget:target-quota:d285241636206cb5",
+              "title": "Лесное дело · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "3d60ca7b-d920-56ce-a1db-cb278d7269a0",
+              "official_id": "35.03.01:full-time:paid:general:d285241636206cb5",
+              "title": "Лесное дело · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "37.03.01:full-time:a11738bc711cbdc96aeb",
+          "title": "Психология",
+          "code": "37.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 20,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "bb8eec33-f383-50d5-b0d6-ffc383ac5d94",
+              "official_id": "37.03.01:full-time:paid:general:027b0eb364ea2c61",
+              "title": "Психология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:full-time:e6b9e1a3b7259f1daa8b",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 21,
+            "paid_total": 113,
+            "separate_quota": 3,
+            "special_quota": 3,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "839dec84-5763-5d44-b364-f19c5cc7d0c0",
+              "official_id": "38.03.01:full-time:budget:general:c8ad1d110dec706d",
+              "title": "Экономика · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "4f144d2f-fbf8-5c25-919a-3df91c9ebca2",
+              "official_id": "38.03.01:full-time:budget:special-quota:c8ad1d110dec706d",
+              "title": "Экономика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "75308945-12cd-51a9-8ddb-391f8ada58b3",
+              "official_id": "38.03.01:full-time:budget:separate-quota:c8ad1d110dec706d",
+              "title": "Экономика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "da7852ae-c8ef-5372-af4f-ed2df49e312c",
+              "official_id": "38.03.01:full-time:budget:target-quota:c8ad1d110dec706d",
+              "title": "Экономика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "ed1f259d-2ea5-5d6d-b88a-8c61bf591191",
+              "official_id": "38.03.01:full-time:paid:general:c8ad1d110dec706d",
+              "title": "Экономика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 113
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:full-time:dc3d3f31b731f978036f",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 4,
+            "paid_total": 40,
+            "separate_quota": 1,
+            "special_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "fa5eea2f-58be-5627-860c-15daf275e896",
+              "official_id": "38.03.02:full-time:budget:general:deb42d77cfb30cd4",
+              "title": "Менеджмент · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "72009b18-72ea-533f-81f5-a29002e0409c",
+              "official_id": "38.03.02:full-time:budget:special-quota:deb42d77cfb30cd4",
+              "title": "Менеджмент · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "d1d54335-bca6-5b40-a040-e7892258740a",
+              "official_id": "38.03.02:full-time:budget:separate-quota:deb42d77cfb30cd4",
+              "title": "Менеджмент · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "b3cd6711-1d93-539b-99d5-a054e37ae826",
+              "official_id": "38.03.02:full-time:paid:general:deb42d77cfb30cd4",
+              "title": "Менеджмент · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.03:full-time:941e53bbf04ebda84760",
+          "title": "Управление персоналом",
+          "code": "38.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 4,
+            "paid_total": 9,
+            "separate_quota": 2,
+            "special_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "080981d7-281f-551e-b71b-00933cf4551d",
+              "official_id": "38.03.03:full-time:budget:general:0aad99b73565f187",
+              "title": "Управление персоналом · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "ea0fc070-e737-56d7-ac11-21c301374223",
+              "official_id": "38.03.03:full-time:budget:separate-quota:0aad99b73565f187",
+              "title": "Управление персоналом · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "07e1be45-be62-527b-80b9-d53fcab5bb27",
+              "official_id": "38.03.03:full-time:paid:general:0aad99b73565f187",
+              "title": "Управление персоналом · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 9
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.04:full-time:cedfbbd94ca5349143d4",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 4,
+            "paid_total": 26,
+            "separate_quota": 1,
+            "special_quota": 1,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "1ac4022f-b37b-5a19-938a-9e6122269531",
+              "official_id": "38.03.04:full-time:budget:special-quota:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "e046c1da-ba5a-5a08-9200-401ce0e5d840",
+              "official_id": "38.03.04:full-time:budget:separate-quota:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "0fe59459-e4b9-51c7-ad27-c0498cb13d80",
+              "official_id": "38.03.04:full-time:budget:target-quota:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "3e65300a-01f8-5f5e-9f9a-e1f41f9f5cf7",
+              "official_id": "38.03.04:full-time:paid:general:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 26
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.05:full-time:26968ae4a1601f49b055",
+          "title": "Бизнес-информатика",
+          "code": "38.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 4,
+            "paid_total": 11,
+            "separate_quota": 2,
+            "special_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "734df836-2c67-5c8d-a033-04503cad91f7",
+              "official_id": "38.03.05:full-time:budget:general:089a5451768141d1",
+              "title": "Бизнес-информатика · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "0d1bb731-fc49-5a0d-8017-7c3330b69ae9",
+              "official_id": "38.03.05:full-time:budget:separate-quota:089a5451768141d1",
+              "title": "Бизнес-информатика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "42a93e51-d6bd-517b-8300-6571ecff9fe8",
+              "official_id": "38.03.05:full-time:paid:general:089a5451768141d1",
+              "title": "Бизнес-информатика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 11
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.06:full-time:705ca08ec4089cbaedc5",
+          "title": "Торговое дело",
+          "code": "38.03.06",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 4,
+            "paid_total": 23,
+            "separate_quota": 1,
+            "special_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "8c4314d7-4ddd-5698-b902-74bdce795106",
+              "official_id": "38.03.06:full-time:budget:general:9f3b717c3ee60ee7",
+              "title": "Торговое дело · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "8133cc0e-3623-5a0f-bce3-63cf4c70c0cf",
+              "official_id": "38.03.06:full-time:budget:special-quota:9f3b717c3ee60ee7",
+              "title": "Торговое дело · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "55d08c02-ee0b-5662-8f2e-832538ee00d1",
+              "official_id": "38.03.06:full-time:budget:separate-quota:9f3b717c3ee60ee7",
+              "title": "Торговое дело · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "2ddbcf58-2f5a-58a6-ae39-794b81dfd3fd",
+              "official_id": "38.03.06:full-time:paid:general:9f3b717c3ee60ee7",
+              "title": "Торговое дело · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 23
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:full-time:f50bb242e6d31f7b4eb8",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 122,
+            "separate_quota": 3,
+            "special_quota": 2,
+            "target_quota": 7
+          },
+          "groups": [
+            {
+              "id": "7f1f51f9-d19d-595a-8580-6cafe15606a5",
+              "official_id": "40.03.01:full-time:budget:general:328766ae4df49515",
+              "title": "Юриспруденция · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "987748cc-17b1-57e4-bd21-3bcec1ed8666",
+              "official_id": "40.03.01:full-time:budget:special-quota:328766ae4df49515",
+              "title": "Юриспруденция · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "ef306fc9-254e-5e0a-b1b6-eabe3e029c5d",
+              "official_id": "40.03.01:full-time:budget:separate-quota:328766ae4df49515",
+              "title": "Юриспруденция · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "caa226b4-1e3e-5992-9d40-146bb898fd81",
+              "official_id": "40.03.01:full-time:budget:target-quota:328766ae4df49515",
+              "title": "Юриспруденция · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 7
+            },
+            {
+              "id": "d5f84127-e231-53c3-8008-11f36fd743f6",
+              "official_id": "40.03.01:full-time:paid:general:328766ae4df49515",
+              "title": "Юриспруденция · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 122
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.05:full-time:d1cf1b48554b01e4514d",
+          "title": "Международные отношения",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 17,
+            "separate_quota": 2,
+            "special_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "60551065-e007-501d-a456-3fc7cf8e1816",
+              "official_id": "41.03.05:full-time:budget:general:bc98aaa3b2ef9751",
+              "title": "Международные отношения · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "fb1ef8ab-b0d2-5748-a8b0-287334b30192",
+              "official_id": "41.03.05:full-time:budget:special-quota:bc98aaa3b2ef9751",
+              "title": "Международные отношения · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "58e493a5-4e2f-59d1-97ad-e2bdbe6d9b0d",
+              "official_id": "41.03.05:full-time:budget:separate-quota:bc98aaa3b2ef9751",
+              "title": "Международные отношения · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "afdb71a9-c313-5fdf-ae73-56c1a683ef46",
+              "official_id": "41.03.05:full-time:paid:general:bc98aaa3b2ef9751",
+              "title": "Международные отношения · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 17
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:full-time:f5788971d497d50f1f5f",
+          "title": "Реклама и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "2d861d52-3cf4-5bfa-944b-be6b5bb69f1c",
+              "official_id": "42.03.01:full-time:paid:general:865df9e614e73e4c",
+              "title": "Реклама и связи с общественностью · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.02:full-time:3619d7567c0ac083d4ce",
+          "title": "Журналистика",
+          "code": "42.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 16,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "d26c3557-72c5-52a4-b8d5-0f5d268db5e6",
+              "official_id": "42.03.02:full-time:paid:general:fe8589f24ac6dc97",
+              "title": "Журналистика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 16
+            }
+          ]
+        },
+        {
+          "source_key": "43.03.02:full-time:4a4cfd26c57cca78a242",
+          "title": "Туризм",
+          "code": "43.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 23,
+            "paid_total": 30,
+            "separate_quota": 3,
+            "special_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "83cecadb-22e6-5315-bb33-42d1fd45ebae",
+              "official_id": "43.03.02:full-time:budget:general:e6eab597d1f78965",
+              "title": "Туризм · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 18
+            },
+            {
+              "id": "b1d244db-fb02-54d1-8ba2-035e01e9b483",
+              "official_id": "43.03.02:full-time:budget:special-quota:e6eab597d1f78965",
+              "title": "Туризм · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "57320c9c-cd49-5dcd-89a7-de93a14af15f",
+              "official_id": "43.03.02:full-time:budget:separate-quota:e6eab597d1f78965",
+              "title": "Туризм · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "f10be99c-4010-59d3-ab90-f576bdf71c24",
+              "official_id": "43.03.02:full-time:paid:general:e6eab597d1f78965",
+              "title": "Туризм · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:full-time:eb20ed165e213ef593b4",
+          "title": "Педагогическое образование",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 22,
+            "paid_total": 30,
+            "separate_quota": 1,
+            "special_quota": 1,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "dfa2fbb4-465a-5dba-93a3-6233171d2bba",
+              "official_id": "44.03.01:full-time:budget:general:6a2054233b360158",
+              "title": "Педагогическое образование · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 18
+            },
+            {
+              "id": "4f65b7a3-2378-532b-b175-3da77265fc28",
+              "official_id": "44.03.01:full-time:budget:special-quota:6a2054233b360158",
+              "title": "Педагогическое образование · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "1cc0564e-74e0-57e3-978b-e8e71c09c95f",
+              "official_id": "44.03.01:full-time:budget:separate-quota:6a2054233b360158",
+              "title": "Педагогическое образование · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "ca25c268-1798-532e-af44-3c789c23c2e4",
+              "official_id": "44.03.01:full-time:budget:target-quota:6a2054233b360158",
+              "title": "Педагогическое образование · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "efe4709e-efb3-5c21-92a5-ef93af1feca8",
+              "official_id": "44.03.01:full-time:paid:general:6a2054233b360158",
+              "title": "Педагогическое образование · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "50.03.02:full-time:1843c1c73236c6972797",
+          "title": "Изящные искусства",
+          "code": "50.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 20,
+            "separate_quota": 1,
+            "special_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "0b026629-e0b2-568e-8dd9-a5f3d5e386db",
+              "official_id": "50.03.02:full-time:budget:general:d5bb3dd469a20f28",
+              "title": "Изящные искусства · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "05ac527a-88a9-5cdf-be2c-fe3c32dfdfec",
+              "official_id": "50.03.02:full-time:budget:special-quota:d5bb3dd469a20f28",
+              "title": "Изящные искусства · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "fb992eb2-7dba-5445-9d7d-3a42cfbfbb1f",
+              "official_id": "50.03.02:full-time:budget:separate-quota:d5bb3dd469a20f28",
+              "title": "Изящные искусства · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "3cd3023f-bcb2-5ce4-ba11-ff3c1516a1a6",
+              "official_id": "50.03.02:full-time:paid:general:d5bb3dd469a20f28",
+              "title": "Изящные искусства · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "58.03.01:full-time:6976f752e624066b7c1b",
+          "title": "Востоковедение и африканистика",
+          "code": "58.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "74fcedf6-cb73-5139-b40d-a1647ff5d69a",
+              "official_id": "58.03.01:full-time:paid:general:aa359d551b1669e2",
+              "title": "Востоковедение и африканистика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ],
+      "selection": [
+        {
+          "source_key": "08.03.01:full-time:a1800b0f3d1ef08e3e2c"
+        },
+        {
+          "source_key": "09.03.03:full-time:2e21c6e800c811dd9cdc"
+        },
+        {
+          "source_key": "27.03.02:full-time:139374ef858a312af029"
+        },
+        {
+          "source_key": "35.03.01:full-time:95cdf2373d2861203d69"
+        },
+        {
+          "source_key": "37.03.01:full-time:a11738bc711cbdc96aeb"
+        },
+        {
+          "source_key": "38.03.01:full-time:e6b9e1a3b7259f1daa8b"
+        },
+        {
+          "source_key": "38.03.02:full-time:dc3d3f31b731f978036f"
+        },
+        {
+          "source_key": "38.03.03:full-time:941e53bbf04ebda84760"
+        },
+        {
+          "source_key": "38.03.04:full-time:cedfbbd94ca5349143d4"
+        },
+        {
+          "source_key": "38.03.05:full-time:26968ae4a1601f49b055"
+        },
+        {
+          "source_key": "38.03.06:full-time:705ca08ec4089cbaedc5"
+        },
+        {
+          "source_key": "40.03.01:full-time:f50bb242e6d31f7b4eb8"
+        },
+        {
+          "source_key": "41.03.05:full-time:d1cf1b48554b01e4514d"
+        },
+        {
+          "source_key": "42.03.01:full-time:f5788971d497d50f1f5f"
+        },
+        {
+          "source_key": "42.03.02:full-time:3619d7567c0ac083d4ce"
+        },
+        {
+          "source_key": "43.03.02:full-time:4a4cfd26c57cca78a242"
+        },
+        {
+          "source_key": "44.03.01:full-time:eb20ed165e213ef593b4"
+        },
+        {
+          "source_key": "50.03.02:full-time:1843c1c73236c6972797"
+        },
+        {
+          "source_key": "58.03.01:full-time:6976f752e624066b7c1b"
+        }
+      ]
+    },
+    {
+      "key": "bgu-bachelor-part-time-places-2026",
+      "university_id": "miccedu-12",
+      "year": 2026,
+      "level": "bachelor",
+      "study_form": "part-time",
+      "source_namespace": "bgu-bachelor-part-time-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Байкальский государственный университет»",
+      "university_url": "http://bgu.ru",
+      "region": "Иркутская область",
+      "url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "final_url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "original_sha256": "da322a7669c346480411110bfa69d9a4aec7d3ef6af21c9fc748d1042fd29fa2",
+      "fetched_at": "2026-12-05T20:59:20.428783+00:00",
+      "checked_at": "2026-12-05T21:00:19.547122+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "bgu-places-2026-v1",
+      "completeness": "partial",
+      "review_method": "Official 2026/27 admissions plan. Verified head-campus, programme level, form and published place columns. Ambiguous or conflicting rows excluded.",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "programs": [
+        {
+          "source_key": "38.03.01:part-time:e6b9e1a3b7259f1daa8b",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 76,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "f7beefb3-81b1-5377-8a83-e14a41555d4f",
+              "official_id": "38.03.01:part-time:paid:general:c8ad1d110dec706d",
+              "title": "Экономика · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 76
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:part-time:dc3d3f31b731f978036f",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 18,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "b88e241a-7e34-5ca9-8b00-6f71753f7e38",
+              "official_id": "38.03.02:part-time:paid:general:deb42d77cfb30cd4",
+              "title": "Менеджмент · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 18
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.03:part-time:941e53bbf04ebda84760",
+          "title": "Управление персоналом",
+          "code": "38.03.03",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 31,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "7920752d-1c6b-5a9a-84ee-56e0f2d97f85",
+              "official_id": "38.03.03:part-time:paid:general:0aad99b73565f187",
+              "title": "Управление персоналом · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 31
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.04:part-time:cedfbbd94ca5349143d4",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 29,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "61cc9899-ab07-563f-aa46-1e2269a6100d",
+              "official_id": "38.03.04:part-time:paid:general:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 29
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.06:part-time:705ca08ec4089cbaedc5",
+          "title": "Торговое дело",
+          "code": "38.03.06",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 19,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "368e3e06-0ba6-54fe-a7be-1135b663ecec",
+              "official_id": "38.03.06:part-time:paid:general:9f3b717c3ee60ee7",
+              "title": "Торговое дело · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 19
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:part-time:f50bb242e6d31f7b4eb8",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 25,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "ccb3aeef-2ee7-5e05-b997-e294341b6263",
+              "official_id": "40.03.01:part-time:paid:general:328766ae4df49515",
+              "title": "Юриспруденция · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        }
+      ],
+      "selection": [
+        {
+          "source_key": "38.03.01:part-time:e6b9e1a3b7259f1daa8b"
+        },
+        {
+          "source_key": "38.03.02:part-time:dc3d3f31b731f978036f"
+        },
+        {
+          "source_key": "38.03.03:part-time:941e53bbf04ebda84760"
+        },
+        {
+          "source_key": "38.03.04:part-time:cedfbbd94ca5349143d4"
+        },
+        {
+          "source_key": "38.03.06:part-time:705ca08ec4089cbaedc5"
+        },
+        {
+          "source_key": "40.03.01:part-time:f50bb242e6d31f7b4eb8"
+        }
+      ]
+    },
+    {
+      "key": "bgu-specialist-extramural-places-2026",
+      "university_id": "miccedu-12",
+      "year": 2026,
+      "level": "specialist",
+      "study_form": "extramural",
+      "source_namespace": "bgu-specialist-extramural-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Байкальский государственный университет»",
+      "university_url": "http://bgu.ru",
+      "region": "Иркутская область",
+      "url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "final_url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "original_sha256": "da322a7669c346480411110bfa69d9a4aec7d3ef6af21c9fc748d1042fd29fa2",
+      "fetched_at": "2026-12-05T20:59:20.428783+00:00",
+      "checked_at": "2026-12-05T21:00:19.593303+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "bgu-places-2026-v1",
+      "completeness": "partial",
+      "review_method": "Official 2026/27 admissions plan. Verified head-campus, programme level, form and published place columns. Ambiguous or conflicting rows excluded.",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "programs": [
+        {
+          "source_key": "38.05.01:extramural:c701c2963e61e6fc0144",
+          "title": "Экономическая безопасность",
+          "code": "38.05.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 32,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "99f53813-3216-5ef4-b52f-4ce87e29e0ec",
+              "official_id": "38.05.01:extramural:paid:general:17d4121f01139a68",
+              "title": "Экономическая безопасность · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 32
+            }
+          ]
+        },
+        {
+          "source_key": "38.05.02:extramural:a2efefa4d7e33d5d2399",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "85fd0cb6-1779-5779-83af-f60fa1cfcac2",
+              "official_id": "38.05.02:extramural:paid:general:28f057ec8ad3978e",
+              "title": "Таможенное дело · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "40.05.01:extramural:6af97f5608a612d8efcd",
+          "title": "Правовое обеспечение национальной безопасности",
+          "code": "40.05.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 88,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "2dbc70e8-d40f-57bf-b54b-5fe26db8cf3d",
+              "official_id": "40.05.01:extramural:paid:general:9969d151a85424ec",
+              "title": "Правовое обеспечение национальной безопасности · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 88
+            }
+          ]
+        },
+        {
+          "source_key": "40.05.04:extramural:ea7a40868b26dfa40b6f",
+          "title": "Судебная и прокурорская деятельность",
+          "code": "40.05.04",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 78,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "adf6499e-f556-594a-9393-ca2cf494476e",
+              "official_id": "40.05.04:extramural:paid:general:3b85c9f9b15bef1d",
+              "title": "Судебная и прокурорская деятельность · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 78
+            }
+          ]
+        }
+      ],
+      "selection": [
+        {
+          "source_key": "38.05.01:extramural:c701c2963e61e6fc0144"
+        },
+        {
+          "source_key": "38.05.02:extramural:a2efefa4d7e33d5d2399"
+        },
+        {
+          "source_key": "40.05.01:extramural:6af97f5608a612d8efcd"
+        },
+        {
+          "source_key": "40.05.04:extramural:ea7a40868b26dfa40b6f"
+        }
+      ]
+    },
+    {
+      "key": "bgu-specialist-full-time-places-2026",
+      "university_id": "miccedu-12",
+      "year": 2026,
+      "level": "specialist",
+      "study_form": "full-time",
+      "source_namespace": "bgu-specialist-full-time-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Байкальский государственный университет»",
+      "university_url": "http://bgu.ru",
+      "region": "Иркутская область",
+      "url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "final_url": "https://bgu.ru/abitur/bach/plan.aspx",
+      "original_sha256": "da322a7669c346480411110bfa69d9a4aec7d3ef6af21c9fc748d1042fd29fa2",
+      "fetched_at": "2026-12-05T20:59:20.428783+00:00",
+      "checked_at": "2026-12-05T21:00:19.637583+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "bgu-places-2026-v1",
+      "completeness": "partial",
+      "review_method": "Official 2026/27 admissions plan. Verified head-campus, programme level, form and published place columns. Ambiguous or conflicting rows excluded.",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "programs": [
+        {
+          "source_key": "37.05.02:full-time:aaf0853d2fd541242ae5",
+          "title": "Психология служебной деятельности",
+          "code": "37.05.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 8,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "93bc532a-cd98-54d7-a259-799d146baf7d",
+              "official_id": "37.05.02:full-time:paid:general:655af48b9d99aa56",
+              "title": "Психология служебной деятельности · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 8
+            }
+          ]
+        },
+        {
+          "source_key": "38.05.01:full-time:c701c2963e61e6fc0144",
+          "title": "Экономическая безопасность",
+          "code": "38.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 4,
+            "paid_total": 23,
+            "separate_quota": 1,
+            "special_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "064a7541-78c5-5a2c-b79b-635fec441d98",
+              "official_id": "38.05.01:full-time:budget:general:17d4121f01139a68",
+              "title": "Экономическая безопасность · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "afe71228-9ab9-58f9-9655-1a62ffd9c21a",
+              "official_id": "38.05.01:full-time:budget:special-quota:17d4121f01139a68",
+              "title": "Экономическая безопасность · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "b7c8bd59-5a12-56cc-adf4-66e2e574d016",
+              "official_id": "38.05.01:full-time:budget:separate-quota:17d4121f01139a68",
+              "title": "Экономическая безопасность · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "e5c77857-8957-5482-ba2c-4ed60feca122",
+              "official_id": "38.05.01:full-time:paid:general:17d4121f01139a68",
+              "title": "Экономическая безопасность · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 23
+            }
+          ]
+        },
+        {
+          "source_key": "38.05.02:full-time:a2efefa4d7e33d5d2399",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 119,
+            "separate_quota": 2,
+            "special_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "44744c1c-0674-55d9-bb64-6ba5669cbe2f",
+              "official_id": "38.05.02:full-time:budget:general:28f057ec8ad3978e",
+              "title": "Таможенное дело · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 1
+            },
+            {
+              "id": "b7d4a500-9a46-5f0d-9c4a-e7f9b8d3ac13",
+              "official_id": "38.05.02:full-time:budget:separate-quota:28f057ec8ad3978e",
+              "title": "Таможенное дело · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "3416d18b-14ec-5604-98a9-feaa53d48f30",
+              "official_id": "38.05.02:full-time:paid:general:28f057ec8ad3978e",
+              "title": "Таможенное дело · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 119
+            }
+          ]
+        },
+        {
+          "source_key": "40.05.01:full-time:6af97f5608a612d8efcd",
+          "title": "Правовое обеспечение национальной безопасности",
+          "code": "40.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 42,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "af313c49-1b26-5952-a7fc-6b56bcbf4356",
+              "official_id": "40.05.01:full-time:paid:general:9969d151a85424ec",
+              "title": "Правовое обеспечение национальной безопасности · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 42
+            }
+          ]
+        },
+        {
+          "source_key": "40.05.04:full-time:ea7a40868b26dfa40b6f",
+          "title": "Судебная и прокурорская деятельность",
+          "code": "40.05.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 52,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "8844a2ee-678c-5959-96c9-a30a63af59aa",
+              "official_id": "40.05.04:full-time:paid:general:3b85c9f9b15bef1d",
+              "title": "Судебная и прокурорская деятельность · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 52
+            }
+          ]
+        },
+        {
+          "source_key": "45.05.01:full-time:23259667a490017e2044",
+          "title": "Перевод и переводоведение",
+          "code": "45.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 18,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "178ddbea-c37d-5801-b2c3-7607e183d3f4",
+              "official_id": "45.05.01:full-time:paid:general:ec07339974ed2bbd",
+              "title": "Перевод и переводоведение · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 18
+            }
+          ]
+        }
+      ],
+      "selection": [
+        {
+          "source_key": "37.05.02:full-time:aaf0853d2fd541242ae5"
+        },
+        {
+          "source_key": "38.05.01:full-time:c701c2963e61e6fc0144"
+        },
+        {
+          "source_key": "38.05.02:full-time:a2efefa4d7e33d5d2399"
+        },
+        {
+          "source_key": "40.05.01:full-time:6af97f5608a612d8efcd"
+        },
+        {
+          "source_key": "40.05.04:full-time:ea7a40868b26dfa40b6f"
+        },
+        {
+          "source_key": "45.05.01:full-time:23259667a490017e2044"
+        }
+      ]
+    },
+    {
+      "key": "omgpu-bachelor-extramural-places-2026",
+      "university_id": "miccedu-182",
+      "year": 2026,
+      "level": "bachelor",
+      "study_form": "extramural",
+      "source_namespace": "omgpu-bachelor-extramural-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Омский государственный педагогический университет»",
+      "university_url": "http://www.omgpu.ru",
+      "region": "Омская область",
+      "url": "https://omgpu.ru/sites/default/files/basic/2026/18704/files/2026prilozhenie15kolichestvoplatnykhmestbak03.pdf",
+      "final_url": "https://omgpu.ru/sites/default/files/basic/2026/18704/files/2026prilozhenie15kolichestvoplatnykhmestbak03.pdf",
+      "original_sha256": "4bb6a872c44892642d0a65617b0644ded6834f8d881f88a3ad057d8fd02c9a9f",
+      "fetched_at": "2026-12-05T21:00:54.418346+00:00",
+      "checked_at": "2026-12-05T21:01:41.153551+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "omgpu-places-2026-v1",
+      "completeness": "partial",
+      "review_method": "Official 2026/27 head-campus paid place plan. Separate budget evidence has not been joined; unpublished place fields are null.",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "programs": [
+        {
+          "source_key": "44.03.01:extramural:be5e24ae63907acc9433",
+          "title": "Математическое образование",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 25,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "9f3d28f2-fd96-5dcf-bb2c-328c2be4ad21",
+              "official_id": "44.03.01:extramural:paid:general:7ad1e9d1cfbafde3",
+              "title": "Математическое образование · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:extramural:e07ca09854db77d94513",
+          "title": "Образование в области изобразительного и декоративно- прикладного искусства",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "68682111-2717-5525-92a8-cb6839cfc43b",
+              "official_id": "44.03.01:extramural:paid:general:66e2d76cd55ee0b6",
+              "title": "Образование в области изобразительного и декоративно- прикладного искусства · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ],
+      "selection": [
+        {
+          "source_key": "44.03.01:extramural:be5e24ae63907acc9433"
+        },
+        {
+          "source_key": "44.03.01:extramural:e07ca09854db77d94513"
+        }
+      ]
+    },
+    {
+      "key": "omgpu-bachelor-full-time-places-2026",
+      "university_id": "miccedu-182",
+      "year": 2026,
+      "level": "bachelor",
+      "study_form": "full-time",
+      "source_namespace": "omgpu-bachelor-full-time-places-2026",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Омский государственный педагогический университет»",
+      "university_url": "http://www.omgpu.ru",
+      "region": "Омская область",
+      "url": "https://omgpu.ru/sites/default/files/basic/2026/18704/files/2026prilozhenie15kolichestvoplatnykhmestbak03.pdf",
+      "final_url": "https://omgpu.ru/sites/default/files/basic/2026/18704/files/2026prilozhenie15kolichestvoplatnykhmestbak03.pdf",
+      "original_sha256": "4bb6a872c44892642d0a65617b0644ded6834f8d881f88a3ad057d8fd02c9a9f",
+      "fetched_at": "2026-12-05T21:00:54.418346+00:00",
+      "checked_at": "2026-12-05T21:01:41.537511+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "omgpu-places-2026-v1",
+      "completeness": "partial",
+      "review_method": "Official 2026/27 head-campus paid place plan. Separate budget evidence has not been joined; unpublished place fields are null.",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "programs": [
+        {
+          "source_key": "06.03.01:full-time:4482e8a0bcd7a21bdb09",
+          "title": "Биоэкология",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 12,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "123f4ccb-a2b7-5a0e-ade0-86f435cbc68a",
+              "official_id": "06.03.01:full-time:paid:general:f8f55eac3e3bfa1a",
+              "title": "Биоэкология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 12
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:6518da5ee0d9f2c81934",
+          "title": "Биология и Химия",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "138e1138-c699-5a9f-8028-bbd11fa5b710",
+              "official_id": "44.03.05:full-time:paid:general:86984ae41e3b3232",
+              "title": "Биология и Химия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:cb0760cb5e0052a55caa",
+          "title": "География и Безопасность жизнедеятельности",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "5368a017-8294-5e86-be61-c72daba97173",
+              "official_id": "44.03.05:full-time:paid:general:9f847af459e3fb03",
+              "title": "География и Безопасность жизнедеятельности · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:4486b1dd6bc708436376",
+          "title": "Физика и Математика",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "ac62ea89-288e-5ef5-b3d1-c5b3db11fb67",
+              "official_id": "44.03.05:full-time:paid:general:7d9565e880b73bb2",
+              "title": "Физика и Математика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:fbeb839fe932bdb19305",
+          "title": "Математика и Информатика",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "e6872439-9c7c-58bc-af4f-bc3373ce7875",
+              "official_id": "44.03.05:full-time:paid:general:f2035a7016ac53e7",
+              "title": "Математика и Информатика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:5114bda7b8bce2da0a2b",
+          "title": "Информатика и Робототехника",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "f3f116ed-6712-5ab4-a78e-24d56f0607c8",
+              "official_id": "44.03.05:full-time:paid:general:91f62ecdeb904446",
+              "title": "Информатика и Робототехника · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:017892b4a9b4610cf4a9",
+          "title": "Китайский язык и Русский язык как иностранный",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 50,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "40264413-2e85-573a-86af-6d196eb4fc10",
+              "official_id": "44.03.05:full-time:paid:general:d280807e6b991d79",
+              "title": "Китайский язык и Русский язык как иностранный · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:b322c2b6650e8176dd7a",
+          "title": "Иностранный язык (английский язык) и Иностранный язык (немецкий язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "43e70954-847e-5730-9cbf-f07e07cd56b1",
+              "official_id": "44.03.05:full-time:paid:general:8bf8655fbd6a5cd6",
+              "title": "Иностранный язык (английский язык) и Иностранный язык (немецкий язык) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:5f2eafab9e50da7f5add",
+          "title": "Иностранный язык (английский язык) и Иностранный язык (французский язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "68249234-8cf0-570d-be01-7a411f89e70c",
+              "official_id": "44.03.05:full-time:paid:general:dff05e174f7cc989",
+              "title": "Иностранный язык (английский язык) и Иностранный язык (французский язык) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:cd0aa13192a85b505676",
+          "title": "Иностранный язык (китайский язык) и Иностранный язык (английский язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 50,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "b02949f7-862b-52a0-a571-c7126546bb4e",
+              "official_id": "44.03.05:full-time:paid:general:784a865249fafb6a",
+              "title": "Иностранный язык (китайский язык) и Иностранный язык (английский язык) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:3b17da80b902a3915214",
+          "title": "Иностранный язык (английский язык) и Иностранный язык (испанский язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "b9633d26-a338-58b8-9516-05ea01b44235",
+              "official_id": "44.03.05:full-time:paid:general:605672ac670f5e66",
+              "title": "Иностранный язык (английский язык) и Иностранный язык (испанский язык) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:a07ed65d7e236c6f0694",
+          "title": "Право и История",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 25,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "3d7cd42f-a1e0-57c5-9522-68e7b4bde756",
+              "official_id": "44.03.05:full-time:paid:general:e663500611b8304c",
+              "title": "Право и История · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:38e4251b60960651f638",
+          "title": "История и Обществознание",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 25,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "3a843d46-525b-5778-863a-1b59a3c52ce6",
+              "official_id": "44.03.05:full-time:paid:general:884136c78a4c66be",
+              "title": "История и Обществознание · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:full-time:8539674494ea2c089ec0",
+          "title": "Начальное образование",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 15,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "2ee9de21-d1e1-5023-b03f-97c12d14df1b",
+              "official_id": "44.03.01:full-time:paid:general:1ebf94f95104bcbc",
+              "title": "Начальное образование · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.02:full-time:daf6cc321732b74db963",
+          "title": "Детская практическая психология",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 50,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "d121c6e7-205f-5c4f-95d1-5116b74119a2",
+              "official_id": "44.03.02:full-time:paid:general:e13d54e42083843d",
+              "title": "Детская практическая психология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.03:full-time:40e71dabc919dd6fa542",
+          "title": "Логопедия",
+          "code": "44.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "3617ec4f-5583-5681-bf0c-223e1aae8929",
+              "official_id": "44.03.03:full-time:paid:general:d641f0af11d21ab1",
+              "title": "Логопедия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.03:full-time:0c0d2d6255fec15d8795",
+          "title": "Специальная психология",
+          "code": "44.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "b905eca6-6436-57da-8e2e-7667a777aea0",
+              "official_id": "44.03.03:full-time:paid:general:fe1af0baf7af9f8b",
+              "title": "Специальная психология · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "39.03.02:full-time:20fefa750bb2cf7e5ae2",
+          "title": "Психосоциальная работа с населением",
+          "code": "39.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "aafe6745-fe46-55e0-8494-d57fa570f1e7",
+              "official_id": "39.03.02:full-time:paid:general:5e6910c8b19e6c22",
+              "title": "Психосоциальная работа с населением · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.02:full-time:45d68c492e560e72a26d",
+          "title": "Психология образования",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 20,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "a718b42a-98cf-537e-9964-707316e69d49",
+              "official_id": "44.03.02:full-time:paid:general:b2e46a6b8d415289",
+              "title": "Психология образования · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.02:full-time:23b89321dc04142cacf6",
+          "title": "Психология и безопасность образовательной среды",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 15,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "a82fba7e-5b2b-556b-aff6-35205115f2e4",
+              "official_id": "44.03.02:full-time:paid:general:4f5356e2cb390c73",
+              "title": "Психология и безопасность образовательной среды · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.02:full-time:f5dbdcd7d439529378e2",
+          "title": "Психология и социальная педагогика",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 20,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "314a33e6-8619-5fa1-85e5-56385a2751f1",
+              "official_id": "44.03.02:full-time:paid:general:10ca715650119498",
+              "title": "Психология и социальная педагогика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:full-time:9797d65a8999ecb11a79",
+          "title": "Музыкальное образование",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "0400e826-eb63-5c3b-9dc2-4a4c7b56919a",
+              "official_id": "44.03.01:full-time:paid:general:b4878634cf9f7396",
+              "title": "Музыкальное образование · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.04:full-time:753a8608cd449f8b094d",
+          "title": "Дизайн",
+          "code": "44.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 50,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "32318534-be7e-546f-892e-5ca8d1ae9920",
+              "official_id": "44.03.04:full-time:paid:general:d50b4715e854904a",
+              "title": "Дизайн · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:5e99f2e92de263005d71",
+          "title": "Изобразительное искусство и Дополнительное образование (декоративно- прикладное искусство)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 40,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "13ae198a-f8ca-5d02-8115-c0f9127d10aa",
+              "official_id": "44.03.05:full-time:paid:general:4b0d194842b8edc7",
+              "title": "Изобразительное искусство и Дополнительное образование (декоративно- прикладное искусство) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:full-time:b520c7404b44b8e5782c",
+          "title": "Образование в области русского языка***",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "6a68ae6b-3a25-5af5-8538-4f72a4136e76",
+              "official_id": "44.03.01:full-time:paid:general:02a697c530f12d59",
+              "title": "Образование в области русского языка*** · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:1341a30fbee6e75b62b8",
+          "title": "Русский язык и Литература",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 30,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "846944ac-b194-518b-ac82-dd7c395009d0",
+              "official_id": "44.03.05:full-time:paid:general:7e6b54b227cbce21",
+              "title": "Русский язык и Литература · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.04:full-time:b5689658e8bc05fe5285",
+          "title": "Экономика и управление",
+          "code": "44.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 10,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "5c44d07d-d4ff-5316-adeb-c49eff7dfb34",
+              "official_id": "44.03.04:full-time:paid:general:74e17bfb738878f5",
+              "title": "Экономика и управление · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:97e9564cb6bf20405adc",
+          "title": "Экономика и Иностранный язык (английский язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 25,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "d997e3ba-acc8-509a-9e06-b7d4848dc49e",
+              "official_id": "44.03.05:full-time:paid:general:c5ed951f7ffa1b20",
+              "title": "Экономика и Иностранный язык (английский язык) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:full-time:50c89939e54e8bdf7aa4",
+          "title": "Экономика и Математика",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "paid_total": 15,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": [
+            {
+              "id": "f9144861-c128-5904-a51f-82ccfdacec4b",
+              "official_id": "44.03.05:full-time:paid:general:fd15cf74e330f7e3",
+              "title": "Экономика и Математика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        }
+      ],
+      "selection": [
+        {
+          "source_key": "06.03.01:full-time:4482e8a0bcd7a21bdb09"
+        },
+        {
+          "source_key": "44.03.05:full-time:6518da5ee0d9f2c81934"
+        },
+        {
+          "source_key": "44.03.05:full-time:cb0760cb5e0052a55caa"
+        },
+        {
+          "source_key": "44.03.05:full-time:4486b1dd6bc708436376"
+        },
+        {
+          "source_key": "44.03.05:full-time:fbeb839fe932bdb19305"
+        },
+        {
+          "source_key": "44.03.05:full-time:5114bda7b8bce2da0a2b"
+        },
+        {
+          "source_key": "44.03.05:full-time:017892b4a9b4610cf4a9"
+        },
+        {
+          "source_key": "44.03.05:full-time:b322c2b6650e8176dd7a"
+        },
+        {
+          "source_key": "44.03.05:full-time:5f2eafab9e50da7f5add"
+        },
+        {
+          "source_key": "44.03.05:full-time:cd0aa13192a85b505676"
+        },
+        {
+          "source_key": "44.03.05:full-time:3b17da80b902a3915214"
+        },
+        {
+          "source_key": "44.03.05:full-time:a07ed65d7e236c6f0694"
+        },
+        {
+          "source_key": "44.03.05:full-time:38e4251b60960651f638"
+        },
+        {
+          "source_key": "44.03.01:full-time:8539674494ea2c089ec0"
+        },
+        {
+          "source_key": "44.03.02:full-time:daf6cc321732b74db963"
+        },
+        {
+          "source_key": "44.03.03:full-time:40e71dabc919dd6fa542"
+        },
+        {
+          "source_key": "44.03.03:full-time:0c0d2d6255fec15d8795"
+        },
+        {
+          "source_key": "39.03.02:full-time:20fefa750bb2cf7e5ae2"
+        },
+        {
+          "source_key": "44.03.02:full-time:45d68c492e560e72a26d"
+        },
+        {
+          "source_key": "44.03.02:full-time:23b89321dc04142cacf6"
+        },
+        {
+          "source_key": "44.03.02:full-time:f5dbdcd7d439529378e2"
+        },
+        {
+          "source_key": "44.03.01:full-time:9797d65a8999ecb11a79"
+        },
+        {
+          "source_key": "44.03.04:full-time:753a8608cd449f8b094d"
+        },
+        {
+          "source_key": "44.03.05:full-time:5e99f2e92de263005d71"
+        },
+        {
+          "source_key": "44.03.01:full-time:b520c7404b44b8e5782c"
+        },
+        {
+          "source_key": "44.03.05:full-time:1341a30fbee6e75b62b8"
+        },
+        {
+          "source_key": "44.03.04:full-time:b5689658e8bc05fe5285"
+        },
+        {
+          "source_key": "44.03.05:full-time:97e9564cb6bf20405adc"
+        },
+        {
+          "source_key": "44.03.05:full-time:50c89939e54e8bdf7aa4"
+        }
+      ]
     }
   ]
 }

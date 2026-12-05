@@ -8831,6 +8831,128 @@ def vogu_places_2026(body, review):
 PDF_EXTRACTORS['vogu-places-2026-v1'] = vogu_places_2026
 
 
+BGU_PLACE_HEADERS = (
+    ('Форма обучения', 'Финансирование', 'Программы', 'Количество мест'),
+    ('Общий конкурс', 'Особая квота', 'Целевая квота', 'Отдельная квота', 'Всего'),
+)
+
+
+def bgu_places_2026(doc, review):
+    level_code, form = _friend_b_scope(review, 'miccedu-12')
+    title = clean(doc.title.get_text()) if doc.title else ''
+    if title != 'БГУ: Контрольные цифры приема на программы бакалавриата и специалитета в 2026 году':
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    observed_codes = set()
+    for table in doc.select('#MainContent1 div[id=listprogram] > table'):
+        heading = table.find_previous('h3')
+        direction = table.find_previous('h4')
+        if not heading or clean(heading.get_text()) != 'Основной набор' or not direction:
+            raise ValueError('catalog_university_scope_mismatch')
+        match = re.fullmatch(r'(?:Направление бакалавриата|Специальность) (\d{2}\.0[35]\.\d{2}) (.+)',
+                             clean(direction.get_text(' ', strip=True)))
+        if not match or match[1] in observed_codes:
+            raise ValueError('catalog_source_structure_changed')
+        code, name = match.groups()
+        observed_codes.add(code)
+        rows = table.find_all('tr')
+        if tuple(map(_friend_b_cells, rows[:2])) != BGU_PLACE_HEADERS:
+            raise ValueError('catalog_source_structure_changed')
+        if code[3:5] != level_code:
+            continue
+        by_funding = {}
+        for row in rows[2:]:
+            cells = row.find_all('td')
+            if len(cells) != 8:
+                raise ValueError('catalog_source_structure_changed')
+            # The official HTML nests the other cells inside the unclosed form cell.
+            label = clean(' '.join(cells[0].find_all(string=True, recursive=False))).lower()
+            funding = clean(cells[1].get_text(' ', strip=True))
+            if label not in SUSU_FORMS or not cells[2].get_text(strip=True):
+                raise ValueError('catalog_source_structure_changed')
+            if SUSU_FORMS[label] != form:
+                continue
+            if funding == 'из Федерального бюджета':
+                kind = 'budget'
+            elif funding in ('по договорам', 'по договорам Льготный кредит'):
+                kind = 'paid'
+            else:
+                raise ValueError('catalog_source_structure_changed')
+            by_funding.setdefault(kind, []).append(
+                tuple(_friend_b_number(clean(cell.get_text())) for cell in cells[3:]))
+        if any(len(entries) != 1 or None in entries[0] or sum(entries[0][:4]) != entries[0][4]
+               for entries in by_funding.values()):
+            continue
+        general, special, target, separate, budget = by_funding.get('budget', [(None,) * 5])[0]
+        paid = by_funding.get('paid', [(None,) * 5])[0][4]
+        if not (budget or paid):
+            continue
+        record = _friend_b_program(code, name, form, budget, paid, separate, special, target)
+        _attach_place_groups(record, review, code, form, name, general=general,
+                             special=special, separate=separate, target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['bgu-places-2026-v1'] = bgu_places_2026
+
+
+def omgpu_paid_places_2026(body, review):
+    import pdfplumber
+
+    level_code, form = _friend_b_scope(review, 'miccedu-182')
+    if level_code != '03':
+        raise ValueError('catalog_university_scope_mismatch')
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        if len(pdf.pages) != 8:
+            raise ValueError('catalog_source_structure_changed')
+        header = clean(pdf.pages[0].extract_text() or '')
+        if ('магистратуры на 2026/2027 учебный год' not in header
+                or 'ПЕДАГОГИЧЕСКИЙ УНИВЕРСИТЕТ» В 2026 ГОДУ' not in header):
+            raise ValueError('catalog_campaign_mismatch')
+        if 'В ФИЛИАЛ ФГБОУ ВО' not in clean(pdf.pages[6].extract_text() or ''):
+            raise ValueError('catalog_university_scope_mismatch')
+        tables = [page.extract_tables({'snap_x_tolerance': 6}) for page in pdf.pages[:6]]
+    if any(len(page) != 1 or any(len(row) != 7 for row in page[0]) for page in tables):
+        raise ValueError('catalog_source_structure_changed')
+    rows = [tuple(clean(cell or '') for cell in row) for page in tables for row in page[0]]
+    if rows[0][:5] != (
+        'Направление подготовки', 'Направленность (профиль)', 'Форма обучения', 'Срок обучени я',
+        'Кол-во мест за счет средств физических и (или) юридических лиц',
+    ):
+        raise ValueError('catalog_source_structure_changed')
+    code = None
+    records = []
+    for direction, title, form_label, _, paid_text, *_ in rows[1:]:
+        if not (form_label or paid_text):
+            if direction:
+                code = None
+            continue
+        if direction:
+            match = re.match(r'(\d{2}\.03\.\d{2})\s+\S', direction)
+            if not match:
+                raise ValueError('catalog_source_structure_changed')
+            code = match[1]
+        if '*' in form_label or not title:
+            continue
+        if not code or form_label not in SUSU_FORMS:
+            raise ValueError('catalog_source_structure_changed')
+        if SUSU_FORMS[form_label] != form:
+            continue
+        paid = _friend_b_number(paid_text)
+        record = _friend_b_paid_record(review, code, title, form, paid)
+        if record:
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['omgpu-places-2026-v1'] = omgpu_paid_places_2026
+
+
 def togu_places_2026(doc, review):
     """Pacific National University's official 2026 bachelor/specialist places.
 
