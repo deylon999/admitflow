@@ -285,6 +285,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'timiryazev-specialist-programs-2026': ('miccedu-1640', 2026),
         'smtu-bachelor-places-2026': ('miccedu-239', 2026),
         'smtu-specialist-places-2026': ('miccedu-239', 2026),
+        'csu-bachelor-extramural-plan-2026': ('miccedu-324', 2026),
+        'csu-bachelor-full-time-plan-2026': ('miccedu-324', 2026),
+        'csu-bachelor-part-time-plan-2026': ('miccedu-324', 2026),
+        'csu-specialist-extramural-plan-2026': ('miccedu-324', 2026),
+        'csu-specialist-full-time-plan-2026': ('miccedu-324', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -1606,3 +1611,32 @@ def test_isuct_2026_review_uses_only_the_full_time_block():
     assert foreign['funding'] == 'paid' and foreign['seats'] == 50
     assert foreign['admission_totals']['budget_total'] == 0
     assert all('ОЧНО-ЗАОЧНАЯ' not in p['title'] for p in programmes)
+
+
+def test_csu_2026_reviews_reconcile_published_totals_and_exclude_branches():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-324'}
+    assert set(reviews) == {
+        'csu-bachelor-full-time-plan-2026', 'csu-bachelor-part-time-plan-2026',
+        'csu-bachelor-extramural-plan-2026', 'csu-specialist-full-time-plan-2026',
+        'csu-specialist-extramural-plan-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'csu-bachelor-full-time-plan-2026': (53, 0, 798, 1122),
+        'csu-bachelor-part-time-plan-2026': (17, 0, 7, 711),
+        'csu-bachelor-extramural-plan-2026': (19, 0, 169, 706),
+        'csu-specialist-full-time-plan-2026': (19, 0, 131, 467),
+        'csu-specialist-extramural-plan-2026': (7, 0, 0, 255),
+    }
+    for review in reviews.values():
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert all(set(p['admission_totals']) == {'budget_total', 'paid_total'}
+                   for p in review['programs'])
+        assert all(p['groups'] == [] for p in review['programs'])
+        assert all('филиал' not in p['title'].casefold() for p in review['programs'])
+    first = next(p for p in reviews['csu-bachelor-full-time-plan-2026']['programs']
+                 if p['code'] == '01.03.02')
+    assert first['admission_totals'] == {'budget_total': 64, 'paid_total': 20}
+    assert (first['funding'], first['seats']) == ('budget', 64)
+

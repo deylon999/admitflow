@@ -5463,6 +5463,150 @@ def isuct_plan_2026(doc, review):
 
 EXTRACTORS['isuct-plan-2026-v1'] = isuct_plan_2026
 
+CSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+CSU_FORMS = ('full-time', 'part-time', 'extramural')
+CSU_EXPECTED = {
+    ('bachelor', 'full-time'): (53, 798, 1122),
+    ('bachelor', 'part-time'): (17, 7, 711),
+    ('bachelor', 'extramural'): (19, 169, 706),
+    ('specialist', 'full-time'): (19, 131, 467),
+    ('specialist', 'part-time'): (0, 0, 0),
+    ('specialist', 'extramural'): (7, 0, 255),
+}
+
+
+def _csu_text(value):
+    value = re.sub(r'(?<=[А-Яа-яA-Za-z])\s*-\s*(?=[А-Яа-яA-Za-z])', '-', value)
+    return clean(value)
+
+
+def _csu_title(value):
+    value = _csu_text(value)
+    half = len(value) // 2
+    if len(value) % 2 == 1 and value[half] == ' ' and value[:half] == value[half + 1:]:
+        value = value[:half]
+    return value
+
+
+def _csu_numbers(value):
+    tokens = value.split()
+    if (len(tokens) >= 6
+            and all(re.fullmatch(r'\d{1,4}', token) for token in tokens[-6:])):
+        return ' '.join(tokens[:-6]).strip(), [int(token) for token in tokens[-6:]]
+    return value.strip(), None
+
+
+def _csu_rows(pdf):
+    rows = []
+    for page in pdf.pages:
+        text = page.extract_text() or ''
+        if 'филиал' in text.casefold():
+            continue
+        current = None
+        for line in text.splitlines():
+            value = clean(line)
+            if not value:
+                continue
+            matches = list(re.finditer(r'(?<!\d)(\d{2}\.\d{2}\.\d{2})(?!\d)', value))
+            if matches:
+                if current:
+                    rows.append(current)
+                    current = None
+                for index, match in enumerate(matches):
+                    end = matches[index + 1].start() if index + 1 < len(matches) else len(value)
+                    body, numbers = _csu_numbers(value[match.end():end].strip())
+                    current = {'code': match.group(1),
+                               'parts': [body] if body else [],
+                               'numbers': numbers}
+                    if numbers is not None:
+                        rows.append(current)
+                        current = None
+                continue
+            if current:
+                body, numbers = _csu_numbers(value)
+                if body:
+                    current['parts'].append(body)
+                if numbers is not None:
+                    current['numbers'] = numbers
+                    rows.append(current)
+                    current = None
+    if current:
+        rows.append(current)
+    return rows
+
+
+def csu_kcp_2026(body, review):
+    """Chelyabinsk State University's official 2026/2027 KCP and paid plan.
+
+    The PDF publishes one row per programme with budget and paid places for the
+    full-time, part-time and extramural forms. Branch departments are excluded;
+    only the head university is in scope. The document does not split quotas, so
+    no competition groups are invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-324' or review['level'] not in CSU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in CSU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 12:
+        raise ValueError('catalog_source_structure_changed')
+    rows = _csu_rows(pdf)
+    if any(row['numbers'] is None for row in rows):
+        raise ValueError('catalog_source_structure_changed')
+    totals = {}
+    for level, suffix in CSU_LEVELS.items():
+        for index, _form in enumerate(CSU_FORMS):
+            selected = [row for row in rows
+                        if row['code'].split('.')[1] == suffix
+                        and (row['numbers'][index] or row['numbers'][index + 3])]
+            totals[(level, _form)] = (
+                len(selected),
+                sum(row['numbers'][index] for row in selected),
+                sum(row['numbers'][index + 3] for row in selected))
+    if totals != CSU_EXPECTED:
+        raise ValueError('catalog_source_structure_changed')
+    index = CSU_FORMS.index(form)
+    records = []
+    for row in rows:
+        code = row['code']
+        numbers = row['numbers']
+        if code.split('.')[1] != CSU_LEVELS[review['level']]:
+            continue
+        budget = numbers[index]
+        paid = numbers[index + 3]
+        if not budget and not paid:
+            continue
+        title = _csu_title(clean(' '.join(row['parts'])))
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f'{code}:{title}:{form}'
+        if len(source_key) > 300 or any(
+                record['source_key'] == source_key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(source_key, title, code, form,
+                         dict(budget_total=budget, paid_total=paid))
+        if budget:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['csu-kcp-2026-v1'] = csu_kcp_2026
+
+
 
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):

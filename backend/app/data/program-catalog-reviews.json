@@ -116743,6 +116743,2096 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "csu-bachelor-full-time-plan-2026",
+      "university_id": "miccedu-324",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "csu-bachelor-full-time-plan-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Челябинский государственный университет\"",
+      "university_url": "http://www.csu.ru",
+      "region": "Челябинская область",
+      "url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "final_url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "original_sha256": "395d57a72d492db5d33185ccce617a87802941793ca2f12f29c6b3676cd66ca3",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "csu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "06.03.01:Биология:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика ИТ-решения и технологии обработки данных в экономике:full-time"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Разработка программно-информационных систем:full-time"
+        },
+        {
+          "source_key": "38.03.05:Бизнес-информатика Информационные системы и технологии бизнес-аналитики:full-time"
+        },
+        {
+          "source_key": "37.03.01:Психология Психологическое консультирование и коучинг:full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование Педагог-психолог:full-time"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование Сопровождение и реабилитация лиц с ограниченными возможностями здоровья:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Безопасность жизнедеятельности и физическая культура:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Гражданско-правовой:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Уголовно-правовой:full-time"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством Управление процессами и бережливое производство:full-time"
+        },
+        {
+          "source_key": "27.03.03:Системный анализ и управление Бизнес-моделирование и процессная аналитика:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика Бизнес-аналитика и маркетинг:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Проектное управление и бизнес-стратегии:full-time"
+        },
+        {
+          "source_key": "41.03.05:Международные отношения Межнациональные коммуникации:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Английский язык и второй иностранный язык:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Английский язык и русский язык как иностранный:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) История и обществознание:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Русский язык и литература:full-time"
+        },
+        {
+          "source_key": "45.03.01:Филология Отечественная филология:full-time"
+        },
+        {
+          "source_key": "45.03.01:Филология Русский язык как иностранный и русская культура:full-time"
+        },
+        {
+          "source_key": "46.03.01:История Исторические науки и археология:full-time"
+        },
+        {
+          "source_key": "47.03.03:Религиоведение Этноконфессиональные процессы и отношения:full-time"
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика Прикладная математика и искусственный интеллект:full-time"
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки Математические и компьютерные методы в фундаментальных и прикладных исследованиях:full-time"
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и информационные технологии Прикладное программирование и системы искусственного интеллекта:full-time"
+        },
+        {
+          "source_key": "41.03.01:Зарубежное регионоведение Комплексные региональные исследования и страны Востока:full-time"
+        },
+        {
+          "source_key": "41.03.05:Международные отношения Международные отношения и внешняя политика стран Востока:full-time"
+        },
+        {
+          "source_key": "47.03.01:Философия:full-time"
+        },
+        {
+          "source_key": "58.03.01:Востоковедение и африканистика Страны Азии и Африки: международный менеджмент и межкультурная коммуникация:full-time"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью Дизайн коммуникационного продукта в различных сферах деятельности:full-time"
+        },
+        {
+          "source_key": "42.03.02:Журналистика Производство медиапродукта на различных платформах:full-time"
+        },
+        {
+          "source_key": "42.03.05:Медиакоммуникации Медиапроизводство в креативных индустриях:full-time"
+        },
+        {
+          "source_key": "43.03.02:Туризм Менеджмент индустрии туризма и гостеприимства:full-time"
+        },
+        {
+          "source_key": "49.03.03:Рекреация и спортивно-оздоровительный туризм Менеджмент индустрии спорта и туризма:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Английский и китайский языки:full-time"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика Перевод и межкультурная коммуникация:full-time"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика Теория и методика преподавания иностранных языков и культур:full-time"
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование Экология:full-time"
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура Ландшафтный дизайн:full-time"
+        },
+        {
+          "source_key": "27.03.05:Инноватика Управление инновациями на предприятиях:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика Финансовая аналитика и аудит:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Маркетинг и логистика в бизнесе:full-time"
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом Управление персоналом в организации:full-time"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление Система государственного и муниципального управления:full-time"
+        },
+        {
+          "source_key": "39.03.01:Социология Социология маркетинга и рекламы:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Экономика и информатика:full-time"
+        },
+        {
+          "source_key": "03.03.02:Физика:full-time"
+        },
+        {
+          "source_key": "03.03.03:Радиофизика Телекоммуникационные системы и информационные технологии:full-time"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов Физико-химия процессов и материалов:full-time"
+        },
+        {
+          "source_key": "24.03.03:Баллистика и гидроаэродинамика:full-time"
+        },
+        {
+          "source_key": "28.03.02:Наноинженерия Нанотехнологии в материаловедении:full-time"
+        },
+        {
+          "source_key": "04.03.01:Химия:full-time"
+        }
+      ],
+      "review_method": "Official Chelyabinsk State University 2026/2027 admission plan (https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf). The PDF publishes budget and paid places for the full-time, part-time and extramural forms. Branch departments (Miass, Troitsk and Kostanay) are excluded; only the head university is in scope. The document does not split quotas, so no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "06.03.01:Биология:full-time",
+          "title": "Биология",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 70,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика ИТ-решения и технологии обработки данных в экономике:full-time",
+          "title": "Прикладная информатика ИТ-решения и технологии обработки данных в экономике",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "paid_total": 53
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Разработка программно-информационных систем:full-time",
+          "title": "Программная инженерия Разработка программно-информационных систем",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27,
+            "paid_total": 78
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.05:Бизнес-информатика Информационные системы и технологии бизнес-аналитики:full-time",
+          "title": "Бизнес-информатика Информационные системы и технологии бизнес-аналитики",
+          "code": "38.03.05",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.03.01:Психология Психологическое консультирование и коучинг:full-time",
+          "title": "Психология Психологическое консультирование и коучинг",
+          "code": "37.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование Педагог-психолог:full-time",
+          "title": "Психолого-педагогическое образование Педагог-психолог",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 45,
+          "admission_totals": {
+            "budget_total": 45,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование Сопровождение и реабилитация лиц с ограниченными возможностями здоровья:full-time",
+          "title": "Специальное (дефектологическое) образование Сопровождение и реабилитация лиц с ограниченными возможностями здоровья",
+          "code": "44.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16,
+            "paid_total": 54
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Безопасность жизнедеятельности и физическая культура:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) Безопасность жизнедеятельности и физическая культура",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Гражданско-правовой:full-time",
+          "title": "Юриспруденция Гражданско-правовой",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6,
+            "paid_total": 43
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Уголовно-правовой:full-time",
+          "title": "Юриспруденция Уголовно-правовой",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством Управление процессами и бережливое производство:full-time",
+          "title": "Управление качеством Управление процессами и бережливое производство",
+          "code": "27.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6,
+            "paid_total": 29
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.03:Системный анализ и управление Бизнес-моделирование и процессная аналитика:full-time",
+          "title": "Системный анализ и управление Бизнес-моделирование и процессная аналитика",
+          "code": "27.03.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика Бизнес-аналитика и маркетинг:full-time",
+          "title": "Экономика Бизнес-аналитика и маркетинг",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Проектное управление и бизнес-стратегии:full-time",
+          "title": "Менеджмент Проектное управление и бизнес-стратегии",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.05:Международные отношения Межнациональные коммуникации:full-time",
+          "title": "Международные отношения Межнациональные коммуникации",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Английский язык и второй иностранный язык:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) Английский язык и второй иностранный язык",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22,
+            "paid_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Английский язык и русский язык как иностранный:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) Английский язык и русский язык как иностранный",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) История и обществознание:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) История и обществознание",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Русский язык и литература:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) Русский язык и литература",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17,
+            "paid_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.01:Филология Отечественная филология:full-time",
+          "title": "Филология Отечественная филология",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 17
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.01:Филология Русский язык как иностранный и русская культура:full-time",
+          "title": "Филология Русский язык как иностранный и русская культура",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 32,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 32
+          },
+          "groups": []
+        },
+        {
+          "source_key": "46.03.01:История Исторические науки и археология:full-time",
+          "title": "История Исторические науки и археология",
+          "code": "46.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4,
+            "paid_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "47.03.03:Религиоведение Этноконфессиональные процессы и отношения:full-time",
+          "title": "Религиоведение Этноконфессиональные процессы и отношения",
+          "code": "47.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика Прикладная математика и искусственный интеллект:full-time",
+          "title": "Прикладная математика и информатика Прикладная математика и искусственный интеллект",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 64,
+          "admission_totals": {
+            "budget_total": 64,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.01:Математика и компьютерные науки Математические и компьютерные методы в фундаментальных и прикладных исследованиях:full-time",
+          "title": "Математика и компьютерные науки Математические и компьютерные методы в фундаментальных и прикладных исследованиях",
+          "code": "02.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и информационные технологии Прикладное программирование и системы искусственного интеллекта:full-time",
+          "title": "Фундаментальная информатика и информационные технологии Прикладное программирование и системы искусственного интеллекта",
+          "code": "02.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 70,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.01:Зарубежное регионоведение Комплексные региональные исследования и страны Востока:full-time",
+          "title": "Зарубежное регионоведение Комплексные региональные исследования и страны Востока",
+          "code": "41.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "paid_total": 11
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.05:Международные отношения Международные отношения и внешняя политика стран Востока:full-time",
+          "title": "Международные отношения Международные отношения и внешняя политика стран Востока",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "47.03.01:Философия:full-time",
+          "title": "Философия",
+          "code": "47.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "58.03.01:Востоковедение и африканистика Страны Азии и Африки: международный менеджмент и межкультурная коммуникация:full-time",
+          "title": "Востоковедение и африканистика Страны Азии и Африки: международный менеджмент и межкультурная коммуникация",
+          "code": "58.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью Дизайн коммуникационного продукта в различных сферах деятельности:full-time",
+          "title": "Реклама и связи с общественностью Дизайн коммуникационного продукта в различных сферах деятельности",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 34,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 34
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.02:Журналистика Производство медиапродукта на различных платформах:full-time",
+          "title": "Журналистика Производство медиапродукта на различных платформах",
+          "code": "42.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "paid_total": 23
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.05:Медиакоммуникации Медиапроизводство в креативных индустриях:full-time",
+          "title": "Медиакоммуникации Медиапроизводство в креативных индустриях",
+          "code": "42.03.05",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.02:Туризм Менеджмент индустрии туризма и гостеприимства:full-time",
+          "title": "Туризм Менеджмент индустрии туризма и гостеприимства",
+          "code": "43.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "49.03.03:Рекреация и спортивно-оздоровительный туризм Менеджмент индустрии спорта и туризма:full-time",
+          "title": "Рекреация и спортивно-оздоровительный туризм Менеджмент индустрии спорта и туризма",
+          "code": "49.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 31,
+          "admission_totals": {
+            "budget_total": 31,
+            "paid_total": 19
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Английский и китайский языки:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) Английский и китайский языки",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.02:Лингвистика Перевод и межкультурная коммуникация:full-time",
+          "title": "Лингвистика Перевод и межкультурная коммуникация",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.02:Лингвистика Теория и методика преподавания иностранных языков и культур:full-time",
+          "title": "Лингвистика Теория и методика преподавания иностранных языков и культур",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 11
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование Экология:full-time",
+          "title": "Экология и природопользование Экология",
+          "code": "05.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура Ландшафтный дизайн:full-time",
+          "title": "Ландшафтная архитектура Ландшафтный дизайн",
+          "code": "35.03.10",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 37,
+          "admission_totals": {
+            "budget_total": 37,
+            "paid_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.05:Инноватика Управление инновациями на предприятиях:full-time",
+          "title": "Инноватика Управление инновациями на предприятиях",
+          "code": "27.03.05",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика Финансовая аналитика и аудит:full-time",
+          "title": "Экономика Финансовая аналитика и аудит",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 31,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 31
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Маркетинг и логистика в бизнесе:full-time",
+          "title": "Менеджмент Маркетинг и логистика в бизнесе",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 26
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом Управление персоналом в организации:full-time",
+          "title": "Управление персоналом Управление персоналом в организации",
+          "code": "38.03.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 11
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление Система государственного и муниципального управления:full-time",
+          "title": "Государственное и муниципальное управление Система государственного и муниципального управления",
+          "code": "38.03.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 19
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.01:Социология Социология маркетинга и рекламы:full-time",
+          "title": "Социология Социология маркетинга и рекламы",
+          "code": "39.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 34,
+          "admission_totals": {
+            "budget_total": 34,
+            "paid_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Экономика и информатика:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) Экономика и информатика",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22,
+            "paid_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "03.03.02:Физика:full-time",
+          "title": "Физика",
+          "code": "03.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 34,
+          "admission_totals": {
+            "budget_total": 34,
+            "paid_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "03.03.03:Радиофизика Телекоммуникационные системы и информационные технологии:full-time",
+          "title": "Радиофизика Телекоммуникационные системы и информационные технологии",
+          "code": "03.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16,
+            "paid_total": 7
+          },
+          "groups": []
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов Физико-химия процессов и материалов:full-time",
+          "title": "Материаловедение и технологии материалов Физико-химия процессов и материалов",
+          "code": "22.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16,
+            "paid_total": 9
+          },
+          "groups": []
+        },
+        {
+          "source_key": "24.03.03:Баллистика и гидроаэродинамика:full-time",
+          "title": "Баллистика и гидроаэродинамика",
+          "code": "24.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "28.03.02:Наноинженерия Нанотехнологии в материаловедении:full-time",
+          "title": "Наноинженерия Нанотехнологии в материаловедении",
+          "code": "28.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 8
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.03.01:Химия:full-time",
+          "title": "Химия",
+          "code": "04.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "paid_total": 6
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "csu-bachelor-part-time-plan-2026",
+      "university_id": "miccedu-324",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "csu-bachelor-part-time-plan-2026",
+      "study_form": "part-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Челябинский государственный университет\"",
+      "university_url": "http://www.csu.ru",
+      "region": "Челябинская область",
+      "url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "final_url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "original_sha256": "395d57a72d492db5d33185ccce617a87802941793ca2f12f29c6b3676cd66ca3",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "csu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.04:Программная инженерия Разработка программно-информационных систем:part-time"
+        },
+        {
+          "source_key": "27.03.02:Управление качеством Управление процессами и бережливое производство:part-time"
+        },
+        {
+          "source_key": "27.03.03:Системный анализ и управление Бизнес-моделирование и процессная аналитика:part-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика Бизнес-аналитика и маркетинг:part-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Проектное управление и бизнес-стратегии:part-time"
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом HR-менеджмент и управление командами:part-time"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление Государственная и муниципальная служба:part-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Гражданско-правовой:part-time"
+        },
+        {
+          "source_key": "41.03.04:Политология Политические и электоральные технологии:part-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика Финансы и кредит:part-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Менеджмент на производстве и в бизнесе:part-time"
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом:part-time"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:part-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:part-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика Инженерная экономика и промышленная коммерция:part-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Маркетинг и логистика в бизнесе:part-time"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление Система государственного и муниципального управления:part-time"
+        }
+      ],
+      "review_method": "Official Chelyabinsk State University 2026/2027 admission plan (https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf). This review covers the part-time bachelor block. Branch departments are excluded. The document does not split quotas, so no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "09.03.04:Программная инженерия Разработка программно-информационных систем:part-time",
+          "title": "Программная инженерия Разработка программно-информационных систем",
+          "code": "09.03.04",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.02:Управление качеством Управление процессами и бережливое производство:part-time",
+          "title": "Управление качеством Управление процессами и бережливое производство",
+          "code": "27.03.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 70
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.03:Системный анализ и управление Бизнес-моделирование и процессная аналитика:part-time",
+          "title": "Системный анализ и управление Бизнес-моделирование и процессная аналитика",
+          "code": "27.03.03",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика Бизнес-аналитика и маркетинг:part-time",
+          "title": "Экономика Бизнес-аналитика и маркетинг",
+          "code": "38.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 46,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 46
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Проектное управление и бизнес-стратегии:part-time",
+          "title": "Менеджмент Проектное управление и бизнес-стратегии",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом HR-менеджмент и управление командами:part-time",
+          "title": "Управление персоналом HR-менеджмент и управление командами",
+          "code": "38.03.03",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление Государственная и муниципальная служба:part-time",
+          "title": "Государственное и муниципальное управление Государственная и муниципальная служба",
+          "code": "38.03.04",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 41,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 41
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Гражданско-правовой:part-time",
+          "title": "Юриспруденция Гражданско-правовой",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 110,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 110
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.04:Политология Политические и электоральные технологии:part-time",
+          "title": "Политология Политические и электоральные технологии",
+          "code": "41.03.04",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика Финансы и кредит:part-time",
+          "title": "Экономика Финансы и кредит",
+          "code": "38.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 36,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 36
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Менеджмент на производстве и в бизнесе:part-time",
+          "title": "Менеджмент Менеджмент на производстве и в бизнесе",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 45,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 45
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.03:Управление персоналом:part-time",
+          "title": "Управление персоналом",
+          "code": "38.03.03",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 46,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 46
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:part-time",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:part-time",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 85,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 85
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика Инженерная экономика и промышленная коммерция:part-time",
+          "title": "Экономика Инженерная экономика и промышленная коммерция",
+          "code": "38.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:Менеджмент Маркетинг и логистика в бизнесе:part-time",
+          "title": "Менеджмент Маркетинг и логистика в бизнесе",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление Система государственного и муниципального управления:part-time",
+          "title": "Государственное и муниципальное управление Система государственного и муниципального управления",
+          "code": "38.03.04",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "csu-bachelor-extramural-plan-2026",
+      "university_id": "miccedu-324",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "csu-bachelor-extramural-plan-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Челябинский государственный университет\"",
+      "university_url": "http://www.csu.ru",
+      "region": "Челябинская область",
+      "url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "final_url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "original_sha256": "395d57a72d492db5d33185ccce617a87802941793ca2f12f29c6b3676cd66ca3",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "csu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "09.03.03:Прикладная информатика ИТ-решения и технологии обработки данных в экономике:extramural"
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Разработка программно-информационных систем:extramural"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование Педагог-психолог:extramural"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование Сопровождение и реабилитация лиц с ограниченными возможностями здоровья:extramural"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Безопасность жизнедеятельности и физическая культура:extramural"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Гражданско-правовой:extramural"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Уголовно-правовой:extramural"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) История и обществознание:extramural"
+        },
+        {
+          "source_key": "42.03.02:Журналистика Производство медиапродукта на различных платформах:extramural"
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов Физико-химия процессов и материалов:extramural"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование Педагог-психолог в образовательной сфере:extramural"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование Логопедия:extramural"
+        },
+        {
+          "source_key": "43.03.02:Туризм Менеджмент индустрии туризма и гостеприимства:extramural"
+        },
+        {
+          "source_key": "49.03.03:Рекреация и спортивно-оздоровительный туризм Менеджмент индустрии спорта и туризма:extramural"
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование Экология:extramural"
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура Ландшафтный дизайн:extramural"
+        },
+        {
+          "source_key": "27.03.05:Инноватика Управление инновациями на предприятиях:extramural"
+        },
+        {
+          "source_key": "39.03.02:Социальная работа Социальное проектирование и предпринимательство:extramural"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Экономика и информатика:extramural"
+        }
+      ],
+      "review_method": "Official Chelyabinsk State University 2026/2027 admission plan (https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf). This review covers the extramural bachelor block. Branch departments are excluded. The document does not split quotas, so no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "09.03.03:Прикладная информатика ИТ-решения и технологии обработки данных в экономике:extramural",
+          "title": "Прикладная информатика ИТ-решения и технологии обработки данных в экономике",
+          "code": "09.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 70,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 70
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:Программная инженерия Разработка программно-информационных систем:extramural",
+          "title": "Программная инженерия Разработка программно-информационных систем",
+          "code": "09.03.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 175,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 175
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование Педагог-психолог:extramural",
+          "title": "Психолого-педагогическое образование Педагог-психолог",
+          "code": "44.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование Сопровождение и реабилитация лиц с ограниченными возможностями здоровья:extramural",
+          "title": "Специальное (дефектологическое) образование Сопровождение и реабилитация лиц с ограниченными возможностями здоровья",
+          "code": "44.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 45
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Безопасность жизнедеятельности и физическая культура:extramural",
+          "title": "Педагогическое образование (с двумя профилями подготовки) Безопасность жизнедеятельности и физическая культура",
+          "code": "44.03.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 17
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Гражданско-правовой:extramural",
+          "title": "Юриспруденция Гражданско-правовой",
+          "code": "40.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция Уголовно-правовой:extramural",
+          "title": "Юриспруденция Уголовно-правовой",
+          "code": "40.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) История и обществознание:extramural",
+          "title": "Педагогическое образование (с двумя профилями подготовки) История и обществознание",
+          "code": "44.03.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.02:Журналистика Производство медиапродукта на различных платформах:extramural",
+          "title": "Журналистика Производство медиапродукта на различных платформах",
+          "code": "42.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "22.03.01:Материаловедение и технологии материалов Физико-химия процессов и материалов:extramural",
+          "title": "Материаловедение и технологии материалов Физико-химия процессов и материалов",
+          "code": "22.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование Педагог-психолог в образовательной сфере:extramural",
+          "title": "Психолого-педагогическое образование Педагог-психолог в образовательной сфере",
+          "code": "44.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 80,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 80
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование Логопедия:extramural",
+          "title": "Специальное (дефектологическое) образование Логопедия",
+          "code": "44.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.02:Туризм Менеджмент индустрии туризма и гостеприимства:extramural",
+          "title": "Туризм Менеджмент индустрии туризма и гостеприимства",
+          "code": "43.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "49.03.03:Рекреация и спортивно-оздоровительный туризм Менеджмент индустрии спорта и туризма:extramural",
+          "title": "Рекреация и спортивно-оздоровительный туризм Менеджмент индустрии спорта и туризма",
+          "code": "49.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 22
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование Экология:extramural",
+          "title": "Экология и природопользование Экология",
+          "code": "05.03.06",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура Ландшафтный дизайн:extramural",
+          "title": "Ландшафтная архитектура Ландшафтный дизайн",
+          "code": "35.03.10",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.05:Инноватика Управление инновациями на предприятиях:extramural",
+          "title": "Инноватика Управление инновациями на предприятиях",
+          "code": "27.03.05",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.02:Социальная работа Социальное проектирование и предпринимательство:extramural",
+          "title": "Социальная работа Социальное проектирование и предпринимательство",
+          "code": "39.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "paid_total": 2
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) Экономика и информатика:extramural",
+          "title": "Педагогическое образование (с двумя профилями подготовки) Экономика и информатика",
+          "code": "44.03.05",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21,
+            "paid_total": 9
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "csu-specialist-full-time-plan-2026",
+      "university_id": "miccedu-324",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "csu-specialist-full-time-plan-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Челябинский государственный университет\"",
+      "university_url": "http://www.csu.ru",
+      "region": "Челябинская область",
+      "url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "final_url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "original_sha256": "395d57a72d492db5d33185ccce617a87802941793ca2f12f29c6b3676cd66ca3",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "csu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "06.05.01:Биоинженерия и биоинформатика:full-time"
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология Клинико-психологическая помощь населению:full-time"
+        },
+        {
+          "source_key": "37.05.02:Психология служебной деятельности Психологическое обеспечение служебной деятельности в экстремальных условиях:full-time"
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности Гражданско-правовая:full-time"
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности Уголовно-правовая:full-time"
+        },
+        {
+          "source_key": "40.05.02:Правоохранительная деятельность Административная деятельность полиции:full-time"
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность Прокурорская деятельность:full-time"
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность Судебная деятельность:full-time"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело Организация внешнеэкономической деятельности:full-time"
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность Специализация № 1 «Анализ безопасности компьютерных систем»:full-time"
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность Специализация № 6 «Информационно-аналитическая и техническая экспертиза компьютерных систем»:full-time"
+        },
+        {
+          "source_key": "45.05.01:Перевод и переводоведение Лингвистическое обеспечение межгосударственных отношений:full-time"
+        },
+        {
+          "source_key": "30.05.01:Медицинская биохимия:full-time"
+        },
+        {
+          "source_key": "30.05.02:Медицинская биофизика:full-time"
+        },
+        {
+          "source_key": "30.05.03:Медицинская кибернетика:full-time"
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность Судебная экономическая экспертиза и цифровая криминалистика:full-time"
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность Экономическая безопасность государственных систем и корпоративных бизнес-процессов:full-time"
+        },
+        {
+          "source_key": "10.05.03:Информационная безопасность автоматизированных систем Специализация № 4 «Безопасность автоматизированных систем критически важных объектов»:full-time"
+        },
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия:full-time"
+        }
+      ],
+      "review_method": "Official Chelyabinsk State University 2026/2027 admission plan (https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf). This review covers the full-time specialist block. Branch departments are excluded. The document does not split quotas, so no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "06.05.01:Биоинженерия и биоинформатика:full-time",
+          "title": "Биоинженерия и биоинформатика",
+          "code": "06.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология Клинико-психологическая помощь населению:full-time",
+          "title": "Клиническая психология Клинико-психологическая помощь населению",
+          "code": "37.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.05.02:Психология служебной деятельности Психологическое обеспечение служебной деятельности в экстремальных условиях:full-time",
+          "title": "Психология служебной деятельности Психологическое обеспечение служебной деятельности в экстремальных условиях",
+          "code": "37.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности Гражданско-правовая:full-time",
+          "title": "Правовое обеспечение национальной безопасности Гражданско-правовая",
+          "code": "40.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности Уголовно-правовая:full-time",
+          "title": "Правовое обеспечение национальной безопасности Уголовно-правовая",
+          "code": "40.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1,
+            "paid_total": 27
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.02:Правоохранительная деятельность Административная деятельность полиции:full-time",
+          "title": "Правоохранительная деятельность Административная деятельность полиции",
+          "code": "40.05.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность Прокурорская деятельность:full-time",
+          "title": "Судебная и прокурорская деятельность Прокурорская деятельность",
+          "code": "40.05.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 58,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 58
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность Судебная деятельность:full-time",
+          "title": "Судебная и прокурорская деятельность Судебная деятельность",
+          "code": "40.05.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело Организация внешнеэкономической деятельности:full-time",
+          "title": "Таможенное дело Организация внешнеэкономической деятельности",
+          "code": "38.05.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 64,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 64
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность Специализация № 1 «Анализ безопасности компьютерных систем»:full-time",
+          "title": "Компьютерная безопасность Специализация № 1 «Анализ безопасности компьютерных систем»",
+          "code": "10.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.01:Компьютерная безопасность Специализация № 6 «Информационно-аналитическая и техническая экспертиза компьютерных систем»:full-time",
+          "title": "Компьютерная безопасность Специализация № 6 «Информационно-аналитическая и техническая экспертиза компьютерных систем»",
+          "code": "10.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.05.01:Перевод и переводоведение Лингвистическое обеспечение межгосударственных отношений:full-time",
+          "title": "Перевод и переводоведение Лингвистическое обеспечение межгосударственных отношений",
+          "code": "45.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1,
+            "paid_total": 48
+          },
+          "groups": []
+        },
+        {
+          "source_key": "30.05.01:Медицинская биохимия:full-time",
+          "title": "Медицинская биохимия",
+          "code": "30.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "30.05.02:Медицинская биофизика:full-time",
+          "title": "Медицинская биофизика",
+          "code": "30.05.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "30.05.03:Медицинская кибернетика:full-time",
+          "title": "Медицинская кибернетика",
+          "code": "30.05.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность Судебная экономическая экспертиза и цифровая криминалистика:full-time",
+          "title": "Экономическая безопасность Судебная экономическая экспертиза и цифровая криминалистика",
+          "code": "38.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5,
+            "paid_total": 22
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность Экономическая безопасность государственных систем и корпоративных бизнес-процессов:full-time",
+          "title": "Экономическая безопасность Экономическая безопасность государственных систем и корпоративных бизнес-процессов",
+          "code": "38.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.03:Информационная безопасность автоматизированных систем Специализация № 4 «Безопасность автоматизированных систем критически важных объектов»:full-time",
+          "title": "Информационная безопасность автоматизированных систем Специализация № 4 «Безопасность автоматизированных систем критически важных объектов»",
+          "code": "10.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия:full-time",
+          "title": "Фундаментальная и прикладная химия",
+          "code": "04.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 27,
+          "admission_totals": {
+            "budget_total": 27,
+            "paid_total": 3
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "csu-specialist-extramural-plan-2026",
+      "university_id": "miccedu-324",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "csu-specialist-extramural-plan-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Челябинский государственный университет\"",
+      "university_url": "http://www.csu.ru",
+      "region": "Челябинская область",
+      "url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "final_url": "https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf",
+      "original_sha256": "395d57a72d492db5d33185ccce617a87802941793ca2f12f29c6b3676cd66ca3",
+      "fetched_at": "2026-12-05T13:00:25.786657+00:00",
+      "checked_at": "2026-12-05T13:00:25.786657+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "csu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности Гражданско-правовая:extramural"
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности Уголовно-правовая:extramural"
+        },
+        {
+          "source_key": "40.05.02:Правоохранительная деятельность Административная деятельность полиции:extramural"
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность Прокурорская деятельность:extramural"
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность Судебная деятельность:extramural"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело Организация внешнеэкономической деятельности:extramural"
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность Экономико-правовое обеспечение экономической безопасности:extramural"
+        }
+      ],
+      "review_method": "Official Chelyabinsk State University 2026/2027 admission plan (https://abit.csu.ru/upload/constructor/9bc/63o5psjj6jprefyxl9vd216u7du65yo6.pdf). This review covers the extramural specialist block. Branch departments are excluded. The document does not split quotas, so no competition groups are invented.",
+      "programs": [
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности Гражданско-правовая:extramural",
+          "title": "Правовое обеспечение национальной безопасности Гражданско-правовая",
+          "code": "40.05.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности Уголовно-правовая:extramural",
+          "title": "Правовое обеспечение национальной безопасности Уголовно-правовая",
+          "code": "40.05.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 46,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 46
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.02:Правоохранительная деятельность Административная деятельность полиции:extramural",
+          "title": "Правоохранительная деятельность Административная деятельность полиции",
+          "code": "40.05.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 38,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 38
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность Прокурорская деятельность:extramural",
+          "title": "Судебная и прокурорская деятельность Прокурорская деятельность",
+          "code": "40.05.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 38,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 38
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность Судебная деятельность:extramural",
+          "title": "Судебная и прокурорская деятельность Судебная деятельность",
+          "code": "40.05.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело Организация внешнеэкономической деятельности:extramural",
+          "title": "Таможенное дело Организация внешнеэкономической деятельности",
+          "code": "38.05.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 39,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 39
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:Экономическая безопасность Экономико-правовое обеспечение экономической безопасности:extramural",
+          "title": "Экономическая безопасность Экономико-правовое обеспечение экономической безопасности",
+          "code": "38.05.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 49,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 49
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
