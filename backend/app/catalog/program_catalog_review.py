@@ -7520,6 +7520,148 @@ def kostroma_plan_2026(body, review):
 PDF_EXTRACTORS['kostroma-plan-2026-v1'] = kostroma_plan_2026
 
 
+PSU_CODE = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\s+(.*)$')
+PSU_NUMBERS = re.compile(r'((?:\d{1,4}|[–-])(?:\s+(?:\d{1,4}|[–-])){5})\s*$')
+PSU_EXPECTED_ROWS = 68
+PSU_EXPECTED_SUMS = (1717, 195, 219, 60, 821, 288)
+
+
+def _psu_text(value):
+    value = re.sub(r'(?<=[А-Яа-яA-Za-z])\s*-\s*(?=[А-Яа-яA-Za-z])', '-', value)
+    return clean(value)
+
+
+def _psu_rows(pdf):
+    rows = []
+    current = None
+    stopped = False
+    for page in pdf.pages:
+        if stopped:
+            break
+        for raw in (page.extract_text() or '').splitlines():
+            line = clean(raw)
+            if not line:
+                continue
+            if line.startswith('ВСЕГО по университету:'):
+                stopped = True
+                break
+            found = PSU_CODE.match(line)
+            if found:
+                if current:
+                    rows.append(current)
+                rest = found.group(2)
+                numbers = PSU_NUMBERS.search(rest)
+                if numbers:
+                    values = [0 if token in ('–', '-') else int(token)
+                              for token in numbers.group(1).split()]
+                    title = rest[:numbers.start()].strip()
+                    rows.append({'code': found.group(1),
+                                 'parts': [title] if title else [],
+                                 'numbers': values})
+                    current = None
+                else:
+                    current = {'code': found.group(1),
+                               'parts': [rest] if rest else [],
+                               'numbers': None}
+                continue
+            if current:
+                numbers = PSU_NUMBERS.search(line)
+                if numbers:
+                    values = [0 if token in ('–', '-') else int(token)
+                              for token in numbers.group(1).split()]
+                    before = line[:numbers.start()].strip()
+                    if before:
+                        current['parts'].append(before)
+                    current['numbers'] = values
+                    rows.append(current)
+                    current = None
+                else:
+                    current['parts'].append(line)
+    if current:
+        rows.append(current)
+    for row in rows:
+        row['title'] = _psu_text(clean(' '.join(row['parts'])))
+    return rows
+
+
+def psu_kcp_2026(body, review):
+    """Perm State University's official 2026 bachelor/specialist KCP appendix.
+
+    The appendix publishes full-time budget places, special, separate and target
+    quotas, full-time contract places and extramural contract places. The SGP I
+    branch table after the head-university total is excluded. The published
+    university total is larger than the sum of the listed programme rows; the
+    unallocated remainder is named in review_method and is not invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-198' or review['level'] not in (
+            'bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 10:
+        raise ValueError('catalog_source_structure_changed')
+    rows = _psu_rows(pdf)
+    if (len(rows) != PSU_EXPECTED_ROWS
+            or any(row['numbers'] is None for row in rows)):
+        raise ValueError('catalog_source_structure_changed')
+    sums = tuple(sum(row['numbers'][index] for row in rows) for index in range(6))
+    if sums != PSU_EXPECTED_SUMS:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for row in rows:
+        if row['code'].split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+            continue
+        numbers = row['numbers']
+        if form == 'full-time':
+            budget, special, separate, target, paid = numbers[:5]
+            if not budget and not paid:
+                continue
+            general = budget - special - separate - target
+            if general < 0:
+                raise ValueError('catalog_source_structure_changed')
+            totals = dict(budget_total=budget, paid_total=paid,
+                          special_quota=special, separate_quota=separate,
+                          target_quota=target)
+        else:
+            budget = special = separate = target = general = 0
+            paid = numbers[5]
+            if not paid:
+                continue
+            totals = dict(paid_total=paid)
+        title = row['title']
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f"{row['code']}:{title}:{form}"
+        if len(source_key) > 300 or any(
+                record['source_key'] == source_key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(source_key, title, row['code'], form, totals)
+        if budget:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        _attach_place_groups(record, review, row['code'], form, title,
+                             general=general, special=special,
+                             separate=separate, target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['psu-kcp-2026-v1'] = psu_kcp_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

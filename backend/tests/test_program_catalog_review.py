@@ -350,6 +350,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'kostroma-bachelor-part-time-plan-2026': ('miccedu-104', 2026),
         'kostroma-specialist-extramural-plan-2026': ('miccedu-104', 2026),
         'kostroma-specialist-full-time-plan-2026': ('miccedu-104', 2026),
+        'psu-bachelor-extramural-kcp-2026': ('miccedu-198', 2026),
+        'psu-bachelor-full-time-kcp-2026': ('miccedu-198', 2026),
+        'psu-specialist-extramural-kcp-2026': ('miccedu-198', 2026),
+        'psu-specialist-full-time-kcp-2026': ('miccedu-198', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -2221,3 +2225,45 @@ def test_kostroma_2026_reviews_reconcile_head_university_totals():
                      if p['code'] == '38.05.01' and p['study_form'] == 'full-time')
     assert paid_only['admission_totals'] == {'paid_total': 25}
     assert (paid_only['funding'], paid_only['seats']) == ('paid', 25)
+
+
+def test_psu_2026_reviews_exclude_the_branch_and_note_the_unallocated_remainder():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-198'}
+    assert set(reviews) == {
+        'psu-bachelor-full-time-kcp-2026', 'psu-bachelor-extramural-kcp-2026',
+        'psu-specialist-full-time-kcp-2026', 'psu-specialist-extramural-kcp-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals'].get('budget_total') or 0 for p in r['programs']),
+                  sum(p['admission_totals'].get('paid_total') or 0 for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'psu-bachelor-full-time-kcp-2026': (56, 228, 1505, 671),
+        'psu-bachelor-extramural-kcp-2026': (5, 5, 0, 220),
+        'psu-specialist-full-time-kcp-2026': (12, 38, 212, 150),
+        'psu-specialist-extramural-kcp-2026': (2, 2, 0, 68),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url']
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert 'СГПИ' not in review['review_method'] or 'excluded' in review['review_method']
+        assert all(len(p['source_key']) <= 300 and len(p['title']) <= 300
+                   for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 75
+    assert sum(p['admission_totals'].get('budget_total') or 0 for p in programmes) == 1717
+    assert sum(p['admission_totals'].get('paid_total') or 0 for p in programmes) == 1109
+    assert sum(len(p['groups']) for p in programmes) == 273
+    exact = next(p for p in reviews['psu-bachelor-full-time-kcp-2026']['programs']
+                 if p['code'] == '05.03.06'
+                 and p['title'].startswith('Экология и природопользование'))
+    assert exact['admission_totals'] == {
+        'budget_total': 25, 'paid_total': 5, 'special_quota': 3,
+        'separate_quota': 4, 'target_quota': 1}
+    assert [(g['category'], g['seats']) for g in exact['groups']] == [
+        ('general', 17), ('special-quota', 3), ('separate-quota', 4),
+        ('target-quota', 1), ('general', 5)]
+    assert all(set(p['admission_totals']) == {'paid_total'}
+               for p in reviews['psu-bachelor-extramural-kcp-2026']['programs'])
+    assert all('СГПИ' not in p['title'] for p in programmes)
