@@ -178,12 +178,10 @@ if (process.env.FAVORITES_TEST_EXTRA_REVIEW) {
     const first = await links();
     await page.getByRole('button', { name: 'Далее', exact: true }).click();
     await expect(page).toHaveURL(/offset=12$/);
+    await expect.poll(async () => (await links()).filter(id => !first.includes(id))).toHaveLength(12);
     await expect(cards(page)).toHaveCount(12);
-    expect(await count.textContent()).toBe(String(total));
-    const second = await links();
-    expect(second.filter(id => first.includes(id))).toEqual([]);
+    await expect(count).toHaveText(String(total));
     await page.goBack();
-    await expect(cards(page)).toHaveCount(12);
-    expect(await links()).toEqual(first);
+    await expect.poll(links).toEqual(first);
   });
 }

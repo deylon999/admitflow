@@ -28,6 +28,7 @@ export function publicFilters(raw: URLSearchParams) {
   for (const [key, values] of Object.entries(choices)) {
     const value = raw.get(key);
     const canonical = key === 'funding' && value === 'contract' ? 'paid' : value;
+    if (key === 'sort' && canonical === 'relevance') continue;
     if (canonical && values.some(([id]) => id === canonical)) result.set(key, canonical);
   }
   const q = (raw.get('q') ?? '').trim().replace(/\s+/g, ' ');
