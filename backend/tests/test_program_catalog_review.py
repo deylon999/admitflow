@@ -87,6 +87,7 @@ def test_new_structures_are_rejected_even_after_a_new_checksum_is_declared(befor
 
 
 @pytest.mark.parametrize(('university_id', 'programmes', 'groups', 'budget', 'paid'), [
+    ('miccedu-64', 36, 97, 848, 830),
     ('miccedu-267', 56, 196, 736, 1006),
     ('miccedu-336', 116, 383, 1776, 3034),
     ('miccedu-113416', 77, 247, 2125, 1771),
@@ -100,7 +101,7 @@ def test_friend_b_reviewed_head_campus_totals(university_id, programmes, groups,
     assert len(contests) == len({group['id'] for group in contests}) == groups
     assert sum(record['admission_totals']['budget_total'] or 0 for record in records) == budget
     assert sum(record['admission_totals']['paid_total'] or 0 for record in records) == paid
-    if university_id == 'miccedu-113416':
+    if university_id in ('miccedu-64', 'miccedu-113416'):
         assert all(group['category'] != 'general' or group['funding'] != 'budget'
                    for group in contests)
 
@@ -219,6 +220,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'guap-bachelor-places-2026': ('guap-spb', 2026),
         'guap-specialist-places-2026': ('guap-spb', 2026),
         'guu-bachelor-places-2026': ('miccedu-60', 2026),
+        'dgu-bachelor-full-time-places-2026': ('miccedu-64', 2026),
+        'dgu-specialist-full-time-places-2026': ('miccedu-64', 2026),
         'gikit-bachelor-places-2026': ('miccedu-1738', 2026),
         'gikit-specialist-places-2026': ('miccedu-1738', 2026),
         'gitis-bachelor-places-2026': ('miccedu-1717', 2026),

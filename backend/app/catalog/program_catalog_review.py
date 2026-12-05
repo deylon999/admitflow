@@ -8061,6 +8061,84 @@ def nosu_places_2026(doc, review):
 EXTRACTORS['nosu-places-2026-v1'] = nosu_places_2026
 
 
+DGU_PLACE_COLUMNS = ((379, 389), (469, 478), (568, 578), (668, 677), (748, 766))
+
+
+def _dgu_direction_rows(page):
+    fragments = []
+
+    def collect(text, _matrix, coordinates, _font, _size):
+        if text.strip():
+            fragments.append((coordinates[4], coordinates[5], clean(text)))
+
+    page.extract_text(visitor_text=collect)
+    for index, (x, y, code) in enumerate(fragments):
+        if not (40 <= x <= 46 and re.fullmatch(r'\d{2}\.0[35]\.\d{2}', code)):
+            continue
+        title = []
+        columns = [[] for _ in DGU_PLACE_COLUMNS]
+        for x, row_y, text in fragments[index + 1:]:
+            if 90 <= x < 355 and abs(row_y - y) <= 14 and not any(columns):
+                if re.match(r'профиль|специализация', text, re.IGNORECASE):
+                    break
+                title.append(text)
+                continue
+            if abs(row_y - y) > 2:
+                break
+            matches = [i for i, (start, end) in enumerate(DGU_PLACE_COLUMNS) if start <= x <= end]
+            if len(matches) != 1 or not re.fullmatch(r'[0-9]{1,6}', text):
+                break
+            columns[matches[0]].append((x, text))
+        if not title or not any(columns):
+            raise ValueError('catalog_source_structure_changed')
+        values = []
+        for parts in columns:
+            if len(parts) > 1 and (len(parts) != 2 or not 0 < parts[1][0] - parts[0][0] < 8):
+                raise ValueError('catalog_source_structure_changed')
+            values.append(_friend_b_number(''.join(text for _, text in parts)))
+        yield code, re.sub(r'\s+-', '-', ' '.join(title)), values
+
+
+def dgu_full_time_places_2026(body, review):
+    from pypdf import PdfReader
+    from pypdf.errors import PdfReadError
+
+    level_code, form = _friend_b_scope(review, 'miccedu-64')
+    if form != 'full-time':
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+        if len(pdf.pages) != 4:
+            raise ValueError('catalog_source_structure_changed')
+        header = clean(pdf.pages[0].extract_text(extraction_mode='layout').split('01.03.01', 1)[0])
+    except PdfReadError as error:
+        raise ValueError('catalog_invalid_document') from error
+    if not all(marker in header for marker in (
+        'В 2026-2027 УЧ.Г.', 'форма обучения – очная', 'Бюджет',
+        'целевая квота', 'отдельная квота', 'особая квота', 'контракт',
+    )):
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    for page in pdf.pages:
+        for code, title, values in _dgu_direction_rows(page):
+            if code.split('.')[1] != level_code:
+                continue
+            budget, target, separate, special, paid = values
+            quotas = sum(value for value in (target, separate, special) if value is not None)
+            if quotas > (budget or 0) or not (budget or paid):
+                continue
+            record = _friend_b_program(code, title, form, budget, paid, separate, special, target)
+            _attach_place_groups(record, review, code, form, title, target=target,
+                                 separate=separate, special=special, paid=paid)
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['dgu-full-time-places-2026-v1'] = dgu_full_time_places_2026
+
+
 def togu_places_2026(doc, review):
     """Pacific National University's official 2026 bachelor/specialist places.
 
