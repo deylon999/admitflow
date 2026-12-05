@@ -7318,6 +7318,124 @@ def novgu_conditions_2026(body, review):
 PDF_EXTRACTORS['novgu-conditions-2026-v1'] = novgu_conditions_2026
 
 
+TOGU_FORMS = {'full-time': 'full-time', 'part-time': 'part-time',
+              'extramural': 'extramural'}
+TOGU_LEVELS = {'(Б)': 'bachelor', '(С)': 'specialist'}
+TOGU_MARKERS = re.compile(r'\s*\((?:ТЗВ|ЗВ|Р)\)\s*$')
+
+
+def _togu_key(code, title, form):
+    base = f'{code}:{title}:{form}'
+    if len(base) <= 300:
+        return base
+    digest = hashlib.sha256(base.encode()).hexdigest()[:12]
+    title = title[:300 - len(code) - len(form) - len(digest) - 3].rstrip()
+    return f'{code}:{title}~{digest}:{form}'
+
+
+def _togu_target(cell):
+    lines = [line.strip() for line in cell.get_text('\n', strip=True).splitlines() if line.strip()]
+    if not lines:
+        raise ValueError('catalog_source_structure_changed')
+    values = [int(match.group(1)) for line in lines
+              for match in [re.match(r'^(\d+)\s*[-–—]', line)] if match]
+    if values:
+        return sum(values)
+    if len(lines) == 1 and re.fullmatch(r'\d+', lines[0]):
+        return int(lines[0])
+    raise ValueError('catalog_source_structure_changed')
+
+
+def _togu_paid(text):
+    if text in ('-', '–', '—'):
+        return 0
+    match = re.search(r'(\d+)', text)
+    if match is None:
+        raise ValueError('catalog_source_structure_changed')
+    return int(match.group(1))
+
+
+def togu_places_2026(doc, review):
+    """Pacific National University's official 2026 bachelor/specialist places.
+
+    The page publishes one table by study form with KCP, main competition,
+    separate, special and target quotas and paid places for each programme.
+    Every published row must close to KCP = main + separate + special + target;
+    rows that do not close are conflicting source rows and stay unpublished.
+    Programme markers (ЗВ/ТЗВ/Р) are annotations and are removed from titles.
+    """
+    if review['university_id'] != 'miccedu-288' or review['level'] not in TOGU_LEVELS.values():
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in TOGU_FORMS.values():
+        raise ValueError('catalog_university_scope_mismatch')
+    title = clean(doc.title.get_text(' ', strip=True)) if doc.title else ''
+    text = clean(doc.get_text(' ', strip=True))
+    if ('2026' not in title or 'Количество мест для приема в 2026 году' not in title
+            or 'КЦП (бюджетные места)' not in text or 'Платные места' not in text):
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    section = 'full-time'
+    records = []
+    for row in tables[0].find_all('tr'):
+        cells = row.find_all(['th', 'td'])
+        values = [clean(cell.get_text(' ', strip=True)) for cell in cells]
+        if not values:
+            continue
+        joined = ' '.join(values).lower()
+        if 'очно-заочная форма' in joined:
+            section = 'part-time'
+            continue
+        if 'заочная форма' in joined and 'очно' not in joined:
+            section = 'extramural'
+            continue
+        if (len(values) != 10 or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', values[0])
+                or values[3] not in TOGU_LEVELS or TOGU_LEVELS[values[3]] != review['level']
+                or section != form):
+            continue
+        try:
+            budget, general, separate, special = (int(values[index]) for index in range(4, 8))
+            target = _togu_target(cells[8])
+            paid = _togu_paid(values[9])
+        except (ValueError, IndexError):
+            continue
+        if budget != general + separate + special + target:
+            continue
+        direction = values[1]
+        if direction.count('(') > direction.count(')'):
+            direction += ')'
+        program = TOGU_MARKERS.sub('', values[2]).strip()
+        title_text = direction if not program or direction == program else f'{direction} — {program}'
+        if len(title_text) > 300:
+            title_text = title_text[:299].rstrip() + '…'
+        source_key = _togu_key(values[0], title_text, form)
+        if any(record['source_key'] == source_key for record in records):
+            continue
+        totals = dict(budget_total=budget, paid_total=paid, target_quota=target,
+                      special_quota=special, separate_quota=separate)
+        record = _record(source_key, title_text, values[0], form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        else:
+            continue
+        _attach_place_groups(record, review, values[0], form, title_text,
+                             general=general, special=special, separate=separate,
+                             target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['togu-places-2026-v1'] = togu_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
