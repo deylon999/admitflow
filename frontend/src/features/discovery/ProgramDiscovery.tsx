@@ -136,18 +136,18 @@ export function ProgramDiscovery() {
     {resource.data?.items.some(item => item.provenance.kind === 'admissions') && <FavoriteFeedback />}
     <div className="af-search-panel af-catalog-controls">
       <SearchField q={filters.get('q') ?? ''} onChange={value => update('q', value)} />
-      <label className="af-field"><span>РЕГИОН</span><select value={region} onChange={e => update('region', e.target.value)}>
+      <label className="af-field"><span>РЕГИОН</span><select aria-label="РЕГИОН" value={region} onChange={e => update('region', e.target.value)}>
         <option value="">Все регионы</option>
         {[...regions].map(value => <option key={value}>{value}</option>)}
       </select></label>
       <YearField value={filters.get('year') ?? ''} years={resource.data?.years ?? []} onChange={value => update('year', value)} />
-      <label className="af-field"><span>ПРЕДМЕТ</span><select value="" onChange={e => { if (e.target.value) update('subjects', e.target.value); }}>
+      <label className="af-field"><span>ПРЕДМЕТ</span><select aria-label="ПРЕДМЕТ" value="" onChange={e => { if (e.target.value) update('subjects', e.target.value); }}>
         <option value="">Добавить предмет</option>
         {EXAM_SUBJECTS.map(([id, label]) => <option key={id} value={id} disabled={subjects.has(id)}>{label}</option>)}
       </select></label>
       {(Object.keys(choices) as (keyof typeof choices)[]).map(key =>
         <label key={key} className="af-field"><span>{optionLabels[key]}</span>
-          <select value={filters.get(key) ?? (key === 'sort' ? 'relevance' : '')} onChange={e => update(key, e.target.value)}>
+          <select aria-label={optionLabels[key]} value={filters.get(key) ?? (key === 'sort' ? 'relevance' : '')} onChange={e => update(key, e.target.value)}>
             {key !== 'sort' && <option value="">Любой вариант</option>}
             {choices[key].map(([value, name]) => <option key={value} value={value}>{name}</option>)}
           </select>
