@@ -4988,6 +4988,145 @@ def kgsu_plan_2026(doc, review):
 EXTRACTORS['kgsu-plan-2026-v1'] = kgsu_plan_2026
 
 
+IVGU_FORMS = {'full-time': 'Очная', 'part-time': 'Очно-заочная'}
+IVGU_TOTALS = {'full-time': 349, 'part-time': 5}
+
+
+IVGU_COLUMNS = ((0, 170), (170, 300), (300, 440), (440, 10 ** 6))
+
+
+def _ivgu_lines(page):
+    fragments = []
+
+    def visit(text, cm, tm, font_dict, font_size):
+        if text.strip():
+            fragments.append((tm[5], tm[4], text))
+
+    page.extract_text(visitor_text=visit)
+    if not fragments:
+        raise ValueError('catalog_source_structure_changed')
+    fragments.sort(key=lambda fragment: (-fragment[0], fragment[1]))
+    rows = []
+    for y, x, text in fragments:
+        if rows and abs(rows[-1][0] - y) <= 1:
+            rows[-1][1].append((x, text))
+        else:
+            rows.append((y, [(x, text)]))
+    lines = []
+    for y, chunks in rows:
+        cells = [''] * len(IVGU_COLUMNS)
+        for x, text in sorted(chunks):
+            for index, (low, high) in enumerate(IVGU_COLUMNS):
+                if low <= x < high:
+                    if index != 3:
+                        cells[index] += text
+                    break
+            else:
+                raise ValueError('catalog_source_structure_changed')
+        seats = [(x, text) for x, text in chunks if x >= IVGU_COLUMNS[3][0]]
+        cells[3] = clean(''.join(text for x, text in sorted(seats) if x < 490)
+                         + ' '
+                         + ''.join(text for x, text in sorted(seats) if x >= 490))
+        lines.append((y, [clean(cell) for cell in cells]))
+    return lines
+
+
+def _ivgu_page_rows(page):
+    lines = _ivgu_lines(page)
+    body_top = next((y for y, cells in lines if cells[2] == 'Всего'), None)
+    body = [(y, cells) for y, cells in lines if body_top is None or y < body_top]
+    anchors = [y for y, cells in body
+               if re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[0])]
+    if not anchors:
+        raise ValueError('catalog_source_structure_changed')
+    groups = {y: {'direction': [], 'programme': [], 'seats': []} for y in anchors}
+    for y, cells in body:
+        distances = sorted((abs(y - anchor), anchor) for anchor in anchors)
+        if len(distances) > 1 and distances[0][0] == distances[1][0]:
+            raise ValueError('catalog_source_structure_changed')
+        group = groups[distances[0][1]]
+        for name, value in (('direction', cells[1]), ('programme', cells[2]),
+                            ('seats', cells[3])):
+            if value:
+                group[name].append((y, value))
+    rows = []
+    for y in sorted(anchors, reverse=True):
+        group = groups[y]
+        direction = clean(' '.join(text for _, text in sorted(
+            group['direction'], key=lambda item: -item[0])))
+        programme = clean(' '.join(text for _, text in sorted(
+            group['programme'], key=lambda item: -item[0])))
+        if not direction or not programme or len(group['seats']) != 1:
+            raise ValueError('catalog_source_structure_changed')
+        match = re.fullmatch(r'(\d{1,4})\s+(\d{1,4})', group['seats'][0][1])
+        if match is None:
+            raise ValueError('catalog_source_structure_changed')
+        title = clean(f'{direction}: {programme}')
+        rows.append((clean(next(cells[0] for line_y, cells in body if line_y == y)),
+                     title, int(match.group(1)), int(match.group(2))))
+    return rows
+
+
+def _ivgu_rows(pdf):
+    rows = []
+    for page in pdf.pages:
+        rows.extend(_ivgu_page_rows(page))
+    return rows
+
+
+def ivgu_kcp_2026(body, review):
+    """Ivanovo State University's official 2026/2027 budget place plan.
+
+    The PDF publishes one row per bachelor/specialist programme with full-time
+    and part-time (очно-заочная) totals. It does not split quotas, so only the
+    budget total becomes a programme and no competition group is invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-76' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in IVGU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 2:
+        raise ValueError('catalog_source_structure_changed')
+    heading = ' '.join((page.extract_text() or '') for page in pdf.pages)
+    if '2026/2027' not in heading or 'контрольных цифр (бюджет)' not in heading:
+        raise ValueError('catalog_campaign_mismatch')
+    rows = _ivgu_rows(pdf)
+    if sum(row[2] for row in rows) != IVGU_TOTALS['full-time']:
+        raise ValueError('catalog_source_structure_changed')
+    if sum(row[3] for row in rows) != IVGU_TOTALS['part-time']:
+        raise ValueError('catalog_source_structure_changed')
+    index = 2 if form == 'full-time' else 3
+    records = []
+    for code, title, full, part in rows:
+        if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+            continue
+        seats = (full, part)[index - 2]
+        if not seats:
+            continue
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300 or any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, title, code, form, dict(budget_total=seats))
+        record['funding'], record['seats'] = 'budget', seats
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['ivgu-kcp-2026-v1'] = ivgu_kcp_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

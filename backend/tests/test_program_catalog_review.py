@@ -187,6 +187,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'petrsu-specialist-full-time-kcp-2026': ('miccedu-199', 2026),
         'isu-bachelor-places-2026': ('miccedu-83', 2026),
         'isu-specialist-places-2026': ('miccedu-83', 2026),
+        'ivgu-bachelor-full-time-kcp-2026': ('miccedu-76', 2026),
+        'ivgu-bachelor-part-time-kcp-2026': ('miccedu-76', 2026),
+        'ivgu-specialist-full-time-kcp-2026': ('miccedu-76', 2026),
         'mari-bachelor-places-2026': ('miccedu-124', 2026),
         'mari-specialist-places-2026': ('miccedu-124', 2026),
         'marhi-bachelor-plan-2026': ('miccedu-133', 2026),
@@ -1475,3 +1478,32 @@ def test_kgsu_2026_reviews_reconcile_target_lists_and_paid_forms():
     assert paid_only['funding'] == 'paid' and paid_only['seats'] == 80
     assert paid_only['admission_totals']['budget_total'] == 0
     assert len(paid_only['groups']) == 1
+
+
+def test_ivgu_2026_reviews_keep_pdf_totals_without_invented_groups():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-76'}
+    assert set(reviews) == {
+        'ivgu-bachelor-full-time-kcp-2026', 'ivgu-specialist-full-time-kcp-2026',
+        'ivgu-bachelor-part-time-kcp-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum((p['admission_totals'] or {}).get('paid_total') or 0
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'ivgu-bachelor-full-time-kcp-2026': (21, 329, 0, 0),
+        'ivgu-specialist-full-time-kcp-2026': (1, 20, 0, 0),
+        'ivgu-bachelor-part-time-kcp-2026': (1, 5, 0, 0),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 23
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 354
+    assert all(p['groups'] == [] for p in programmes)
+    assert all((p['admission_totals'] or {}).get('paid_total') in (None, 0)
+               for p in programmes)
+    exact = next(p for p in programmes
+                 if p['code'] == '01.03.01' and p['study_form'] == 'full-time')
+    assert exact['admission_totals']['budget_total'] == 14
+    assert exact['funding'] == 'budget' and exact['seats'] == 14
+    assert 'Математика, алгоритмы и анализ данных' in exact['title']

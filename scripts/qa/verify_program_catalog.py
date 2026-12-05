@@ -100,14 +100,14 @@ def main(argv=None):
                 'Производство и сбыт металлопродукции', '22.03.02', 'bachelor', 'full-time')
             assert all(metal[k] is None for k in ('funding', 'category', 'seats', 'examRequirements'))
             assert metal['competitionGroups'] == [] and request(f'{path}/{metal["id"]}') == metal
-            assert request(path+'?year=2026')['total'] == 2522
+            assert request(path+'?year=2026')['total'] == 2545
             assert request('/api/v1/catalog/universities/miccedu-1766')['knownProgramCount'] == 3
             assert request('/api/v1/catalog/universities/miccedu-169')['knownProgramCount'] == 1
             assert request('/api/v1/catalog/universities?q=22.03.02')['total'] == 1
             default_coverage = request('/api/v1/coverage/national')['programCoverage']
             assert default_coverage['targetCampaign']['year'] == 2026
-            assert default_coverage['targetCampaign']['coveredHeads'] == 51
-            assert default_coverage['targetCampaign']['programs'] == request(path+'?year=2026')['total'] == 2522
+            assert default_coverage['targetCampaign']['coveredHeads'] == 52
+            assert default_coverage['targetCampaign']['programs'] == request(path+'?year=2026')['total'] == 2545
             assert default_coverage['targetCampaign']['competitionGroups'] == 6273
             actual_coverage = request('/api/v1/coverage/national?targetYear=2027')['programCoverage']
             assert actual_coverage['targetCampaign']['coveredHeads'] == 2

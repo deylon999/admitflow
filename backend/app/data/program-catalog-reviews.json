@@ -111599,6 +111599,455 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "ivgu-bachelor-full-time-kcp-2026",
+      "university_id": "miccedu-76",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "ivgu-bachelor-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ивановский государственный университет\"",
+      "university_url": null,
+      "region": "Ивановская область",
+      "url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
+      "final_url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
+      "original_sha256": "5b78c681ff8a917d344a51b09aea00fb71292b0f4e0ac95f8fbd7d4f4549f96a",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "ivgu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.01:Математика: Математика, алгоритмы и анализ данных:full-time"
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и информационные технологии: Программирование и информационные технологии:full-time"
+        },
+        {
+          "source_key": "03.03.02:Физика: Фундаментальная и прикладная физика:full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология: Биоэкология и биоразнообразие:full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология: Биохимия и физиология:full-time"
+        },
+        {
+          "source_key": "28.03.01:Нанотехнологии и микросистемная техника: Материалы микро- и наносистемной техники:full-time"
+        },
+        {
+          "source_key": "37.03.01:Психология: Психологическое консультирование и психодиагностика:full-time"
+        },
+        {
+          "source_key": "39.03.01:Социология: Социология социальных процессов:full-time"
+        },
+        {
+          "source_key": "39.03.02:Социальная работа: Социальная работа и социальное проектирование:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция: Юриспруденция:full-time"
+        },
+        {
+          "source_key": "41.03.05:Международные отношения: Мировые политические процессы:full-time"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью: Реклама и связи с общественностью:full-time"
+        },
+        {
+          "source_key": "42.03.02:Журналистика: Журналистика:full-time"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование: Медиакоммуникации в образовании:full-time"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование: Обучение иностранным языкам:full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого- педагогическое образование: Психология образования:full-time"
+        },
+        {
+          "source_key": "45.03.01:Филология: Отечественная филология:full-time"
+        },
+        {
+          "source_key": "45.03.01:Филология: Иностранные языки и литература, переводоведение:full-time"
+        },
+        {
+          "source_key": "46.03.01:История: История:full-time"
+        },
+        {
+          "source_key": "46.03.01:История: Культурно- историческое проектирование:full-time"
+        },
+        {
+          "source_key": "49.03.01:Физическая культура: Спортивная тренировка в избранном виде спорта:full-time"
+        }
+      ],
+      "review_method": "Official Ivanovo State University 2026/2027 budget place plan (https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf). The PDF publishes full-time and part-time (очно-заочная) totals per programme and the header total 349/5. It does not split quotas, so only the budget total becomes a programme and no competition group is invented. This review covers the full-time bachelor block.",
+      "programs": [
+        {
+          "source_key": "01.03.01:Математика: Математика, алгоритмы и анализ данных:full-time",
+          "title": "Математика: Математика, алгоритмы и анализ данных",
+          "code": "01.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "02.03.02:Фундаментальная информатика и информационные технологии: Программирование и информационные технологии:full-time",
+          "title": "Фундаментальная информатика и информационные технологии: Программирование и информационные технологии",
+          "code": "02.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "03.03.02:Физика: Фундаментальная и прикладная физика:full-time",
+          "title": "Физика: Фундаментальная и прикладная физика",
+          "code": "03.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология: Биоэкология и биоразнообразие:full-time",
+          "title": "Биология: Биоэкология и биоразнообразие",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология: Биохимия и физиология:full-time",
+          "title": "Биология: Биохимия и физиология",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "28.03.01:Нанотехнологии и микросистемная техника: Материалы микро- и наносистемной техники:full-time",
+          "title": "Нанотехнологии и микросистемная техника: Материалы микро- и наносистемной техники",
+          "code": "28.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "37.03.01:Психология: Психологическое консультирование и психодиагностика:full-time",
+          "title": "Психология: Психологическое консультирование и психодиагностика",
+          "code": "37.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 39,
+          "admission_totals": {
+            "budget_total": 39
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.01:Социология: Социология социальных процессов:full-time",
+          "title": "Социология: Социология социальных процессов",
+          "code": "39.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.02:Социальная работа: Социальная работа и социальное проектирование:full-time",
+          "title": "Социальная работа: Социальная работа и социальное проектирование",
+          "code": "39.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция: Юриспруденция:full-time",
+          "title": "Юриспруденция: Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4
+          },
+          "groups": []
+        },
+        {
+          "source_key": "41.03.05:Международные отношения: Мировые политические процессы:full-time",
+          "title": "Международные отношения: Мировые политические процессы",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью: Реклама и связи с общественностью:full-time",
+          "title": "Реклама и связи с общественностью: Реклама и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.02:Журналистика: Журналистика:full-time",
+          "title": "Журналистика: Журналистика",
+          "code": "42.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование: Медиакоммуникации в образовании:full-time",
+          "title": "Педагогическое образование: Медиакоммуникации в образовании",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование: Обучение иностранным языкам:full-time",
+          "title": "Педагогическое образование: Обучение иностранным языкам",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого- педагогическое образование: Психология образования:full-time",
+          "title": "Психолого- педагогическое образование: Психология образования",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.01:Филология: Отечественная филология:full-time",
+          "title": "Филология: Отечественная филология",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "45.03.01:Филология: Иностранные языки и литература, переводоведение:full-time",
+          "title": "Филология: Иностранные языки и литература, переводоведение",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "46.03.01:История: История:full-time",
+          "title": "История: История",
+          "code": "46.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "46.03.01:История: Культурно- историческое проектирование:full-time",
+          "title": "История: Культурно- историческое проектирование",
+          "code": "46.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "49.03.01:Физическая культура: Спортивная тренировка в избранном виде спорта:full-time",
+          "title": "Физическая культура: Спортивная тренировка в избранном виде спорта",
+          "code": "49.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "ivgu-specialist-full-time-kcp-2026",
+      "university_id": "miccedu-76",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "ivgu-specialist-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ивановский государственный университет\"",
+      "university_url": null,
+      "region": "Ивановская область",
+      "url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
+      "final_url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
+      "original_sha256": "5b78c681ff8a917d344a51b09aea00fb71292b0f4e0ac95f8fbd7d4f4549f96a",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "ivgu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия: Фундаментальная и прикладная химия:full-time"
+        }
+      ],
+      "review_method": "Official Ivanovo State University 2026/2027 budget place plan (https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf). The PDF publishes full-time and part-time (очно-заочная) totals per programme and the header total 349/5. It does not split quotas, so only the budget total becomes a programme and no competition group is invented. This review covers the full-time specialist block.",
+      "programs": [
+        {
+          "source_key": "04.05.01:Фундаментальная и прикладная химия: Фундаментальная и прикладная химия:full-time",
+          "title": "Фундаментальная и прикладная химия: Фундаментальная и прикладная химия",
+          "code": "04.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "ivgu-bachelor-part-time-kcp-2026",
+      "university_id": "miccedu-76",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "ivgu-bachelor-part-time-kcp-2026",
+      "study_form": "part-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ивановский государственный университет\"",
+      "university_url": null,
+      "region": "Ивановская область",
+      "url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
+      "final_url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
+      "original_sha256": "5b78c681ff8a917d344a51b09aea00fb71292b0f4e0ac95f8fbd7d4f4549f96a",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "ivgu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "38.03.02:Менеджмент: Экономика и управление на предприятиях (организациях):part-time"
+        }
+      ],
+      "review_method": "Official Ivanovo State University 2026/2027 budget place plan (https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf). The PDF publishes full-time and part-time (очно-заочная) totals per programme and the header total 349/5. It does not split quotas, so only the budget total becomes a programme and no competition group is invented. This review covers the part-time (очно-заочная) bachelor block.",
+      "programs": [
+        {
+          "source_key": "38.03.02:Менеджмент: Экономика и управление на предприятиях (организациях):part-time",
+          "title": "Менеджмент: Экономика и управление на предприятиях (организациях)",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 5,
+          "admission_totals": {
+            "budget_total": 5
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
