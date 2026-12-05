@@ -185,6 +185,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'petrsu-bachelor-part-time-kcp-2026': ('miccedu-199', 2026),
         'petrsu-specialist-extramural-kcp-2026': ('miccedu-199', 2026),
         'petrsu-specialist-full-time-kcp-2026': ('miccedu-199', 2026),
+        'ispu-bachelor-extramural-places-2026': ('miccedu-78', 2026),
+        'ispu-bachelor-full-time-places-2026': ('miccedu-78', 2026),
+        'ispu-specialist-full-time-places-2026': ('miccedu-78', 2026),
         'isu-bachelor-places-2026': ('miccedu-83', 2026),
         'isu-specialist-places-2026': ('miccedu-83', 2026),
         'ivgu-bachelor-full-time-kcp-2026': ('miccedu-76', 2026),
@@ -1507,3 +1510,36 @@ def test_ivgu_2026_reviews_keep_pdf_totals_without_invented_groups():
     assert exact['admission_totals']['budget_total'] == 14
     assert exact['funding'] == 'budget' and exact['seats'] == 14
     assert 'Математика, алгоритмы и анализ данных' in exact['title']
+
+
+def test_ispu_2026_reviews_join_extramural_paid_and_split_levels():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-78'}
+    assert set(reviews) == {
+        'ispu-bachelor-full-time-places-2026', 'ispu-specialist-full-time-places-2026',
+        'ispu-bachelor-extramural-places-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'ispu-bachelor-full-time-places-2026': (31, 677, 354, 136),
+        'ispu-specialist-full-time-places-2026': (2, 122, 30, 9),
+        'ispu-bachelor-extramural-places-2026': (17, 64, 362, 33),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 50
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 863
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 746
+    assert sum(len(p['groups']) for p in programmes) == 178
+    specialist = next(p for p in programmes
+                      if p['code'] == '14.05.02'
+                      and 'Проектирование и эксплуатация' in p['title'])
+    assert specialist['admission_totals'] == {
+        'budget_total': 90, 'paid_total': 20, 'special_quota': 9,
+        'separate_quota': 9, 'target_quota': 11}
+    assert len(specialist['groups']) == 5
+    paid_only = next(p for p in programmes
+                     if p['code'] == '09.03.04' and p['study_form'] == 'extramural')
+    assert paid_only['funding'] == 'paid' and paid_only['seats'] == 25
+    assert paid_only['admission_totals']['budget_total'] == 0

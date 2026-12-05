@@ -112048,6 +112048,2739 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "ispu-bachelor-full-time-places-2026",
+      "university_id": "miccedu-78",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "ispu-bachelor-full-time-places-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Ивановский государственный энергетический университет имени В.И. Ленина»",
+      "university_url": "http://ispu.ru",
+      "region": "Ивановская область",
+      "url": "https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-spetsialnostej-ochno",
+      "final_url": "https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-spetsialnostej-ochno",
+      "original_sha256": "b3124aa31849cbd6e4779bf5b697613999e748fa50bed8502baa83ffcd6fc483",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "ispu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.02:Математическое обеспечение систем искусственного интеллекта:full-time"
+        },
+        {
+          "source_key": "01.03.03:Компьютерный инжиниринг механических систем:full-time"
+        },
+        {
+          "source_key": "09.03.01:Автоматизированные системы обработки информации и управления в энергетике:full-time"
+        },
+        {
+          "source_key": "09.03.01:Инженерия систем искусственного интеллекта:full-time"
+        },
+        {
+          "source_key": "09.03.03:Дизайн-проектирование информационных ресурсов и систем:full-time"
+        },
+        {
+          "source_key": "09.03.03:Цифровые и интеллектуальные технологии в электроэнергетике:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика в информационной сфере (системная аналитика):full-time"
+        },
+        {
+          "source_key": "09.03.04:Разработка программного обеспечения:full-time"
+        },
+        {
+          "source_key": "11.03.04:Промышленная электроника:full-time"
+        },
+        {
+          "source_key": "11.03.04:Робототехнические и микропроцессорные системы:full-time"
+        },
+        {
+          "source_key": "13.03.01:Тепловые электрические станции:full-time"
+        },
+        {
+          "source_key": "13.03.01:Технологии воды и топлива на тепловых и атомных электрических станциях:full-time"
+        },
+        {
+          "source_key": "13.03.01:Промышленная теплоэнергетика:full-time"
+        },
+        {
+          "source_key": "13.03.01:Энергетика теплотехнологий:full-time"
+        },
+        {
+          "source_key": "13.03.01:Энергообеспечение предприятий:full-time"
+        },
+        {
+          "source_key": "13.03.01:Автоматизация технологических процессов и производств:full-time"
+        },
+        {
+          "source_key": "13.03.02:Высоковольтные электроэнергетика и электротехника:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электрические станции и подстанции:full-time"
+        },
+        {
+          "source_key": "13.03.02:Релейная защита и автоматизация электроэнергетических систем:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетические системы и сети:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электроснабжение:full-time"
+        },
+        {
+          "source_key": "13.03.02:Автоматизированный электропривод промышленных установок:full-time"
+        },
+        {
+          "source_key": "13.03.02:Электромеханика энергетики и транспорта:full-time"
+        },
+        {
+          "source_key": "13.03.03:Газотурбинные, паротурбинные установки и двигатели:full-time"
+        },
+        {
+          "source_key": "15.03.05:Технология машиностроения:full-time"
+        },
+        {
+          "source_key": "20.03.01:Безопасность жизнедеятельности в техносфере:full-time"
+        },
+        {
+          "source_key": "27.03.04:Управление и информатика в технических системах:full-time"
+        },
+        {
+          "source_key": "27.03.04:Электронные информационно-управляющие системы:full-time"
+        },
+        {
+          "source_key": "38.03.02:Маркетинг:full-time"
+        },
+        {
+          "source_key": "38.03.02:Производственный менеджмент:full-time"
+        },
+        {
+          "source_key": "38.03.02:Финансовый менеджмент:full-time"
+        }
+      ],
+      "review_method": "Official Ivanovo State Power University 2026 full-time place and score table (https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-spetsialnostej-ochno). A single table mixes bachelor and specialist rows; the level is taken from the programme code. Every profile row publishes total, main, special, separate, target and paid places and closes to its published total. This review covers the full-time bachelor block.",
+      "programs": [
+        {
+          "source_key": "01.03.02:Математическое обеспечение систем искусственного интеллекта:full-time",
+          "title": "Прикладная математика и информатика: Математическое обеспечение систем искусственного интеллекта",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "b6754051-458f-5a17-9277-56b0b6ea49c2",
+              "official_id": "01.03.02:full-time:budget:general:000063f61ab0ed8e",
+              "title": "Прикладная математика и информатика: Математическое обеспечение систем искусственного интеллекта · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "051e7fdd-a829-59b5-af3d-69cb5b215c89",
+              "official_id": "01.03.02:full-time:budget:special-quota:000063f61ab0ed8e",
+              "title": "Прикладная математика и информатика: Математическое обеспечение систем искусственного интеллекта · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "27f8c618-b8e3-5a29-9a5e-8d4552deab32",
+              "official_id": "01.03.02:full-time:budget:separate-quota:000063f61ab0ed8e",
+              "title": "Прикладная математика и информатика: Математическое обеспечение систем искусственного интеллекта · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "84103c6f-c49c-58da-a8e7-5ac6a9f5525e",
+              "official_id": "01.03.02:full-time:paid:general:000063f61ab0ed8e",
+              "title": "Прикладная математика и информатика: Математическое обеспечение систем искусственного интеллекта · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "01.03.03:Компьютерный инжиниринг механических систем:full-time",
+          "title": "Механика и математическое моделирование: Компьютерный инжиниринг механических систем",
+          "code": "01.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "061c0d1f-0700-529d-a442-a959450901aa",
+              "official_id": "01.03.03:full-time:budget:general:d7c5e5852405f73d",
+              "title": "Механика и математическое моделирование: Компьютерный инжиниринг механических систем · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "bf0ae2fa-6ebd-5360-9db2-3eb87395de56",
+              "official_id": "01.03.03:full-time:budget:special-quota:d7c5e5852405f73d",
+              "title": "Механика и математическое моделирование: Компьютерный инжиниринг механических систем · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "0996695a-9892-5797-92da-326a1242c5cb",
+              "official_id": "01.03.03:full-time:budget:separate-quota:d7c5e5852405f73d",
+              "title": "Механика и математическое моделирование: Компьютерный инжиниринг механических систем · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "1063c432-cc4a-535b-a31f-6138044d78bf",
+              "official_id": "01.03.03:full-time:paid:general:d7c5e5852405f73d",
+              "title": "Механика и математическое моделирование: Компьютерный инжиниринг механических систем · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Автоматизированные системы обработки информации и управления в энергетике:full-time",
+          "title": "Информатика и вычислительная техника: Автоматизированные системы обработки информации и управления в энергетике",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 10
+          },
+          "groups": [
+            {
+              "id": "ff6c95d1-a9ec-5b74-b747-12a73b910256",
+              "official_id": "09.03.01:full-time:budget:general:2b00c75a7c093543",
+              "title": "Информатика и вычислительная техника: Автоматизированные системы обработки информации и управления в энергетике · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "a432e487-7ace-5d28-9da0-4e5485724f52",
+              "official_id": "09.03.01:full-time:budget:special-quota:2b00c75a7c093543",
+              "title": "Информатика и вычислительная техника: Автоматизированные системы обработки информации и управления в энергетике · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "6164e835-b560-5c97-80f6-15a97ad68b18",
+              "official_id": "09.03.01:full-time:budget:separate-quota:2b00c75a7c093543",
+              "title": "Информатика и вычислительная техника: Автоматизированные системы обработки информации и управления в энергетике · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "145a8a07-d010-572e-ab9f-81efc5648357",
+              "official_id": "09.03.01:full-time:budget:target-quota:2b00c75a7c093543",
+              "title": "Информатика и вычислительная техника: Автоматизированные системы обработки информации и управления в энергетике · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 10
+            },
+            {
+              "id": "948165b8-a60e-595f-acf1-6dba2fe01976",
+              "official_id": "09.03.01:full-time:paid:general:2b00c75a7c093543",
+              "title": "Информатика и вычислительная техника: Автоматизированные системы обработки информации и управления в энергетике · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Инженерия систем искусственного интеллекта:full-time",
+          "title": "Информатика и вычислительная техника: Инженерия систем искусственного интеллекта",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "552358fb-0853-54c3-81a3-b12759c6f0c5",
+              "official_id": "09.03.01:full-time:paid:general:d20f37504dee16c5",
+              "title": "Информатика и вычислительная техника: Инженерия систем искусственного интеллекта · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.03:Дизайн-проектирование информационных ресурсов и систем:full-time",
+          "title": "Прикладная информатика: Дизайн-проектирование информационных ресурсов и систем",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "3ef25e9b-4063-5df4-9a2c-1db080c3e291",
+              "official_id": "09.03.03:full-time:budget:general:a753ce5ac5aa92bb",
+              "title": "Прикладная информатика: Дизайн-проектирование информационных ресурсов и систем · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "3d737e1b-73c3-5a0a-895f-64999586bf8f",
+              "official_id": "09.03.03:full-time:budget:special-quota:a753ce5ac5aa92bb",
+              "title": "Прикладная информатика: Дизайн-проектирование информационных ресурсов и систем · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "bd6b5d2a-79e4-53aa-810d-d43f6aa7f349",
+              "official_id": "09.03.03:full-time:budget:separate-quota:a753ce5ac5aa92bb",
+              "title": "Прикладная информатика: Дизайн-проектирование информационных ресурсов и систем · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "511895a3-0d64-53fc-8ddd-174c97feaef8",
+              "official_id": "09.03.03:full-time:paid:general:a753ce5ac5aa92bb",
+              "title": "Прикладная информатика: Дизайн-проектирование информационных ресурсов и систем · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.03:Цифровые и интеллектуальные технологии в электроэнергетике:full-time",
+          "title": "Прикладная информатика: Цифровые и интеллектуальные технологии в электроэнергетике",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "paid_total": 5,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "cde76050-021e-5471-85c6-9beec626311a",
+              "official_id": "09.03.03:full-time:budget:general:6ba630ad8d6214ad",
+              "title": "Прикладная информатика: Цифровые и интеллектуальные технологии в электроэнергетике · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "f66fbb87-bef4-51c4-bdce-14ce60e9a42e",
+              "official_id": "09.03.03:full-time:budget:special-quota:6ba630ad8d6214ad",
+              "title": "Прикладная информатика: Цифровые и интеллектуальные технологии в электроэнергетике · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "5387b0ca-7054-58b2-940b-74c44e0b433c",
+              "official_id": "09.03.03:full-time:budget:separate-quota:6ba630ad8d6214ad",
+              "title": "Прикладная информатика: Цифровые и интеллектуальные технологии в электроэнергетике · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "2b16a548-63a0-5992-a260-43f527ddf880",
+              "official_id": "09.03.03:full-time:paid:general:6ba630ad8d6214ad",
+              "title": "Прикладная информатика: Цифровые и интеллектуальные технологии в электроэнергетике · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика в информационной сфере (системная аналитика):full-time",
+          "title": "Прикладная информатика: Прикладная информатика в информационной сфере (системная аналитика)",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42,
+            "paid_total": 12,
+            "special_quota": 4,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "bea5a4d0-00b7-537d-bac4-9e256b118779",
+              "official_id": "09.03.03:full-time:budget:general:35a07efe291a4060",
+              "title": "Прикладная информатика: Прикладная информатика в информационной сфере (системная аналитика) · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 34
+            },
+            {
+              "id": "46d36316-b0b5-53f3-8a37-86237f0ba883",
+              "official_id": "09.03.03:full-time:budget:special-quota:35a07efe291a4060",
+              "title": "Прикладная информатика: Прикладная информатика в информационной сфере (системная аналитика) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "3c034c6a-8839-5fde-8ab3-d1b884d96c24",
+              "official_id": "09.03.03:full-time:budget:separate-quota:35a07efe291a4060",
+              "title": "Прикладная информатика: Прикладная информатика в информационной сфере (системная аналитика) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "b17ca5ae-5b67-50b4-b4ae-8f3158aabf41",
+              "official_id": "09.03.03:full-time:paid:general:35a07efe291a4060",
+              "title": "Прикладная информатика: Прикладная информатика в информационной сфере (системная аналитика) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 12
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.04:Разработка программного обеспечения:full-time",
+          "title": "Программная инженерия: Разработка программного обеспечения",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 42,
+          "admission_totals": {
+            "budget_total": 42,
+            "paid_total": 15,
+            "special_quota": 5,
+            "separate_quota": 5,
+            "target_quota": 6
+          },
+          "groups": [
+            {
+              "id": "d8a61a31-bc2f-5d72-af55-bb79737b2e83",
+              "official_id": "09.03.04:full-time:budget:general:19bc759c69d9e91d",
+              "title": "Программная инженерия: Разработка программного обеспечения · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 26
+            },
+            {
+              "id": "a857cbfb-6201-584e-99b4-89e98376e8e7",
+              "official_id": "09.03.04:full-time:budget:special-quota:19bc759c69d9e91d",
+              "title": "Программная инженерия: Разработка программного обеспечения · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "d91b65d9-c4b3-5f7b-a1d3-bdbdd8ebe78d",
+              "official_id": "09.03.04:full-time:budget:separate-quota:19bc759c69d9e91d",
+              "title": "Программная инженерия: Разработка программного обеспечения · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "4553d562-6694-5ae9-ad07-ad4a045febae",
+              "official_id": "09.03.04:full-time:budget:target-quota:19bc759c69d9e91d",
+              "title": "Программная инженерия: Разработка программного обеспечения · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 6
+            },
+            {
+              "id": "8460cec1-419f-5050-83df-d18a4878e8e0",
+              "official_id": "09.03.04:full-time:paid:general:19bc759c69d9e91d",
+              "title": "Программная инженерия: Разработка программного обеспечения · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "11.03.04:Промышленная электроника:full-time",
+          "title": "Электроника и наноэлектроника: Промышленная электроника",
+          "code": "11.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "ad8405c9-a3ab-5684-89ca-31a90c20a4b5",
+              "official_id": "11.03.04:full-time:budget:general:a65f8522cc9bc5eb",
+              "title": "Электроника и наноэлектроника: Промышленная электроника · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "596ceec7-4648-5004-a111-65804c2182eb",
+              "official_id": "11.03.04:full-time:budget:special-quota:a65f8522cc9bc5eb",
+              "title": "Электроника и наноэлектроника: Промышленная электроника · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "bf22d0cc-2e91-510e-913d-f67e63c40c61",
+              "official_id": "11.03.04:full-time:budget:separate-quota:a65f8522cc9bc5eb",
+              "title": "Электроника и наноэлектроника: Промышленная электроника · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "4fef79d5-6917-573b-9d02-12ccd57022a5",
+              "official_id": "11.03.04:full-time:paid:general:a65f8522cc9bc5eb",
+              "title": "Электроника и наноэлектроника: Промышленная электроника · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "11.03.04:Робототехнические и микропроцессорные системы:full-time",
+          "title": "Электроника и наноэлектроника: Робототехнические и микропроцессорные системы",
+          "code": "11.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 52,
+          "admission_totals": {
+            "budget_total": 52,
+            "paid_total": 10,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "ac74fa22-4530-5ab0-b0a8-53df237e4441",
+              "official_id": "11.03.04:full-time:budget:general:50df38d90ab9f59a",
+              "title": "Электроника и наноэлектроника: Робототехнические и микропроцессорные системы · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 40
+            },
+            {
+              "id": "bdaf56b9-41db-559c-891e-4e0d2c498681",
+              "official_id": "11.03.04:full-time:budget:special-quota:50df38d90ab9f59a",
+              "title": "Электроника и наноэлектроника: Робототехнические и микропроцессорные системы · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 6
+            },
+            {
+              "id": "e726c873-977a-560a-b09e-3b1983b01958",
+              "official_id": "11.03.04:full-time:budget:separate-quota:50df38d90ab9f59a",
+              "title": "Электроника и наноэлектроника: Робототехнические и микропроцессорные системы · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "08af52cd-695f-54a6-ae10-9c2df0cdb3f6",
+              "official_id": "11.03.04:full-time:paid:general:50df38d90ab9f59a",
+              "title": "Электроника и наноэлектроника: Робототехнические и микропроцессорные системы · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Тепловые электрические станции:full-time",
+          "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 45,
+          "admission_totals": {
+            "budget_total": 45,
+            "paid_total": 20,
+            "special_quota": 5,
+            "separate_quota": 7,
+            "target_quota": 8
+          },
+          "groups": [
+            {
+              "id": "1d70e31d-b945-5e02-ab37-f4d5b54a958a",
+              "official_id": "13.03.01:full-time:budget:general:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 25
+            },
+            {
+              "id": "293fe7b9-7d94-5435-a606-1039d965864d",
+              "official_id": "13.03.01:full-time:budget:special-quota:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "3d644339-5498-54ce-b69b-c9b6f40fe548",
+              "official_id": "13.03.01:full-time:budget:separate-quota:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 7
+            },
+            {
+              "id": "58d91c84-55f4-5f67-83e9-1dbbb0f724b2",
+              "official_id": "13.03.01:full-time:budget:target-quota:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 8
+            },
+            {
+              "id": "d35aff01-32e4-5ac8-a019-b562d296586d",
+              "official_id": "13.03.01:full-time:paid:general:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Технологии воды и топлива на тепловых и атомных электрических станциях:full-time",
+          "title": "Теплоэнергетика и теплотехника: Технологии воды и топлива на тепловых и атомных электрических станциях",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 15,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "9a83a436-9acc-50ae-8b86-2a014d24143d",
+              "official_id": "13.03.01:full-time:budget:general:618226f2e1fd0ce0",
+              "title": "Теплоэнергетика и теплотехника: Технологии воды и топлива на тепловых и атомных электрических станциях · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 12
+            },
+            {
+              "id": "a6190172-0583-519a-82b8-5d97add5f729",
+              "official_id": "13.03.01:full-time:budget:special-quota:618226f2e1fd0ce0",
+              "title": "Теплоэнергетика и теплотехника: Технологии воды и топлива на тепловых и атомных электрических станциях · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "f644e900-2f99-518b-9e1e-5405bde2291d",
+              "official_id": "13.03.01:full-time:budget:separate-quota:618226f2e1fd0ce0",
+              "title": "Теплоэнергетика и теплотехника: Технологии воды и топлива на тепловых и атомных электрических станциях · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "42fcda4a-52ad-5d49-a725-fa47fbd8e28a",
+              "official_id": "13.03.01:full-time:budget:target-quota:618226f2e1fd0ce0",
+              "title": "Теплоэнергетика и теплотехника: Технологии воды и топлива на тепловых и атомных электрических станциях · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "0d19aa17-92ef-57c5-af64-3d5c24b2e55c",
+              "official_id": "13.03.01:full-time:paid:general:618226f2e1fd0ce0",
+              "title": "Теплоэнергетика и теплотехника: Технологии воды и топлива на тепловых и атомных электрических станциях · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Промышленная теплоэнергетика:full-time",
+          "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 3,
+            "target_quota": 8
+          },
+          "groups": [
+            {
+              "id": "e117638e-977a-5925-87ee-8fe9a10621e0",
+              "official_id": "13.03.01:full-time:budget:general:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "ec8178a2-cb6a-557f-920a-4d974fe1a6f9",
+              "official_id": "13.03.01:full-time:budget:special-quota:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "956cadef-d350-5a92-8ff1-a5d1594d1d44",
+              "official_id": "13.03.01:full-time:budget:separate-quota:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "34ff1dae-0f37-5b6c-ba1d-f7c6eb9cddec",
+              "official_id": "13.03.01:full-time:budget:target-quota:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 8
+            },
+            {
+              "id": "f969820c-b355-56be-ae10-21e132564562",
+              "official_id": "13.03.01:full-time:paid:general:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Энергетика теплотехнологий:full-time",
+          "title": "Теплоэнергетика и теплотехника: Энергетика теплотехнологий",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 15,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "4065c6bb-75dc-5a7c-9384-e57268477a3e",
+              "official_id": "13.03.01:full-time:budget:general:7bf1d1c6fc33bf6b",
+              "title": "Теплоэнергетика и теплотехника: Энергетика теплотехнологий · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "03006e2c-434c-5f1f-ba9f-9b8b2a7a74f8",
+              "official_id": "13.03.01:full-time:budget:special-quota:7bf1d1c6fc33bf6b",
+              "title": "Теплоэнергетика и теплотехника: Энергетика теплотехнологий · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "d2bd32a3-e036-5831-807d-aebc83bd03c9",
+              "official_id": "13.03.01:full-time:budget:separate-quota:7bf1d1c6fc33bf6b",
+              "title": "Теплоэнергетика и теплотехника: Энергетика теплотехнологий · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "6a2a6c62-9df1-5960-b558-3cbf938479b7",
+              "official_id": "13.03.01:full-time:paid:general:7bf1d1c6fc33bf6b",
+              "title": "Теплоэнергетика и теплотехника: Энергетика теплотехнологий · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Энергообеспечение предприятий:full-time",
+          "title": "Теплоэнергетика и теплотехника: Энергообеспечение предприятий",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 4,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "84131025-76d0-5df9-9d37-16bd9a6b3c91",
+              "official_id": "13.03.01:full-time:budget:general:fb217c2e37f66326",
+              "title": "Теплоэнергетика и теплотехника: Энергообеспечение предприятий · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 13
+            },
+            {
+              "id": "53645e28-c46f-57e6-bf2d-73bf00f3af61",
+              "official_id": "13.03.01:full-time:budget:special-quota:fb217c2e37f66326",
+              "title": "Теплоэнергетика и теплотехника: Энергообеспечение предприятий · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "d6967054-9062-59bc-b45b-6ae25590b51e",
+              "official_id": "13.03.01:full-time:budget:separate-quota:fb217c2e37f66326",
+              "title": "Теплоэнергетика и теплотехника: Энергообеспечение предприятий · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "44770c15-50bf-572a-8c9a-3e1b5ab0b4e6",
+              "official_id": "13.03.01:full-time:budget:target-quota:fb217c2e37f66326",
+              "title": "Теплоэнергетика и теплотехника: Энергообеспечение предприятий · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "fdcf07c0-a3aa-57b5-b9bf-6005da36366d",
+              "official_id": "13.03.01:full-time:paid:general:fb217c2e37f66326",
+              "title": "Теплоэнергетика и теплотехника: Энергообеспечение предприятий · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Автоматизация технологических процессов и производств:full-time",
+          "title": "Теплоэнергетика и теплотехника: Автоматизация технологических процессов и производств",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c85bfe6c-a7c5-5587-a349-341aeeeb14cb",
+              "official_id": "13.03.01:full-time:budget:general:16ca37bd7e5953ab",
+              "title": "Теплоэнергетика и теплотехника: Автоматизация технологических процессов и производств · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 18
+            },
+            {
+              "id": "669228d1-32e9-5024-bdd0-ed821d43bb7d",
+              "official_id": "13.03.01:full-time:budget:special-quota:16ca37bd7e5953ab",
+              "title": "Теплоэнергетика и теплотехника: Автоматизация технологических процессов и производств · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "94ab80b3-ed0e-5451-97d9-eb10541b34c0",
+              "official_id": "13.03.01:full-time:budget:separate-quota:16ca37bd7e5953ab",
+              "title": "Теплоэнергетика и теплотехника: Автоматизация технологических процессов и производств · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "155770d7-ee80-5c30-be51-20ca0ffa828f",
+              "official_id": "13.03.01:full-time:paid:general:16ca37bd7e5953ab",
+              "title": "Теплоэнергетика и теплотехника: Автоматизация технологических процессов и производств · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Высоковольтные электроэнергетика и электротехника:full-time",
+          "title": "Электроэнергетика и электротехника: Высоковольтные электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 3,
+            "special_quota": 2,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "7d54d2ad-7fce-5511-acc0-1a441e733a15",
+              "official_id": "13.03.02:full-time:budget:general:3ba3755cdcf153bd",
+              "title": "Электроэнергетика и электротехника: Высоковольтные электроэнергетика и электротехника · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 12
+            },
+            {
+              "id": "2bce3ab0-e210-5eaf-84e4-0950002b1255",
+              "official_id": "13.03.02:full-time:budget:special-quota:3ba3755cdcf153bd",
+              "title": "Электроэнергетика и электротехника: Высоковольтные электроэнергетика и электротехника · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "9aad4799-996f-5109-bfc1-7bac76e800e0",
+              "official_id": "13.03.02:full-time:budget:separate-quota:3ba3755cdcf153bd",
+              "title": "Электроэнергетика и электротехника: Высоковольтные электроэнергетика и электротехника · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "250880c0-6310-5854-8656-64cbed8887bc",
+              "official_id": "13.03.02:full-time:paid:general:3ba3755cdcf153bd",
+              "title": "Электроэнергетика и электротехника: Высоковольтные электроэнергетика и электротехника · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электрические станции и подстанции:full-time",
+          "title": "Электроэнергетика и электротехника: Электрические станции и подстанции",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 35,
+          "admission_totals": {
+            "budget_total": 35,
+            "paid_total": 15,
+            "special_quota": 4,
+            "separate_quota": 5,
+            "target_quota": 5
+          },
+          "groups": [
+            {
+              "id": "8d693698-05a4-504a-b700-d147bd7351cb",
+              "official_id": "13.03.02:full-time:budget:general:f309a3396d1662de",
+              "title": "Электроэнергетика и электротехника: Электрические станции и подстанции · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 21
+            },
+            {
+              "id": "f0aae1a9-0a07-558a-b2bc-d3d3ff0d21c2",
+              "official_id": "13.03.02:full-time:budget:special-quota:f309a3396d1662de",
+              "title": "Электроэнергетика и электротехника: Электрические станции и подстанции · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "22d72820-6ded-534f-a8e2-1732a67b6a31",
+              "official_id": "13.03.02:full-time:budget:separate-quota:f309a3396d1662de",
+              "title": "Электроэнергетика и электротехника: Электрические станции и подстанции · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "bf4cb9a6-2a33-5008-95af-4f65999ef09b",
+              "official_id": "13.03.02:full-time:budget:target-quota:f309a3396d1662de",
+              "title": "Электроэнергетика и электротехника: Электрические станции и подстанции · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 5
+            },
+            {
+              "id": "d513a368-262c-563c-8d6c-82f3af6f9555",
+              "official_id": "13.03.02:full-time:paid:general:f309a3396d1662de",
+              "title": "Электроэнергетика и электротехника: Электрические станции и подстанции · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Релейная защита и автоматизация электроэнергетических систем:full-time",
+          "title": "Электроэнергетика и электротехника: Релейная защита и автоматизация электроэнергетических систем",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 40,
+            "paid_total": 10,
+            "special_quota": 4,
+            "separate_quota": 4,
+            "target_quota": 16
+          },
+          "groups": [
+            {
+              "id": "4983f6e8-130a-5393-95b8-6ede7c577536",
+              "official_id": "13.03.02:full-time:budget:general:ba286603c52c13e0",
+              "title": "Электроэнергетика и электротехника: Релейная защита и автоматизация электроэнергетических систем · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "0a52cad4-85e6-5e0d-a457-341589840267",
+              "official_id": "13.03.02:full-time:budget:special-quota:ba286603c52c13e0",
+              "title": "Электроэнергетика и электротехника: Релейная защита и автоматизация электроэнергетических систем · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "17bc7ea7-3030-5695-8b0d-d4a0445333e5",
+              "official_id": "13.03.02:full-time:budget:separate-quota:ba286603c52c13e0",
+              "title": "Электроэнергетика и электротехника: Релейная защита и автоматизация электроэнергетических систем · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "e3fd2f63-74ae-5d36-821e-c042c0ce3f50",
+              "official_id": "13.03.02:full-time:budget:target-quota:ba286603c52c13e0",
+              "title": "Электроэнергетика и электротехника: Релейная защита и автоматизация электроэнергетических систем · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 16
+            },
+            {
+              "id": "e790a186-7f17-5df4-b7b8-84f3d28b7809",
+              "official_id": "13.03.02:full-time:paid:general:ba286603c52c13e0",
+              "title": "Электроэнергетика и электротехника: Релейная защита и автоматизация электроэнергетических систем · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетические системы и сети:full-time",
+          "title": "Электроэнергетика и электротехника: Электроэнергетические системы и сети",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 39,
+          "admission_totals": {
+            "budget_total": 39,
+            "paid_total": 20,
+            "special_quota": 9,
+            "separate_quota": 5,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "0b2ca05e-4554-5618-97ec-fca45548e4d3",
+              "official_id": "13.03.02:full-time:budget:general:4820d19b6137a40a",
+              "title": "Электроэнергетика и электротехника: Электроэнергетические системы и сети · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "39dc93c5-ab81-50bc-b0ad-607ee05f91c8",
+              "official_id": "13.03.02:full-time:budget:special-quota:4820d19b6137a40a",
+              "title": "Электроэнергетика и электротехника: Электроэнергетические системы и сети · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 9
+            },
+            {
+              "id": "5df73782-d8cf-524b-8755-3c2892f11c1c",
+              "official_id": "13.03.02:full-time:budget:separate-quota:4820d19b6137a40a",
+              "title": "Электроэнергетика и электротехника: Электроэнергетические системы и сети · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            },
+            {
+              "id": "27815542-0c7c-5b4e-8095-eaf926d32c69",
+              "official_id": "13.03.02:full-time:budget:target-quota:4820d19b6137a40a",
+              "title": "Электроэнергетика и электротехника: Электроэнергетические системы и сети · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "5e06b66c-adc5-5ca6-b2cf-12c1800104d6",
+              "official_id": "13.03.02:full-time:paid:general:4820d19b6137a40a",
+              "title": "Электроэнергетика и электротехника: Электроэнергетические системы и сети · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроснабжение:full-time",
+          "title": "Электроэнергетика и электротехника: Электроснабжение",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 20,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 9
+          },
+          "groups": [
+            {
+              "id": "4f30759a-4e6c-5c04-aae8-ab5aa3b09821",
+              "official_id": "13.03.02:full-time:budget:general:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "840900ac-6f7d-52b6-9d97-8d4947d6bbf2",
+              "official_id": "13.03.02:full-time:budget:special-quota:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "99ab7285-ae43-5c4d-b032-a419d10f9590",
+              "official_id": "13.03.02:full-time:budget:separate-quota:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "795796f7-53bd-554f-b41b-3b52d60d4881",
+              "official_id": "13.03.02:full-time:budget:target-quota:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 9
+            },
+            {
+              "id": "f9b901e5-06fd-5dcf-a869-69e72d7c5c31",
+              "official_id": "13.03.02:full-time:paid:general:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Автоматизированный электропривод промышленных установок:full-time",
+          "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 5,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "3b974090-7296-5a44-a461-17197556ec32",
+              "official_id": "13.03.02:full-time:budget:general:345db990d2cf74b6",
+              "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "6b226082-002a-5dfd-bdac-56ea8ca25f75",
+              "official_id": "13.03.02:full-time:budget:special-quota:345db990d2cf74b6",
+              "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "ed190565-c043-5c9f-8285-6f4e71ee5eba",
+              "official_id": "13.03.02:full-time:budget:separate-quota:345db990d2cf74b6",
+              "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "ebcc2208-272a-5306-9f6c-33382807e9b1",
+              "official_id": "13.03.02:full-time:paid:general:345db990d2cf74b6",
+              "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электромеханика энергетики и транспорта:full-time",
+          "title": "Электроэнергетика и электротехника: Электромеханика энергетики и транспорта",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "paid_total": 5,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "ebb391e2-3a9a-5176-97f0-2f1635844168",
+              "official_id": "13.03.02:full-time:budget:general:3447c4f131dd5a53",
+              "title": "Электроэнергетика и электротехника: Электромеханика энергетики и транспорта · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 12
+            },
+            {
+              "id": "3acb41e2-6a76-5fdb-8696-9e0cf8c66e2c",
+              "official_id": "13.03.02:full-time:budget:special-quota:3447c4f131dd5a53",
+              "title": "Электроэнергетика и электротехника: Электромеханика энергетики и транспорта · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "697d5c88-ba71-548d-93b3-0615f7b83c9d",
+              "official_id": "13.03.02:full-time:budget:separate-quota:3447c4f131dd5a53",
+              "title": "Электроэнергетика и электротехника: Электромеханика энергетики и транспорта · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "383cab1d-36cc-5496-83ab-18323dde9a37",
+              "official_id": "13.03.02:full-time:budget:target-quota:3447c4f131dd5a53",
+              "title": "Электроэнергетика и электротехника: Электромеханика энергетики и транспорта · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "0c286760-5e8c-5a17-a601-fe02d3277368",
+              "official_id": "13.03.02:full-time:paid:general:3447c4f131dd5a53",
+              "title": "Электроэнергетика и электротехника: Электромеханика энергетики и транспорта · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.03:Газотурбинные, паротурбинные установки и двигатели:full-time",
+          "title": "Энергетическое машиностроение: Газотурбинные, паротурбинные установки и двигатели",
+          "code": "13.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 4,
+            "target_quota": 3
+          },
+          "groups": [
+            {
+              "id": "0a29d16c-42d5-54cd-b02d-95ddabd5d2d9",
+              "official_id": "13.03.03:full-time:budget:general:39c8d074637e434e",
+              "title": "Энергетическое машиностроение: Газотурбинные, паротурбинные установки и двигатели · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "3d7a6d2f-d06b-57bf-84b0-52ab5cc378e3",
+              "official_id": "13.03.03:full-time:budget:special-quota:39c8d074637e434e",
+              "title": "Энергетическое машиностроение: Газотурбинные, паротурбинные установки и двигатели · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "fe6e7ff6-cce5-5727-afe4-01113f5f6308",
+              "official_id": "13.03.03:full-time:budget:separate-quota:39c8d074637e434e",
+              "title": "Энергетическое машиностроение: Газотурбинные, паротурбинные установки и двигатели · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "73bbb6bf-ca6d-5cf7-b105-922b52ce5406",
+              "official_id": "13.03.03:full-time:budget:target-quota:39c8d074637e434e",
+              "title": "Энергетическое машиностроение: Газотурбинные, паротурбинные установки и двигатели · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "53e4bf06-bc91-5acb-b041-9d43fb3d103f",
+              "official_id": "13.03.03:full-time:paid:general:39c8d074637e434e",
+              "title": "Энергетическое машиностроение: Газотурбинные, паротурбинные установки и двигатели · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "15.03.05:Технология машиностроения:full-time",
+          "title": "Конструкторско-технологическое обеспечение машиностроительных производств: Технология машиностроения",
+          "code": "15.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16,
+            "paid_total": 1,
+            "special_quota": 2,
+            "separate_quota": 3,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "84ab8373-315b-5380-b788-bdddf4b931ba",
+              "official_id": "15.03.05:full-time:budget:general:799f61d4d8605d68",
+              "title": "Конструкторско-технологическое обеспечение машиностроительных производств: Технология машиностроения · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "191c45df-3121-5daf-bf79-29ba50d0db70",
+              "official_id": "15.03.05:full-time:budget:special-quota:799f61d4d8605d68",
+              "title": "Конструкторско-технологическое обеспечение машиностроительных производств: Технология машиностроения · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "60c51e6f-2c4a-5135-b296-1e670cfcd9c5",
+              "official_id": "15.03.05:full-time:budget:separate-quota:799f61d4d8605d68",
+              "title": "Конструкторско-технологическое обеспечение машиностроительных производств: Технология машиностроения · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "7d0ddaf3-49f0-5a12-a588-9eea1f94732d",
+              "official_id": "15.03.05:full-time:budget:target-quota:799f61d4d8605d68",
+              "title": "Конструкторско-технологическое обеспечение машиностроительных производств: Технология машиностроения · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "da5961b3-c0b4-56ba-a892-d2b66d1805eb",
+              "official_id": "15.03.05:full-time:paid:general:799f61d4d8605d68",
+              "title": "Конструкторско-технологическое обеспечение машиностроительных производств: Технология машиностроения · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "20.03.01:Безопасность жизнедеятельности в техносфере:full-time",
+          "title": "Техносферная безопасность: Безопасность жизнедеятельности в техносфере",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8,
+            "paid_total": 15,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 2
+          },
+          "groups": [
+            {
+              "id": "bb1c0758-9f3a-5ce4-9235-8e12f44447d8",
+              "official_id": "20.03.01:full-time:budget:general:497a9731707e18ca",
+              "title": "Техносферная безопасность: Безопасность жизнедеятельности в техносфере · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "91265ad0-6040-519d-acd6-9db199675879",
+              "official_id": "20.03.01:full-time:budget:special-quota:497a9731707e18ca",
+              "title": "Техносферная безопасность: Безопасность жизнедеятельности в техносфере · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "b22d4569-fc23-53b5-b04e-bd539223424e",
+              "official_id": "20.03.01:full-time:budget:separate-quota:497a9731707e18ca",
+              "title": "Техносферная безопасность: Безопасность жизнедеятельности в техносфере · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "24b3f1df-e1db-5f04-913e-a279e6e24cbd",
+              "official_id": "20.03.01:full-time:budget:target-quota:497a9731707e18ca",
+              "title": "Техносферная безопасность: Безопасность жизнедеятельности в техносфере · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            },
+            {
+              "id": "25099c1d-66c4-589d-ac09-efba68a977dc",
+              "official_id": "20.03.01:full-time:paid:general:497a9731707e18ca",
+              "title": "Техносферная безопасность: Безопасность жизнедеятельности в техносфере · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.04:Управление и информатика в технических системах:full-time",
+          "title": "Управление в технических системах: Управление и информатика в технических системах",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "1eadcf72-f765-593c-a70c-c36f3831408b",
+              "official_id": "27.03.04:full-time:budget:general:cde886c379e6fbb6",
+              "title": "Управление в технических системах: Управление и информатика в технических системах · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "1d8d3e5c-d951-5ad9-87da-ba523b3a8201",
+              "official_id": "27.03.04:full-time:budget:special-quota:cde886c379e6fbb6",
+              "title": "Управление в технических системах: Управление и информатика в технических системах · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "8ac81736-8655-5b1c-96c8-0129d50d6a4f",
+              "official_id": "27.03.04:full-time:budget:separate-quota:cde886c379e6fbb6",
+              "title": "Управление в технических системах: Управление и информатика в технических системах · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "828a6c1a-9e7a-5899-b5c9-33db4acce58e",
+              "official_id": "27.03.04:full-time:budget:target-quota:cde886c379e6fbb6",
+              "title": "Управление в технических системах: Управление и информатика в технических системах · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "3f165885-76ae-55ad-893a-361860dd0c40",
+              "official_id": "27.03.04:full-time:paid:general:cde886c379e6fbb6",
+              "title": "Управление в технических системах: Управление и информатика в технических системах · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "27.03.04:Электронные информационно-управляющие системы:full-time",
+          "title": "Управление в технических системах: Электронные информационно-управляющие системы",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "paid_total": 5,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "ae5fecb4-929e-595a-8733-9a026927c6ab",
+              "official_id": "27.03.04:full-time:budget:general:3a8ecf6de1df4276",
+              "title": "Управление в технических системах: Электронные информационно-управляющие системы · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "a6d94a9b-a051-53f7-a23e-e78ae2aa64a3",
+              "official_id": "27.03.04:full-time:budget:special-quota:3a8ecf6de1df4276",
+              "title": "Управление в технических системах: Электронные информационно-управляющие системы · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "8282bece-3935-56c9-abcb-b7fa81ca3e55",
+              "official_id": "27.03.04:full-time:budget:separate-quota:3a8ecf6de1df4276",
+              "title": "Управление в технических системах: Электронные информационно-управляющие системы · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "0d9bc606-77d3-5ad7-bf4e-932b8122ae1d",
+              "official_id": "27.03.04:full-time:paid:general:3a8ecf6de1df4276",
+              "title": "Управление в технических системах: Электронные информационно-управляющие системы · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Маркетинг:full-time",
+          "title": "Менеджмент: Маркетинг",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6,
+            "paid_total": 12,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "d624843e-21d5-54bc-8c6a-b978f062d1ec",
+              "official_id": "38.03.02:full-time:budget:general:7617dc65d89d31a2",
+              "title": "Менеджмент: Маркетинг · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "925140d2-54b0-5642-9d56-51c85c10dceb",
+              "official_id": "38.03.02:full-time:budget:special-quota:7617dc65d89d31a2",
+              "title": "Менеджмент: Маркетинг · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "2943fc78-e32c-5c41-8de3-721e2d8c91e4",
+              "official_id": "38.03.02:full-time:budget:separate-quota:7617dc65d89d31a2",
+              "title": "Менеджмент: Маркетинг · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "289b4ba4-ab88-59f4-ae20-f78e4ed83882",
+              "official_id": "38.03.02:full-time:paid:general:7617dc65d89d31a2",
+              "title": "Менеджмент: Маркетинг · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 12
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Производственный менеджмент:full-time",
+          "title": "Менеджмент: Производственный менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": 14,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c0508021-4de0-5d2a-bcce-63d983198bee",
+              "official_id": "38.03.02:full-time:budget:general:982078831cb8f071",
+              "title": "Менеджмент: Производственный менеджмент · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "2d0a4b05-e098-5915-8018-709ce2719d02",
+              "official_id": "38.03.02:full-time:budget:special-quota:982078831cb8f071",
+              "title": "Менеджмент: Производственный менеджмент · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "061ccc3a-dc69-5507-8a11-badfb23a3ce3",
+              "official_id": "38.03.02:full-time:budget:separate-quota:982078831cb8f071",
+              "title": "Менеджмент: Производственный менеджмент · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "09d8a18f-19ac-5842-a981-16be9ac29422",
+              "official_id": "38.03.02:full-time:paid:general:982078831cb8f071",
+              "title": "Менеджмент: Производственный менеджмент · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 14
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Финансовый менеджмент:full-time",
+          "title": "Менеджмент: Финансовый менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 6,
+          "admission_totals": {
+            "budget_total": 6,
+            "paid_total": 12,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "fa76b36d-5ba4-5ef1-88b1-54a196930827",
+              "official_id": "38.03.02:full-time:budget:general:5c4579c6a6916ffb",
+              "title": "Менеджмент: Финансовый менеджмент · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "3b3e7b8a-86c9-532e-a308-c20f3f246531",
+              "official_id": "38.03.02:full-time:budget:special-quota:5c4579c6a6916ffb",
+              "title": "Менеджмент: Финансовый менеджмент · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "21fe327e-839c-5eec-ba82-29066c9cbd81",
+              "official_id": "38.03.02:full-time:budget:separate-quota:5c4579c6a6916ffb",
+              "title": "Менеджмент: Финансовый менеджмент · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "5251ef70-e3a2-502a-8878-80fcbc7d396e",
+              "official_id": "38.03.02:full-time:paid:general:5c4579c6a6916ffb",
+              "title": "Менеджмент: Финансовый менеджмент · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 12
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "ispu-specialist-full-time-places-2026",
+      "university_id": "miccedu-78",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "ispu-specialist-full-time-places-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Ивановский государственный энергетический университет имени В.И. Ленина»",
+      "university_url": "http://ispu.ru",
+      "region": "Ивановская область",
+      "url": "https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-spetsialnostej-ochno",
+      "final_url": "https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-spetsialnostej-ochno",
+      "original_sha256": "b3124aa31849cbd6e4779bf5b697613999e748fa50bed8502baa83ffcd6fc483",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "ispu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "14.05.02:Проектирование и эксплуатация атомных станций:full-time"
+        },
+        {
+          "source_key": "14.05.02:Системы контроля и управления атомных станций:full-time"
+        }
+      ],
+      "review_method": "Official Ivanovo State Power University 2026 full-time place and score table (https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-spetsialnostej-ochno). A single table mixes bachelor and specialist rows; the level is taken from the programme code. Every profile row publishes total, main, special, separate, target and paid places and closes to its published total. This review covers the full-time specialist block.",
+      "programs": [
+        {
+          "source_key": "14.05.02:Проектирование и эксплуатация атомных станций:full-time",
+          "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Проектирование и эксплуатация атомных станций",
+          "code": "14.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 90,
+          "admission_totals": {
+            "budget_total": 90,
+            "paid_total": 20,
+            "special_quota": 9,
+            "separate_quota": 9,
+            "target_quota": 11
+          },
+          "groups": [
+            {
+              "id": "e576e8bf-cb70-55ca-ad06-28104b2e64b7",
+              "official_id": "14.05.02:full-time:budget:general:e5aed75721b76e94",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Проектирование и эксплуатация атомных станций · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 61
+            },
+            {
+              "id": "a9b79e6f-a32e-5f39-9099-403a6a1cd2d6",
+              "official_id": "14.05.02:full-time:budget:special-quota:e5aed75721b76e94",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Проектирование и эксплуатация атомных станций · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 9
+            },
+            {
+              "id": "4b1a1083-b7b3-582d-9d6b-151f8d4d8582",
+              "official_id": "14.05.02:full-time:budget:separate-quota:e5aed75721b76e94",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Проектирование и эксплуатация атомных станций · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 9
+            },
+            {
+              "id": "e8908cf7-d088-5f03-b6e1-c3a97f273e71",
+              "official_id": "14.05.02:full-time:budget:target-quota:e5aed75721b76e94",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Проектирование и эксплуатация атомных станций · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 11
+            },
+            {
+              "id": "db1301fe-0fae-588a-93a8-08b7f2c94ae0",
+              "official_id": "14.05.02:full-time:paid:general:e5aed75721b76e94",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Проектирование и эксплуатация атомных станций · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "14.05.02:Системы контроля и управления атомных станций:full-time",
+          "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Системы контроля и управления атомных станций",
+          "code": "14.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 32,
+          "admission_totals": {
+            "budget_total": 32,
+            "paid_total": 10,
+            "special_quota": 4,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "020dd06e-9826-5196-88f8-bf6d66a07fee",
+              "official_id": "14.05.02:full-time:budget:general:d7b8b9e935d92a1c",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Системы контроля и управления атомных станций · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "905e70df-4bd0-54f6-8088-afd2ff7d334e",
+              "official_id": "14.05.02:full-time:budget:special-quota:d7b8b9e935d92a1c",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Системы контроля и управления атомных станций · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "be3de8a8-2090-5aa4-b756-9f516b2323be",
+              "official_id": "14.05.02:full-time:budget:separate-quota:d7b8b9e935d92a1c",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Системы контроля и управления атомных станций · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "6e78fc9c-a10f-5475-853a-dcb077586931",
+              "official_id": "14.05.02:full-time:paid:general:d7b8b9e935d92a1c",
+              "title": "Атомные станции: проектирование, эксплуатация и инжиниринг: Системы контроля и управления атомных станций · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "ispu-bachelor-extramural-places-2026",
+      "university_id": "miccedu-78",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "ispu-bachelor-extramural-places-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Ивановский государственный энергетический университет имени В.И. Ленина»",
+      "university_url": "http://ispu.ru",
+      "region": "Ивановская область",
+      "url": "https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-zaochno",
+      "final_url": "https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-zaochno",
+      "original_sha256": "55036f3d835c3ad47ef9b985c496c87b6662649a0481280feca32334ce8b956a",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "ispu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "11.03.04:Промышленная электроника:extramural"
+        },
+        {
+          "source_key": "13.03.01:Тепловые электрические станции:extramural"
+        },
+        {
+          "source_key": "13.03.01:Промышленная теплоэнергетика:extramural"
+        },
+        {
+          "source_key": "13.03.02:Электроснабжение:extramural"
+        },
+        {
+          "source_key": "13.03.02:Автоматизированный электропривод промышленных установок:extramural"
+        },
+        {
+          "source_key": "09.03.04:Разработка программного обеспечения:extramural"
+        },
+        {
+          "source_key": "13.03.01:Технология воды и топлива на тепловых и атомных электрических станциях:extramural"
+        },
+        {
+          "source_key": "13.03.01:Энергетика теплотехнологий:extramural"
+        },
+        {
+          "source_key": "13.03.01:Энергообеспечение предприятий:extramural"
+        },
+        {
+          "source_key": "13.03.01:Автоматизация технологических процессов и производств:extramural"
+        },
+        {
+          "source_key": "13.03.02:Высоковольтные электроэнергетика и электротехника:extramural"
+        },
+        {
+          "source_key": "13.03.02:Электрические станции и подстанции:extramural"
+        },
+        {
+          "source_key": "13.03.02:Релейная защита и автоматизация электроэнергетических систем:extramural"
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетические системы и сети:extramural"
+        },
+        {
+          "source_key": "13.03.03:Газотурбинные, паротурбинные установки и двигатели:extramural"
+        },
+        {
+          "source_key": "20.03.01:Безопасность жизнедеятельности в техносфере:extramural"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент в энергетике и высокотехнологичных отраслях **:extramural"
+        }
+      ],
+      "review_method": "Official Ivanovo State Power University 2026 extramural place and score page (https://abiturient.ispu.ru/bakalavriat-i-spetsialitet/perechen-napravlenij-zaochno). The page separates budget and paid tables; they are joined by direction and profile. Every budget row closes to its published total, and profiles that publish only paid places are kept as paid-only programmes without invented budget seats. This review covers the extramural bachelor block.",
+      "programs": [
+        {
+          "source_key": "11.03.04:Промышленная электроника:extramural",
+          "title": "Электроника и наноэлектроника: Промышленная электроника",
+          "code": "11.03.04",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "paid_total": 10,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "9e0aefeb-29ac-59cb-ba90-15c89887d14e",
+              "official_id": "11.03.04:extramural:budget:general:a65f8522cc9bc5eb",
+              "title": "Электроника и наноэлектроника: Промышленная электроника · общий конкурс",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "8bfd5808-d160-55c9-86c5-2437d52b4848",
+              "official_id": "11.03.04:extramural:budget:special-quota:a65f8522cc9bc5eb",
+              "title": "Электроника и наноэлектроника: Промышленная электроника · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "36bb77f1-d84d-54f4-9c76-5733bfa39e49",
+              "official_id": "11.03.04:extramural:budget:separate-quota:a65f8522cc9bc5eb",
+              "title": "Электроника и наноэлектроника: Промышленная электроника · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "f66d605c-2526-5949-8aff-111bab0c7155",
+              "official_id": "11.03.04:extramural:paid:general:a65f8522cc9bc5eb",
+              "title": "Электроника и наноэлектроника: Промышленная электроника · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Тепловые электрические станции:extramural",
+          "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 25,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "58ac5581-9901-5c54-a3c1-2cfdb262536d",
+              "official_id": "13.03.01:extramural:budget:general:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · общий конкурс",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 11
+            },
+            {
+              "id": "01e79c08-0091-54dc-aeea-878a7b0a862e",
+              "official_id": "13.03.01:extramural:budget:special-quota:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "e996e120-4cd1-5870-a94b-288c8e39141f",
+              "official_id": "13.03.01:extramural:budget:separate-quota:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "8e92ddff-4bc8-5d4d-ba69-64f33ec81f87",
+              "official_id": "13.03.01:extramural:paid:general:16c798972446741e",
+              "title": "Теплоэнергетика и теплотехника: Тепловые электрические станции · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Промышленная теплоэнергетика:extramural",
+          "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 25,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "1fa200e4-daf4-5157-9a00-fae3e2f0505c",
+              "official_id": "13.03.01:extramural:budget:general:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · общий конкурс",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "9c1d0164-2283-5061-a902-3a9f7f9767f5",
+              "official_id": "13.03.01:extramural:budget:special-quota:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "85f71c8a-9662-5204-a6cc-fde3463196bf",
+              "official_id": "13.03.01:extramural:budget:separate-quota:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "50fde256-9ba0-5606-8127-6ac87780ee9f",
+              "official_id": "13.03.01:extramural:paid:general:e208004a17867fd5",
+              "title": "Теплоэнергетика и теплотехника: Промышленная теплоэнергетика · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроснабжение:extramural",
+          "title": "Электроэнергетика и электротехника: Электроснабжение",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 50,
+            "special_quota": 2,
+            "separate_quota": 1,
+            "target_quota": 3
+          },
+          "groups": [
+            {
+              "id": "6735f643-3a20-5f0f-b901-f7d933f71cd3",
+              "official_id": "13.03.02:extramural:budget:general:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · общий конкурс",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "e3a05e6c-8951-5402-8d68-bd2ac8f029e7",
+              "official_id": "13.03.02:extramural:budget:special-quota:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "bd0d7301-67e0-5a99-a8c7-9d43b5023580",
+              "official_id": "13.03.02:extramural:budget:separate-quota:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "d3a85ee7-498c-5135-8903-76b0aa67cb3c",
+              "official_id": "13.03.02:extramural:budget:target-quota:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · целевая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            },
+            {
+              "id": "9195790d-cf66-5cdb-9096-a286a0d6f810",
+              "official_id": "13.03.02:extramural:paid:general:62a7921de4a4011f",
+              "title": "Электроэнергетика и электротехника: Электроснабжение · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 50
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Автоматизированный электропривод промышленных установок:extramural",
+          "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 10,
+            "special_quota": 1,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "5853601c-93f3-55a7-ad87-b3fc82677763",
+              "official_id": "13.03.02:extramural:budget:general:345db990d2cf74b6",
+              "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок · общий конкурс",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "6fd57485-cf1e-501b-8d53-d248aa8a8aad",
+              "official_id": "13.03.02:extramural:budget:special-quota:345db990d2cf74b6",
+              "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "512844e8-151a-5617-ad4a-b3dca8135075",
+              "official_id": "13.03.02:extramural:budget:separate-quota:345db990d2cf74b6",
+              "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "db0d09e8-4ae2-5c0a-a831-e69a083f99e3",
+              "official_id": "13.03.02:extramural:paid:general:345db990d2cf74b6",
+              "title": "Электроэнергетика и электротехника: Автоматизированный электропривод промышленных установок · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.04:Разработка программного обеспечения:extramural",
+          "title": "Программная инженерия: Разработка программного обеспечения",
+          "code": "09.03.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c0b231e3-788b-5bc9-96b0-a0e7fa6b2a90",
+              "official_id": "09.03.04:extramural:paid:general:19bc759c69d9e91d",
+              "title": "Программная инженерия: Разработка программного обеспечения · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Технология воды и топлива на тепловых и атомных электрических станциях:extramural",
+          "title": "Теплоэнергетика и теплотехника: Технология воды и топлива на тепловых и атомных электрических станциях",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "f424e550-6245-54df-8d0c-4b7c44db8002",
+              "official_id": "13.03.01:extramural:paid:general:332f6631dfedb317",
+              "title": "Теплоэнергетика и теплотехника: Технология воды и топлива на тепловых и атомных электрических станциях · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Энергетика теплотехнологий:extramural",
+          "title": "Теплоэнергетика и теплотехника: Энергетика теплотехнологий",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "4ae2a424-ece1-5a95-a2f7-1118feaed762",
+              "official_id": "13.03.01:extramural:paid:general:7bf1d1c6fc33bf6b",
+              "title": "Теплоэнергетика и теплотехника: Энергетика теплотехнологий · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Энергообеспечение предприятий:extramural",
+          "title": "Теплоэнергетика и теплотехника: Энергообеспечение предприятий",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "e58bc13d-41dc-5a27-93a2-c9ca049c269c",
+              "official_id": "13.03.01:extramural:paid:general:fb217c2e37f66326",
+              "title": "Теплоэнергетика и теплотехника: Энергообеспечение предприятий · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Автоматизация технологических процессов и производств:extramural",
+          "title": "Теплоэнергетика и теплотехника: Автоматизация технологических процессов и производств",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 10,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "08fb9ec0-0610-5eb1-8a92-831a0ed0be26",
+              "official_id": "13.03.01:extramural:paid:general:16ca37bd7e5953ab",
+              "title": "Теплоэнергетика и теплотехника: Автоматизация технологических процессов и производств · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Высоковольтные электроэнергетика и электротехника:extramural",
+          "title": "Электроэнергетика и электротехника: Высоковольтные электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "2ba8bb06-afff-56c0-819c-34785e27f023",
+              "official_id": "13.03.02:extramural:paid:general:3ba3755cdcf153bd",
+              "title": "Электроэнергетика и электротехника: Высоковольтные электроэнергетика и электротехника · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электрические станции и подстанции:extramural",
+          "title": "Электроэнергетика и электротехника: Электрические станции и подстанции",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 40,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 40,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "90cd60ac-007b-5be7-bbb4-ad65e83dd144",
+              "official_id": "13.03.02:extramural:paid:general:f309a3396d1662de",
+              "title": "Электроэнергетика и электротехника: Электрические станции и подстанции · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 40
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Релейная защита и автоматизация электроэнергетических систем:extramural",
+          "title": "Электроэнергетика и электротехника: Релейная защита и автоматизация электроэнергетических систем",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "e2047056-452e-5578-b581-51f8c35d845e",
+              "official_id": "13.03.02:extramural:paid:general:ba286603c52c13e0",
+              "title": "Электроэнергетика и электротехника: Релейная защита и автоматизация электроэнергетических систем · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.02:Электроэнергетические системы и сети:extramural",
+          "title": "Электроэнергетика и электротехника: Электроэнергетические системы и сети",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "4ccd1f87-1925-57e2-9d27-39e182b9fdcd",
+              "official_id": "13.03.02:extramural:paid:general:4820d19b6137a40a",
+              "title": "Электроэнергетика и электротехника: Электроэнергетические системы и сети · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.03:Газотурбинные, паротурбинные установки и двигатели:extramural",
+          "title": "Энергетическое машиностроение: Газотурбинные, паротурбинные установки и двигатели",
+          "code": "13.03.03",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "28322dca-79bc-5ad9-aca3-191966f9b60b",
+              "official_id": "13.03.03:extramural:paid:general:39c8d074637e434e",
+              "title": "Энергетическое машиностроение: Газотурбинные, паротурбинные установки и двигатели · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "20.03.01:Безопасность жизнедеятельности в техносфере:extramural",
+          "title": "Техносферная безопасность: Безопасность жизнедеятельности в техносфере",
+          "code": "20.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "6430cda9-226e-5cab-8012-d46125d1e925",
+              "official_id": "20.03.01:extramural:paid:general:497a9731707e18ca",
+              "title": "Техносферная безопасность: Безопасность жизнедеятельности в техносфере · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент в энергетике и высокотехнологичных отраслях **:extramural",
+          "title": "Менеджмент: Менеджмент в энергетике и высокотехнологичных отраслях **",
+          "code": "38.03.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 7,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "4479ea21-ae99-5d61-b671-52dddfb5a25c",
+              "official_id": "38.03.02:extramural:paid:general:1a7aeef5b0f510b9",
+              "title": "Менеджмент: Менеджмент в энергетике и высокотехнологичных отраслях ** · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 7
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

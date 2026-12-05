@@ -5127,6 +5127,144 @@ def ivgu_kcp_2026(body, review):
 PDF_EXTRACTORS['ivgu-kcp-2026-v1'] = ivgu_kcp_2026
 
 
+ISPU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+
+
+def _ispu_direction(cell):
+    text = clean(cell.get_text(' ', strip=True))
+    match = re.match(r'^(?:Направление|Специальность)\s+(\d{2}\.\d{2}\.\d{2})\s*[–-]?\s*(.+)$',
+                     text)
+    if match is None:
+        raise ValueError('catalog_source_structure_changed')
+    return match.group(1), match.group(2)
+
+
+def _ispu_is_direction(cell):
+    return re.match(r'^(?:Направление|Специальность)\s+\d{2}\.\d{2}\.\d{2}\b',
+                    clean(cell.get_text(' ', strip=True))) is not None
+
+
+def _ispu_profile(cell):
+    text = clean(cell.get_text(' ', strip=True))
+    for prefix in ('Профиль ', 'Специализация '):
+        if text.startswith(prefix):
+            return text[len(prefix):]
+    return text
+
+
+def _ispu_full_rows(table):
+    rows = []
+    current = None
+    for tr in table.find_all('tr'):
+        cells = tr.find_all(['th', 'td'], recursive=False)
+        if len(cells) == 1 and _ispu_is_direction(cells[0]):
+            current = _ispu_direction(cells[0])
+        elif len(cells) == 11 and current:
+            profile = _ispu_profile(cells[1])
+            numbers = [_places(cell) for cell in cells[2:8]]
+            total, general, special, separate, target, paid = numbers
+            if total and total != general + special + separate + target:
+                raise ValueError('catalog_source_structure_changed')
+            if not total and not paid:
+                raise ValueError('catalog_source_structure_changed')
+            rows.append((current[0], current[1], profile, total, general,
+                         special, separate, target, paid))
+    return rows
+
+
+def _ispu_extramural_rows(budget_table, paid_table):
+    rows = {}
+    current = None
+    for tr in budget_table.find_all('tr'):
+        cells = tr.find_all(['th', 'td'], recursive=False)
+        if len(cells) in (1, 4) and _ispu_is_direction(cells[0]):
+            current = _ispu_direction(cells[0])
+        elif len(cells) == 8 and current:
+            profile = _ispu_profile(cells[1])
+            total, general, special, separate, target = [_places(cell) for cell in cells[2:7]]
+            if total and total != general + special + separate + target:
+                raise ValueError('catalog_source_structure_changed')
+            key = (current[0], profile)
+            if key in rows:
+                raise ValueError('catalog_program_identity_ambiguous')
+            rows[key] = [current[1], total, general, special, separate, target, 0]
+    current = None
+    for tr in paid_table.find_all('tr'):
+        cells = tr.find_all(['th', 'td'], recursive=False)
+        if len(cells) in (1, 4) and _ispu_is_direction(cells[0]):
+            current = _ispu_direction(cells[0])
+        elif len(cells) == 5 and current:
+            profile = _ispu_profile(cells[1])
+            paid = _places(cells[2])
+            key = (current[0], profile)
+            if key in rows:
+                if rows[key][6]:
+                    raise ValueError('catalog_program_identity_ambiguous')
+                rows[key][6] = paid
+            else:
+                rows[key] = [current[1], 0, 0, 0, 0, 0, paid]
+    return [(code, values[0], profile, values[1], values[2], values[3],
+             values[4], values[5], values[6])
+            for (code, profile), values in rows.items()]
+
+
+def ispu_places_2026(doc, review):
+    """Ivanovo State Power University's official 2026 place and score tables.
+
+    The full-time table publishes total, main, special, separate, target and
+    paid places for every profile. The extramural page separates budget and
+    paid tables; they are joined by direction and profile. Every row closes to
+    its published total and becomes one programme with competition groups.
+    """
+    if review['university_id'] != 'miccedu-78' or review['level'] not in ISPU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if f'Число мест для приёма в {review["year"]} году' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if form == 'full-time':
+        if len(tables) != 1:
+            raise ValueError('catalog_source_structure_changed')
+        rows = _ispu_full_rows(tables[0])
+    else:
+        if len(tables) != 2:
+            raise ValueError('catalog_source_structure_changed')
+        rows = _ispu_extramural_rows(tables[0], tables[1])
+    records = []
+    for code, direction, profile, total, general, special, separate, target, paid in rows:
+        if code.split('.')[1] != ISPU_LEVELS[review['level']]:
+            continue
+        title = clean(f'{direction}: {profile}')
+        key = f'{code}:{profile}:{form}'
+        if len(key) > 300 or any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total, paid_total=paid,
+                      special_quota=special, separate_quota=separate,
+                      target_quota=target)
+        record = _record(key, title, code, form, totals)
+        if total > 0:
+            record['funding'], record['seats'] = 'budget', total
+        elif paid > 0:
+            record['funding'], record['seats'] = 'paid', paid
+        else:
+            continue
+        _attach_place_groups(record, review, code, form, title,
+                             general=general, special=special, separate=separate,
+                             target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['ispu-places-2026-v1'] = ispu_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

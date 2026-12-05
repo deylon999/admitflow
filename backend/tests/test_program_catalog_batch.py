@@ -107,6 +107,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'guap-bachelor-places-2026', 'guap-specialist-places-2026',
         'guu-bachelor-places-2026',
         'hse-bachelor-seats-2026', 'hse-specialist-seats-2026',
+        'ispu-bachelor-extramural-places-2026', 'ispu-bachelor-full-time-places-2026',
+        'ispu-specialist-full-time-places-2026',
         'isu-bachelor-places-2026', 'isu-specialist-places-2026',
         'itmo-ai-2026', 'itmo-aiengineer-2026', 'itmo-bioengineering-2026',
         'itmo-chemengineering-2026', 'itmo-cloud-2026', 'itmo-computer-systems-2026',
