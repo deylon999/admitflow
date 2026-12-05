@@ -300,6 +300,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'penzgtu-bachelor-full-time-kcp-2026': ('miccedu-192', 2026),
         'penzgtu-bachelor-part-time-kcp-2026': ('miccedu-192', 2026),
         'penzgtu-specialist-full-time-kcp-2026': ('miccedu-192', 2026),
+        'pguas-bachelor-extramural-plan-2026': ('miccedu-195', 2026),
+        'pguas-bachelor-full-time-plan-2026': ('miccedu-195', 2026),
+        'pguas-bachelor-part-time-plan-2026': ('miccedu-195', 2026),
+        'pguas-specialist-extramural-plan-2026': ('miccedu-195', 2026),
+        'pguas-specialist-full-time-plan-2026': ('miccedu-195', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -1733,3 +1738,42 @@ def test_penzgtu_2026_reviews_publish_only_the_text_budget_plan():
     specialist = next(p for p in programmes
                       if p['code'] == '09.05.01' and p['study_form'] == 'full-time')
     assert specialist['admission_totals'] == {'budget_total': 25}
+
+
+def test_pguas_2026_reviews_use_live_speciality_quotas_without_branches():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-195'}
+    assert set(reviews) == {
+        'pguas-bachelor-full-time-plan-2026', 'pguas-bachelor-part-time-plan-2026',
+        'pguas-bachelor-extramural-plan-2026', 'pguas-specialist-full-time-plan-2026',
+        'pguas-specialist-extramural-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'pguas-bachelor-full-time-plan-2026': (15, 527, 443, 43),
+        'pguas-bachelor-part-time-plan-2026': (3, 4, 140, 6),
+        'pguas-bachelor-extramural-plan-2026': (4, 40, 200, 10),
+        'pguas-specialist-full-time-plan-2026': (2, 73, 60, 7),
+        'pguas-specialist-extramural-plan-2026': (1, 25, 50, 4),
+    }
+    for review in reviews.values():
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 25
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 669
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 893
+    assert sum(len(p['groups']) for p in programmes) == 70
+    exact = next(p for p in programmes
+                 if p['code'] == '21.03.02' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 39, 'paid_total': 30, 'special_quota': 3,
+        'separate_quota': 5, 'target_quota': 1}
+    assert len(exact['groups']) == 5
+    assert exact['funding'] == 'budget' and exact['seats'] == 39
+    paid_only = next(p for p in programmes
+                     if p['code'] == '07.03.04' and p['study_form'] == 'full-time')
+    assert paid_only['funding'] == 'paid' and paid_only['seats'] == 60
+    assert paid_only['admission_totals']['budget_total'] == 0
+    assert len(paid_only['groups']) == 1
