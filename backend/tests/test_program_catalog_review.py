@@ -345,6 +345,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'vlsu-specialist-part-time-kcp-2026': ('miccedu-30', 2026),
         'ystu-bachelor-full-time-kcp-2026': ('miccedu-341', 2026),
         'ystu-specialist-full-time-kcp-2026': ('miccedu-341', 2026),
+        'bsu-bachelor-extramural-plan-2026': ('miccedu-27', 2026),
+        'bsu-bachelor-full-time-plan-2026': ('miccedu-27', 2026),
+        'bsu-bachelor-part-time-plan-2026': ('miccedu-27', 2026),
+        'bsu-specialist-full-time-plan-2026': ('miccedu-27', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -2161,3 +2165,39 @@ def test_novgu_2026_reviews_reconcile_the_published_budget_totals():
         'special_quota': 2, 'separate_quota': 2}
     assert [(g['category'], g['seats']) for g in exact['groups']] == [
         ('general', 11), ('special-quota', 2), ('separate-quota', 2)]
+
+
+def test_buryat_bsu_2026_reviews_publish_closed_head_university_rows():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-27'}
+    assert set(reviews) == {
+        'bsu-bachelor-full-time-plan-2026', 'bsu-bachelor-part-time-plan-2026',
+        'bsu-bachelor-extramural-plan-2026', 'bsu-specialist-full-time-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'bsu-bachelor-full-time-plan-2026': (44, 6313, 700, 0),
+        'bsu-bachelor-part-time-plan-2026': (7, 0, 145, 0),
+        'bsu-bachelor-extramural-plan-2026': (9, 361, 267, 0),
+        'bsu-specialist-full-time-plan-2026': (5, 410, 235, 0),
+    }
+    for review in reviews.values():
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert all(p['groups'] == [] for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 65
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 7084
+    assert sum(p['admission_totals']['paid_total'] for p in programmes) == 1347
+    exact = next(p for p in programmes
+                 if p['code'] == '31.05.01' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {'budget_total': 244, 'paid_total': 150}
+    assert exact['funding'] == 'budget' and exact['seats'] == 244
+    paid_only = next(p for p in programmes
+                     if p['code'] == '09.03.02' and p['study_form'] == 'full-time'
+                     and p['admission_totals']['budget_total'] == 0)
+    assert paid_only['funding'] == 'paid' and paid_only['seats'] == 100
+    part_time = next(p for p in programmes
+                     if p['code'] == '37.03.01' and p['study_form'] == 'part-time')
+    assert part_time['admission_totals'] == {'budget_total': 0, 'paid_total': 25}

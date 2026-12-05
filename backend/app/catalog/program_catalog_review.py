@@ -7318,6 +7318,131 @@ def novgu_conditions_2026(body, review):
 PDF_EXTRACTORS['novgu-conditions-2026-v1'] = novgu_conditions_2026
 
 
+BURYAT_BSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+BURYAT_BSU_FORMS = {'full-time': (1, 'ОЧНАЯ ФОРМА ОБУЧЕНИЯ'),
+                    'part-time': (2, 'ОЧНО-ЗАОЧНАЯ ФОРМА'),
+                    'extramural': (3, 'ЗАОЧНАЯ ФОРМА')}
+BURYAT_BSU_TOTALS = {
+    ('bachelor', 'full-time'): (44, 6313, 700),
+    ('specialist', 'full-time'): (5, 410, 235),
+    ('bachelor', 'part-time'): (7, 0, 145),
+    ('bachelor', 'extramural'): (9, 361, 267),
+}
+BURYAT_BSU_CODE = re.compile(r'^(\d{2}\.\d{2}\.\d{2})\s+(.+)$')
+
+
+def _buryat_bsu_places(value):
+    value = clean(value)
+    if value in ('', '-', '—'):
+        return None
+    if not re.fullmatch(r'\d{1,6}', value):
+        return 'bad'
+    return int(value)
+
+
+def buryat_bsu_plan_2026(doc, review):
+    """Buryat State University's official 2026 head-university place plan.
+
+    The page publishes one row per programme for each study form. Budget and
+    paid places are taken only where the row has a published closing total;
+    rows whose budget total is blank while quota cells are filled are not
+    closed and remain unpublished. The quota columns are not separated from
+    the republic-funded column, so no quota split or competition group is
+    invented.
+    """
+    if review['university_id'] != 'miccedu-27' or review['level'] not in BURYAT_BSU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in BURYAT_BSU_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    table_index, marker = BURYAT_BSU_FORMS[form]
+    tables = doc.find_all('table')
+    if len(tables) != 4:
+        raise ValueError('catalog_source_structure_changed')
+    if table_index >= len(tables):
+        raise ValueError('catalog_source_structure_changed')
+    heading = tables[table_index].find_previous(
+        string=lambda value: value and marker in value.upper())
+    if heading is None:
+        raise ValueError('catalog_campaign_mismatch')
+    suffix = BURYAT_BSU_LEVELS[review['level']]
+    records = []
+    current = None
+    for tr in tables[table_index].find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True))
+                 for cell in tr.find_all(['td', 'th'], recursive=False)]
+        if len(cells) < 8:
+            continue
+        if form == 'part-time':
+            total = _buryat_bsu_places(cells[-7])
+            quotas = [_buryat_bsu_places(value) for value in cells[-6:-2]]
+            paid = _buryat_bsu_places(cells[-2])
+        else:
+            total = _buryat_bsu_places(cells[-8])
+            quotas = [_buryat_bsu_places(value) for value in cells[-7:-3]]
+            paid = _buryat_bsu_places(cells[-3])
+        if total == 'bad' or paid == 'bad' or any(value == 'bad' for value in quotas):
+            continue
+        quota_total = sum(value or 0 for value in quotas)
+        if total is None and quota_total:
+            continue
+        if total is not None and total < quota_total:
+            raise ValueError('catalog_source_structure_changed')
+        first = cells[0]
+        match = BURYAT_BSU_CODE.match(first)
+        if match:
+            code = match.group(1)
+            direction = clean(re.sub(r'\s*\(срок обучения.*$', '', match.group(2)))
+            program = cells[1] if len(cells) > 9 else ''
+            current = (code, direction)
+        else:
+            if current is None:
+                continue
+            code, direction = current
+            program = first
+        if code.split('.')[1] != suffix:
+            continue
+        if not total and not paid:
+            continue
+        title = direction if not program or program == direction else clean(
+            f'{direction}: {program}')
+        if len(title) > 300:
+            title = title[:299].rstrip() + '…'
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300:
+            overflow = len(key) - 300
+            title = title[:max(1, len(title) - overflow - 1)].rstrip() + '…'
+            key = f'{code}:{title}:{form}'
+        if (not title or len(title) > 300 or len(key) > 300
+                or any(record['source_key'] == key for record in records)):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total or 0, paid_total=paid or 0)
+        record = _record(key, title, code, form, totals)
+        if total:
+            record['funding'], record['seats'] = 'budget', total
+        elif paid:
+            record['funding'], record['seats'] = 'paid', paid
+        else:
+            continue
+        records.append(record)
+    expected = BURYAT_BSU_TOTALS.get((review['level'], form))
+    if expected is None:
+        raise ValueError('catalog_incomplete_document')
+    observed = (len(records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['paid_total'] for record in records))
+    if observed != expected:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['buryat-bsu-plan-2026-v1'] = buryat_bsu_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
