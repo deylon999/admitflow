@@ -121034,6 +121034,1482 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "tsutmb-bachelor-full-time-plan-2026",
+      "university_id": "miccedu-284",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Тамбовский государственный университет имени Г.Р. Державина\"",
+      "university_url": "http://www.tsutmb.ru",
+      "region": "Тамбовская область",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "tsutmb-bachelor-full-time-plan-2026",
+      "study_form": "full-time",
+      "url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "final_url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "original_sha256": "5a0479b8024511117c173051c14125f82a3a7758da1cf7a1f2014487f9ff51e4",
+      "fetched_at": "2026-12-05T12:56:40.385302+00:00",
+      "checked_at": "2026-12-05T12:56:40.385302+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "tsutmb-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "01.03.01:Математика профиль «Искусственный интеллект и моделирование»:full-time"
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика профиль «Искусственный интеллект и моделирование»:full-time"
+        },
+        {
+          "source_key": "03.03.02:Физика профиль «Физические основы робототехнических систем»:full-time"
+        },
+        {
+          "source_key": "04.03.01:Химия профиль «Новые химические материалы и технологии»:full-time"
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование профиль «Экологическая безопасность, геоинформационные технологии и пространственное моделирование»:full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология профиль «Общая биология и биотехнология»:full-time"
+        },
+        {
+          "source_key": "07.03.04:Градостроительство профиль «Проектирование и управление в градостроительстве»:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика профиль «Разработка мобильных и веб- приложений»:full-time"
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика профиль «Разработка мобильных и веб- приложений» (прием иностранных граждан и лиц без гражданства) (обучение на английском языке):full-time"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность профиль «Безопасность компьютерных систем»:full-time"
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи профиль «Сети и устройства инфокоммуникаций»:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика профиль «Бухгалтерский учет и налоговый контроль»:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент профиль «Менеджмент организации»:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент профиль «Менеджмент организации» (для иностранных граждан и лиц без гражданства):full-time"
+        },
+        {
+          "source_key": "39.03.01:Социология профиль «Цифровая социология и социальная диагностика»:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция профиль «Общая юриспруденция»:full-time"
+        },
+        {
+          "source_key": "41.03.04:Политология профиль «Технологии управления политическими процессами»:full-time"
+        },
+        {
+          "source_key": "41.03.05:Международные отношения профиль «Международные отношения и внешняя политика»:full-time"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью профиль «Маркетинговые коммуникации и PR в цифровой среде»:full-time"
+        },
+        {
+          "source_key": "42.03.02:Журналистика профиль «Современные средства массовой информации»:full-time"
+        },
+        {
+          "source_key": "43.03.01:Сервис профиль «Гостиничный и ресторанный бизнес»:full-time"
+        },
+        {
+          "source_key": "43.03.02:Туризм профиль «Организация и управление в индустрии гостеприимства»:full-time"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование:full-time"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование профиль «Дошкольная дефектология»:full-time"
+        },
+        {
+          "source_key": "46.03.02:Документоведение и архивоведение профиль «Информационно- аналитическая деятельность и цифровизация информационных ресурсов»:full-time"
+        },
+        {
+          "source_key": "51.03.04:Музеология и охрана объектов культурного и природного наследия профиль «Музейно- экскурсионная деятельность и историко-культурное наследие»:full-time"
+        },
+        {
+          "source_key": "51.03.06:Библиотечно- информационная деятельность профиль «Информационно- аналитическая деятельность и цифровизация информационных ресурсов»:full-time"
+        },
+        {
+          "source_key": "53.03.02:Музыкально- инструментальное искусство:full-time"
+        }
+      ],
+      "review_method": "Official Derzhavin Tambov State University 2026 bachelor/specialist place plan without quotas (https://www.tsutmb.ru/.../NP_Cifri_priema_BS_2026.pdf). The appendix publishes the budget total and paid places for each programme and study form. Quota groups are not published in this document and are not invented. Profile sub-row groups and titles split across pages are skipped where the programme identity cannot be reconstructed unambiguously (for example 44.03.02, 44.03.05, 45.03.01, 45.03.02, 46.03.01, 37.05.02, 38.03.01 first profile, 49.03.01/49.03.02 and 54.03.01).",
+      "programs": [
+        {
+          "source_key": "01.03.01:Математика профиль «Искусственный интеллект и моделирование»:full-time",
+          "title": "Математика профиль «Искусственный интеллект и моделирование»",
+          "code": "01.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика профиль «Искусственный интеллект и моделирование»:full-time",
+          "title": "Прикладная математика и информатика профиль «Искусственный интеллект и моделирование»",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 19,
+            "paid_total": 10
+          },
+          "groups": [
+            {
+              "id": "969f6990-73b0-5325-96eb-785b9105ccac",
+              "official_id": "01.03.02:full-time:paid:general:d33094046a339a27",
+              "title": "Прикладная математика и информатика профиль «Искусственный интеллект и моделирование» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "03.03.02:Физика профиль «Физические основы робототехнических систем»:full-time",
+          "title": "Физика профиль «Физические основы робототехнических систем»",
+          "code": "03.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "04.03.01:Химия профиль «Новые химические материалы и технологии»:full-time",
+          "title": "Химия профиль «Новые химические материалы и технологии»",
+          "code": "04.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "05.03.06:Экология и природопользование профиль «Экологическая безопасность, геоинформационные технологии и пространственное моделирование»:full-time",
+          "title": "Экология и природопользование профиль «Экологическая безопасность, геоинформационные технологии и пространственное моделирование»",
+          "code": "05.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "06.03.01:Биология профиль «Общая биология и биотехнология»:full-time",
+          "title": "Биология профиль «Общая биология и биотехнология»",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "07.03.04:Градостроительство профиль «Проектирование и управление в градостроительстве»:full-time",
+          "title": "Градостроительство профиль «Проектирование и управление в градостроительстве»",
+          "code": "07.03.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": [
+            {
+              "id": "c89b1f27-2b46-5cf3-a035-9c3d8b7c342b",
+              "official_id": "07.03.04:full-time:paid:general:a8859b871c5f3407",
+              "title": "Градостроительство профиль «Проектирование и управление в градостроительстве» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика профиль «Разработка мобильных и веб- приложений»:full-time",
+          "title": "Прикладная информатика профиль «Разработка мобильных и веб- приложений»",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 20
+          },
+          "groups": [
+            {
+              "id": "9a18bf50-e1a4-5cff-8f0c-7f3303415a47",
+              "official_id": "09.03.03:full-time:paid:general:776375bf8544348a",
+              "title": "Прикладная информатика профиль «Разработка мобильных и веб- приложений» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.03:Прикладная информатика профиль «Разработка мобильных и веб- приложений» (прием иностранных граждан и лиц без гражданства) (обучение на английском языке):full-time",
+          "title": "Прикладная информатика профиль «Разработка мобильных и веб- приложений» (прием иностранных граждан и лиц без гражданства) (обучение на английском языке)",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": [
+            {
+              "id": "293c9c19-1264-5d95-a35c-93b4d37792e1",
+              "official_id": "09.03.03:full-time:paid:general:29058ca4e930f531",
+              "title": "Прикладная информатика профиль «Разработка мобильных и веб- приложений» (прием иностранных граждан и лиц без гражданства) (обучение на английском языке) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность профиль «Безопасность компьютерных систем»:full-time",
+          "title": "Информационная безопасность профиль «Безопасность компьютерных систем»",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 22,
+          "admission_totals": {
+            "budget_total": 22,
+            "paid_total": 5
+          },
+          "groups": [
+            {
+              "id": "29074814-fc19-564c-a20f-68c5df4c16f5",
+              "official_id": "10.03.01:full-time:paid:general:0c48bb04ae210000",
+              "title": "Информационная безопасность профиль «Безопасность компьютерных систем» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "11.03.02:Инфокоммуникационные технологии и системы связи профиль «Сети и устройства инфокоммуникаций»:full-time",
+          "title": "Инфокоммуникационные технологии и системы связи профиль «Сети и устройства инфокоммуникаций»",
+          "code": "11.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:Экономика профиль «Бухгалтерский учет и налоговый контроль»:full-time",
+          "title": "Экономика профиль «Бухгалтерский учет и налоговый контроль»",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": [
+            {
+              "id": "5b09240b-b3f0-5e5e-b9f1-8b6db3151feb",
+              "official_id": "38.03.01:full-time:paid:general:9eb64b22cf27116e",
+              "title": "Экономика профиль «Бухгалтерский учет и налоговый контроль» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент профиль «Менеджмент организации»:full-time",
+          "title": "Менеджмент профиль «Менеджмент организации»",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 1
+          },
+          "groups": [
+            {
+              "id": "311bd56b-9ad9-5dd1-946e-8c8aa55be1f1",
+              "official_id": "38.03.02:full-time:paid:general:517f32a75d952f3d",
+              "title": "Менеджмент профиль «Менеджмент организации» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент профиль «Менеджмент организации» (для иностранных граждан и лиц без гражданства):full-time",
+          "title": "Менеджмент профиль «Менеджмент организации» (для иностранных граждан и лиц без гражданства)",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 39,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 39
+          },
+          "groups": [
+            {
+              "id": "aec4ac85-c084-5aa2-8c14-4e23c1c58f7e",
+              "official_id": "38.03.02:full-time:paid:general:587626b5be4ee552",
+              "title": "Менеджмент профиль «Менеджмент организации» (для иностранных граждан и лиц без гражданства) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 39
+            }
+          ]
+        },
+        {
+          "source_key": "39.03.01:Социология профиль «Цифровая социология и социальная диагностика»:full-time",
+          "title": "Социология профиль «Цифровая социология и социальная диагностика»",
+          "code": "39.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 2
+          },
+          "groups": [
+            {
+              "id": "2c727a18-613f-52ee-b2e7-7cc4721a2709",
+              "official_id": "39.03.01:full-time:paid:general:161f5c2269f9d893",
+              "title": "Социология профиль «Цифровая социология и социальная диагностика» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция профиль «Общая юриспруденция»:full-time",
+          "title": "Юриспруденция профиль «Общая юриспруденция»",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "paid_total": 47
+          },
+          "groups": [
+            {
+              "id": "4d36cb24-8b5a-5f9f-b5c2-8e9f8cd5e232",
+              "official_id": "40.03.01:full-time:paid:general:47ee009014c34f7c",
+              "title": "Юриспруденция профиль «Общая юриспруденция» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 47
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.04:Политология профиль «Технологии управления политическими процессами»:full-time",
+          "title": "Политология профиль «Технологии управления политическими процессами»",
+          "code": "41.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 2
+          },
+          "groups": [
+            {
+              "id": "a4486829-bdff-5adb-9317-000c6207f3b7",
+              "official_id": "41.03.04:full-time:paid:general:4cd5761905822644",
+              "title": "Политология профиль «Технологии управления политическими процессами» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "41.03.05:Международные отношения профиль «Международные отношения и внешняя политика»:full-time",
+          "title": "Международные отношения профиль «Международные отношения и внешняя политика»",
+          "code": "41.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 1
+          },
+          "groups": [
+            {
+              "id": "358f380e-600b-538d-b9dd-0b90636d5693",
+              "official_id": "41.03.05:full-time:paid:general:b6fc3fc71a3b442c",
+              "title": "Международные отношения профиль «Международные отношения и внешняя политика» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью профиль «Маркетинговые коммуникации и PR в цифровой среде»:full-time",
+          "title": "Реклама и связи с общественностью профиль «Маркетинговые коммуникации и PR в цифровой среде»",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 11
+          },
+          "groups": [
+            {
+              "id": "4827bc91-1377-5fb8-8c9b-60228493e803",
+              "official_id": "42.03.01:full-time:paid:general:7e6bdc6365e21dd6",
+              "title": "Реклама и связи с общественностью профиль «Маркетинговые коммуникации и PR в цифровой среде» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 11
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.02:Журналистика профиль «Современные средства массовой информации»:full-time",
+          "title": "Журналистика профиль «Современные средства массовой информации»",
+          "code": "42.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 10
+          },
+          "groups": [
+            {
+              "id": "92c26b5b-a143-588c-8e60-8b8afb938283",
+              "official_id": "42.03.02:full-time:paid:general:63f82f6bd7720c84",
+              "title": "Журналистика профиль «Современные средства массовой информации» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "43.03.01:Сервис профиль «Гостиничный и ресторанный бизнес»:full-time",
+          "title": "Сервис профиль «Гостиничный и ресторанный бизнес»",
+          "code": "43.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.02:Туризм профиль «Организация и управление в индустрии гостеприимства»:full-time",
+          "title": "Туризм профиль «Организация и управление в индустрии гостеприимства»",
+          "code": "43.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 20
+          },
+          "groups": [
+            {
+              "id": "1f24125e-4cee-5911-8d81-8f6ef3c6fbef",
+              "official_id": "43.03.02:full-time:paid:general:dc622aa2ebfdb66d",
+              "title": "Туризм профиль «Организация и управление в индустрии гостеприимства» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование:full-time",
+          "title": "Педагогическое образование",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 77,
+          "admission_totals": {
+            "budget_total": 77,
+            "paid_total": 33
+          },
+          "groups": [
+            {
+              "id": "4db9dd2b-e5b0-5f28-93a4-a90de657d233",
+              "official_id": "44.03.01:full-time:paid:general:6a2054233b360158",
+              "title": "Педагогическое образование · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 33
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование профиль «Дошкольная дефектология»:full-time",
+          "title": "Специальное (дефектологическое) образование профиль «Дошкольная дефектология»",
+          "code": "44.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5
+          },
+          "groups": [
+            {
+              "id": "583d2a7a-1fd5-5f58-931f-82f06893aa9c",
+              "official_id": "44.03.03:full-time:paid:general:c35785b4e96550ba",
+              "title": "Специальное (дефектологическое) образование профиль «Дошкольная дефектология» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "46.03.02:Документоведение и архивоведение профиль «Информационно- аналитическая деятельность и цифровизация информационных ресурсов»:full-time",
+          "title": "Документоведение и архивоведение профиль «Информационно- аналитическая деятельность и цифровизация информационных ресурсов»",
+          "code": "46.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "paid_total": 2
+          },
+          "groups": [
+            {
+              "id": "762023cf-ff70-5bbe-90d3-9cf1da87bf76",
+              "official_id": "46.03.02:full-time:paid:general:1d2255ef0fb0bf56",
+              "title": "Документоведение и архивоведение профиль «Информационно- аналитическая деятельность и цифровизация информационных ресурсов» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "51.03.04:Музеология и охрана объектов культурного и природного наследия профиль «Музейно- экскурсионная деятельность и историко-культурное наследие»:full-time",
+          "title": "Музеология и охрана объектов культурного и природного наследия профиль «Музейно- экскурсионная деятельность и историко-культурное наследие»",
+          "code": "51.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 2
+          },
+          "groups": [
+            {
+              "id": "6b4a79ce-bcb3-5f2f-9e5c-c840d47c6419",
+              "official_id": "51.03.04:full-time:paid:general:73d0f17b36d248b6",
+              "title": "Музеология и охрана объектов культурного и природного наследия профиль «Музейно- экскурсионная деятельность и историко-культурное наследие» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "51.03.06:Библиотечно- информационная деятельность профиль «Информационно- аналитическая деятельность и цифровизация информационных ресурсов»:full-time",
+          "title": "Библиотечно- информационная деятельность профиль «Информационно- аналитическая деятельность и цифровизация информационных ресурсов»",
+          "code": "51.03.06",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": 0
+          },
+          "groups": []
+        },
+        {
+          "source_key": "53.03.02:Музыкально- инструментальное искусство:full-time",
+          "title": "Музыкально- инструментальное искусство",
+          "code": "53.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": 0
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "tsutmb-bachelor-part-time-plan-2026",
+      "university_id": "miccedu-284",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Тамбовский государственный университет имени Г.Р. Державина\"",
+      "university_url": "http://www.tsutmb.ru",
+      "region": "Тамбовская область",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "tsutmb-bachelor-part-time-plan-2026",
+      "study_form": "part-time",
+      "url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "final_url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "original_sha256": "5a0479b8024511117c173051c14125f82a3a7758da1cf7a1f2014487f9ff51e4",
+      "fetched_at": "2026-12-05T12:56:40.385302+00:00",
+      "checked_at": "2026-12-05T12:56:40.385302+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "tsutmb-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "34.03.01:Сестринское дело:part-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция профиль «Общая юриспруденция»:part-time"
+        }
+      ],
+      "review_method": "Official Derzhavin Tambov State University 2026 bachelor/specialist place plan without quotas (https://www.tsutmb.ru/.../NP_Cifri_priema_BS_2026.pdf). The appendix publishes the budget total and paid places for each programme and study form. Quota groups are not published in this document and are not invented. Profile sub-row groups and titles split across pages are skipped where the programme identity cannot be reconstructed unambiguously (for example 44.03.02, 44.03.05, 45.03.01, 45.03.02, 46.03.01, 37.05.02, 38.03.01 first profile, 49.03.01/49.03.02 and 54.03.01).",
+      "programs": [
+        {
+          "source_key": "34.03.01:Сестринское дело:part-time",
+          "title": "Сестринское дело",
+          "code": "34.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": [
+            {
+              "id": "f9db7bfe-ff36-5298-8790-240458ff2536",
+              "official_id": "34.03.01:part-time:paid:general:ed53548d048e43b3",
+              "title": "Сестринское дело · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция профиль «Общая юриспруденция»:part-time",
+          "title": "Юриспруденция профиль «Общая юриспруденция»",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 14
+          },
+          "groups": [
+            {
+              "id": "c5323689-1586-574e-acf5-3c70e415bceb",
+              "official_id": "40.03.01:part-time:paid:general:47ee009014c34f7c",
+              "title": "Юриспруденция профиль «Общая юриспруденция» · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 14
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "tsutmb-bachelor-extramural-plan-2026",
+      "university_id": "miccedu-284",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Тамбовский государственный университет имени Г.Р. Державина\"",
+      "university_url": "http://www.tsutmb.ru",
+      "region": "Тамбовская область",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "tsutmb-bachelor-extramural-plan-2026",
+      "study_form": "extramural",
+      "url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "final_url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "original_sha256": "5a0479b8024511117c173051c14125f82a3a7758da1cf7a1f2014487f9ff51e4",
+      "fetched_at": "2026-12-05T12:56:40.385302+00:00",
+      "checked_at": "2026-12-05T12:56:40.385302+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "tsutmb-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "40.03.01:Юриспруденция профиль «Общая юриспруденция»:extramural"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью профиль «Маркетинговые коммуникации и PR в цифровой среде»:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование:extramural"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование профиль «Дошкольная дефектология»:extramural"
+        },
+        {
+          "source_key": "52.03.01:Хореографическое искусство профиль «Танцевально- эстетическая педагогика»:extramural"
+        }
+      ],
+      "review_method": "Official Derzhavin Tambov State University 2026 bachelor/specialist place plan without quotas (https://www.tsutmb.ru/.../NP_Cifri_priema_BS_2026.pdf). The appendix publishes the budget total and paid places for each programme and study form. Quota groups are not published in this document and are not invented. Profile sub-row groups and titles split across pages are skipped where the programme identity cannot be reconstructed unambiguously (for example 44.03.02, 44.03.05, 45.03.01, 45.03.02, 46.03.01, 37.05.02, 38.03.01 first profile, 49.03.01/49.03.02 and 54.03.01).",
+      "programs": [
+        {
+          "source_key": "40.03.01:Юриспруденция профиль «Общая юриспруденция»:extramural",
+          "title": "Юриспруденция профиль «Общая юриспруденция»",
+          "code": "40.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": [
+            {
+              "id": "301c9d5c-36b9-5d27-9d8d-9273f93a8bd2",
+              "official_id": "40.03.01:extramural:paid:general:47ee009014c34f7c",
+              "title": "Юриспруденция профиль «Общая юриспруденция» · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью профиль «Маркетинговые коммуникации и PR в цифровой среде»:extramural",
+          "title": "Реклама и связи с общественностью профиль «Маркетинговые коммуникации и PR в цифровой среде»",
+          "code": "42.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "paid_total": 15
+          },
+          "groups": [
+            {
+              "id": "d95a9265-9005-58a2-9b8f-4ab1696b965b",
+              "official_id": "42.03.01:extramural:paid:general:7e6bdc6365e21dd6",
+              "title": "Реклама и связи с общественностью профиль «Маркетинговые коммуникации и PR в цифровой среде» · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование:extramural",
+          "title": "Педагогическое образование",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10
+          },
+          "groups": [
+            {
+              "id": "9594f5a8-f489-56a1-b6ec-e716ad8d6f25",
+              "official_id": "44.03.01:extramural:paid:general:6a2054233b360158",
+              "title": "Педагогическое образование · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование профиль «Дошкольная дефектология»:extramural",
+          "title": "Специальное (дефектологическое) образование профиль «Дошкольная дефектология»",
+          "code": "44.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28,
+            "paid_total": 30
+          },
+          "groups": [
+            {
+              "id": "0306f7ce-e987-5158-87b6-8833c15f93ab",
+              "official_id": "44.03.03:extramural:paid:general:c35785b4e96550ba",
+              "title": "Специальное (дефектологическое) образование профиль «Дошкольная дефектология» · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "52.03.01:Хореографическое искусство профиль «Танцевально- эстетическая педагогика»:extramural",
+          "title": "Хореографическое искусство профиль «Танцевально- эстетическая педагогика»",
+          "code": "52.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 25
+          },
+          "groups": [
+            {
+              "id": "2a4da205-2fa8-5748-9316-0bc172417768",
+              "official_id": "52.03.01:extramural:paid:general:19233954eb4a030f",
+              "title": "Хореографическое искусство профиль «Танцевально- эстетическая педагогика» · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "tsutmb-specialist-full-time-plan-2026",
+      "university_id": "miccedu-284",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Тамбовский государственный университет имени Г.Р. Державина\"",
+      "university_url": "http://www.tsutmb.ru",
+      "region": "Тамбовская область",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "tsutmb-specialist-full-time-plan-2026",
+      "study_form": "full-time",
+      "url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "final_url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "original_sha256": "5a0479b8024511117c173051c14125f82a3a7758da1cf7a1f2014487f9ff51e4",
+      "fetched_at": "2026-12-05T12:56:40.385302+00:00",
+      "checked_at": "2026-12-05T12:56:40.385302+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "tsutmb-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "31.05.01:Лечебное дело профиль «Лечебное дело»:full-time"
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело профиль «Лечебное дело» (прием иностранных граждан и лиц без гражданства) (обучение на иностранном (английском/французском) языке):full-time"
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело профиль «Лечебное дело» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке):full-time"
+        },
+        {
+          "source_key": "31.05.02:Педиатрия профиль «Педиатрия»:full-time"
+        },
+        {
+          "source_key": "31.05.03:Стоматология профиль «Стоматология»:full-time"
+        },
+        {
+          "source_key": "31.05.03:Стоматология профиль «Стоматология» (прием иностранных граждан и лиц без гражданства) (обучение на иностранном (английском/французском) языке):full-time"
+        },
+        {
+          "source_key": "31.05.03:Стоматология профиль «Стоматология» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке):full-time"
+        },
+        {
+          "source_key": "33.05.01:Фармация профиль «Фармация»:full-time"
+        },
+        {
+          "source_key": "33.05.01:Фармация профиль «Фармация» (прием иностранных граждан и лиц без гражданства) (обучение на французском языке):full-time"
+        },
+        {
+          "source_key": "33.05.01:Фармация профиль «Фармация» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке):full-time"
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология профиль «Психодиагностика и психологическое консультирование»:full-time"
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности специализация «Уголовно-правовая»:full-time"
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность специализации «Судебная деятельность», «Прокурорская деятельность»:full-time"
+        },
+        {
+          "source_key": "52.05.01:Актерское искусство специализация «Артист драматического театра и кино»:full-time"
+        }
+      ],
+      "review_method": "Official Derzhavin Tambov State University 2026 bachelor/specialist place plan without quotas (https://www.tsutmb.ru/.../NP_Cifri_priema_BS_2026.pdf). The appendix publishes the budget total and paid places for each programme and study form. Quota groups are not published in this document and are not invented. Profile sub-row groups and titles split across pages are skipped where the programme identity cannot be reconstructed unambiguously (for example 44.03.02, 44.03.05, 45.03.01, 45.03.02, 46.03.01, 37.05.02, 38.03.01 first profile, 49.03.01/49.03.02 and 54.03.01).",
+      "programs": [
+        {
+          "source_key": "31.05.01:Лечебное дело профиль «Лечебное дело»:full-time",
+          "title": "Лечебное дело профиль «Лечебное дело»",
+          "code": "31.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 58,
+          "admission_totals": {
+            "budget_total": 58,
+            "paid_total": 100
+          },
+          "groups": [
+            {
+              "id": "29beff5f-9169-59c7-a0bf-487bd7ad8109",
+              "official_id": "31.05.01:full-time:paid:general:5d614f42f45048d8",
+              "title": "Лечебное дело профиль «Лечебное дело» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело профиль «Лечебное дело» (прием иностранных граждан и лиц без гражданства) (обучение на иностранном (английском/французском) языке):full-time",
+          "title": "Лечебное дело профиль «Лечебное дело» (прием иностранных граждан и лиц без гражданства) (обучение на иностранном (английском/французском) языке)",
+          "code": "31.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 475,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 475
+          },
+          "groups": [
+            {
+              "id": "941062a0-bd7b-56ca-b9d5-3d962b7b9f27",
+              "official_id": "31.05.01:full-time:paid:general:5de30cba7dad4c72",
+              "title": "Лечебное дело профиль «Лечебное дело» (прием иностранных граждан и лиц без гражданства) (обучение на иностранном (английском/французском) языке) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 475
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело профиль «Лечебное дело» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке):full-time",
+          "title": "Лечебное дело профиль «Лечебное дело» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке)",
+          "code": "31.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 120,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 120
+          },
+          "groups": [
+            {
+              "id": "abefff01-1f1c-5584-841c-ef95d4085efe",
+              "official_id": "31.05.01:full-time:paid:general:030f4cc8fd1d6d49",
+              "title": "Лечебное дело профиль «Лечебное дело» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 120
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.02:Педиатрия профиль «Педиатрия»:full-time",
+          "title": "Педиатрия профиль «Педиатрия»",
+          "code": "31.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 30
+          },
+          "groups": [
+            {
+              "id": "17101cb7-ffe0-58bf-8298-57de4ad722a5",
+              "official_id": "31.05.02:full-time:paid:general:2f5518622549b3d9",
+              "title": "Педиатрия профиль «Педиатрия» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.03:Стоматология профиль «Стоматология»:full-time",
+          "title": "Стоматология профиль «Стоматология»",
+          "code": "31.05.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 100,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 100
+          },
+          "groups": [
+            {
+              "id": "c729f418-3cf3-5b69-9ef0-bb8d840d15a2",
+              "official_id": "31.05.03:full-time:paid:general:0918dc10760957fc",
+              "title": "Стоматология профиль «Стоматология» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 100
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.03:Стоматология профиль «Стоматология» (прием иностранных граждан и лиц без гражданства) (обучение на иностранном (английском/французском) языке):full-time",
+          "title": "Стоматология профиль «Стоматология» (прием иностранных граждан и лиц без гражданства) (обучение на иностранном (английском/французском) языке)",
+          "code": "31.05.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 128,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 128
+          },
+          "groups": [
+            {
+              "id": "181a72a4-e339-5bde-ad1b-0c8a3788372a",
+              "official_id": "31.05.03:full-time:paid:general:47fa22bb89884edc",
+              "title": "Стоматология профиль «Стоматология» (прием иностранных граждан и лиц без гражданства) (обучение на иностранном (английском/французском) языке) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 128
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.03:Стоматология профиль «Стоматология» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке):full-time",
+          "title": "Стоматология профиль «Стоматология» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке)",
+          "code": "31.05.03",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 19,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 19
+          },
+          "groups": [
+            {
+              "id": "5c6e2b2f-e72d-5878-960c-ded6c6545a7b",
+              "official_id": "31.05.03:full-time:paid:general:b21de2bbb5f15cb4",
+              "title": "Стоматология профиль «Стоматология» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 19
+            }
+          ]
+        },
+        {
+          "source_key": "33.05.01:Фармация профиль «Фармация»:full-time",
+          "title": "Фармация профиль «Фармация»",
+          "code": "33.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": [
+            {
+              "id": "2b3634e6-004e-5dee-9b9c-887b2dc4a13d",
+              "official_id": "33.05.01:full-time:paid:general:2c71cab30cd0ab43",
+              "title": "Фармация профиль «Фармация» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "33.05.01:Фармация профиль «Фармация» (прием иностранных граждан и лиц без гражданства) (обучение на французском языке):full-time",
+          "title": "Фармация профиль «Фармация» (прием иностранных граждан и лиц без гражданства) (обучение на французском языке)",
+          "code": "33.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30
+          },
+          "groups": [
+            {
+              "id": "a8b439d5-895d-5f49-8b87-c7309f884cf5",
+              "official_id": "33.05.01:full-time:paid:general:56ee6755001a1aa0",
+              "title": "Фармация профиль «Фармация» (прием иностранных граждан и лиц без гражданства) (обучение на французском языке) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "33.05.01:Фармация профиль «Фармация» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке):full-time",
+          "title": "Фармация профиль «Фармация» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке)",
+          "code": "33.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 10
+          },
+          "groups": [
+            {
+              "id": "97b9219c-d796-5ae5-be55-2bbf46b34341",
+              "official_id": "33.05.01:full-time:paid:general:9023ff4eea41aece",
+              "title": "Фармация профиль «Фармация» (прием иностранных граждан и лиц без гражданства) (обучение на русском языке) · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология профиль «Психодиагностика и психологическое консультирование»:full-time",
+          "title": "Клиническая психология профиль «Психодиагностика и психологическое консультирование»",
+          "code": "37.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 10
+          },
+          "groups": [
+            {
+              "id": "b6e704c6-b39c-5405-97f6-888b145da702",
+              "official_id": "37.05.01:full-time:paid:general:673157aad101ce52",
+              "title": "Клиническая психология профиль «Психодиагностика и психологическое консультирование» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности специализация «Уголовно-правовая»:full-time",
+          "title": "Правовое обеспечение национальной безопасности специализация «Уголовно-правовая»",
+          "code": "40.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 3,
+          "admission_totals": {
+            "budget_total": 3,
+            "paid_total": 53
+          },
+          "groups": [
+            {
+              "id": "76aa1ebf-8006-5c38-8b11-5a6cdfd72cc4",
+              "official_id": "40.05.01:full-time:paid:general:dce03834cd68f7ef",
+              "title": "Правовое обеспечение национальной безопасности специализация «Уголовно-правовая» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 53
+            }
+          ]
+        },
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность специализации «Судебная деятельность», «Прокурорская деятельность»:full-time",
+          "title": "Судебная и прокурорская деятельность специализации «Судебная деятельность», «Прокурорская деятельность»",
+          "code": "40.05.04",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 33,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 33
+          },
+          "groups": [
+            {
+              "id": "35a8b8da-70e6-5f81-8d63-cbb5d1549c56",
+              "official_id": "40.05.04:full-time:paid:general:21aac01b9700729f",
+              "title": "Судебная и прокурорская деятельность специализации «Судебная деятельность», «Прокурорская деятельность» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 33
+            }
+          ]
+        },
+        {
+          "source_key": "52.05.01:Актерское искусство специализация «Артист драматического театра и кино»:full-time",
+          "title": "Актерское искусство специализация «Артист драматического театра и кино»",
+          "code": "52.05.01",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": [
+            {
+              "id": "02caac65-72b3-5be0-9258-264d73ef2cb4",
+              "official_id": "52.05.01:full-time:paid:general:9fae62a73d630e2d",
+              "title": "Актерское искусство специализация «Артист драматического театра и кино» · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "tsutmb-specialist-part-time-plan-2026",
+      "university_id": "miccedu-284",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Тамбовский государственный университет имени Г.Р. Державина\"",
+      "university_url": "http://www.tsutmb.ru",
+      "region": "Тамбовская область",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "tsutmb-specialist-part-time-plan-2026",
+      "study_form": "part-time",
+      "url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "final_url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "original_sha256": "5a0479b8024511117c173051c14125f82a3a7758da1cf7a1f2014487f9ff51e4",
+      "fetched_at": "2026-12-05T12:56:40.385302+00:00",
+      "checked_at": "2026-12-05T12:56:40.385302+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "tsutmb-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности специализация «Уголовно-правовая»:part-time"
+        }
+      ],
+      "review_method": "Official Derzhavin Tambov State University 2026 bachelor/specialist place plan without quotas (https://www.tsutmb.ru/.../NP_Cifri_priema_BS_2026.pdf). The appendix publishes the budget total and paid places for each programme and study form. Quota groups are not published in this document and are not invented. Profile sub-row groups and titles split across pages are skipped where the programme identity cannot be reconstructed unambiguously (for example 44.03.02, 44.03.05, 45.03.01, 45.03.02, 46.03.01, 37.05.02, 38.03.01 first profile, 49.03.01/49.03.02 and 54.03.01).",
+      "programs": [
+        {
+          "source_key": "40.05.01:Правовое обеспечение национальной безопасности специализация «Уголовно-правовая»:part-time",
+          "title": "Правовое обеспечение национальной безопасности специализация «Уголовно-правовая»",
+          "code": "40.05.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 20
+          },
+          "groups": [
+            {
+              "id": "03598795-29f1-5314-b52b-a5e6d7ca875e",
+              "official_id": "40.05.01:part-time:paid:general:dce03834cd68f7ef",
+              "title": "Правовое обеспечение национальной безопасности специализация «Уголовно-правовая» · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 20
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "tsutmb-specialist-extramural-plan-2026",
+      "university_id": "miccedu-284",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Тамбовский государственный университет имени Г.Р. Державина\"",
+      "university_url": "http://www.tsutmb.ru",
+      "region": "Тамбовская область",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "tsutmb-specialist-extramural-plan-2026",
+      "study_form": "extramural",
+      "url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "final_url": "https://www.tsutmb.ru/upload/iblock/e98/1up1nzl5ap3n05frifqh5o9t3wtajs05/NP_Cifri_priema_BS_2026.pdf",
+      "original_sha256": "5a0479b8024511117c173051c14125f82a3a7758da1cf7a1f2014487f9ff51e4",
+      "fetched_at": "2026-12-05T12:56:40.385302+00:00",
+      "checked_at": "2026-12-05T12:56:40.385302+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "tsutmb-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность специализации «Судебная деятельность», «Прокурорская деятельность»:extramural"
+        },
+        {
+          "source_key": "51.05.01:Звукорежиссура культурно-массовых представлений и концертных программ специализация «Звукорежиссура зрелищных программ»:extramural"
+        }
+      ],
+      "review_method": "Official Derzhavin Tambov State University 2026 bachelor/specialist place plan without quotas (https://www.tsutmb.ru/.../NP_Cifri_priema_BS_2026.pdf). The appendix publishes the budget total and paid places for each programme and study form. Quota groups are not published in this document and are not invented. Profile sub-row groups and titles split across pages are skipped where the programme identity cannot be reconstructed unambiguously (for example 44.03.02, 44.03.05, 45.03.01, 45.03.02, 46.03.01, 37.05.02, 38.03.01 first profile, 49.03.01/49.03.02 and 54.03.01).",
+      "programs": [
+        {
+          "source_key": "40.05.04:Судебная и прокурорская деятельность специализации «Судебная деятельность», «Прокурорская деятельность»:extramural",
+          "title": "Судебная и прокурорская деятельность специализации «Судебная деятельность», «Прокурорская деятельность»",
+          "code": "40.05.04",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 37,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 37
+          },
+          "groups": [
+            {
+              "id": "ed747d07-e492-52c4-a0d0-a77996e90f1c",
+              "official_id": "40.05.04:extramural:paid:general:21aac01b9700729f",
+              "title": "Судебная и прокурорская деятельность специализации «Судебная деятельность», «Прокурорская деятельность» · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 37
+            }
+          ]
+        },
+        {
+          "source_key": "51.05.01:Звукорежиссура культурно-массовых представлений и концертных программ специализация «Звукорежиссура зрелищных программ»:extramural",
+          "title": "Звукорежиссура культурно-массовых представлений и концертных программ специализация «Звукорежиссура зрелищных программ»",
+          "code": "51.05.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 15
+          },
+          "groups": [
+            {
+              "id": "87dc652e-756a-543d-9da7-a8392fd0f845",
+              "official_id": "51.05.01:extramural:paid:general:b869bfa6f772681a",
+              "title": "Звукорежиссура культурно-массовых представлений и концертных программ специализация «Звукорежиссура зрелищных программ» · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

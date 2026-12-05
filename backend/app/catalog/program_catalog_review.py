@@ -5819,6 +5819,153 @@ def lgtu_kcp_2026(body, review):
 PDF_EXTRACTORS['lgtu-kcp-2026-v1'] = lgtu_kcp_2026
 
 
+TSUTMB_FORMS = (('full-time', 'total_ft', 'paid_ft'),
+                ('part-time', 'total_pt', 'paid_pt'),
+                ('extramural', 'total_ext', 'paid_ext'))
+TSUTMB_TITLE_STOP = ('ИТОГО', 'ИНСТИТУТ', 'информация будет', 'Ректор', 'Утверждаю')
+
+
+def _tsutmb_title(text):
+    return clean(re.sub(r'\b\d{1,4}\b', ' ', text))
+
+
+def tsutmb_plan_2026(body, review):
+    """Derzhavin Tambov State University's official 2026 place plan.
+
+    The "without quotas" appendix publishes only the budget total and paid
+    places for each programme and study form, so quota groups are not invented.
+    Profile sub-rows and titles split across pages are skipped when the
+    published programme identity cannot be reconstructed unambiguously.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+    if review['university_id'] != 'miccedu-284' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'part-time', 'extramural'):
+        raise ValueError('catalog_university_scope_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_document') from error
+    full_text = clean(' '.join((page.extract_text() or '') for page in pdf.pages))
+    if '2026' not in full_text or 'без указания квот' not in full_text:
+        raise ValueError('catalog_campaign_mismatch')
+    bands = {'total_ft': (200, 222), 'total_pt': (240, 262), 'total_ext': (278, 296),
+             'paid_ft': (718, 742), 'paid_pt': (753, 778), 'paid_ext': (788, 812)}
+    code_re = re.compile(r'\b\d{2}\.\d{2}\.\d{2}\b')
+    rows = []
+    pending = []
+    for page in pdf.pages:
+        fragments = []
+
+        def visit(fragment, cm, tm, font_dict, font_size):
+            if fragment.strip():
+                fragments.append((round(tm[5], 1), round(tm[4], 1), fragment.strip()))
+
+        page.extract_text(visitor_text=visit)
+        coords = []
+        lines = []
+        for y, x, fragment in sorted(fragments, key=lambda f: (-f[0], f[1])):
+            if lines and abs(lines[-1][0] - y) <= 2.2:
+                lines[-1][1].append((x, fragment))
+            else:
+                lines.append((y, [(x, fragment)]))
+        for y, chunks in lines:
+            piece = ''.join(item for x, item in chunks if 135 <= x < 195).replace(' ', '')
+            if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', piece):
+                continue
+            values = {}
+            for key, (low, high) in bands.items():
+                digits = ''.join(item for xx, item in chunks
+                                 if low <= xx <= high and item.isdigit())
+                values[key] = int(digits) if digits else 0
+            coords.append((piece, values))
+        text_lines = [line.strip() for line in (page.extract_text() or '').splitlines() if line.strip()]
+        first_code = next((i for i, line in enumerate(text_lines) if code_re.search(line)), None)
+        if first_code is None:
+            continue
+        header_end = max(i for i in range(first_code) if text_lines[i].startswith('обучения'))
+        data_lines = text_lines[header_end + 1:]
+        if pending:
+            data_lines = pending + data_lines
+            pending = []
+        titles = []
+        buffer = []
+        just_emitted = False
+        in_subrows = False
+        for line in data_lines:
+            match = code_re.search(line)
+            if match:
+                titles.append((match.group(0), clean(' '.join(buffer + [line[:match.start()]]))))
+                buffer = []
+                just_emitted = True
+                in_subrows = False
+                continue
+            if just_emitted:
+                if line.startswith(('профиль', 'специализация')):
+                    just_emitted = False
+                    in_subrows = True
+                    if re.search(r'\d', line):
+                        in_subrows = False
+                    continue
+                just_emitted = False
+                buffer.append(line)
+                continue
+            if in_subrows:
+                if re.search(r'\d', line):
+                    in_subrows = False
+                continue
+            buffer.append(line)
+        if buffer:
+            pending = buffer
+        if len(coords) != len(titles) or [c for c, _ in coords] != [t for t, _ in titles]:
+            raise ValueError('catalog_source_structure_changed')
+        for (code, values), (_, title) in zip(coords, titles):
+            rows.append((code, title, values))
+    records = []
+    for code, raw_title, values in rows:
+        suffix = code.split('.')[1]
+        level = {'03': 'bachelor', '05': 'specialist'}.get(suffix)
+        if level != review['level']:
+            continue
+        title = _tsutmb_title(raw_title)
+        if (not title or len(title) > 300 or any(stop in title for stop in TSUTMB_TITLE_STOP)
+                or any(char.isdigit() for char in title)
+                or title.startswith(('профиль', 'специализация', 'деятельности»',
+                                     'тренировка»', 'образование (', 'технологиях)'))
+                or title.count('профиль') + title.count('специализация') > 1
+                or title.endswith(('и', 'в', 'на', 'с', 'по', 'для', 'служебной',
+                                   'Спортивная', 'Педагогическое', 'профиль',
+                                   'специализация', 'деятельности»', 'тренировка»'))):
+            continue
+        total_key = next(key for row_form, key, _ in TSUTMB_FORMS if row_form == form)
+        paid_key = next(key for row_form, _, key in TSUTMB_FORMS if row_form == form)
+        budget = values[total_key]
+        paid = values[paid_key]
+        if not budget and not paid:
+            continue
+        source_key = f'{code}:{title}:{form}'
+        if len(source_key) > 300 or any(record['source_key'] == source_key for record in records):
+            continue
+        totals = dict(budget_total=budget, paid_total=paid)
+        record = _record(source_key, title, code, form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        _attach_place_groups(record, review, code, form, title, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['tsutmb-plan-2026-v1'] = tsutmb_plan_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
