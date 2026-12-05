@@ -5265,6 +5265,138 @@ def ispu_places_2026(doc, review):
 EXTRACTORS['ispu-places-2026-v1'] = ispu_places_2026
 
 
+KGASU_SECTIONS = {
+    'Бакалавриат (Очная форма обучения)': ('bachelor', 'full-time'),
+    'Специалитет (Очная форма обучения)': ('specialist', 'full-time'),
+    'Бакалавриат (Заочная форма обучения)': ('bachelor', 'extramural'),
+    'Бакалавриат (Очно-заочная форма обучения)': ('bachelor', 'part-time'),
+}
+
+
+def _kgasu_section(cells):
+    if len(cells) != 1:
+        return None
+    return KGASU_SECTIONS.get(clean(cells[0].get_text(' ', strip=True)))
+
+
+def _kgasu_budget(table):
+    rows = {}
+    section = None
+    for tr in table.find_all('tr'):
+        cells = tr.find_all(['th', 'td'], recursive=False)
+        found = _kgasu_section(cells)
+        if found:
+            section = found
+            continue
+        if not section or len(cells) != 7:
+            continue
+        code = clean(cells[0].get_text(' ', strip=True))
+        if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            continue
+        title = clean(cells[1].get_text(' ', strip=True))
+        special = _places(cells[2])
+        target_match = re.match(r'\s*(\d+)', clean(cells[3].get_text(' ', strip=True)))
+        target = int(target_match.group(1)) if target_match else 0
+        separate = _places(cells[4])
+        general = _places(cells[5])
+        total = _places(cells[6])
+        if total != special + target + separate + general:
+            raise ValueError('catalog_source_structure_changed')
+        key = (section, code)
+        if key in rows:
+            raise ValueError('catalog_program_identity_ambiguous')
+        rows[key] = dict(title=title, total=total, general=general, special=special,
+                         separate=separate, target=target, paid=0)
+    return rows
+
+
+def _kgasu_paid(table):
+    rows = {}
+    section = None
+    for tr in table.find_all('tr'):
+        cells = tr.find_all(['th', 'td'], recursive=False)
+        found = _kgasu_section(cells)
+        if found:
+            section = found
+            continue
+        if not section or len(cells) != 3:
+            continue
+        code = clean(cells[0].get_text(' ', strip=True))
+        if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            continue
+        title = clean(cells[1].get_text(' ', strip=True))
+        match = re.match(r'\s*(\d+)', clean(cells[2].get_text(' ', strip=True)))
+        if match is None:
+            raise ValueError('catalog_invalid_places')
+        key = (section, code)
+        if key in rows:
+            raise ValueError('catalog_program_identity_ambiguous')
+        rows[key] = dict(title=title, paid=int(match.group(1)))
+    return rows
+
+
+def kgasu_kcp_2026(doc, review):
+    """Kazan State University of Architecture and Civil Engineering 2026 plan.
+
+    The page publishes a budget table with special, target, separate and
+    general places, and a paid table. Programme-level rows close to their
+    published totals; profile rows are subtotals of the same programme and are
+    not published separately. Sections delimit level and study form.
+    """
+    if review['university_id'] != 'miccedu-86' or review['level'] not in ('bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in ('full-time', 'extramural', 'part-time'):
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест' not in text or str(review['year']) not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    tables = doc.find_all('table')
+    if len(tables) != 3:
+        raise ValueError('catalog_source_structure_changed')
+    budget = _kgasu_budget(tables[1])
+    paid = _kgasu_paid(tables[2])
+    scope = (review['level'], form)
+    records = []
+    for key in sorted(set(budget) | set(paid)):
+        if key[0] != scope:
+            continue
+        code = key[1]
+        source = budget.get(key) or paid[key]
+        title = source['title']
+        values = budget.get(key, dict(total=0, general=0, special=0,
+                                      separate=0, target=0, paid=0))
+        paid_total = paid.get(key, {}).get('paid', 0)
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f'{code}:{title}:{form}'
+        if len(source_key) > 300 or any(record['source_key'] == source_key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=values['total'], paid_total=paid_total,
+                      special_quota=values['special'], separate_quota=values['separate'],
+                      target_quota=values['target'])
+        record = _record(source_key, title, code, form, totals)
+        if values['total'] > 0:
+            record['funding'], record['seats'] = 'budget', values['total']
+        elif paid_total > 0:
+            record['funding'], record['seats'] = 'paid', paid_total
+        else:
+            continue
+        _attach_place_groups(record, review, code, form, title,
+                             general=values['general'], special=values['special'],
+                             separate=values['separate'], target=values['target'],
+                             paid=paid_total)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['kgasu-kcp-2026-v1'] = kgasu_kcp_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

@@ -120,6 +120,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'ivgu-bachelor-full-time-kcp-2026', 'ivgu-bachelor-part-time-kcp-2026',
         'ivgu-specialist-full-time-kcp-2026',
         'kemsu-bachelor-places-2026', 'kemsu-specialist-places-2026',
+        'kgasu-bachelor-extramural-kcp-2026', 'kgasu-bachelor-full-time-kcp-2026',
+        'kgasu-bachelor-part-time-kcp-2026', 'kgasu-specialist-full-time-kcp-2026',
         'kgsu-bachelor-extramural-plan-2026', 'kgsu-bachelor-full-time-plan-2026',
         'kgsu-bachelor-part-time-plan-2026', 'kgsu-specialist-extramural-plan-2026',
         'kgsu-specialist-full-time-plan-2026',

@@ -114781,6 +114781,1131 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "kgasu-bachelor-full-time-kcp-2026",
+      "university_id": "miccedu-86",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "kgasu-bachelor-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Казанский государственный архитектурно-строительный университет\"",
+      "university_url": "https://www.kgasu.ru",
+      "region": "Республика Татарстан",
+      "url": "https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php",
+      "final_url": "https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php",
+      "original_sha256": "91b19f14329fcf6a55764cbcf48f74776994c4d6e8297e78d80debb3089e5f6f",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "kgasu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "07.03.01:Архитектура:full-time"
+        },
+        {
+          "source_key": "07.03.02:Реконструкция и реставрация архитектурного наследия Направленность: Реставрация объектов культурного наследия:full-time"
+        },
+        {
+          "source_key": "07.03.03:Дизайн архитектурной среды:full-time"
+        },
+        {
+          "source_key": "07.03.04:Градостроительство Направленность: Архитектура городской пространственной среды:full-time"
+        },
+        {
+          "source_key": "08.03.01:Строительство:full-time"
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии Направленность: Информационные системы и технологии в строительстве:full-time"
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника Направленность: Строительство и эксплуатация объектов теплоэнергетики и теплотехники:full-time"
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность Направленность: Инженерная защита окружающей среды:full-time"
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры Направленность: Городской кадастр:full-time"
+        },
+        {
+          "source_key": "23.03.01:Технологии транспортных процессов Направленность: Цифровые технологии в дорожном строительстве и организации движения:full-time"
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура Направленность: Ландшафтный дизайн:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time"
+        },
+        {
+          "source_key": "38.03.10:Жилищное хозяйство и коммунальная инфраструктура Направленность: Управление жилищным фондом:full-time"
+        },
+        {
+          "source_key": "54.03.01:Дизайн Направленность: Графический дизайн:full-time"
+        }
+      ],
+      "review_method": "Official Kazan State University of Architecture and Civil Engineering 2026 place page (https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php). Sections delimit level and study form. Programme-level rows publish special, target, separate, general and total budget places plus paid places and close to their totals; profile rows are subtotals of the same programme and are not duplicated. This review covers the full-time bachelor block.",
+      "programs": [
+        {
+          "source_key": "07.03.01:Архитектура:full-time",
+          "title": "Архитектура",
+          "code": "07.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 79,
+          "admission_totals": {
+            "budget_total": 79,
+            "paid_total": 194,
+            "special_quota": 8,
+            "separate_quota": 9,
+            "target_quota": 4
+          },
+          "groups": [
+            {
+              "id": "a26888d4-dbc6-5761-aca2-bd80f704382d",
+              "official_id": "07.03.01:full-time:budget:general:9fe78c578deeabc5",
+              "title": "Архитектура · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 58
+            },
+            {
+              "id": "35f1aa4d-c0e4-51e2-ac94-3ab5d34dcf56",
+              "official_id": "07.03.01:full-time:budget:special-quota:9fe78c578deeabc5",
+              "title": "Архитектура · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 8
+            },
+            {
+              "id": "6eb057b3-988a-569e-9093-9d1c8ce16008",
+              "official_id": "07.03.01:full-time:budget:separate-quota:9fe78c578deeabc5",
+              "title": "Архитектура · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 9
+            },
+            {
+              "id": "8bc4a547-b4bc-58c5-8dfc-ac4a34a3ec9b",
+              "official_id": "07.03.01:full-time:budget:target-quota:9fe78c578deeabc5",
+              "title": "Архитектура · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 4
+            },
+            {
+              "id": "eaa2c794-a07c-5045-8b89-815a976bba0f",
+              "official_id": "07.03.01:full-time:paid:general:9fe78c578deeabc5",
+              "title": "Архитектура · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 194
+            }
+          ]
+        },
+        {
+          "source_key": "07.03.02:Реконструкция и реставрация архитектурного наследия Направленность: Реставрация объектов культурного наследия:full-time",
+          "title": "Реконструкция и реставрация архитектурного наследия Направленность: Реставрация объектов культурного наследия",
+          "code": "07.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 55,
+            "special_quota": 2,
+            "separate_quota": 3,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "425671a3-f24b-51a1-bb1f-0c02e44399e0",
+              "official_id": "07.03.02:full-time:budget:general:bdf13031984cd71b",
+              "title": "Реконструкция и реставрация архитектурного наследия Направленность: Реставрация объектов культурного наследия · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 14
+            },
+            {
+              "id": "b9a0c1c3-8eb2-5e29-9878-38051f4b0cd0",
+              "official_id": "07.03.02:full-time:budget:special-quota:bdf13031984cd71b",
+              "title": "Реконструкция и реставрация архитектурного наследия Направленность: Реставрация объектов культурного наследия · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "cba3f456-de8b-5199-9032-b9ec40d477d6",
+              "official_id": "07.03.02:full-time:budget:separate-quota:bdf13031984cd71b",
+              "title": "Реконструкция и реставрация архитектурного наследия Направленность: Реставрация объектов культурного наследия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "e8e61b47-e7ba-55e5-b65a-877acbaab5cf",
+              "official_id": "07.03.02:full-time:budget:target-quota:bdf13031984cd71b",
+              "title": "Реконструкция и реставрация архитектурного наследия Направленность: Реставрация объектов культурного наследия · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "8e8c62aa-26f3-5cfd-89c0-8870c0d361de",
+              "official_id": "07.03.02:full-time:paid:general:bdf13031984cd71b",
+              "title": "Реконструкция и реставрация архитектурного наследия Направленность: Реставрация объектов культурного наследия · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 55
+            }
+          ]
+        },
+        {
+          "source_key": "07.03.03:Дизайн архитектурной среды:full-time",
+          "title": "Дизайн архитектурной среды",
+          "code": "07.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 27,
+            "special_quota": 3,
+            "separate_quota": 4,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "27a7f960-2539-5450-b0fb-68529cdabe5c",
+              "official_id": "07.03.03:full-time:budget:general:57583b8b2fa84cbc",
+              "title": "Дизайн архитектурной среды · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 17
+            },
+            {
+              "id": "d8d15b8e-53c7-5a09-a44b-2b1141ddcfab",
+              "official_id": "07.03.03:full-time:budget:special-quota:57583b8b2fa84cbc",
+              "title": "Дизайн архитектурной среды · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "6fa5c0f5-99ad-547b-a0cc-202a00d18f72",
+              "official_id": "07.03.03:full-time:budget:separate-quota:57583b8b2fa84cbc",
+              "title": "Дизайн архитектурной среды · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "53ae7d8d-4734-55b1-9d2e-5cf44d8310dd",
+              "official_id": "07.03.03:full-time:paid:general:57583b8b2fa84cbc",
+              "title": "Дизайн архитектурной среды · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 27
+            }
+          ]
+        },
+        {
+          "source_key": "07.03.04:Градостроительство Направленность: Архитектура городской пространственной среды:full-time",
+          "title": "Градостроительство Направленность: Архитектура городской пространственной среды",
+          "code": "07.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24,
+            "paid_total": 55,
+            "special_quota": 3,
+            "separate_quota": 4,
+            "target_quota": 1
+          },
+          "groups": [
+            {
+              "id": "ea01a0e7-2aca-5467-8167-08fbe4061681",
+              "official_id": "07.03.04:full-time:budget:general:338163bb588aeb3d",
+              "title": "Градостроительство Направленность: Архитектура городской пространственной среды · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "0fbbe0ab-bdc3-52b9-af87-74222d443681",
+              "official_id": "07.03.04:full-time:budget:special-quota:338163bb588aeb3d",
+              "title": "Градостроительство Направленность: Архитектура городской пространственной среды · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "b412105f-14e7-57eb-8f5d-ec76b9668b56",
+              "official_id": "07.03.04:full-time:budget:separate-quota:338163bb588aeb3d",
+              "title": "Градостроительство Направленность: Архитектура городской пространственной среды · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "64a3961f-7c8f-51ea-bc7f-4739d7719167",
+              "official_id": "07.03.04:full-time:budget:target-quota:338163bb588aeb3d",
+              "title": "Градостроительство Направленность: Архитектура городской пространственной среды · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            },
+            {
+              "id": "f8e3bdfc-a984-5c21-93f4-5e84a543c6be",
+              "official_id": "07.03.04:full-time:paid:general:338163bb588aeb3d",
+              "title": "Градостроительство Направленность: Архитектура городской пространственной среды · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 55
+            }
+          ]
+        },
+        {
+          "source_key": "08.03.01:Строительство:full-time",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 415,
+          "admission_totals": {
+            "budget_total": 415,
+            "paid_total": 217,
+            "special_quota": 42,
+            "separate_quota": 42,
+            "target_quota": 30
+          },
+          "groups": [
+            {
+              "id": "ce93ecf6-e29f-5085-aedd-8bd626f8dac6",
+              "official_id": "08.03.01:full-time:budget:general:cc14ffe117b6d47b",
+              "title": "Строительство · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 301
+            },
+            {
+              "id": "612fdb2d-0c95-5c3d-bd0e-18d6b8fe17e7",
+              "official_id": "08.03.01:full-time:budget:special-quota:cc14ffe117b6d47b",
+              "title": "Строительство · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 42
+            },
+            {
+              "id": "9ce18cf6-5ba7-5a1e-be78-5bda0c2ae9a2",
+              "official_id": "08.03.01:full-time:budget:separate-quota:cc14ffe117b6d47b",
+              "title": "Строительство · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 42
+            },
+            {
+              "id": "a6acc732-444d-59dd-b6a5-30ba946b084e",
+              "official_id": "08.03.01:full-time:budget:target-quota:cc14ffe117b6d47b",
+              "title": "Строительство · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 30
+            },
+            {
+              "id": "94192e64-9325-5aa7-86a5-b478795d83ed",
+              "official_id": "08.03.01:full-time:paid:general:cc14ffe117b6d47b",
+              "title": "Строительство · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 217
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.02:Информационные системы и технологии Направленность: Информационные системы и технологии в строительстве:full-time",
+          "title": "Информационные системы и технологии Направленность: Информационные системы и технологии в строительстве",
+          "code": "09.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 75,
+          "admission_totals": {
+            "budget_total": 75,
+            "paid_total": 25,
+            "special_quota": 8,
+            "separate_quota": 8,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c8071f0b-6034-55f6-a6f6-7d6d3303d4d4",
+              "official_id": "09.03.02:full-time:budget:general:0b2701907cdc423a",
+              "title": "Информационные системы и технологии Направленность: Информационные системы и технологии в строительстве · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 59
+            },
+            {
+              "id": "2b3b387d-324e-5a61-aa87-f43df0d9268a",
+              "official_id": "09.03.02:full-time:budget:special-quota:0b2701907cdc423a",
+              "title": "Информационные системы и технологии Направленность: Информационные системы и технологии в строительстве · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 8
+            },
+            {
+              "id": "2998f779-6c66-5ce1-b958-65d82f19171a",
+              "official_id": "09.03.02:full-time:budget:separate-quota:0b2701907cdc423a",
+              "title": "Информационные системы и технологии Направленность: Информационные системы и технологии в строительстве · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "509f6b37-22c0-5497-9965-5696f3a1a73a",
+              "official_id": "09.03.02:full-time:paid:general:0b2701907cdc423a",
+              "title": "Информационные системы и технологии Направленность: Информационные системы и технологии в строительстве · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        },
+        {
+          "source_key": "13.03.01:Теплоэнергетика и теплотехника Направленность: Строительство и эксплуатация объектов теплоэнергетики и теплотехники:full-time",
+          "title": "Теплоэнергетика и теплотехника Направленность: Строительство и эксплуатация объектов теплоэнергетики и теплотехники",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "0f2664b3-126c-52d8-a6dc-e3d6877b8b85",
+              "official_id": "13.03.01:full-time:budget:general:677d55e5a69e7c16",
+              "title": "Теплоэнергетика и теплотехника Направленность: Строительство и эксплуатация объектов теплоэнергетики и теплотехники · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "e9ed3123-7153-53ac-91b2-f257e90878bb",
+              "official_id": "13.03.01:full-time:budget:special-quota:677d55e5a69e7c16",
+              "title": "Теплоэнергетика и теплотехника Направленность: Строительство и эксплуатация объектов теплоэнергетики и теплотехники · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "1f7a76a2-65f6-5e45-ad2f-1da934f3a8ff",
+              "official_id": "13.03.01:full-time:budget:separate-quota:677d55e5a69e7c16",
+              "title": "Теплоэнергетика и теплотехника Направленность: Строительство и эксплуатация объектов теплоэнергетики и теплотехники · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "27be87be-b74b-5f06-8f6f-87ed933db556",
+              "official_id": "13.03.01:full-time:paid:general:677d55e5a69e7c16",
+              "title": "Теплоэнергетика и теплотехника Направленность: Строительство и эксплуатация объектов теплоэнергетики и теплотехники · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "20.03.01:Техносферная безопасность Направленность: Инженерная защита окружающей среды:full-time",
+          "title": "Техносферная безопасность Направленность: Инженерная защита окружающей среды",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "8306c77b-378f-5dc4-8cb5-23477c6b7ee1",
+              "official_id": "20.03.01:full-time:budget:general:2a66953e966a941e",
+              "title": "Техносферная безопасность Направленность: Инженерная защита окружающей среды · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "3402b166-ec08-5ee8-928d-527ec4ea27ed",
+              "official_id": "20.03.01:full-time:budget:special-quota:2a66953e966a941e",
+              "title": "Техносферная безопасность Направленность: Инженерная защита окружающей среды · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "fb8e0c01-c65c-5e43-b9b0-6ed93da51edb",
+              "official_id": "20.03.01:full-time:budget:separate-quota:2a66953e966a941e",
+              "title": "Техносферная безопасность Направленность: Инженерная защита окружающей среды · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "4f8cd4c3-bd58-5684-9c9e-df9762e3ef12",
+              "official_id": "20.03.01:full-time:paid:general:2a66953e966a941e",
+              "title": "Техносферная безопасность Направленность: Инженерная защита окружающей среды · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры Направленность: Городской кадастр:full-time",
+          "title": "Землеустройство и кадастры Направленность: Городской кадастр",
+          "code": "21.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "c0c085d9-dd41-5e32-95c7-c1e65c08cdf0",
+              "official_id": "21.03.02:full-time:budget:general:91de16b6d946bdaa",
+              "title": "Землеустройство и кадастры Направленность: Городской кадастр · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "af71e449-69ab-5538-8bc4-8ab56a231f41",
+              "official_id": "21.03.02:full-time:budget:special-quota:91de16b6d946bdaa",
+              "title": "Землеустройство и кадастры Направленность: Городской кадастр · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "3d709617-de7f-5f19-a65b-cd2b96503f85",
+              "official_id": "21.03.02:full-time:budget:separate-quota:91de16b6d946bdaa",
+              "title": "Землеустройство и кадастры Направленность: Городской кадастр · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "deafa682-f9a6-56c1-97c8-695351781bec",
+              "official_id": "21.03.02:full-time:paid:general:91de16b6d946bdaa",
+              "title": "Землеустройство и кадастры Направленность: Городской кадастр · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "23.03.01:Технологии транспортных процессов Направленность: Цифровые технологии в дорожном строительстве и организации движения:full-time",
+          "title": "Технологии транспортных процессов Направленность: Цифровые технологии в дорожном строительстве и организации движения",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "357598aa-4642-514c-90cd-3c788c7c199f",
+              "official_id": "23.03.01:full-time:budget:general:52e8bba693667771",
+              "title": "Технологии транспортных процессов Направленность: Цифровые технологии в дорожном строительстве и организации движения · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "648f6956-7a7a-55ab-95e6-c9d1259edf24",
+              "official_id": "23.03.01:full-time:budget:special-quota:52e8bba693667771",
+              "title": "Технологии транспортных процессов Направленность: Цифровые технологии в дорожном строительстве и организации движения · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "199678e8-706d-5465-955f-acf6ea54282a",
+              "official_id": "23.03.01:full-time:budget:separate-quota:52e8bba693667771",
+              "title": "Технологии транспортных процессов Направленность: Цифровые технологии в дорожном строительстве и организации движения · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "6757506e-d815-51f6-b49c-223af6a48f89",
+              "official_id": "23.03.01:full-time:paid:general:52e8bba693667771",
+              "title": "Технологии транспортных процессов Направленность: Цифровые технологии в дорожном строительстве и организации движения · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "35.03.10:Ландшафтная архитектура Направленность: Ландшафтный дизайн:full-time",
+          "title": "Ландшафтная архитектура Направленность: Ландшафтный дизайн",
+          "code": "35.03.10",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 30,
+            "paid_total": 23,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "4f82deca-c3b0-5ef2-a5cc-ce29064d7cf7",
+              "official_id": "35.03.10:full-time:budget:general:c973ac30178c47aa",
+              "title": "Ландшафтная архитектура Направленность: Ландшафтный дизайн · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 24
+            },
+            {
+              "id": "261609d5-e0c9-5394-8f94-171eaaaafcbd",
+              "official_id": "35.03.10:full-time:budget:special-quota:c973ac30178c47aa",
+              "title": "Ландшафтная архитектура Направленность: Ландшафтный дизайн · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "a77a7fef-eaec-5347-9b1e-c97aaeb9942f",
+              "official_id": "35.03.10:full-time:budget:separate-quota:c973ac30178c47aa",
+              "title": "Ландшафтная архитектура Направленность: Ландшафтный дизайн · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "c7cb5eef-cd3f-5601-93a4-4fb6710f8aa0",
+              "official_id": "35.03.10:full-time:paid:general:c973ac30178c47aa",
+              "title": "Ландшафтная архитектура Направленность: Ландшафтный дизайн · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 23
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент:full-time",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 30,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "26cb9e7b-8142-5c0c-a711-b275726e12a3",
+              "official_id": "38.03.02:full-time:paid:general:deb42d77cfb30cd4",
+              "title": "Менеджмент · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.10:Жилищное хозяйство и коммунальная инфраструктура Направленность: Управление жилищным фондом:full-time",
+          "title": "Жилищное хозяйство и коммунальная инфраструктура Направленность: Управление жилищным фондом",
+          "code": "38.03.10",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 26,
+            "paid_total": 15,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "d93ab941-6277-52f5-bde5-2b8495dfaf34",
+              "official_id": "38.03.10:full-time:budget:general:1fec1cdfa4956ecb",
+              "title": "Жилищное хозяйство и коммунальная инфраструктура Направленность: Управление жилищным фондом · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 20
+            },
+            {
+              "id": "67e7dc14-1f9c-5e8a-a64b-c0fb83685d13",
+              "official_id": "38.03.10:full-time:budget:special-quota:1fec1cdfa4956ecb",
+              "title": "Жилищное хозяйство и коммунальная инфраструктура Направленность: Управление жилищным фондом · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "6c0107b7-d082-57f3-a55e-97d5755169c5",
+              "official_id": "38.03.10:full-time:budget:separate-quota:1fec1cdfa4956ecb",
+              "title": "Жилищное хозяйство и коммунальная инфраструктура Направленность: Управление жилищным фондом · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "7b3197e9-5cb7-5bbc-9b83-9d4e29188213",
+              "official_id": "38.03.10:full-time:paid:general:1fec1cdfa4956ecb",
+              "title": "Жилищное хозяйство и коммунальная инфраструктура Направленность: Управление жилищным фондом · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "54.03.01:Дизайн Направленность: Графический дизайн:full-time",
+          "title": "Дизайн Направленность: Графический дизайн",
+          "code": "54.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "paid_total": 48,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "319b4e85-bf0f-5a0a-bfaf-48acff6b7d3f",
+              "official_id": "54.03.01:full-time:budget:general:59e86318018064e4",
+              "title": "Дизайн Направленность: Графический дизайн · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "a8298ca8-393d-5a82-8722-2f330158b7a7",
+              "official_id": "54.03.01:full-time:budget:special-quota:59e86318018064e4",
+              "title": "Дизайн Направленность: Графический дизайн · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "4757c7bd-ab1e-5261-8d43-ea6b9c5bad43",
+              "official_id": "54.03.01:full-time:budget:separate-quota:59e86318018064e4",
+              "title": "Дизайн Направленность: Графический дизайн · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "145e4e9d-8a01-5bf6-9af1-6cff94710bf7",
+              "official_id": "54.03.01:full-time:paid:general:59e86318018064e4",
+              "title": "Дизайн Направленность: Графический дизайн · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 48
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kgasu-specialist-full-time-kcp-2026",
+      "university_id": "miccedu-86",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "kgasu-specialist-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Казанский государственный архитектурно-строительный университет\"",
+      "university_url": "https://www.kgasu.ru",
+      "region": "Республика Татарстан",
+      "url": "https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php",
+      "final_url": "https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php",
+      "original_sha256": "91b19f14329fcf6a55764cbcf48f74776994c4d6e8297e78d80debb3089e5f6f",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "kgasu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и сооружений Специализация: Строительство высотных и большепролётных зданий и сооружений:full-time"
+        }
+      ],
+      "review_method": "Official Kazan State University of Architecture and Civil Engineering 2026 place page (https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php). Sections delimit level and study form. Programme-level rows publish special, target, separate, general and total budget places plus paid places and close to their totals; profile rows are subtotals of the same programme and are not duplicated. This review covers the full-time specialist block.",
+      "programs": [
+        {
+          "source_key": "08.05.01:Строительство уникальных зданий и сооружений Специализация: Строительство высотных и большепролётных зданий и сооружений:full-time",
+          "title": "Строительство уникальных зданий и сооружений Специализация: Строительство высотных и большепролётных зданий и сооружений",
+          "code": "08.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 117,
+          "admission_totals": {
+            "budget_total": 117,
+            "paid_total": 30,
+            "special_quota": 12,
+            "separate_quota": 12,
+            "target_quota": 5
+          },
+          "groups": [
+            {
+              "id": "e02834fc-0b64-5f98-98c3-ca393ba092f7",
+              "official_id": "08.05.01:full-time:budget:general:99ac086d5d97236d",
+              "title": "Строительство уникальных зданий и сооружений Специализация: Строительство высотных и большепролётных зданий и сооружений · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 88
+            },
+            {
+              "id": "92f3469c-e5a0-5d29-a155-e81ed6827380",
+              "official_id": "08.05.01:full-time:budget:special-quota:99ac086d5d97236d",
+              "title": "Строительство уникальных зданий и сооружений Специализация: Строительство высотных и большепролётных зданий и сооружений · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 12
+            },
+            {
+              "id": "de2972ab-87d9-5491-975e-7a479ccb944d",
+              "official_id": "08.05.01:full-time:budget:separate-quota:99ac086d5d97236d",
+              "title": "Строительство уникальных зданий и сооружений Специализация: Строительство высотных и большепролётных зданий и сооружений · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 12
+            },
+            {
+              "id": "014f0d39-ffef-5e6f-8caa-3a1356c87ddc",
+              "official_id": "08.05.01:full-time:budget:target-quota:99ac086d5d97236d",
+              "title": "Строительство уникальных зданий и сооружений Специализация: Строительство высотных и большепролётных зданий и сооружений · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 5
+            },
+            {
+              "id": "c714f7f5-3181-551e-b35d-9e741af289c9",
+              "official_id": "08.05.01:full-time:paid:general:99ac086d5d97236d",
+              "title": "Строительство уникальных зданий и сооружений Специализация: Строительство высотных и большепролётных зданий и сооружений · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kgasu-bachelor-extramural-kcp-2026",
+      "university_id": "miccedu-86",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "kgasu-bachelor-extramural-kcp-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Казанский государственный архитектурно-строительный университет\"",
+      "university_url": "https://www.kgasu.ru",
+      "region": "Республика Татарстан",
+      "url": "https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php",
+      "final_url": "https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php",
+      "original_sha256": "91b19f14329fcf6a55764cbcf48f74776994c4d6e8297e78d80debb3089e5f6f",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "kgasu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "08.03.01:Строительство:extramural"
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры Специализация: Городской кадастр:extramural"
+        }
+      ],
+      "review_method": "Official Kazan State University of Architecture and Civil Engineering 2026 place page (https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php). Sections delimit level and study form. Programme-level rows publish special, target, separate, general and total budget places plus paid places and close to their totals; profile rows are subtotals of the same programme and are not duplicated. This review covers the extramural bachelor block.",
+      "programs": [
+        {
+          "source_key": "08.03.01:Строительство:extramural",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 75,
+          "admission_totals": {
+            "budget_total": 0,
+            "paid_total": 75,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "acbb11c1-72bb-512d-92ac-b986b175f8f1",
+              "official_id": "08.03.01:extramural:paid:general:cc14ffe117b6d47b",
+              "title": "Строительство · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 75
+            }
+          ]
+        },
+        {
+          "source_key": "21.03.02:Землеустройство и кадастры Специализация: Городской кадастр:extramural",
+          "title": "Землеустройство и кадастры Специализация: Городской кадастр",
+          "code": "21.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "paid_total": 30,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "acae900e-0ec1-5386-b811-485642671d24",
+              "official_id": "21.03.02:extramural:budget:general:1cf5854cad72205f",
+              "title": "Землеустройство и кадастры Специализация: Городской кадастр · общий конкурс",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 16
+            },
+            {
+              "id": "d127bf91-cc90-568e-b692-3f0b807bb08f",
+              "official_id": "21.03.02:extramural:budget:special-quota:1cf5854cad72205f",
+              "title": "Землеустройство и кадастры Специализация: Городской кадастр · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "09b4c4a9-888f-51c3-84a4-76b60dff8d2b",
+              "official_id": "21.03.02:extramural:budget:separate-quota:1cf5854cad72205f",
+              "title": "Землеустройство и кадастры Специализация: Городской кадастр · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "e145e49d-1001-59d8-b4d7-876a70471604",
+              "official_id": "21.03.02:extramural:paid:general:1cf5854cad72205f",
+              "title": "Землеустройство и кадастры Специализация: Городской кадастр · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kgasu-bachelor-part-time-kcp-2026",
+      "university_id": "miccedu-86",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "kgasu-bachelor-part-time-kcp-2026",
+      "study_form": "part-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Казанский государственный архитектурно-строительный университет\"",
+      "university_url": "https://www.kgasu.ru",
+      "region": "Республика Татарстан",
+      "url": "https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php",
+      "final_url": "https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php",
+      "original_sha256": "91b19f14329fcf6a55764cbcf48f74776994c4d6e8297e78d80debb3089e5f6f",
+      "fetched_at": "2026-12-05T12:27:53.576182+00:00",
+      "checked_at": "2026-12-05T12:27:53.576182+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "kgasu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "08.03.01:Строительство:part-time"
+        }
+      ],
+      "review_method": "Official Kazan State University of Architecture and Civil Engineering 2026 place page (https://www.kgasu.ru/applicant/priem2026/bak/kolichestvo-mest.php). Sections delimit level and study form. Programme-level rows publish special, target, separate, general and total budget places plus paid places and close to their totals; profile rows are subtotals of the same programme and are not duplicated. This review covers the part-time (очно-заочная) bachelor block.",
+      "programs": [
+        {
+          "source_key": "08.03.01:Строительство:part-time",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "paid_total": 335,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "target_quota": 0
+          },
+          "groups": [
+            {
+              "id": "e489f533-3c33-5334-a097-d4027d8630ae",
+              "official_id": "08.03.01:part-time:budget:general:cc14ffe117b6d47b",
+              "title": "Строительство · общий конкурс",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "d7e20448-d636-5ea4-a3c3-6337ee5fdf65",
+              "official_id": "08.03.01:part-time:budget:special-quota:cc14ffe117b6d47b",
+              "title": "Строительство · особая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "e427474b-e2cb-52a7-8e45-4e35819feae9",
+              "official_id": "08.03.01:part-time:budget:separate-quota:cc14ffe117b6d47b",
+              "title": "Строительство · отдельная квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "2037f14e-6024-5158-a4f6-55f53d39773b",
+              "official_id": "08.03.01:part-time:paid:general:cc14ffe117b6d47b",
+              "title": "Строительство · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 335
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
