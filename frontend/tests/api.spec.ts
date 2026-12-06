@@ -47,6 +47,7 @@ test('competition list shows the official order, own row and honest warnings', a
   await expect.poll(() => queries.at(-1)).toContain('rankFrom=100');
   await expect.poll(() => queries.at(-1)).toContain('offset=0');
   await expect(page.locator('.af-info-row').filter({ hasText: 'показан' })).toContainText('120 строк');
+  await expect(page.getByText('строк +2 · мест 0')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Официальный список ↗' })).toHaveAttribute('href', 'https://example.org/list');
   await expect(page).toHaveURL(/rankFrom=100/);
   await page.reload();
