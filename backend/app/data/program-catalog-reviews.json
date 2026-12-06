@@ -94819,7 +94819,7 @@
       "level": "bachelor",
       "source_namespace": "utmn-bachelor-bvo-2026",
       "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Тюменский государственный университет»",
-      "university_url": "https://www.utmn.ru",
+      "university_url": "https://www.utmn.ru/o-tyumgu/ofitsialnye-dokumenty/",
       "region": "Тюменская область",
       "url": "https://www.utmn.ru/abiturient/priemnaya-kampaniya-2026/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%20%D0%91%D0%92%D0%9E%20%D0%B2%20%D0%A2%D1%8E%D0%BC%D0%93%D0%A3.pdf",
       "final_url": "https://www.utmn.ru/abiturient/priemnaya-kampaniya-2026/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%20%D0%91%D0%92%D0%9E%20%D0%B2%20%D0%A2%D1%8E%D0%BC%D0%93%D0%A3.pdf",
@@ -95805,7 +95805,7 @@
       "level": "specialist",
       "source_namespace": "utmn-specialist-bvo-2026",
       "university_name": "Федеральное государственное автономное образовательное учреждение высшего образования «Тюменский государственный университет»",
-      "university_url": "https://www.utmn.ru",
+      "university_url": "https://www.utmn.ru/o-tyumgu/ofitsialnye-dokumenty/",
       "region": "Тюменская область",
       "url": "https://www.utmn.ru/abiturient/priemnaya-kampaniya-2026/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%20%D0%91%D0%92%D0%9E%20%D0%B2%20%D0%A2%D1%8E%D0%BC%D0%93%D0%A3.pdf",
       "final_url": "https://www.utmn.ru/abiturient/priemnaya-kampaniya-2026/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B%20%D0%91%D0%92%D0%9E%20%D0%B2%20%D0%A2%D1%8E%D0%BC%D0%93%D0%A3.pdf",
@@ -111608,7 +111608,7 @@
       "source_namespace": "ivgu-bachelor-full-time-kcp-2026",
       "study_form": "full-time",
       "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ивановский государственный университет\"",
-      "university_url": null,
+      "university_url": "http://ivanovo.ac.ru",
       "region": "Ивановская область",
       "url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
       "final_url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
@@ -111971,7 +111971,7 @@
       "source_namespace": "ivgu-specialist-full-time-kcp-2026",
       "study_form": "full-time",
       "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ивановский государственный университет\"",
-      "university_url": null,
+      "university_url": "http://ivanovo.ac.ru",
       "region": "Ивановская область",
       "url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
       "final_url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
@@ -112014,7 +112014,7 @@
       "source_namespace": "ivgu-bachelor-part-time-kcp-2026",
       "study_form": "part-time",
       "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Ивановский государственный университет\"",
-      "university_url": null,
+      "university_url": "http://ivanovo.ac.ru",
       "region": "Ивановская область",
       "url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
       "final_url": "https://ivanovo.ac.ru/upload/priem/DocPriem2026/docs/Kolichestvo_mest_bak_spec_all.pdf",
@@ -274901,7 +274901,9 @@
             }
           ]
         }
-      ]
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     },
     {
       "key": "msu-specialist-plan-2026",
@@ -276177,7 +276179,9 @@
             }
           ]
         }
-      ]
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     },
     {
       "key": "zabgu-bachelor-full-time-kcp-2026",
@@ -276187,7 +276191,7 @@
       "source_namespace": "zabgu-bachelor-full-time-kcp-2026",
       "study_form": "full-time",
       "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Забайкальский государственный университет\"",
-      "university_url": "https://www.zabgu.ru",
+      "university_url": "http://zabgu.ru",
       "region": "Забайкальский край",
       "url": "https://entrant.zabgu.ru/abitur/02%20-%20%D0%9A%D0%A6%D0%9F/%D0%9A%D0%A6%D0%9F%20%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%20%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0.pdf",
       "final_url": "https://entrant.zabgu.ru/abitur/02%20-%20%D0%9A%D0%A6%D0%9F/%D0%9A%D0%A6%D0%9F%20%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%20%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0.pdf",
@@ -277897,7 +277901,7 @@
       "source_namespace": "zabgu-specialist-full-time-kcp-2026",
       "study_form": "full-time",
       "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Забайкальский государственный университет\"",
-      "university_url": "https://www.zabgu.ru",
+      "university_url": "http://zabgu.ru",
       "region": "Забайкальский край",
       "url": "https://entrant.zabgu.ru/abitur/02%20-%20%D0%9A%D0%A6%D0%9F/%D0%9A%D0%A6%D0%9F%20%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%20%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0.pdf",
       "final_url": "https://entrant.zabgu.ru/abitur/02%20-%20%D0%9A%D0%A6%D0%9F/%D0%9A%D0%A6%D0%9F%20%D0%B1%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82%20%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0.pdf",
