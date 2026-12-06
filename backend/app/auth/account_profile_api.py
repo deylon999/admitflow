@@ -11,6 +11,7 @@ from app.auth.account_profile_dto import (
 )
 from app.auth.account_profile_models import AccountExamScore, AccountProfile
 from app.auth.accounts import AccountUser
+from app.notifications.preferences import revoke_email
 
 
 def profile_read(db: Session, user_id: str) -> AccountProfileRead:
@@ -62,6 +63,8 @@ def install(app, database, clock):
         profile.theme = body.preferences.theme
         profile.notify_changes = body.preferences.notifications
         profile.personal_data_consent = body.consents.personal_data
+        if profile.notifications_consent and not body.consents.notifications:
+            revoke_email(db, user.id)
         profile.notifications_consent = body.consents.notifications
         profile.updated_at = clock()
         db.execute(delete(AccountExamScore).where(AccountExamScore.user_id == user.id))
@@ -78,6 +81,7 @@ def install(app, database, clock):
         user = owner(db, request)
         db.execute(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
         db.execute(delete(AccountExamScore).where(AccountExamScore.user_id == user.id))
+        revoke_email(db, user.id)
         db.execute(delete(AccountProfile).where(AccountProfile.user_id == user.id))
         db.commit()
         return Response(status_code=204)

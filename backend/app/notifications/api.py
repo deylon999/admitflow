@@ -2,15 +2,19 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.auth.account_api import AuthProblem, AuthRoute, csrf_invalid, current_account, read_csrf_context
 from app.auth.accounts import AccountUser
 from app.core.time import utc
 from .models import NotificationEvent as Event, NotificationSubscription as Subscription
-from .subscriptions import account_visibility, available_object, guest_visibility
-from .types import EventType, Identifier, NotificationPage, NotificationRead, ObjectType, SubscriptionRead, SubscriptionWrite
+from .delivery_models import NotificationPreferences, NotificationReadState
+from .preferences import (PreferencesRead, PreferencesWrite, consented, ensure_preferences,
+                          in_app_visibility, preference_dto)
+from .read_state import mark_read, read_join, unread_for
+from .subscriptions import available_object, guest_visibility
+from .types import EventType, Identifier, NotificationPage, NotificationRead, ObjectType, SubscriptionRead, SubscriptionWrite, UnreadCount
 
 
 def event_dto(event, read_at=None):
@@ -22,7 +26,7 @@ def event_dto(event, read_at=None):
     )
 
 
-def page(db, visibility, *, before, limit, event_type, object_type):
+def page(db, visibility, *, before, limit, event_type, object_type, reader=None, unread=False):
     query = select(Event).where(visibility)
     if before:
         cursor = db.scalar(query.where(Event.id == before))
@@ -34,9 +38,13 @@ def page(db, visibility, *, before, limit, event_type, object_type):
         query = query.where(Event.event_type == event_type)
     if object_type:
         query = query.where(Event.object_type == object_type)
-    rows = db.scalars(query.order_by(Event.created_at.desc(), Event.id.desc()).limit(limit + 1)).all()
-    return NotificationPage(items=[event_dto(event) for event in rows[:limit]],
-                            next_cursor=rows[limit - 1].id if len(rows) > limit else None)
+    if reader:
+        query = query.outerjoin(NotificationReadState, read_join(reader)).add_columns(NotificationReadState.read_at)
+        if unread:
+            query = query.where(NotificationReadState.read_at.is_(None))
+    rows = db.execute(query.order_by(Event.created_at.desc(), Event.id.desc()).limit(limit + 1)).all()
+    return NotificationPage(items=[event_dto(*row) for row in rows[:limit]],
+                            next_cursor=rows[limit - 1][0].id if len(rows) > limit else None)
 
 
 def write_account(db, request, clock):
@@ -47,7 +55,7 @@ def write_account(db, request, clock):
     return current_account(db, request, clock())[1]
 
 
-def install(app, database, guest_owner, clock):
+def install(app, database, guest_owner, clock, config):
     router = APIRouter(prefix='/api/v1/account', route_class=AuthRoute)
     guest = APIRouter(prefix='/api/v1', route_class=AuthRoute)
 
@@ -64,9 +72,66 @@ def install(app, database, guest_owner, clock):
                               before: Annotated[str | None, Query(max_length=36)] = None,
                               limit: Annotated[int, Query(ge=1, le=50)] = 20,
                               event_type: Annotated[EventType | None, Query(alias='eventType')] = None,
-                              object_type: Annotated[ObjectType | None, Query(alias='objectType')] = None):
+                              object_type: Annotated[ObjectType | None, Query(alias='objectType')] = None, unread: bool = False):
         user = current_account(db, request, clock())[1]
-        return page(db, account_visibility(user.id), before=before, limit=limit, event_type=event_type, object_type=object_type)
+        return page(db, in_app_visibility(db, user.id), before=before, limit=limit, event_type=event_type,
+                    object_type=object_type, reader=user.id, unread=unread)
+
+    @router.get('/notifications/unread-count', response_model=UnreadCount)
+    def unread_count(request: Request, db: Session = Depends(database)):
+        owner = current_account(db, request, clock())[1]
+        count = db.scalar(select(func.count()).select_from(Event)
+                          .where(in_app_visibility(db, owner.id), unread_for(owner.id)))
+        return UnreadCount(unread_count=count)
+
+    @router.post('/notifications/read-all', status_code=204)
+    def read_all(request: Request, db: Session = Depends(database)):
+        owner = write_account(db, request, clock)
+        mark_read(db, owner.id, in_app_visibility(db, owner.id), clock())
+        db.commit()
+        return Response(status_code=204)
+
+    @router.post('/notifications/{event_id}/read', status_code=204)
+    def read_one(event_id: Identifier, request: Request, db: Session = Depends(database)):
+        owner = write_account(db, request, clock)
+        target = in_app_visibility(db, owner.id) & (Event.id == event_id)
+        if db.scalar(select(Event.id).where(target)) is None:
+            raise AuthProblem(404, 'not_found', 'Уведомление недоступно.')
+        mark_read(db, owner.id, target, clock())
+        db.commit()
+        return Response(status_code=204)
+
+    @router.delete('/notifications', status_code=204)
+    def clear_history(request: Request, db: Session = Depends(database)):
+        owner = write_account(db, request, clock)
+        prefs = ensure_preferences(db, owner.id)
+        now = clock()
+        prefs.cleared_at = max(utc(prefs.cleared_at), now) if prefs.cleared_at else now
+        db.commit()
+        return Response(status_code=204)
+
+    @router.get('/notification-preferences', response_model=PreferencesRead)
+    def get_preferences(request: Request, db: Session = Depends(database)):
+        owner = current_account(db, request, clock())[1]
+        return preference_dto(db, db.get(NotificationPreferences, owner.id), owner.id, config)
+
+    @router.put('/notification-preferences', response_model=PreferencesRead)
+    def put_preferences(body: PreferencesWrite, request: Request, db: Session = Depends(database)):
+        owner = write_account(db, request, clock)
+        if body.email_enabled and not consented(db, owner.id):
+            raise AuthProblem(422, 'consent_required', 'Для доставки требуется согласие на уведомления.')
+        prefs = ensure_preferences(db, owner.id)
+        changed = (prefs.email_enabled, prefs.frequency, set(prefs.event_types)) != (
+                   body.email_enabled, body.frequency, set(body.event_types))
+        if not body.email_enabled:
+            prefs.email_since = None
+        elif changed:
+            prefs.email_since = clock()
+        for name, value in body.model_dump().items():
+            setattr(prefs, name, value)
+        result = preference_dto(db, prefs, owner.id, config)
+        db.commit()
+        return result
 
     @router.get('/notification-subscriptions', response_model=list[SubscriptionRead])
     def list_subscriptions(request: Request, db: Session = Depends(database)):
