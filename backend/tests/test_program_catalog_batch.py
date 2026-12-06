@@ -44,6 +44,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'itmo-announcements-2027', 'rudn-admission-2027', 'sfu-admission-2027'}
     assert [s.key for s in select_sources(2026)] == [
         'altgau-bachelor-plan-2026', 'altgau-specialist-plan-2026',
+        'altgpu-bachelor-count-2026', 'altgpu-specialist-count-2026',
         'altgtu-bachelor-places-2026', 'altgtu-specialist-places-2026',
         'asu-bachelor-extramural-2026', 'asu-bachelor-full-time-2026', 'asu-bachelor-part-time-2026',
         'asu-specialist-extramural-2026', 'asu-specialist-full-time-2026', 'bmstu-01-03-02-bachelor-2026',

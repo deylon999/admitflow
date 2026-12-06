@@ -4388,6 +4388,98 @@ def altgau_plan_2026(doc, review):
 EXTRACTORS['altgau-plan-2026-v1'] = altgau_plan_2026
 
 
+ALTGPU_FORMS = {'Очная': 'full-time', 'Очно-заочная': 'part-time', 'Заочная': 'extramural'}
+ALTGPU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+ALTGPU_EXPECTED = {'bachelor': (48, 210, 1001, 573), 'specialist': (3, 7, 30, 35)}
+ALTGPU_QUOTAS = (('general', r'Общий конкурс\s*-\s*(\d+)'),
+                 ('target', r'Целевая квота\s*-\s*(\d+)'),
+                 ('special', r'Особая квота\s*-\s*(\d+)'),
+                 ('separate', r'Отдельная квота\s*-\s*(\d+)'))
+
+
+def altgpu_count_2026(doc, review):
+    """Altai State Pedagogical University's official 2026 seat count.
+
+    The page lists bachelor and specialist programmes with one row per study
+    form. A titled row gives the code, programme and profile; a following
+    unlabelled row continues the same programme in another form. The page
+    publishes the four KCP quota parts and the paid places, but never a
+    separate KCP total, so the budget total is the sum of the four published
+    parts. Paid-only rows print a zero in the quota column.
+    """
+    if review['university_id'] != 'miccedu-2' or review['level'] not in ALTGPU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Количество мест приема' not in text or 'Приёмная кампания 2026' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    table = next((item for item in doc.find_all('table')
+                  if 'Направление и профиль подготовки' in clean(item.get_text(' ', strip=True))), None)
+    if table is None:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    last = None
+    for row in table.find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) >= 5 and re.match(r'\d{2}\.\d{2}\.\d{2}\s', cells[0]):
+            code = cells[0].split(' ', 1)[0]
+            title = cells[0].split(' ', 1)[1]
+            last = (code, title)
+            form_text, quota_text, paid_text = cells[1], cells[3], cells[4]
+        elif len(cells) >= 4 and last is not None and cells[0] in ALTGPU_FORMS:
+            code, title = last
+            form_text, quota_text, paid_text = cells[0], cells[2], cells[3]
+        else:
+            continue
+        if code.split('.')[1] != ALTGPU_LEVELS[review['level']]:
+            continue
+        form = ALTGPU_FORMS.get(form_text)
+        if form is None:
+            raise ValueError('catalog_source_structure_changed')
+        try:
+            paid = int(paid_text)
+        except ValueError as error:
+            raise ValueError('catalog_invalid_places') from error
+        if re.fullmatch(r'\d+', quota_text):
+            if int(quota_text) != 0:
+                raise ValueError('catalog_source_structure_changed')
+            general = target = special = separate = 0
+        else:
+            parts = {}
+            for name, pattern in ALTGPU_QUOTAS:
+                match = re.search(pattern, quota_text)
+                if match is None:
+                    raise ValueError('catalog_source_structure_changed')
+                parts[name] = int(match.group(1))
+            general, target = parts['general'], parts['target']
+            special, separate = parts['special'], parts['separate']
+        budget = general + target + special + separate
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300 or any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, special_quota=special, target_quota=target,
+                      separate_quota=separate, paid_total=paid)
+        record = _record(key, title, code, form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target, paid=paid)
+        records.append(record)
+    observed = (len(records),
+                sum(len(record['groups']) for record in records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['paid_total'] for record in records))
+    if observed != ALTGPU_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['altgpu-count-2026-v1'] = altgpu_count_2026
+
+
 UTMN_LEVELS = {'bachelor': '03', 'specialist': '05'}
 UTMN_EXPECTED = {'bachelor': (48, 1397, 1875), 'specialist': (5, 194, 186)}
 

@@ -91,6 +91,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
     assert {r['key']: (r['university_id'], r['year']) for r in reviews} == {
         'altgau-bachelor-plan-2026': ('miccedu-1682', 2026),
         'altgau-specialist-plan-2026': ('miccedu-1682', 2026),
+        'altgpu-bachelor-count-2026': ('miccedu-2', 2026),
+        'altgpu-specialist-count-2026': ('miccedu-2', 2026),
         'altgtu-bachelor-places-2026': ('miccedu-3', 2026),
         'altgtu-specialist-places-2026': ('miccedu-3', 2026),
         'asu-bachelor-extramural-2026': ('miccedu-4', 2026),
@@ -1429,6 +1431,71 @@ def test_altgau_2026_reviews_reconcile_the_all_form_plan():
     assert (paid_only['funding'], paid_only['seats']) == ('paid', 20)
     assert [(g['funding'], g['category'], g['seats']) for g in paid_only['groups']] == [
         ('paid', 'general', 20)]
+
+
+def test_altgpu_2026_reviews_reconcile_the_published_seat_count():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-2'}
+    assert set(reviews) == {
+        'altgpu-bachelor-count-2026',
+        'altgpu-specialist-count-2026',
+    }
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'altgpu-bachelor-count-2026': (48, 210, 1001, 573),
+        'altgpu-specialist-count-2026': (3, 7, 30, 35),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url'] == \
+            'https://pricom.altspu.ru/bmd/applicants2026/count/'
+        assert review['study_form'] is None
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        assert all(len(p['source_key']) <= 300 and len(p['title']) <= 300
+                   for p in review['programs'])
+        assert all(not p['title'].startswith(p['code'] + ' ')
+                   for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert {p['study_form'] for p in programmes} == {'full-time', 'extramural'}
+    for programme in programmes:
+        totals = programme['admission_totals']
+        assert sum(g['seats'] for g in programme['groups'] if g['funding'] == 'budget') == \
+            totals['budget_total']
+        assert sum(g['seats'] for g in programme['groups'] if g['funding'] == 'paid') == \
+            totals['paid_total']
+    exact = next(p for p in programmes if p['title'].endswith(
+        ': Начальное образование и Дошкольное образование')
+        and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 27, 'special_quota': 3, 'target_quota': 5,
+        'separate_quota': 3, 'paid_total': 5}
+    assert [(g['funding'], g['category'], g['seats']) for g in exact['groups']] == [
+        ('budget', 'general', 16), ('budget', 'special-quota', 3),
+        ('budget', 'separate-quota', 3), ('budget', 'target-quota', 5),
+        ('paid', 'general', 5)]
+    continued = next(p for p in programmes if p['title'].endswith(': Логопедия')
+                     and p['study_form'] == 'extramural')
+    assert continued['admission_totals'] == {
+        'budget_total': 8, 'special_quota': 1, 'target_quota': 2,
+        'separate_quota': 1, 'paid_total': 35}
+    assert [(g['category'], g['seats']) for g in continued['groups']] == [
+        ('general', 4), ('special-quota', 1), ('separate-quota', 1),
+        ('target-quota', 2), ('general', 35)]
+    paid_only = next(p for p in programmes if p['title'].endswith(
+        ': Предметно-средовой дизайн') and p['study_form'] == 'full-time')
+    assert paid_only['admission_totals'] == {
+        'budget_total': 0, 'special_quota': 0, 'target_quota': 0,
+        'separate_quota': 0, 'paid_total': 15}
+    assert (paid_only['funding'], paid_only['seats']) == ('paid', 15)
+    assert [(g['funding'], g['category'], g['seats']) for g in paid_only['groups']] == [
+        ('paid', 'general', 15)]
+    specialist = next(p for p in programmes if p['code'] == '54.05.02')
+    assert specialist['code'].split('.')[1] == '05'
+    assert specialist['admission_totals'] == {
+        'budget_total': 0, 'special_quota': 0, 'target_quota': 0,
+        'separate_quota': 0, 'paid_total': 15}
 
 
 def test_utmn_2026_reviews_keep_only_unambiguous_rows():
