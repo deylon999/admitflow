@@ -35,3 +35,24 @@ python scripts/build_admission_history.py capture.jsonl.gz [--check]
 ```
 
 The capture itself is not committed; its SHA-256 is in the passport.
+
+## KBSU historical cutoff pilot (KAN-232)
+
+[`data/kbsu-cutoffs/cutoffs.csv`](data/kbsu-cutoffs/cutoffs.csv) contains 260
+published cutoff scores for full-time bachelor and specialist admissions at
+Kabardino-Balkarian State University in 2023 and 2025. The
+[passport](data/kbsu-cutoffs/passport.json) records coverage by year and column.
+One published row in 2025 has no cutoff in any column.
+
+Each row records the official source URL, PDF SHA-256, line in the extracted
+layout and original column. The budget column leaves the quota empty.
+Competition group IDs, historical rules and point-in-time publication dates
+are missing, so the passport records zero training-eligible rows. The
+[official archive](https://pk.kbsu.ru/prohodnye-bally-predydushhih-let/) has
+other years with different layouts that are outside this pilot.
+
+Install Poppler and run from the repository root:
+
+```sh
+python scripts/data/build_kbsu_cutoffs.py --check
+```
