@@ -214,6 +214,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'gitis-specialist-places-2026': ('miccedu-1717', 2026),
         'gstou-bachelor-places-2026': ('miccedu-61', 2026),
         'gstou-specialist-places-2026': ('miccedu-61', 2026),
+        'kagms-bachelor-kcp-2026': ('miccedu-110288', 2026),
+        'kagms-specialist-kcp-2026': ('miccedu-110288', 2026),
         'kemsu-bachelor-places-2026': ('miccedu-99', 2026),
         'kemsu-specialist-places-2026': ('miccedu-99', 2026),
         'kgasu-bachelor-extramural-kcp-2026': ('miccedu-86', 2026),
@@ -1716,6 +1718,78 @@ def test_kuzgtu_2026_reviews_reconcile_the_head_university_quota_table():
     assert [(g['category'], g['seats']) for g in extramural['groups']] == [
         ('general', 5)]
     assert not any('paid_total' in p['admission_totals'] for p in programmes)
+
+
+def test_kagms_2026_reviews_reconcile_the_kcp_and_paid_tables():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-110288'}
+    assert set(reviews) == {
+        'kagms-bachelor-kcp-2026',
+        'kagms-specialist-kcp-2026',
+    }
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(g['seats'] for p in r['programs'] for g in p['groups']
+                      if g['funding'] == 'budget' and g['category'] == 'general'),
+                  sum(p['admission_totals']['special_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['separate_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['target_quota'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'kagms-bachelor-kcp-2026': (7, 12, 46, 107, 39, 1, 6, 0),
+        'kagms-specialist-kcp-2026': (2, 5, 18, 47, 15, 1, 2, 0),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url'] == 'https://kagms.ru/abitur/bachelor'
+        assert review['study_form'] is None
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        for programme in review['programs']:
+            totals = programme['admission_totals']
+            assert sum(group['seats'] for group in programme['groups']) == \
+                totals['budget_total'] + totals['paid_total']
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert {p['study_form'] for p in programmes} == {
+        'full-time', 'part-time', 'extramural'}
+    economics = next(p for p in programmes if p['code'] == '38.03.01'
+                     and p['study_form'] == 'full-time')
+    assert economics['admission_totals'] == {
+        'budget_total': 15, 'special_quota': 0, 'separate_quota': 0,
+        'target_quota': 0, 'paid_total': 0}
+    assert [(g['category'], g['funding'], g['seats']) for g in economics['groups']] == [
+        ('general', 'budget', 15)]
+    municipal = next(p for p in programmes if p['code'] == '38.03.04'
+                     and p['study_form'] == 'full-time')
+    assert municipal['admission_totals'] == {
+        'budget_total': 18, 'special_quota': 0, 'separate_quota': 3,
+        'target_quota': 0, 'paid_total': 2}
+    assert [(g['category'], g['funding'], g['seats']) for g in municipal['groups']] == [
+        ('general', 'budget', 15), ('separate-quota', 'budget', 3),
+        ('general', 'paid', 2)]
+    law = next(p for p in programmes if p['code'] == '40.03.01'
+               and p['study_form'] == 'full-time')
+    assert law['admission_totals'] == {
+        'budget_total': 13, 'special_quota': 1, 'separate_quota': 3,
+        'target_quota': 0, 'paid_total': 10}
+    assert [(g['category'], g['funding'], g['seats']) for g in law['groups']] == [
+        ('general', 'budget', 9), ('special-quota', 'budget', 1),
+        ('separate-quota', 'budget', 3), ('general', 'paid', 10)]
+    paid_only = next(p for p in programmes if p['code'] == '38.03.01'
+                     and p['study_form'] == 'part-time')
+    assert paid_only['admission_totals'] == {
+        'budget_total': 0, 'special_quota': 0, 'separate_quota': 0,
+        'target_quota': 0, 'paid_total': 14}
+    assert (paid_only['funding'], paid_only['seats']) == ('paid', 14)
+    assert [(g['category'], g['funding'], g['seats']) for g in paid_only['groups']] == [
+        ('general', 'paid', 14)]
+    customs = next(p for p in programmes if p['code'] == '38.05.02'
+                   and p['study_form'] == 'full-time')
+    assert customs['admission_totals'] == {
+        'budget_total': 18, 'special_quota': 1, 'separate_quota': 2,
+        'target_quota': 0, 'paid_total': 17}
+    assert [(g['category'], g['funding'], g['seats']) for g in customs['groups']] == [
+        ('general', 'budget', 15), ('special-quota', 'budget', 1),
+        ('separate-quota', 'budget', 2), ('general', 'paid', 17)]
 
 
 def test_utmn_2026_reviews_keep_only_unambiguous_rows():

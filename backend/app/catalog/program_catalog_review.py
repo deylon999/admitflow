@@ -4868,6 +4868,105 @@ def kuzgtu_quota_2026(doc, review):
 EXTRACTORS['kuzgtu-quota-2026-v1'] = kuzgtu_quota_2026
 
 
+KAGMS_FORMS = {'очная': 'full-time', 'очно-заочная': 'part-time',
+               'заочная': 'extramural'}
+KAGMS_LEVELS = {'bachelor': '03', 'specialist': '05'}
+KAGMS_HEADINGS = {'bachelor': 'Высшее образование - Бакалавриат',
+                  'specialist': 'Высшее образование - Специалитет'}
+KAGMS_EXPECTED = {'bachelor': (7, 12, 46, 107, 39, 1, 6, 0),
+                  'specialist': (2, 5, 18, 47, 15, 1, 2, 0)}
+
+
+def kagms_kcp_2026(doc, review):
+    """Kursk Academy of State and Municipal Service's 2026 KCP tables.
+
+    The bachelor and specialist tables publish, per competition group and study
+    form, the programme total, the KCP total, main places and the target,
+    special and separate quotas, plus paid places. Main plus the three quotas
+    closes to the published KCP total, and budget plus paid sums to the
+    published programme total across forms. Paid-only rows publish zero KCP.
+    """
+    if review['university_id'] != 'miccedu-110288' or review['level'] not in KAGMS_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if ('Приемная кампания на 2026/2027 учебный год' not in text
+            or 'Контрольные цифры приема (КЦП)' not in text):
+        raise ValueError('catalog_campaign_mismatch')
+    heading = KAGMS_HEADINGS[review['level']]
+    table = next((item for item in doc.find_all('table')
+                  if heading in clean(item.get_text(' ', strip=True))
+                  and 'Всего по КЦП' in clean(item.get_text(' ', strip=True))), None)
+    if table is None:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    declared = {}
+    computed = {}
+    for row in table.find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) != 11 or not cells[0].isdigit():
+            continue
+        code_match = re.search(r'(\d{2}\.\d{2}\.\d{2})', cells[1])
+        if code_match is None:
+            raise ValueError('catalog_source_structure_changed')
+        code = code_match.group(1)
+        title = cells[1].split(' - ', 1)[1].strip() if ' - ' in cells[1] else cells[2]
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        form = KAGMS_FORMS.get(cells[3])
+        if form is None:
+            raise ValueError('catalog_source_structure_changed')
+        def value(item):
+            if not item or item in ('-', '–', '—'):
+                return 0
+            if not item.isdigit():
+                raise ValueError('catalog_invalid_places')
+            return int(item)
+        total_places = value(cells[4])
+        budget = value(cells[5])
+        main = value(cells[6])
+        target = value(cells[7])
+        special = value(cells[8])
+        separate = value(cells[9])
+        paid = value(cells[10])
+        if main + target + special + separate != budget:
+            raise ValueError('catalog_source_structure_changed')
+        if total_places:
+            declared[code] = total_places
+        computed[code] = computed.get(code, 0) + budget + paid
+        key = f'{code}:{title}:{form}'
+        if len(key) > 300 or any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=budget, special_quota=special,
+                      separate_quota=separate, target_quota=target, paid_total=paid)
+        record = _record(key, title, code, form, totals)
+        if budget > 0:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        _attach_place_groups(record, review, code, form, title, general=main,
+                             special=special, separate=separate, target=target, paid=paid)
+        records.append(record)
+    if any(declared[code] != computed[code] for code in declared):
+        raise ValueError('catalog_source_structure_changed')
+    observed = (len(records),
+                sum(len(record['groups']) for record in records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['paid_total'] for record in records),
+                sum(group['seats'] for record in records for group in record['groups']
+                    if group['funding'] == 'budget' and group['category'] == 'general'),
+                sum(record['admission_totals']['special_quota'] for record in records),
+                sum(record['admission_totals']['separate_quota'] for record in records),
+                sum(record['admission_totals']['target_quota'] for record in records))
+    if observed != KAGMS_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['kagms-kcp-2026-v1'] = kagms_kcp_2026
+
+
 UTMN_LEVELS = {'bachelor': '03', 'specialist': '05'}
 UTMN_EXPECTED = {'bachelor': (48, 1397, 1875), 'specialist': (5, 194, 186)}
 

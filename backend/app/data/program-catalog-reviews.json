@@ -161230,6 +161230,402 @@
           ]
         }
       ]
+    },
+    {
+      "key": "kagms-bachelor-kcp-2026",
+      "university_id": "miccedu-110288",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "kagms-bachelor-kcp-2026",
+      "study_form": null,
+      "university_name": "Государственное образовательное автономное учреждение высшего образования Курской области \"Курская академия государственной и муниципальной службы\"",
+      "university_url": "http://www.kagms.ru",
+      "region": "Курская область",
+      "url": "https://kagms.ru/abitur/bachelor",
+      "final_url": "https://kagms.ru/abitur/bachelor",
+      "original_sha256": "39dfbff7b68575f9a930a01ffe65d51cafe95c85ee80a213f8d919766ac8e9bf",
+      "fetched_at": "2026-12-06T12:49:05+00:00",
+      "checked_at": "2026-12-06T12:49:05+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "kagms-kcp-2026-v1",
+      "completeness": "partial",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "selection": [
+        {
+          "source_key": "38.03.01:Экономика:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика:part-time"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:full-time"
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:part-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:part-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:extramural"
+        }
+      ],
+      "review_method": "Official Kursk Academy of State and Municipal Service 2026/2027 bachelor and specialist KCP page. Checked the campaign heading and the KCP tables. Each competition group and study form publishes the programme total, the KCP total, main places and the target, special and separate quotas, plus paid places. Main plus the three quotas closes to the KCP total, and budget plus paid sums to the published programme total across forms. Paid-only rows publish zero KCP. The revision stays partial because master and secondary-vocational programmes are outside this bachelor/specialist scope.",
+      "programs": [
+        {
+          "source_key": "38.03.01:Экономика:full-time",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 0
+          },
+          "groups": [
+            {
+              "id": "52d42407-2210-5620-95cd-5dd5bf47e6a2",
+              "official_id": "38.03.01:full-time:budget:general:c8ad1d110dec706d",
+              "title": "Экономика · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономика:part-time",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 14
+          },
+          "groups": [
+            {
+              "id": "5288a06b-09e6-55c9-849a-c145e8b72048",
+              "official_id": "38.03.01:part-time:paid:general:c8ad1d110dec706d",
+              "title": "Экономика · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 14
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:full-time",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "special_quota": 0,
+            "separate_quota": 3,
+            "target_quota": 0,
+            "paid_total": 2
+          },
+          "groups": [
+            {
+              "id": "a795bbf0-6b88-5cd7-9411-ae9d66cac41a",
+              "official_id": "38.03.04:full-time:budget:general:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "15c412bb-1bd7-5354-afae-3155bbd48e94",
+              "official_id": "38.03.04:full-time:budget:separate-quota:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "c96fc809-76e8-5622-8035-c338a07ca9ac",
+              "official_id": "38.03.04:full-time:paid:general:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.04:Государственное и муниципальное управление:part-time",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 30
+          },
+          "groups": [
+            {
+              "id": "b4e8b064-01eb-56ae-92f1-e9a9a2c78f2e",
+              "official_id": "38.03.04:part-time:paid:general:1f8af0df3303d9d4",
+              "title": "Государственное и муниципальное управление · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:full-time",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "special_quota": 1,
+            "separate_quota": 3,
+            "target_quota": 0,
+            "paid_total": 10
+          },
+          "groups": [
+            {
+              "id": "cbbace3c-b4f6-58c8-b90f-f4d13d2ac2a4",
+              "official_id": "40.03.01:full-time:budget:general:328766ae4df49515",
+              "title": "Юриспруденция · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "130fdae3-6118-50d0-8e67-a20a93e31699",
+              "official_id": "40.03.01:full-time:budget:special-quota:328766ae4df49515",
+              "title": "Юриспруденция · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "1e53155a-44b5-50dc-a297-c94eaff0b941",
+              "official_id": "40.03.01:full-time:budget:separate-quota:328766ae4df49515",
+              "title": "Юриспруденция · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "7396b6cd-e399-5ab0-a0d7-bef6aaf0c6ee",
+              "official_id": "40.03.01:full-time:paid:general:328766ae4df49515",
+              "title": "Юриспруденция · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 10
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:part-time",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "part-time",
+          "funding": "paid",
+          "category": null,
+          "seats": 26,
+          "admission_totals": {
+            "budget_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 26
+          },
+          "groups": [
+            {
+              "id": "f8b5626e-0926-5641-a69a-47cdf6bbedc0",
+              "official_id": "40.03.01:part-time:paid:general:328766ae4df49515",
+              "title": "Юриспруденция · платные места",
+              "study_form": "part-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 26
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция:extramural",
+          "title": "Юриспруденция",
+          "code": "40.03.01",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 25
+          },
+          "groups": [
+            {
+              "id": "88e8a05a-3614-539a-8489-6a1ec67d7638",
+              "official_id": "40.03.01:extramural:paid:general:328766ae4df49515",
+              "title": "Юриспруденция · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kagms-specialist-kcp-2026",
+      "university_id": "miccedu-110288",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "kagms-specialist-kcp-2026",
+      "study_form": null,
+      "university_name": "Государственное образовательное автономное учреждение высшего образования Курской области \"Курская академия государственной и муниципальной службы\"",
+      "university_url": "http://www.kagms.ru",
+      "region": "Курская область",
+      "url": "https://kagms.ru/abitur/bachelor",
+      "final_url": "https://kagms.ru/abitur/bachelor",
+      "original_sha256": "39dfbff7b68575f9a930a01ffe65d51cafe95c85ee80a213f8d919766ac8e9bf",
+      "fetched_at": "2026-12-06T12:49:05+00:00",
+      "checked_at": "2026-12-06T12:49:05+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "kagms-kcp-2026-v1",
+      "completeness": "partial",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "selection": [
+        {
+          "source_key": "38.05.02:Таможенное дело:full-time"
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:extramural"
+        }
+      ],
+      "review_method": "Official Kursk Academy of State and Municipal Service 2026/2027 bachelor and specialist KCP page. Checked the campaign heading and the KCP tables. Each competition group and study form publishes the programme total, the KCP total, main places and the target, special and separate quotas, plus paid places. Main plus the three quotas closes to the KCP total, and budget plus paid sums to the published programme total across forms. Paid-only rows publish zero KCP. The revision stays partial because master and secondary-vocational programmes are outside this bachelor/specialist scope.",
+      "programs": [
+        {
+          "source_key": "38.05.02:Таможенное дело:full-time",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18,
+            "special_quota": 1,
+            "separate_quota": 2,
+            "target_quota": 0,
+            "paid_total": 17
+          },
+          "groups": [
+            {
+              "id": "16ff858c-c509-57c9-856e-d52f251cde74",
+              "official_id": "38.05.02:full-time:budget:general:28f057ec8ad3978e",
+              "title": "Таможенное дело · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 15
+            },
+            {
+              "id": "459c421a-a027-51d0-b309-4eefd617e944",
+              "official_id": "38.05.02:full-time:budget:special-quota:28f057ec8ad3978e",
+              "title": "Таможенное дело · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "e2c48fe4-3a39-5c55-9ad5-3c437eee4e0a",
+              "official_id": "38.05.02:full-time:budget:separate-quota:28f057ec8ad3978e",
+              "title": "Таможенное дело · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "93049a38-88e6-5d1a-a833-1a42911ae959",
+              "official_id": "38.05.02:full-time:paid:general:28f057ec8ad3978e",
+              "title": "Таможенное дело · платные места",
+              "study_form": "full-time",
+              "funding": "paid",
+              "category": "general",
+              "seats": 17
+            }
+          ]
+        },
+        {
+          "source_key": "38.05.02:Таможенное дело:extramural",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "extramural",
+          "funding": "paid",
+          "category": null,
+          "seats": 30,
+          "admission_totals": {
+            "budget_total": 0,
+            "special_quota": 0,
+            "separate_quota": 0,
+            "target_quota": 0,
+            "paid_total": 30
+          },
+          "groups": [
+            {
+              "id": "2c6ad49b-9a2b-547b-bdc4-14e5c6ff5a87",
+              "official_id": "38.05.02:extramural:paid:general:28f057ec8ad3978e",
+              "title": "Таможенное дело · платные места",
+              "study_form": "extramural",
+              "funding": "paid",
+              "category": "general",
+              "seats": 30
+            }
+          ]
+        }
+      ]
     }
   ]
 }
