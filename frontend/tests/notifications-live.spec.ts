@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { clock, login, register } from './auth-live-support';
 import favoritePrograms from '../../shared/favorites-reviewed.json' with { type: 'json' };
@@ -12,13 +12,17 @@ const headers = { 'X-Requested-With': 'abiturient', Origin: 'http://127.0.0.1:53
 const cards = (page: Page) => page.locator('.af-notice-card');
 const localKey = 'admitflow-notification-read-v1';
 
-async function publish(value: '4' | '5' | 'guest' | 'program-initial' | 'program-next') {
+async function publish(value: '4' | '5' | 'guest' | 'program-initial' | 'program-next' | 'guest-history' | 'broken-import') {
     const directory = process.env.AUTH_TEST_DIRECTORY!;
     const command = join(directory, 'notification-publish.txt');
-    const receipt = join(directory, 'notification-receipt.txt');
+    const receipt = join(directory, 'notification-receipt.json');
+    rmSync(receipt, { force: true });
     writeFileSync(command + '.next', value);
     renameSync(command + '.next', command);
-    await expect.poll(() => existsSync(receipt) && readFileSync(receipt, 'ascii')).toBe(value);
+    await expect.poll(() => existsSync(receipt)).toBe(true);
+    const result = JSON.parse(readFileSync(receipt, 'utf8'));
+    expect(result.command).toBe(value);
+    if (!result.ok) throw new Error(result.traceback);
 }
 
 async function csrf(page: Page) {
@@ -64,7 +68,9 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
 
     await page.getByLabel('Тип события').selectOption('snapshot_added');
     await page.getByLabel('Тип объекта').selectOption('competition_group');
-    await page.getByRole('combobox', { name: 'Объект', exact: true }).selectOption('competition_group:group-1');
+    const objects = page.getByRole('combobox', { name: 'Объект', exact: true });
+    await expect(objects.getByRole('option', { name: 'Synthetic group' })).toBeAttached();
+    await objects.selectOption('competition_group:group-1');
     await page.getByLabel('С даты UTC').fill('2000-01-01');
     await page.getByLabel('По дату UTC').fill('2000-01-02');
     await page.getByRole('button', { name: 'Применить фильтры' }).click();
@@ -119,7 +125,11 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     expect((await page.request.put(api + '/account/notification-preferences', { headers: await csrf(page),
         data: { emailEnabled: true, frequency: 'daily' } })).status()).toBe(422);
     await expect(page.getByText('Почтовый сервис сейчас недоступен.')).toBeVisible();
-    await page.getByLabel('Показывать уведомления в приложении').uncheck();
+    const settings = page.getByRole('group', { name: 'В приложении' });
+    for (const selection of await settings.getByRole('checkbox').all()) {
+        if (await selection.isChecked()) await selection.uncheck();
+    }
+    await expect(settings.getByText('Типы не выбраны.', { exact: false })).toBeVisible();
     await page.getByRole('button', { name: 'Сохранить параметры уведомлений' }).click();
     await expect(page.getByText('Параметры уведомлений сохранены.')).toBeVisible();
     await page.goto(center);
@@ -199,4 +209,55 @@ test('PostgreSQL notifications: private guest events, separate local state and c
         await expect(page.getByRole('heading', { name: 'Уведомлений пока нет' })).toBeVisible();
         await expect(cards(page)).toHaveCount(0);
     } finally { await isolated.close(); }
+});
+
+
+test('PostgreSQL guest history: exact count, bounded pages, stored read state and failure recovery', async ({ page }) => {
+    test.setTimeout(60_000);
+    await guest(page, 'FIXTURE-000001');
+    await publish('guest-history');
+    const requests: URL[] = [];
+    page.on('request', request => {
+        const url = new URL(request.url());
+        if (url.pathname === api + '/notifications/query') requests.push(url);
+    });
+    await page.goto('/app');
+    const summary = page.locator('.af-notice-summary');
+    await expect(summary.getByText('Непрочитанных 75', { exact: true })).toBeVisible();
+    await expect(summary.getByRole('listitem')).toHaveCount(3);
+    expect(requests.length).toBeGreaterThan(0);
+    expect(requests.every(url => url.search === '?limit=3')).toBe(true);
+
+    requests.length = 0;
+    await summary.getByRole('link', { name: 'Центр уведомлений ↗' }).click();
+    await expect(cards(page)).toHaveCount(20);
+    await expect(page.getByText('Непрочитанных 75', { exact: true })).toBeVisible();
+    expect(requests.every(url => !url.searchParams.has('before'))).toBe(true);
+    await page.getByRole('button', { name: 'Следующая страница' }).click();
+    await expect(cards(page).first().getByText('Число записей · 54')).toBeVisible();
+    await cards(page).first().getByRole('button', { name: 'Отметить прочитанным' }).click();
+    await expect(page.getByText('Непрочитанных 74', { exact: true })).toBeVisible();
+
+    await page.route(/\/api\/v1\/notifications\/query/, route => route.abort());
+    await page.reload();
+    await expect(page.getByRole('alert').getByRole('heading', { name: 'Не удалось загрузить данные' })).toBeVisible();
+    await expect(page.getByText('Непрочитанных 0', { exact: true })).toHaveCount(0);
+    await page.unroute(/\/api\/v1\/notifications\/query/);
+    await page.getByRole('alert').getByRole('button', { name: 'Повторить' }).click();
+    await expect(page.getByText('Непрочитанных 74', { exact: true })).toBeVisible();
+    await page.getByLabel('Только непрочитанные').check();
+    await page.getByRole('button', { name: 'Применить фильтры' }).click();
+    await page.getByRole('button', { name: 'Следующая страница' }).click();
+    await expect(cards(page).first().getByText('Число записей · 53')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Отметить все прочитанными' }).click();
+    await expect(page.getByText('Непрочитанных 0', { exact: true })).toBeVisible();
+    await expect(cards(page)).toHaveCount(0);
+    await page.goto('/app');
+    await expect(summary.getByText('Непрочитанных 0', { exact: true })).toBeVisible();
+    await expect(summary.getByRole('listitem')).toHaveCount(3);
+});
+
+test('PostgreSQL publication fixture surfaces the actual rejection and traceback', async () => {
+    await expect(publish('broken-import')).rejects.toThrow(/Traceback[\s\S]*Program publication rejected: validation\/(?:catalog_)?original_hash_mismatch/);
 });
