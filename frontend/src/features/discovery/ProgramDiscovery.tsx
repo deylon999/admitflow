@@ -11,7 +11,7 @@ import { ResourceState } from '../../shared/ResourceState';
 import { Action, EmptyMessage, PageTitle, Pill } from '../../shared/UI';
 import { useAccount } from '../../shared/useAccount';
 import { discoveryResults } from './discoveryApi';
-import { catalogHref, choices, publicFilters, safeSearch } from './filters';
+import { catalogHref, choices, normalizeSearch, publicFilters, safeSearch } from './filters';
 import { SavedFilters } from './SavedFilters';
 import './discovery.css';
 
@@ -63,6 +63,12 @@ function useDiscoveryFilters() {
 
 type DiscoveryRank = ReturnType<typeof discoveryResults>['ranking'][number];
 const statusLabel = { eligible: 'Соответствует требованиям ЕГЭ', unknown: 'Недостаточно данных для оценки', ineligible: 'Баллы ниже подтверждённых требований' };
+const groupReasons = {
+  'meets-minimums': 'Подтверждённые минимумы выполнены',
+  'below-minimum': 'Есть подтверждённое несоответствие',
+  'insufficient-data': 'Для проверки допуска нужны дополнительные сведения',
+  'unverified-requirements': 'Требования конкурса не подтверждены',
+};
 const textLabel = { exact: 'Точное совпадение названия или кода', prefix: 'Название начинается с запроса', title: 'Совпадение в названии', other: 'Совпадение в данных каталога' };
 
 function RankNote({ rank }: { rank: DiscoveryRank }) {
@@ -70,8 +76,9 @@ function RankNote({ rank }: { rank: DiscoveryRank }) {
     rank.matchedRegion && 'Совпал регион',
     rank.matchedStudyForm && 'Совпала форма',
     rank.matchedFunding && 'Совпало финансирование',
-    rank.hasBudgetSeats === true && 'Бюджетные места подтверждены',
-    rank.hasBudgetSeats === false && 'Подтверждён нулевой бюджет',
+    rank.budgetSeats !== null && 'Бюджетных мест · ' + rank.budgetSeats,
+    rank.budgetSeatsMinimum !== null && 'Бюджетных мест в одном конкурсе · ' + rank.budgetSeatsMinimum,
+    rank.hasBudgetSeats === null && 'Бюджетные места не подтверждены',
     rank.requirements === 'partial' && 'Требования ЕГЭ подтверждены частично',
     rank.requirements === 'complete' && 'Требования ЕГЭ подтверждены',
     rank.textMatch && textLabel[rank.textMatch],
@@ -81,12 +88,21 @@ function RankNote({ rank }: { rank: DiscoveryRank }) {
   ].filter(Boolean);
   return <>
     <Pill tone={rank.status === 'eligible' ? 'lime' : rank.status === 'ineligible' ? 'red' : 'gray'}>{statusLabel[rank.status]}</Pill>
+    {rank.matchedGroupTitle && <p className="af-caption"><strong>Конкурсная группа · {rank.matchedGroupTitle}</strong></p>}
+    {rank.matchedGroupReason && <p className="af-caption">{groupReasons[rank.matchedGroupReason]}</p>}
+    {rank.requirementsSource && <p className="af-caption">
+      <a href={rank.requirementsSource.url} target="_blank" rel="noreferrer">Требования ЕГЭ ↗</a>
+      {' · '}Проверено <time dateTime={rank.requirementsSource.checkedAt}>
+        {new Intl.DateTimeFormat('ru-RU', { timeZone: 'UTC' }).format(new Date(rank.requirementsSource.checkedAt))}
+      </time>
+    </p>}
     {reasons.length > 0 && <p className="af-caption">{reasons.join(' · ')}</p>}
   </>;
 }
 
 function chipLabel(key: string, value: string) {
   if (key === 'subjects') return subjectTitle(value);
+  if (key === 'includeUnverified') return 'Показать программы с неподтверждёнными требованиями';
   if (key === 'excludeIneligible') return 'Исключить заведомо неподходящие';
   const options = choices[key as keyof typeof choices];
   return (options && [...options].find(([id]) => id === value)?.[1]) || (labels[key] + ' · ' + value);
@@ -94,7 +110,7 @@ function chipLabel(key: string, value: string) {
 
 function SearchField({ q, onChange }: { q: string; onChange: (value: string) => void }) {
   const [draft, setDraft] = useState(q);
-  const normalized = draft.trim().replace(/\s+/g, ' ');
+  const normalized = normalizeSearch(draft);
   const valid = safeSearch(normalized);
   useEffect(() => setDraft(q), [q]);
   return <label className="af-field af-field--grow">
@@ -102,7 +118,7 @@ function SearchField({ q, onChange }: { q: string; onChange: (value: string) => 
     <input placeholder="Поиск по названию или коду" maxLength={120} value={draft} aria-invalid={!valid}
       onChange={event => {
         setDraft(event.target.value);
-        const value = event.target.value.trim().replace(/\s+/g, ' ');
+        const value = normalizeSearch(event.target.value);
         if (safeSearch(value)) onChange(value);
       }} />
     {!valid && <small role="alert">Введите публичное название или код программы.</small>}
@@ -125,6 +141,8 @@ export function ProgramDiscovery() {
   const region = filters.get('region') ?? '';
   const regions = new Set([...(region ? [region] : []), ...(resource.data?.regions ?? [])]);
   const subjects = new Set(filters.getAll('subjects'));
+  const subjectCounts = new Map(resource.data?.subjectFacets.map(facet => [facet.subject, facet.count]));
+  const hidden = request === currentQuery && subjects.size > 0 ? resource.data?.hiddenWithoutRequirements ?? 0 : 0;
   const offset = Number(filters.get('offset') ?? 0);
   const chips = [...filters].filter(([key]) => key !== 'offset');
   const [share, setShare] = useState(false);
@@ -143,7 +161,7 @@ export function ProgramDiscovery() {
       <YearField value={filters.get('year') ?? ''} years={resource.data?.years ?? []} onChange={value => update('year', value)} />
       <label className="af-field"><span>ПРЕДМЕТ</span><select aria-label="ПРЕДМЕТ" value="" onChange={e => { if (e.target.value) update('subjects', e.target.value); }}>
         <option value="">Добавить предмет</option>
-        {EXAM_SUBJECTS.map(([id, label]) => <option key={id} value={id} disabled={subjects.has(id)}>{label}</option>)}
+        {EXAM_SUBJECTS.map(([id, label]) => <option key={id} value={id} disabled={subjects.has(id)}>{label}{subjectCounts.has(id) && ' · ' + subjectCounts.get(id)}</option>)}
       </select></label>
       {(Object.keys(choices) as (keyof typeof choices)[]).map(key =>
         <label key={key} className="af-field"><span>{optionLabels[key]}</span>
@@ -156,6 +174,8 @@ export function ProgramDiscovery() {
         <input type="number" min={1} max={100000} value={filters.get('minBudgetSeats') ?? ''}
           onChange={e => { if (e.target.validity.valid) update('minBudgetSeats', e.target.value); }} />
       </label>
+      {subjects.size > 0 && <label className="af-discovery-toggle"><input type="checkbox" checked={filters.has('includeUnverified')}
+        onChange={e => update('includeUnverified', e.target.checked ? 'true' : '')} /> Показать программы с неподтверждёнными требованиями</label>}
       {owner && <label className="af-discovery-toggle"><input type="checkbox" checked={filters.has('excludeIneligible')}
         onChange={e => update('excludeIneligible', e.target.checked ? 'true' : '')} /> Исключить заведомо неподходящие</label>}
     </div>
@@ -179,6 +199,7 @@ export function ProgramDiscovery() {
           <button type="button" className="af-action af-action--outline" onClick={resource.retry}
             disabled={resource.loading || request !== currentQuery}>Обновить результаты</button>
         </div>
+        {hidden > 0 && <p role="status">{hidden} программ скрыто: требования не подтверждены.</p>}
         <div className="af-program-grid">{resource.data.items.map((item, index) => {
           const rank = resource.data!.ranking[index];
           return <div key={item.id} className="af-discovery-result">
@@ -189,7 +210,9 @@ export function ProgramDiscovery() {
             </div>
           </div>;
         })}</div>
-        {!resource.data.items.length && <EmptyMessage title="Ничего не нашлось" description="По выбранным условиям программ пока нет." />}
+          {!resource.data.items.length && request === currentQuery && <EmptyMessage
+          title={hidden ? 'Подтверждённых совпадений пока нет' : 'Ничего не нашлось'}
+          description={hidden ? 'Включите показ программ с неподтверждёнными требованиями.' : 'По выбранным условиям программ пока нет.'} />}
         <Pagination page={resource.data} offset={offset} onOffset={value => update('offset', String(value))} />
       </>}
     </ResourceState>

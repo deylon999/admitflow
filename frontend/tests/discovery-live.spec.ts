@@ -16,15 +16,15 @@ const save = (page: Page) => page.getByRole('button', { name: 'Сохранит�
 const saved = (page: Page) => page.getByRole('button', { name: 'Применить сохранённые' });
 const preferences = '/api/v1/account/discovery-preferences';
 
-async function profileConsent(page: Page) {
+async function profileConsent(page: Page, targetYear = 2026, score = 93) {
   const headers = { 'X-Requested-With': 'abiturient', Origin: new URL(page.url()).origin };
   const proof = await page.request.get('/api/v1/auth/csrf', { headers });
   expect(proof.status()).toBe(200);
   const result = await page.request.put('/api/v1/account/profile', {
     headers: { ...headers, 'X-CSRF-Token': (await proof.json()).csrfToken },
     data: {
-      city: 'Саратовская область', targetYear: 2026,
-      exams: ['math', 'russian', 'informatics'].map(subject => ({ subject, score: 93 })),
+      city: 'Саратовская область', targetYear,
+      exams: ['math', 'russian', 'informatics'].map(subject => ({ subject, score })),
       consents: { personalData: true },
     },
   });
@@ -53,7 +53,7 @@ test('discovery guest on mobile can use keyboard, filters, chips, history and re
   await expect(year(page)).toHaveValue('2026');
   await expect(region(page)).toHaveValue('Саратовская область');
   await expect(cards(page).first()).toContainText('Недостаточно данных для оценки');
-  await expect(cards(page).first().locator('time')).toBeVisible();
+  await expect(cards(page).first().locator('.af-catalog-source time')).toBeVisible();
   await page.getByRole('button', { name: 'Убрать фильтр Год · 2026' }).click();
   await expect(year(page)).toHaveValue('');
   await page.getByRole('button', { name: 'Сбросить фильтры' }).click();
@@ -186,3 +186,83 @@ if (process.env.FAVORITES_TEST_EXTRA_REVIEW) {
     await expect.poll(links).toEqual(first);
   });
 }
+
+
+const unverified = (page: Page) => page.getByRole('checkbox', { name: 'Показать программы с неподтверждёнными требованиями' });
+const hidden = (page: Page) => page.getByText('4 программ скрыто: требования не подтверждены.');
+
+test('published subjects expose facets and unverified counts in a shareable guest search', async ({ page, browser }) => {
+  await page.goto('/programs?q=Group+Discovery');
+  const subject = page.getByLabel('ПРЕДМЕТ', { exact: true });
+  await expect(subject.locator('option')).toHaveCount(12);
+  await expect(subject.locator('option[value="math"]')).toHaveText('Математика (профильная) · 4');
+  await expect(subject.locator('option[value="informatics"]')).toHaveText('Информатика · 2');
+  await subject.selectOption('math');
+  await expect(cards(page)).toHaveCount(4);
+  await subject.selectOption('informatics');
+  await expect(cards(page)).toHaveCount(1);
+  await expect(cards(page).first()).toContainText('Group Discovery alpha');
+  await expect(cards(page).first()).toContainText('Конкурсная группа · Low minima');
+  await expect(cards(page).first().getByRole('link', { name: 'Требования ЕГЭ ↗' })).toHaveAttribute('href', 'https://example.org/entrance-rules');
+  await expect(hidden(page)).toBeVisible();
+  await unverified(page).check();
+  await expect(cards(page)).toHaveCount(5);
+  await expect(page).toHaveURL(/includeUnverified=true/);
+  await page.goBack();
+  await expect(unverified(page)).not.toBeChecked();
+  await expect(cards(page)).toHaveCount(1);
+  await page.goForward();
+  await expect(unverified(page)).toBeChecked();
+  await page.reload();
+  await expect(unverified(page)).toBeChecked();
+  await expect(cards(page)).toHaveCount(5);
+
+  await page.getByRole('button', { name: 'Ссылка на подборку' }).click();
+  const link = new URL(await page.getByLabel('ПУБЛИЧНАЯ ССЫЛКА').inputValue());
+  expect(link.searchParams.getAll('subjects')).toEqual(['math', 'informatics']);
+  expect(link.searchParams.get('includeUnverified')).toBe('true');
+  const session = await browser.newContext({ baseURL: link.origin });
+  try {
+    const other = await session.newPage();
+    await other.goto(link.href);
+    await expect(cards(other)).toHaveCount(5);
+    await expect(other.getByText('Требования конкурса не подтверждены').first()).toBeVisible();
+    await expect(other.getByText('Соответствует требованиям ЕГЭ')).toHaveCount(0);
+  } finally { await session.close(); }
+
+  await page.goto('/programs?q=Group+Discovery&subject=chemistry');
+  await expect(page.getByRole('heading', { name: 'Подтверждённых совпадений пока нет' })).toBeVisible();
+  await expect(hidden(page)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ничего не нашлось' })).toHaveCount(0);
+  await unverified(page).check();
+  await expect(cards(page)).toHaveCount(4);
+  await search(page).fill('Непубликуемое направление проверки');
+  await expect(page.getByRole('heading', { name: 'Ничего не нашлось' })).toBeVisible();
+  await expect(hidden(page)).toHaveCount(0);
+});
+
+test('the account picks the eligible group and restores explicit subject preferences', async ({ page }) => {
+  test.setTimeout(60_000);
+  clock(6 * 86400);
+  const email = 'discovery-groups@example.org';
+  await register(page, email);
+  await login(page, email);
+  await profileConsent(page, 2027, 73);
+  await page.goto('/programs?q=Group+Discovery&subjects=math,informatics&includeUnverified=true');
+  const alpha = cards(page).filter({ hasText: 'Group Discovery alpha' });
+  await expect(alpha).toContainText('Соответствует требованиям ЕГЭ');
+  await expect(alpha).toContainText('Конкурсная группа · Low minima');
+  await expect(alpha).toContainText('Бюджетных мест в одном конкурсе · 21');
+  await expect(cards(page).filter({ hasText: 'Group Discovery unknown' })).toContainText('Недостаточно данных для оценки');
+  await save(page).click();
+  await expect(saved(page)).toBeEnabled();
+  await page.goto('/programs');
+  await saved(page).click();
+  await expect(unverified(page)).toBeChecked();
+  await expect(alpha).toContainText('Соответствует требованиям ЕГЭ');
+  await page.getByLabel('ФИНАНСИРОВАНИЕ').selectOption('target');
+  await expect(alpha).toContainText('Баллы ниже подтверждённых требований');
+  await expect(alpha).toContainText('Конкурсная группа · High minima');
+  const url = new URL(page.url());
+  expect([...url.searchParams.keys()].sort()).toEqual(['funding', 'includeUnverified', 'q', 'subjects', 'subjects']);
+});

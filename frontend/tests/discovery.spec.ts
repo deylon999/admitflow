@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import searchCases from '../../shared/discovery-search-cases.json' with { type: 'json' };
 import { catalogHref, preferencePayload, publicFilters } from '../src/features/discovery/filters';
 
 test('discovery URL round-trips public filters and removes private and invalid keys', () => {
@@ -39,4 +40,20 @@ test('share and save keep public programme codes and exclude common private sear
   }
   expect(preferencePayload(new URLSearchParams('q=09.03.01&hasBudgetSeats=false&minBudgetSeats=2&excludeIneligible=true')))
     .toEqual({ q: '09.03.01', hasBudgetSeats: false, minBudgetSeats: 2, excludeIneligible: true });
+});
+
+
+test('the shared privacy cases apply to both public URLs and save payloads', () => {
+  for (const q of searchCases.reject) {
+    const input = new URLSearchParams({ q });
+    expect(catalogHref(input), q).toBe('/programs');
+    expect(preferencePayload(input), q).toEqual({});
+  }
+  for (const q of searchCases.accept) {
+    const input = new URLSearchParams({ q, subjects: 'math,informatics', includeUnverified: 'true' });
+    const parsed = new URL(catalogHref(input), 'http://example.org');
+    expect(parsed.searchParams.get('q')).toBe(q);
+    expect(parsed.searchParams.getAll('subjects')).toEqual(['math', 'informatics']);
+    expect(preferencePayload(parsed.searchParams)).toEqual({ q, subjects: ['math', 'informatics'], includeUnverified: true });
+  }
 });

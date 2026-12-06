@@ -11,16 +11,27 @@ export const choices = {
 
 export const publicKeys = [
   'q', 'year', 'region', 'studyForm', 'funding', 'level', 'hasBudgetSeats', 'minBudgetSeats',
-  'universityId', 'subjects', 'sourceKind', 'excludeIneligible', 'sort', 'offset',
+  'universityId', 'subjects', 'sourceKind', 'excludeIneligible', 'includeUnverified', 'sort', 'offset',
 ] as const;
 
 const integer = (value: string, min: number, max: number) =>
   /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max;
 
-export function safeSearch(value: string) {
-  const scoreLike = /^[\d .,+-]+$/.test(value) && !/^\d{2}\.\d{2}\.\d{2}$/.test(value);
-  return value.length <= 120 && !scoreLike && !/[a-z0-9_-]{20,}/i.test(value)
-    && /^[\p{L}\d_ .,&+()'«»-]*$/u.test(value);
+export const normalizeSearch = (value: string) => value.normalize('NFC').trim().replace(/\s+/gu, ' ');
+
+export function safeSearch(input: string) {
+  const publicValue = normalizeSearch(input);
+  if (!publicValue) return true;
+  const value = publicValue.replaceAll('№', ' ').normalize('NFKC');
+  const withoutCodes = value.replace(/(?<![\p{Nd}.])[0-9]{2}\.[0-9]{2}\.[0-9]{2}(?![\p{Nd}.])/gu, 'x');
+  const numberText = withoutCodes.replace(/(?<![\p{L}\p{N}_])(?:серия|номер|series|number)(?![\p{L}\p{N}_])/giu, ' ');
+  const tokenLike = [...value.matchAll(/[a-z0-9_-]{20,}/gi)].some(([part]) => part === value || /[0-9_]/.test(part));
+  const uuid = /(?<![0-9a-f])[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?![0-9a-f])/i;
+  const numeric = /^[\p{Nd} .,+()№\u2010-\u2015-]+$/u;
+  const identifier = /\p{Nd}(?:[ .,+()№\u2010-\u2015-]*\p{Nd}){6,}/u;
+  return Array.from(publicValue).length <= 120 && !tokenLike && !uuid.test(value)
+    && !numeric.test(withoutCodes) && !identifier.test(numberText)
+    && /^[\p{L}\p{Nd}_ .,&+()'«»№\u2010-\u2015-]*$/u.test(value);
 }
 
 export function publicFilters(raw: URLSearchParams) {
@@ -31,7 +42,7 @@ export function publicFilters(raw: URLSearchParams) {
     if (key === 'sort' && canonical === 'relevance') continue;
     if (canonical && values.some(([id]) => id === canonical)) result.set(key, canonical);
   }
-  const q = (raw.get('q') ?? '').trim().replace(/\s+/g, ' ');
+  const q = normalizeSearch(raw.get('q') ?? '');
   if (q && safeSearch(q)) result.set('q', q);
   const region = raw.get('region') ?? '';
   if (/^[\p{L} .()—-]{1,120}$/u.test(region)) result.set('region', region);
@@ -42,9 +53,10 @@ export function publicFilters(raw: URLSearchParams) {
     if (value && integer(value, min, max)) result.set(name, String(Number(value)));
   }
   if (raw.get('excludeIneligible') === 'true') result.set('excludeIneligible', 'true');
-  const subjects = [...raw.getAll('subject'), ...raw.getAll('subjects')];
+  if (raw.get('includeUnverified') === 'true') result.set('includeUnverified', 'true');
+  const subjects = [...raw.getAll('subject'), ...raw.getAll('subjects')].flatMap(value => value.split(',').map(part => part.trim().toLowerCase()));
   for (const [code, label] of EXAM_SUBJECTS) {
-    if (subjects.includes(code) || subjects.includes(label)) result.append('subjects', code);
+    if (subjects.includes(code) || subjects.includes(label.toLowerCase())) result.append('subjects', code);
   }
   const ordered = new URLSearchParams();
   for (const key of publicKeys) {
@@ -60,7 +72,7 @@ export function preferencePayload(params: URLSearchParams) {
     if (name === 'offset') continue;
     if (name === 'subjects') payload.subjects = filters.getAll(name);
     else if (name === 'year' || name === 'minBudgetSeats') payload[name] = Number(value);
-    else if (name === 'hasBudgetSeats' || name === 'excludeIneligible') payload[name] = value === 'true';
+    else if (name === 'hasBudgetSeats' || name === 'excludeIneligible' || name === 'includeUnverified') payload[name] = value === 'true';
     else payload[name] = value;
   }
   return payload;
