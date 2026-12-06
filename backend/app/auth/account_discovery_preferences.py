@@ -1,6 +1,5 @@
 """Explicit preference writes, protected by account consent and owner locks."""
 from datetime import datetime
-import re
 
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import field_validator
@@ -11,6 +10,7 @@ from app.auth.account_api import AuthProblem, AuthRoute, csrf_invalid, current_a
 from app.auth.account_discovery_models import AccountDiscoveryPreference
 from app.auth.account_profile_models import AccountProfile
 from app.auth.accounts import AccountUser
+from app.auth.discovery_search import public_search
 from app.catalog.accreditation_registry import load_registry
 from app.catalog.discovery_types import DiscoveryFilters
 from app.catalog.national_catalog import load_catalog
@@ -22,13 +22,7 @@ class SavedFilters(DiscoveryFilters):
     @field_validator('q')
     @classmethod
     def public_text(cls, value):
-        value = ' '.join(value.split())
-        if not value:
-            return ''
-        if (re.search(r"[^\w .,&+()'«»\-]", value) or re.search(r'[a-z0-9_-]{20,}', value, re.I)
-                or re.fullmatch(r'[\d +,-]+', value)):
-            raise ValueError('public_search_only')
-        return value
+        return public_search(value)
 
     @field_validator('university_id')
     @classmethod

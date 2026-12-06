@@ -1,4 +1,7 @@
 """Consent, ownership and deletion of saved filters on PostgreSQL."""
+import json
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
@@ -92,3 +95,21 @@ def test_private_fields_and_unsafe_search_cannot_be_saved(auth_client, auth_app,
     assert consent(auth_client).status_code == 200
     assert save(auth_client, FILTERS | extra).status_code == 422
     assert auth_client.get(BASE).json()['filters'] is None
+
+
+def test_public_search_policy_and_redaction(auth_client, auth_app):
+    source = Path(__file__).resolve().parents[2] / 'shared/discovery-search-cases.json'
+    cases = json.loads(source.read_text(encoding='utf-8'))
+    sign_in(auth_client, auth_app, 'discovery-search@example.org')
+    assert consent(auth_client).status_code == 200
+    headers = csrf(auth_client)
+    for value in cases['reject']:
+        response = auth_client.put(BASE, json={'q': value}, headers=headers)
+        assert response.status_code == 422, value
+        assert value not in response.text
+        assert auth_client.get(BASE).json()['filters'] is None
+    for value in cases['accept']:
+        response = auth_client.put(BASE, json={'q': value}, headers=headers)
+        assert response.status_code == 200, value
+        assert response.json()['filters']['q'] == value
+        assert auth_client.get(BASE).json()['filters']['q'] == value
