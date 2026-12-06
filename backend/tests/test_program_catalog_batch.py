@@ -178,7 +178,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'kemsu-bachelor-places-2026', 'kemsu-specialist-places-2026', 'kgasu-bachelor-extramural-kcp-2026',
         'kgasu-bachelor-full-time-kcp-2026', 'kgasu-bachelor-part-time-kcp-2026', 'kgasu-specialist-full-time-kcp-2026',
         'kgsu-bachelor-extramural-plan-2026', 'kgsu-bachelor-full-time-plan-2026', 'kgsu-bachelor-part-time-plan-2026',
-        'kgsu-specialist-extramural-plan-2026', 'kgsu-specialist-full-time-plan-2026', 'kirovgma-bachelor-extramural-places-2026',
+        'kgsu-specialist-extramural-plan-2026', 'kgsu-specialist-full-time-plan-2026', 'khakassia-bachelor-plan-2026',
+        'kirovgma-bachelor-extramural-places-2026',
         'kirovgma-specialist-full-time-places-2026',
         'kostroma-bachelor-extramural-plan-2026',
         'kostroma-bachelor-full-time-plan-2026', 'kostroma-bachelor-part-time-plan-2026', 'kostroma-specialist-extramural-plan-2026',
@@ -197,6 +198,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'kubsu-bachelor-part-time-places-2026',
         'kubsu-specialist-extramural-places-2026',
         'kubsu-specialist-full-time-places-2026',
+        'kursk-bachelor-plan-2026',
+        'kursk-specialist-plan-2026',
         'kurskmed-bachelor-full-time-places-2026',
         'kurskmed-specialist-full-time-places-2026',
         'kuzstu-bachelor-extramural-places-2026',
@@ -227,7 +230,9 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'molochnoe-specialist-full-time-places-2026',
         'molochnoe-specialist-part-time-places-2026',
         'mordgpi-bachelor-full-time-places-2026',
-        'mosconsv-specialist-places-2026', 'mtuci-01-03-02-1-2026', 'mtuci-02-03-01-2-2026',
+        'mosconsv-specialist-places-2026', 'msu-bachelor-plan-2026',
+        'msu-specialist-plan-2026',
+        'mtuci-01-03-02-1-2026', 'mtuci-02-03-01-2-2026',
         'mtuci-09-03-01-3-2026', 'mtuci-09-03-01-4-2026', 'mtuci-09-03-02-5-2026',
         'mtuci-09-03-03-6-2026', 'mtuci-09-03-04-7-2026', 'mtuci-10-03-01-8-2026',
         'mtuci-10-03-01-9-2026', 'mtuci-10-05-02-10-2026', 'mtuci-11-03-01-11-2026',
@@ -288,7 +293,9 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'siblu-bachelor-full-time-places-2026',
         'siblu-specialist-full-time-places-2026',
         'smtu-bachelor-places-2026',
-        'smtu-specialist-places-2026', 'spbftu-bachelor-places-2026', 'spbguga-bachelor-places-2026',
+        'smtu-specialist-places-2026', 'spbftu-bachelor-places-2026', 'spbgu-bachelor-programs-2026',
+        'spbgu-specialist-programs-2026',
+        'spbguga-bachelor-places-2026',
         'spbguga-specialist-places-2026', 'spbguvm-bachelor-places-2026', 'spbguvm-specialist-places-2026',
         'spbiem-bachelor-extramural-places-2026',
         'spbiem-bachelor-full-time-places-2026',
@@ -373,7 +380,9 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'yati-bachelor-full-time-places-2026',
         'yati-specialist-extramural-places-2026',
         'yati-specialist-full-time-places-2026',
-        'ystu-bachelor-full-time-kcp-2026', 'ystu-specialist-full-time-kcp-2026']
+        'ystu-bachelor-full-time-kcp-2026', 'ystu-specialist-full-time-kcp-2026',
+        'zabgu-bachelor-full-time-kcp-2026',
+        'zabgu-specialist-full-time-kcp-2026']
     for keys in (['sgu-seats-2026'], ['hse-design-2027']*2, []):
         with pytest.raises(ValueError):
             select_sources(2027, keys)
