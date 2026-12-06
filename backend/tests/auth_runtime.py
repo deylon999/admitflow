@@ -16,6 +16,7 @@ from app.catalog.program_catalog_review import load_reviews
 from app.catalog_import import import_reviewed
 from app.config import Settings
 from app.main import create_app
+from app.sources import publishing
 from app.migrations import upgrade_schema
 from discovery_group_fixtures import seed_group_discovery
 from pg_support import isolated_postgres
@@ -39,7 +40,7 @@ def main():
         @staticmethod
         def now(_zone):
             return datetime.now(timezone.utc) + timedelta(seconds=int(clock_file.read_text()))
-    account_api.datetime = TestClock
+    account_api.datetime = publishing.datetime = TestClock
 
     class FileMailer:
         available = True

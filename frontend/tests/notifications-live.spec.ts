@@ -39,7 +39,7 @@ async function guest(page: Page, code?: string) {
 test('PostgreSQL notifications: publication, filters, read state, second device, settings and account isolation', async ({ page, browser, baseURL }, info) => {
     test.setTimeout(120_000);
     info.annotations.push({ type: 'browser-engine', description: browser.browserType().name() });
-    clock(0);
+    clock(4 * 86400);
     const first = 'notification-primary@example.org', second = 'notification-secondary@example.org';
     await register(page, first);
     await login(page, first);
@@ -64,7 +64,7 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
 
     await page.getByLabel('Тип события').selectOption('snapshot_added');
     await page.getByLabel('Тип объекта').selectOption('competition_group');
-    await page.getByLabel('Объект', { exact: true }).selectOption('competition_group:group-1');
+    await page.getByRole('combobox', { name: 'Объект', exact: true }).selectOption('competition_group:group-1');
     await page.getByLabel('С даты UTC').fill('2000-01-01');
     await page.getByLabel('По дату UTC').fill('2000-01-02');
     await page.getByRole('button', { name: 'Применить фильтры' }).click();
