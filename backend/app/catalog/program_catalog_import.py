@@ -238,6 +238,8 @@ def _import_document_locked(engine, review, body, raw_store):
                 else:
                     db.add(Publication(document_id=document.id, revision_id=revision.id))
                 db.flush()
+                from app.notifications.events import publish_programs
+                publish_programs(db, document, revision, previous, now=now)
                 outcome = 'published'
             document.last_checked_at = now
             document.last_error_code = None

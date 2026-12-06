@@ -10605,6 +10605,26 @@
         }
       ],
       "blockedReason": null
+    },
+    {
+      "id": "T345",
+      "title": "KAN-230: настоящие уведомления о конкурсах",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "in_progress",
+      "dependsOn": [],
+      "deliverables": [
+        "docs/KAN-230-IMPLEMENTATION-REPORT.md"
+      ],
+      "steps": [
+        "События и подписки, затем история, настройки и delivery worker. Третий PR фиксирует интеграционный контракт и доказательства."
+      ],
+      "acceptance": [
+        "Подтверждённая публикация, идемпотентность, строгая изоляция, PostgreSQL, TLS SMTP в тестовой среде, дайджест, отписка и проверки трёх последовательных PR."
+      ],
+      "evidence": [],
+      "blockedReason": null
     }
   ]
 }
