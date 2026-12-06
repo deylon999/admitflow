@@ -365,6 +365,15 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'togu-specialist-full-time-places-2026': ('miccedu-288', 2026),
         'vyatka-bachelor-full-time-kcp-2026': ('miccedu-50', 2026),
         'vyatka-specialist-full-time-kcp-2026': ('miccedu-50', 2026),
+        'kursk-bachelor-plan-2026': ('miccedu-114', 2026),
+        'kursk-specialist-plan-2026': ('miccedu-114', 2026),
+        'khakassia-bachelor-plan-2026': ('miccedu-322', 2026),
+        'spbgu-bachelor-programs-2026': ('miccedu-1771', 2026),
+        'spbgu-specialist-programs-2026': ('miccedu-1771', 2026),
+        'msu-bachelor-plan-2026': ('miccedu-1725', 2026),
+        'msu-specialist-plan-2026': ('miccedu-1725', 2026),
+        'zabgu-bachelor-full-time-kcp-2026': ('miccedu-328', 2026),
+        'zabgu-specialist-full-time-kcp-2026': ('miccedu-328', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -2436,3 +2445,179 @@ def test_vyatka_2026_reviews_read_full_time_place_columns():
     assert [(g['category'], g['seats']) for g in specialist['groups']] == [
         ('general', 23), ('special-quota', 3), ('separate-quota', 3),
         ('target-quota', 1), ('general', 10)]
+
+
+def test_kursk_2026_reviews_publish_per_form_rows():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-114'}
+    assert set(reviews) == {'kursk-bachelor-plan-2026', 'kursk-specialist-plan-2026'}
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['target_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['special_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['separate_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'kursk-bachelor-plan-2026': (77, 1014, 98, 127, 127, 1003, 285),
+        'kursk-specialist-plan-2026': (3, 15, 0, 2, 2, 76, 6),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['content_type'] == 'text/html'
+        assert review['url'] == review['final_url']
+        assert len(review['original_sha256']) == 64
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+    bachelor = reviews['kursk-bachelor-plan-2026']
+    assert {p['study_form'] for p in bachelor['programs']} == {
+        'full-time', 'part-time', 'extramural'}
+    exact = next(p for p in bachelor['programs']
+                 if p['code'] == '01.03.02' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 21, 'paid_total': 20, 'special_quota': 3,
+        'separate_quota': 3, 'target_quota': 1}
+    assert [(g['category'], g['seats']) for g in exact['groups']] == [
+        ('general', 14), ('special-quota', 3), ('separate-quota', 3),
+        ('target-quota', 1), ('general', 20)]
+    specialist = reviews['kursk-specialist-plan-2026']
+    exact = next(p for p in specialist['programs']
+                 if p['code'] == '54.05.02' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 15, 'paid_total': 5, 'special_quota': 2,
+        'separate_quota': 2, 'target_quota': 0}
+
+
+def test_khakassia_2026_review_compensates_one_published_total():
+    review = next(r for r in load_reviews() if r['university_id'] == 'miccedu-322')
+    assert review['key'] == 'khakassia-bachelor-plan-2026'
+    assert (len(review['programs']),
+            sum(p['admission_totals']['budget_total'] for p in review['programs']),
+            sum(p['admission_totals']['target_quota'] for p in review['programs']),
+            sum(p['admission_totals']['special_quota'] for p in review['programs']),
+            sum(p['admission_totals']['separate_quota'] for p in review['programs']),
+            sum(p['admission_totals']['paid_total'] for p in review['programs']),
+            sum(len(p['groups']) for p in review['programs'])) == (
+        38, 657, 183, 74, 74, 420, 147)
+    assert review['completeness'] == 'partial'
+    assert review['content_type'] == 'text/html'
+    assert review['url'] == review['final_url']
+    assert '44.03.03' in review['review_method']
+    assert not any(p['code'] == '44.03.03' for p in review['programs'])
+    assert {p['study_form'] for p in review['programs']} == {
+        'full-time', 'part-time', 'extramural'}
+    exact = next(p for p in review['programs']
+                 if p['code'] == '05.03.06' and p['study_form'] == 'full-time')
+    assert exact['admission_totals'] == {
+        'budget_total': 25, 'paid_total': 5, 'special_quota': 3,
+        'separate_quota': 3, 'target_quota': 2}
+    assert [(g['category'], g['seats']) for g in exact['groups']] == [
+        ('general', 17), ('special-quota', 3), ('separate-quota', 3),
+        ('target-quota', 2), ('general', 5)]
+
+
+def test_spbgu_2026_reviews_publish_budget_and_paid_totals():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-1771'}
+    assert set(reviews) == {
+        'spbgu-bachelor-programs-2026', 'spbgu-specialist-programs-2026'}
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'spbgu-bachelor-programs-2026': (106, 2511, 2597, 0),
+        'spbgu-specialist-programs-2026': (13, 260, 290, 0),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['content_type'] == 'application/pdf'
+        assert review['url'] == review['final_url']
+        assert 'quotas_bac_2026.pdf' in review['review_method']
+        assert all(p['groups'] == [] for p in review['programs'])
+        assert all(set(p['admission_totals']) == {'budget_total', 'paid_total'}
+                   for p in review['programs'])
+    bachelor = next(p for p in reviews['spbgu-bachelor-programs-2026']['programs']
+                    if p['code'] == '01.03.01' and p['study_form'] == 'full-time')
+    assert bachelor['admission_totals'] == {'budget_total': 55, 'paid_total': 9}
+    specialist = next(p for p in reviews['spbgu-specialist-programs-2026']['programs']
+                      if p['code'] == '01.05.01' and p['admission_totals']['budget_total'] == 20)
+    assert specialist['admission_totals'] == {'budget_total': 20, 'paid_total': 5}
+
+
+def test_msu_2026_reviews_exclude_branches_and_sum_quotas():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-1725'}
+    assert set(reviews) == {'msu-bachelor-plan-2026', 'msu-specialist-plan-2026'}
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['target_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['special_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['separate_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'msu-bachelor-plan-2026': (63, 2395, 45, 255, 255, 3056, 223),
+        'msu-specialist-plan-2026': (21, 1543, 13, 161, 161, 709, 90),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['content_type'] == 'application/pdf'
+        assert review['study_form'] == 'full-time'
+        assert 'Филиал' in review['review_method']
+        assert all(p['study_form'] == 'full-time' for p in review['programs'])
+        assert not any('Филиал' in p['title'] for p in review['programs'])
+        assert all(p['admission_totals']['budget_total']
+                   >= (p['admission_totals']['special_quota']
+                       + p['admission_totals']['separate_quota']
+                       + p['admission_totals']['target_quota'])
+                   for p in review['programs'])
+    exact = next(p for p in reviews['msu-bachelor-plan-2026']['programs']
+                 if p['code'] == '01.03.02' and 'вычислительной математики' in p['title'])
+    assert exact['admission_totals'] == {
+        'budget_total': 312, 'paid_total': 120, 'special_quota': 32,
+        'separate_quota': 32, 'target_quota': 8}
+    assert [(g['category'], g['seats']) for g in exact['groups']] == [
+        ('general', 240), ('special-quota', 32), ('separate-quota', 32),
+        ('target-quota', 8), ('general', 120)]
+    specialist = next(p for p in reviews['msu-specialist-plan-2026']['programs']
+                      if p['code'] == '31.05.01')
+    assert specialist['admission_totals'] == {
+        'budget_total': 58, 'paid_total': 72, 'special_quota': 6,
+        'separate_quota': 6, 'target_quota': 0}
+
+
+def test_zabgu_2026_reviews_keep_only_closing_rows():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-328'}
+    assert set(reviews) == {
+        'zabgu-bachelor-full-time-kcp-2026',
+        'zabgu-specialist-full-time-kcp-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['target_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['special_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['separate_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['paid_total'] for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'zabgu-bachelor-full-time-kcp-2026': (33, 826, 146, 93, 218, 447, 110),
+        'zabgu-specialist-full-time-kcp-2026': (8, 153, 2, 18, 39, 44, 28),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['content_type'] == 'application/pdf'
+        assert review['study_form'] == 'full-time'
+        assert review['url'] == review['final_url']
+        assert all(p['study_form'] == 'full-time' for p in review['programs'])
+    assert '09.03.01' in reviews['zabgu-bachelor-full-time-kcp-2026']['review_method']
+    exact = next(p for p in reviews['zabgu-bachelor-full-time-kcp-2026']['programs']
+                 if p['code'] == '09.03.01')
+    assert exact['admission_totals'] == {
+        'budget_total': 0, 'paid_total': 50, 'special_quota': 0,
+        'separate_quota': 0, 'target_quota': 0}
+    specialist = next(p for p in reviews['zabgu-specialist-full-time-kcp-2026']['programs']
+                      if p['code'] == '08.05.01')
+    assert specialist['admission_totals'] == {
+        'budget_total': 20, 'paid_total': 5, 'special_quota': 2,
+        'separate_quota': 5, 'target_quota': 0}
+    assert [(g['category'], g['seats']) for g in specialist['groups']] == [
+        ('general', 13), ('special-quota', 2), ('separate-quota', 5),
+        ('general', 5)]

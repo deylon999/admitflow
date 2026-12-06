@@ -82,9 +82,11 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'kemsu-bachelor-places-2026', 'kemsu-specialist-places-2026', 'kgasu-bachelor-extramural-kcp-2026',
         'kgasu-bachelor-full-time-kcp-2026', 'kgasu-bachelor-part-time-kcp-2026', 'kgasu-specialist-full-time-kcp-2026',
         'kgsu-bachelor-extramural-plan-2026', 'kgsu-bachelor-full-time-plan-2026', 'kgsu-bachelor-part-time-plan-2026',
-        'kgsu-specialist-extramural-plan-2026', 'kgsu-specialist-full-time-plan-2026', 'kostroma-bachelor-extramural-plan-2026',
+        'kgsu-specialist-extramural-plan-2026', 'kgsu-specialist-full-time-plan-2026', 'khakassia-bachelor-plan-2026',
+        'kostroma-bachelor-extramural-plan-2026',
         'kostroma-bachelor-full-time-plan-2026', 'kostroma-bachelor-part-time-plan-2026', 'kostroma-specialist-extramural-plan-2026',
-        'kostroma-specialist-full-time-plan-2026', 'leti-bachelor-places-2026', 'leti-specialist-places-2026',
+        'kostroma-specialist-full-time-plan-2026', 'kursk-bachelor-plan-2026', 'kursk-specialist-plan-2026',
+        'leti-bachelor-places-2026', 'leti-specialist-places-2026',
         'lgtu-bachelor-extramural-kcp-2026', 'lgtu-bachelor-full-time-kcp-2026', 'lgtu-bachelor-part-time-kcp-2026',
         'lgtu-specialist-full-time-kcp-2026', 'madi-bachelor-places-2026', 'madi-specialist-places-2026',
         'magtu-bachelor-places-2026', 'magtu-specialist-places-2026', 'marhi-bachelor-plan-2026',
@@ -94,7 +96,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'mgsu-specialist-plan-2026', 'mgtu-ga-bachelor-plan-2026', 'mgtu-ga-specialist-plan-2026',
         'miet-bachelor-plan-2026', 'miit-bachelor-places-2026', 'miit-specialist-places-2026',
         'mirea-fulltime-bachelor-2026', 'mirea-fulltime-specialist-2026', 'mirea-parttime-bachelor-2026',
-        'mosconsv-specialist-places-2026', 'mtuci-01-03-02-1-2026', 'mtuci-02-03-01-2-2026',
+        'mosconsv-specialist-places-2026', 'msu-bachelor-plan-2026', 'msu-specialist-plan-2026',
+        'mtuci-01-03-02-1-2026', 'mtuci-02-03-01-2-2026',
         'mtuci-09-03-01-3-2026', 'mtuci-09-03-01-4-2026', 'mtuci-09-03-02-5-2026',
         'mtuci-09-03-03-6-2026', 'mtuci-09-03-04-7-2026', 'mtuci-10-03-01-8-2026',
         'mtuci-10-03-01-9-2026', 'mtuci-10-05-02-10-2026', 'mtuci-11-03-01-11-2026',
@@ -119,7 +122,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'samgtu-bachelor-full-time-kcp-2026', 'samgtu-bachelor-part-time-kcp-2026', 'samgtu-specialist-extramural-kcp-2026',
         'samgtu-specialist-full-time-kcp-2026', 'samgtu-specialist-part-time-kcp-2026', 'sfu-bachelor-guide-2026',
         'sfu-specialist-guide-2026', 'sgu-seats-2026', 'smtu-bachelor-places-2026',
-        'smtu-specialist-places-2026', 'spbftu-bachelor-places-2026', 'spbguga-bachelor-places-2026',
+        'smtu-specialist-places-2026', 'spbftu-bachelor-places-2026',
+        'spbgu-bachelor-programs-2026', 'spbgu-specialist-programs-2026', 'spbguga-bachelor-places-2026',
         'spbguga-specialist-places-2026', 'spbguvm-bachelor-places-2026', 'spbguvm-specialist-places-2026',
         'sseu-bachelor-extramural-plan-2026', 'sseu-bachelor-full-time-plan-2026', 'sseu-bachelor-part-time-plan-2026',
         'sseu-specialist-full-time-plan-2026', 'sseu-specialist-part-time-plan-2026', 'syktsu-bachelor-extramural-kcp-2026',
@@ -137,7 +141,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'vlsu-specialist-extramural-kcp-2026', 'vlsu-specialist-full-time-kcp-2026', 'vlsu-specialist-part-time-kcp-2026',
         'vstu-bachelor-places-2026', 'vstu-specialist-places-2026', 'vsu-bachelor-full-time-kcp-2026',
         'vsu-specialist-full-time-kcp-2026', 'vyatka-bachelor-full-time-kcp-2026', 'vyatka-specialist-full-time-kcp-2026',
-        'ystu-bachelor-full-time-kcp-2026', 'ystu-specialist-full-time-kcp-2026']
+        'ystu-bachelor-full-time-kcp-2026', 'ystu-specialist-full-time-kcp-2026',
+        'zabgu-bachelor-full-time-kcp-2026', 'zabgu-specialist-full-time-kcp-2026']
     for keys in (['sgu-seats-2026'], ['hse-design-2027']*2, []):
         with pytest.raises(ValueError):
             select_sources(2027, keys)
