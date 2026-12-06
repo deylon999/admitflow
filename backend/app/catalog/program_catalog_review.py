@@ -4480,6 +4480,108 @@ def altgpu_count_2026(doc, review):
 EXTRACTORS['altgpu-count-2026-v1'] = altgpu_count_2026
 
 
+AGU_FORMS = {'Очная форма обучения': 'full-time',
+             'Очно-заочная форма обучения': 'part-time',
+             'Заочная форма обучения': 'extramural'}
+AGU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+AGU_HEADERS = ('Шифр', 'подготовки', 'Количество мест', '(бюджетные места)',
+               'всего', 'из них в рамках:', 'отдельной', 'особой', 'целевой', 'квоты')
+AGU_EXPECTED = {'bachelor': (26, 82, 754, 93, 91, 66),
+                'specialist': (1, 3, 10, 1, 1, 0)}
+
+
+def agu_kcp_2026(body, review):
+    """Adyghe State University's official 2026 quota-group KCP document.
+
+    The document lists bachelor and specialist programmes by study form with
+    the KCP total and its separate, special and target quota parts; the
+    general-competition part is the remainder. The totals match the separate
+    no-quota KCP document of the same campaign. Master's rows are out of scope.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-1' or review['level'] not in AGU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted:
+        raise ValueError('catalog_source_structure_changed')
+    lines = []
+    for page in pdf.pages:
+        text = page.extract_text()
+        if text is None:
+            raise ValueError('catalog_source_structure_changed')
+        lines.extend(text.splitlines())
+    heading = clean(' '.join(lines[:80]))
+    if ('Количество мест для приема на обучение в рамках контрольных цифр приема по'
+            not in heading
+            or 'различным конкурсным группам' not in heading
+            or 'АДЫГЕЙСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ' not in heading.upper()):
+        raise ValueError('catalog_campaign_mismatch')
+    records = []
+    section = None
+    pending = []
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if stripped == 'Программы магистратуры':
+            break
+        if stripped in AGU_FORMS:
+            section = AGU_FORMS[stripped]
+            pending = []
+            continue
+        if stripped.startswith(AGU_HEADERS):
+            continue
+        match = re.search(r'(?<!\S)(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$', stripped)
+        if not match or section is None:
+            pending.append(stripped)
+            continue
+        prefix = stripped[:match.start()].strip()
+        text = clean(' '.join(pending + ([prefix] if prefix else [])))
+        pending = []
+        code_match = re.search(r'(\d{2}\.\d{2}\.\d{2})', text)
+        if code_match is None:
+            continue
+        code = code_match.group(1)
+        title = clean(text[code_match.end():])
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        total, separate, special, target = (int(match.group(index)) for index in range(1, 5))
+        general = total - separate - special - target
+        if general < 0:
+            raise ValueError('catalog_source_structure_changed')
+        if code.split('.')[1] != AGU_LEVELS[review['level']]:
+            continue
+        key = f'{code}:{title}:{section}'
+        if len(key) > 300 or any(record['source_key'] == key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total, special_quota=special,
+                      target_quota=target, separate_quota=separate)
+        record = _record(key, title, code, section, totals)
+        record['funding'], record['seats'] = 'budget', total
+        _attach_place_groups(record, review, code, section, title, general=general,
+                             special=special, separate=separate, target=target)
+        records.append(record)
+    observed = (len(records),
+                sum(len(record['groups']) for record in records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['separate_quota'] for record in records),
+                sum(record['admission_totals']['special_quota'] for record in records),
+                sum(record['admission_totals']['target_quota'] for record in records))
+    if observed != AGU_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['agu-kcp-2026-v1'] = agu_kcp_2026
+
+
 UTMN_LEVELS = {'bachelor': '03', 'specialist': '05'}
 UTMN_EXPECTED = {'bachelor': (48, 1397, 1875), 'specialist': (5, 194, 186)}
 

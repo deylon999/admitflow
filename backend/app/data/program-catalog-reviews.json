@@ -152737,6 +152737,1365 @@
           ]
         }
       ]
+    },
+    {
+      "key": "agu-bachelor-kcp-2026",
+      "university_id": "miccedu-1",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "agu-bachelor-kcp-2026",
+      "study_form": null,
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Адыгейский государственный университет»",
+      "university_url": "http://adygnet.ru",
+      "region": "Республика Адыгея",
+      "url": "https://cloud.adygnet.ru/index.php/s/AG7tme8WwZYwG9s/download",
+      "final_url": "https://cloud.adygnet.ru/index.php/s/AG7tme8WwZYwG9s/download",
+      "original_sha256": "697b51e38a2ad243571889d2db5aa4dc400924ae1b5432844ecf199c6955556a",
+      "fetched_at": "2026-12-06T12:31:10+00:00",
+      "checked_at": "2026-12-06T12:31:10+00:00",
+      "publication_date": "2026-04-15",
+      "content_type": "application/pdf",
+      "extractor_version": "agu-kcp-2026-v1",
+      "completeness": "partial",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "selection": [
+        {
+          "source_key": "01.03.01:Математика «Математическое образование»:full-time"
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика «Интеллектуальный анализ данных»:full-time"
+        },
+        {
+          "source_key": "02.03.03:Математическое обеспечение и администрирование информационных систем «Технологии программирования»:full-time"
+        },
+        {
+          "source_key": "03.03.02:Физика «Фундаментальная физика»:full-time"
+        },
+        {
+          "source_key": "06.03.01:Биология «Биология»:full-time"
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника «Технологии искусственного интеллекта»:full-time"
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность «Безопасность компьютерных систем»:full-time"
+        },
+        {
+          "source_key": "37.03.01:Психология «Психологическое консультирование и психология управления»:full-time"
+        },
+        {
+          "source_key": "38.03.01:Экономика «Учет и контроль в управлении организацией»:full-time"
+        },
+        {
+          "source_key": "38.03.02:Менеджмент «Управление бизнесом»:full-time"
+        },
+        {
+          "source_key": "39.03.02:Социальная работа «Социальная работа в системе социальных служб»:full-time"
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция «Юриспруденция»:full-time"
+        },
+        {
+          "source_key": "43.03.02:Туризм «Управление комплексным обслуживанием в индустрии:full-time"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование:full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями образования):full-time"
+        },
+        {
+          "source_key": "45.03.01:Филология «Отечественная филология»:full-time"
+        },
+        {
+          "source_key": "45.03.01:Филология «Прикладная филология: родной язык и литература, журналистика»:full-time"
+        },
+        {
+          "source_key": "45.03.02:Лингвистика «Теория и методика преподавания иностранных языков и культур (английский, немецкий французский, арабский языки)»:full-time"
+        },
+        {
+          "source_key": "49.03.01:Физическая культура «Спортивная тренировка в избранном виде спорта»:full-time"
+        },
+        {
+          "source_key": "02.03.03:Математическое обеспечение и администрирование информационных систем «Технологии программирования»:part-time"
+        },
+        {
+          "source_key": "37.03.01:Психология «Психологическое консультирование и психология управления»:part-time"
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью «Реклама и связи с общественностью в социально- культурной сфере»:part-time"
+        },
+        {
+          "source_key": "42.03.02:Журналистика «Журналистика печатных СМИ»:extramural"
+        },
+        {
+          "source_key": "43.03.02:Туризм «Управление комплексным обслуживанием в индустрии туризма и гостеприимства»:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование:extramural"
+        }
+      ],
+      "review_method": "Official Adyghe State University KCP quota-group document (item 14 of the 2026 admission campaign page). Checked the university heading, the quota table and the official PDF hash. The document lists bachelor and specialist programmes by study form with the KCP total and the separate, special and target quota parts; the general-competition part is the remainder and must be non-negative. The totals were cross-checked against the separate no-quota KCP document of the same campaign: bachelor 628 full-time + 50 part-time + 76 extramural = 754, specialist 10 full-time. The revision stays partial because the paid document is a separate source and master rows are outside the selected bachelor/specialist scope.",
+      "programs": [
+        {
+          "source_key": "01.03.01:Математика «Математическое образование»:full-time",
+          "title": "Математика «Математическое образование»",
+          "code": "01.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12,
+            "special_quota": 2,
+            "target_quota": 8,
+            "separate_quota": 2
+          },
+          "groups": [
+            {
+              "id": "c25c1d58-069b-5cdc-ae34-f6e0fea2c3d3",
+              "official_id": "01.03.01:full-time:budget:special-quota:203adffcc7239e82",
+              "title": "Математика «Математическое образование» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "054f7464-c9dd-5ec9-ad6a-b2ef7e0e6ab7",
+              "official_id": "01.03.01:full-time:budget:separate-quota:203adffcc7239e82",
+              "title": "Математика «Математическое образование» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "04dc7f7e-73bf-58b8-a1b2-f7a8bb2fbd73",
+              "official_id": "01.03.01:full-time:budget:target-quota:203adffcc7239e82",
+              "title": "Математика «Математическое образование» · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 8
+            }
+          ]
+        },
+        {
+          "source_key": "01.03.02:Прикладная математика и информатика «Интеллектуальный анализ данных»:full-time",
+          "title": "Прикладная математика и информатика «Интеллектуальный анализ данных»",
+          "code": "01.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 53,
+          "admission_totals": {
+            "budget_total": 53,
+            "special_quota": 6,
+            "target_quota": 2,
+            "separate_quota": 6
+          },
+          "groups": [
+            {
+              "id": "46945c76-14a6-59f6-a4a4-3fd6a5610068",
+              "official_id": "01.03.02:full-time:budget:general:b4676df3ec09ca05",
+              "title": "Прикладная математика и информатика «Интеллектуальный анализ данных» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 39
+            },
+            {
+              "id": "b6df2b3e-f8a8-5b0e-8e95-2d806bdd8e6c",
+              "official_id": "01.03.02:full-time:budget:special-quota:b4676df3ec09ca05",
+              "title": "Прикладная математика и информатика «Интеллектуальный анализ данных» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 6
+            },
+            {
+              "id": "81f8d42f-5537-5926-a5e9-00b3e1f71c5f",
+              "official_id": "01.03.02:full-time:budget:separate-quota:b4676df3ec09ca05",
+              "title": "Прикладная математика и информатика «Интеллектуальный анализ данных» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 6
+            },
+            {
+              "id": "bee9592e-7a23-55c2-8311-8e4bebf1771e",
+              "official_id": "01.03.02:full-time:budget:target-quota:b4676df3ec09ca05",
+              "title": "Прикладная математика и информатика «Интеллектуальный анализ данных» · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "02.03.03:Математическое обеспечение и администрирование информационных систем «Технологии программирования»:full-time",
+          "title": "Математическое обеспечение и администрирование информационных систем «Технологии программирования»",
+          "code": "02.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "target_quota": 0,
+            "separate_quota": 3
+          },
+          "groups": [
+            {
+              "id": "8acebb15-bd28-5fc2-95a2-78ce295bf6a9",
+              "official_id": "02.03.03:full-time:budget:general:65482f47801ff311",
+              "title": "Математическое обеспечение и администрирование информационных систем «Технологии программирования» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "abf12244-0326-5b79-b98e-45d6cbfa9fec",
+              "official_id": "02.03.03:full-time:budget:special-quota:65482f47801ff311",
+              "title": "Математическое обеспечение и администрирование информационных систем «Технологии программирования» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "a1287b11-d78c-59d1-abf8-693be71fbeff",
+              "official_id": "02.03.03:full-time:budget:separate-quota:65482f47801ff311",
+              "title": "Математическое обеспечение и администрирование информационных систем «Технологии программирования» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "03.03.02:Физика «Фундаментальная физика»:full-time",
+          "title": "Физика «Фундаментальная физика»",
+          "code": "03.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "special_quota": 2,
+            "target_quota": 0,
+            "separate_quota": 2
+          },
+          "groups": [
+            {
+              "id": "15239228-6d7f-5e86-9899-3dba1c531233",
+              "official_id": "03.03.02:full-time:budget:general:00ad3c827b01ea26",
+              "title": "Физика «Фундаментальная физика» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 11
+            },
+            {
+              "id": "9b7b5833-b47d-5197-9b4b-9a2fd8cb14b8",
+              "official_id": "03.03.02:full-time:budget:special-quota:00ad3c827b01ea26",
+              "title": "Физика «Фундаментальная физика» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "936f46e2-a12e-55cd-8667-63c3ddd07aa3",
+              "official_id": "03.03.02:full-time:budget:separate-quota:00ad3c827b01ea26",
+              "title": "Физика «Фундаментальная физика» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "06.03.01:Биология «Биология»:full-time",
+          "title": "Биология «Биология»",
+          "code": "06.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 29,
+          "admission_totals": {
+            "budget_total": 29,
+            "special_quota": 3,
+            "target_quota": 1,
+            "separate_quota": 3
+          },
+          "groups": [
+            {
+              "id": "327a5b89-2cbb-54a2-bae5-6927c2b20aa4",
+              "official_id": "06.03.01:full-time:budget:general:1ffcec75071138be",
+              "title": "Биология «Биология» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 22
+            },
+            {
+              "id": "1fdff16f-6d75-5005-be84-f9b39a302da5",
+              "official_id": "06.03.01:full-time:budget:special-quota:1ffcec75071138be",
+              "title": "Биология «Биология» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "e53ce8e5-7014-5dc6-ab58-985aec11a66a",
+              "official_id": "06.03.01:full-time:budget:separate-quota:1ffcec75071138be",
+              "title": "Биология «Биология» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "8d705712-c426-56c4-9757-b1bf851666e8",
+              "official_id": "06.03.01:full-time:budget:target-quota:1ffcec75071138be",
+              "title": "Биология «Биология» · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "09.03.01:Информатика и вычислительная техника «Технологии искусственного интеллекта»:full-time",
+          "title": "Информатика и вычислительная техника «Технологии искусственного интеллекта»",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50,
+            "special_quota": 5,
+            "target_quota": 0,
+            "separate_quota": 5
+          },
+          "groups": [
+            {
+              "id": "decbf914-bc2c-510c-8879-36f323d76791",
+              "official_id": "09.03.01:full-time:budget:general:da5c093549fb8361",
+              "title": "Информатика и вычислительная техника «Технологии искусственного интеллекта» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 40
+            },
+            {
+              "id": "675a435f-785f-57f2-be3a-9a46b458cb04",
+              "official_id": "09.03.01:full-time:budget:special-quota:da5c093549fb8361",
+              "title": "Информатика и вычислительная техника «Технологии искусственного интеллекта» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 5
+            },
+            {
+              "id": "21af5cfd-4175-57e8-a3ca-c1593dd48696",
+              "official_id": "09.03.01:full-time:budget:separate-quota:da5c093549fb8361",
+              "title": "Информатика и вычислительная техника «Технологии искусственного интеллекта» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 5
+            }
+          ]
+        },
+        {
+          "source_key": "10.03.01:Информационная безопасность «Безопасность компьютерных систем»:full-time",
+          "title": "Информационная безопасность «Безопасность компьютерных систем»",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "target_quota": 0,
+            "separate_quota": 3
+          },
+          "groups": [
+            {
+              "id": "73db1acd-e9a2-566f-82ab-cbf80579ff73",
+              "official_id": "10.03.01:full-time:budget:general:d78acc123d5fabe9",
+              "title": "Информационная безопасность «Безопасность компьютерных систем» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "ef3dfeb5-9c9a-55ff-a640-f119dba660a7",
+              "official_id": "10.03.01:full-time:budget:special-quota:d78acc123d5fabe9",
+              "title": "Информационная безопасность «Безопасность компьютерных систем» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "9d49e68f-062a-59d0-bc7f-9b55d48fcde9",
+              "official_id": "10.03.01:full-time:budget:separate-quota:d78acc123d5fabe9",
+              "title": "Информационная безопасность «Безопасность компьютерных систем» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "37.03.01:Психология «Психологическое консультирование и психология управления»:full-time",
+          "title": "Психология «Психологическое консультирование и психология управления»",
+          "code": "37.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "target_quota": 1,
+            "separate_quota": 3
+          },
+          "groups": [
+            {
+              "id": "8667c002-9d9e-5659-aae6-8e8b7927fa1b",
+              "official_id": "37.03.01:full-time:budget:general:1ed230a621969d5d",
+              "title": "Психология «Психологическое консультирование и психология управления» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 18
+            },
+            {
+              "id": "6677b03a-591c-5bbd-a766-ccce0e3e1137",
+              "official_id": "37.03.01:full-time:budget:special-quota:1ed230a621969d5d",
+              "title": "Психология «Психологическое консультирование и психология управления» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "7f10253d-d96e-5158-b2de-915f530f45ef",
+              "official_id": "37.03.01:full-time:budget:separate-quota:1ed230a621969d5d",
+              "title": "Психология «Психологическое консультирование и психология управления» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            },
+            {
+              "id": "0636e6f1-657c-5af3-a96d-d3352c8d3cfe",
+              "official_id": "37.03.01:full-time:budget:target-quota:1ed230a621969d5d",
+              "title": "Психология «Психологическое консультирование и психология управления» · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.01:Экономика «Учет и контроль в управлении организацией»:full-time",
+          "title": "Экономика «Учет и контроль в управлении организацией»",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 2,
+          "admission_totals": {
+            "budget_total": 2,
+            "special_quota": 1,
+            "target_quota": 0,
+            "separate_quota": 1
+          },
+          "groups": [
+            {
+              "id": "41d5b4d6-a44a-5b6f-80ad-416afaca8c93",
+              "official_id": "38.03.01:full-time:budget:special-quota:5a2e838bd292f105",
+              "title": "Экономика «Учет и контроль в управлении организацией» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "3b5105da-e69a-554d-b536-9f7c16a3e9e6",
+              "official_id": "38.03.01:full-time:budget:separate-quota:5a2e838bd292f105",
+              "title": "Экономика «Учет и контроль в управлении организацией» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "38.03.02:Менеджмент «Управление бизнесом»:full-time",
+          "title": "Менеджмент «Управление бизнесом»",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1,
+            "special_quota": 0,
+            "target_quota": 0,
+            "separate_quota": 1
+          },
+          "groups": [
+            {
+              "id": "cbe6cad2-9598-5980-a412-e0ef2924fe20",
+              "official_id": "38.03.02:full-time:budget:separate-quota:54afc272f119f23f",
+              "title": "Менеджмент «Управление бизнесом» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "39.03.02:Социальная работа «Социальная работа в системе социальных служб»:full-time",
+          "title": "Социальная работа «Социальная работа в системе социальных служб»",
+          "code": "39.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "target_quota": 0,
+            "separate_quota": 3
+          },
+          "groups": [
+            {
+              "id": "998f7abf-30aa-52b0-ae14-d1864a6b1f84",
+              "official_id": "39.03.02:full-time:budget:general:55f18348613c68f6",
+              "title": "Социальная работа «Социальная работа в системе социальных служб» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "93dd452e-1df0-52cc-8839-edec60105c55",
+              "official_id": "39.03.02:full-time:budget:special-quota:55f18348613c68f6",
+              "title": "Социальная работа «Социальная работа в системе социальных служб» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "417476ab-a76f-5bae-8221-732e89222941",
+              "official_id": "39.03.02:full-time:budget:separate-quota:55f18348613c68f6",
+              "title": "Социальная работа «Социальная работа в системе социальных служб» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "40.03.01:Юриспруденция «Юриспруденция»:full-time",
+          "title": "Юриспруденция «Юриспруденция»",
+          "code": "40.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 7,
+          "admission_totals": {
+            "budget_total": 7,
+            "special_quota": 1,
+            "target_quota": 1,
+            "separate_quota": 1
+          },
+          "groups": [
+            {
+              "id": "0bfe768b-f3ee-5e3d-8774-b06e20358565",
+              "official_id": "40.03.01:full-time:budget:general:60744c115b00d94c",
+              "title": "Юриспруденция «Юриспруденция» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "0351bef0-7e22-5a3e-814d-648ec4c4abe0",
+              "official_id": "40.03.01:full-time:budget:special-quota:60744c115b00d94c",
+              "title": "Юриспруденция «Юриспруденция» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "90ced6bc-1052-5846-b46d-58ab4f8b9178",
+              "official_id": "40.03.01:full-time:budget:separate-quota:60744c115b00d94c",
+              "title": "Юриспруденция «Юриспруденция» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "2c475cdd-9ee8-504e-8f36-9f152c13efc0",
+              "official_id": "40.03.01:full-time:budget:target-quota:60744c115b00d94c",
+              "title": "Юриспруденция «Юриспруденция» · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "43.03.02:Туризм «Управление комплексным обслуживанием в индустрии:full-time",
+          "title": "Туризм «Управление комплексным обслуживанием в индустрии",
+          "code": "43.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 9,
+          "admission_totals": {
+            "budget_total": 9,
+            "special_quota": 1,
+            "target_quota": 0,
+            "separate_quota": 1
+          },
+          "groups": [
+            {
+              "id": "e6b26d4f-7abf-5ce5-91f2-eb0d23870c66",
+              "official_id": "43.03.02:full-time:budget:general:a5b1ad47dadb797e",
+              "title": "Туризм «Управление комплексным обслуживанием в индустрии · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "f2815275-fc13-58de-a4b3-8a85fd652360",
+              "official_id": "43.03.02:full-time:budget:special-quota:a5b1ad47dadb797e",
+              "title": "Туризм «Управление комплексным обслуживанием в индустрии · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "778285e5-ac42-5023-957a-20f756eea5d9",
+              "official_id": "43.03.02:full-time:budget:separate-quota:a5b1ad47dadb797e",
+              "title": "Туризм «Управление комплексным обслуживанием в индустрии · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование:full-time",
+          "title": "Педагогическое образование",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "special_quota": 8,
+            "target_quota": 42,
+            "separate_quota": 8
+          },
+          "groups": [
+            {
+              "id": "fd7e04cd-2fd3-570d-acf7-71e2fc4095b0",
+              "official_id": "44.03.01:full-time:budget:general:6a2054233b360158",
+              "title": "Педагогическое образование · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "0759c514-bd1b-5b15-8f82-045f99decc43",
+              "official_id": "44.03.01:full-time:budget:special-quota:6a2054233b360158",
+              "title": "Педагогическое образование · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 8
+            },
+            {
+              "id": "5486e993-9a93-52ad-b282-e551d29ab662",
+              "official_id": "44.03.01:full-time:budget:separate-quota:6a2054233b360158",
+              "title": "Педагогическое образование · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 8
+            },
+            {
+              "id": "0c8df24a-fc5a-55c1-b58c-ca61a6901a29",
+              "official_id": "44.03.01:full-time:budget:target-quota:6a2054233b360158",
+              "title": "Педагогическое образование · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 42
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование:full-time",
+          "title": "Психолого-педагогическое образование",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 63,
+          "admission_totals": {
+            "budget_total": 63,
+            "special_quota": 7,
+            "target_quota": 2,
+            "separate_quota": 7
+          },
+          "groups": [
+            {
+              "id": "e52d0fad-7ebd-5ad3-9eb2-6a26fee901fe",
+              "official_id": "44.03.02:full-time:budget:general:657bca1f50a5a0a4",
+              "title": "Психолого-педагогическое образование · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 47
+            },
+            {
+              "id": "526104fd-bb66-54df-8a3d-38b6e4634a04",
+              "official_id": "44.03.02:full-time:budget:special-quota:657bca1f50a5a0a4",
+              "title": "Психолого-педагогическое образование · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 7
+            },
+            {
+              "id": "8f24c220-3a29-5700-b817-8015e84ea83b",
+              "official_id": "44.03.02:full-time:budget:separate-quota:657bca1f50a5a0a4",
+              "title": "Психолого-педагогическое образование · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 7
+            },
+            {
+              "id": "c453e6b0-9ecc-5152-867a-7b30b69199b0",
+              "official_id": "44.03.02:full-time:budget:target-quota:657bca1f50a5a0a4",
+              "title": "Психолого-педагогическое образование · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями образования):full-time",
+          "title": "Педагогическое образование (с двумя профилями образования)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 143,
+          "admission_totals": {
+            "budget_total": 143,
+            "special_quota": 17,
+            "target_quota": 6,
+            "separate_quota": 17
+          },
+          "groups": [
+            {
+              "id": "026d1d54-84a0-5868-ad8b-42f579e56c53",
+              "official_id": "44.03.05:full-time:budget:general:a5388a4afa4a37e0",
+              "title": "Педагогическое образование (с двумя профилями образования) · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 103
+            },
+            {
+              "id": "ec4fce41-9d70-5e4b-892e-6140d0ac4a32",
+              "official_id": "44.03.05:full-time:budget:special-quota:a5388a4afa4a37e0",
+              "title": "Педагогическое образование (с двумя профилями образования) · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 17
+            },
+            {
+              "id": "d953c9f5-bb11-578d-983f-7d7efb7230a3",
+              "official_id": "44.03.05:full-time:budget:separate-quota:a5388a4afa4a37e0",
+              "title": "Педагогическое образование (с двумя профилями образования) · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 17
+            },
+            {
+              "id": "005f8956-7dcf-5dff-8617-6a8ff535f0ea",
+              "official_id": "44.03.05:full-time:budget:target-quota:a5388a4afa4a37e0",
+              "title": "Педагогическое образование (с двумя профилями образования) · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 6
+            }
+          ]
+        },
+        {
+          "source_key": "45.03.01:Филология «Отечественная филология»:full-time",
+          "title": "Филология «Отечественная филология»",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 23,
+          "admission_totals": {
+            "budget_total": 23,
+            "special_quota": 3,
+            "target_quota": 0,
+            "separate_quota": 3
+          },
+          "groups": [
+            {
+              "id": "8bea0256-11f2-5280-80a6-0becd426c7c7",
+              "official_id": "45.03.01:full-time:budget:general:2e2cad83e5caa177",
+              "title": "Филология «Отечественная филология» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 17
+            },
+            {
+              "id": "8ce4be4d-425f-5518-b07b-f241d3332123",
+              "official_id": "45.03.01:full-time:budget:special-quota:2e2cad83e5caa177",
+              "title": "Филология «Отечественная филология» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "c9cda284-6b59-51aa-893a-9eeb6fa6020a",
+              "official_id": "45.03.01:full-time:budget:separate-quota:2e2cad83e5caa177",
+              "title": "Филология «Отечественная филология» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "45.03.01:Филология «Прикладная филология: родной язык и литература, журналистика»:full-time",
+          "title": "Филология «Прикладная филология: родной язык и литература, журналистика»",
+          "code": "45.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 1,
+            "target_quota": 0,
+            "separate_quota": 1
+          },
+          "groups": [
+            {
+              "id": "fc4d2973-e39f-54b2-9466-677da12e89fc",
+              "official_id": "45.03.01:full-time:budget:general:bc1c2b795a97dbf4",
+              "title": "Филология «Прикладная филология: родной язык и литература, журналистика» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "d922ade8-53e3-518b-80a0-d2f254ef6569",
+              "official_id": "45.03.01:full-time:budget:special-quota:bc1c2b795a97dbf4",
+              "title": "Филология «Прикладная филология: родной язык и литература, журналистика» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "963509e5-0552-5eaf-b9d2-ab70bfc5e712",
+              "official_id": "45.03.01:full-time:budget:separate-quota:bc1c2b795a97dbf4",
+              "title": "Филология «Прикладная филология: родной язык и литература, журналистика» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "45.03.02:Лингвистика «Теория и методика преподавания иностранных языков и культур (английский, немецкий французский, арабский языки)»:full-time",
+          "title": "Лингвистика «Теория и методика преподавания иностранных языков и культур (английский, немецкий французский, арабский языки)»",
+          "code": "45.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "special_quota": 2,
+            "target_quota": 1,
+            "separate_quota": 2
+          },
+          "groups": [
+            {
+              "id": "ae346e54-60f2-5afa-9d02-6c1819c341e9",
+              "official_id": "45.03.02:full-time:budget:general:025d696308865684",
+              "title": "Лингвистика «Теория и методика преподавания иностранных языков и культур (английский, немецкий французский, арабский языки)» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "0011c0b1-29b6-52e8-9716-29cc2ceadf89",
+              "official_id": "45.03.02:full-time:budget:special-quota:025d696308865684",
+              "title": "Лингвистика «Теория и методика преподавания иностранных языков и культур (английский, немецкий французский, арабский языки)» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "8d5806b8-d6fd-5a84-9d49-36d4cc5bb972",
+              "official_id": "45.03.02:full-time:budget:separate-quota:025d696308865684",
+              "title": "Лингвистика «Теория и методика преподавания иностранных языков и культур (английский, немецкий французский, арабский языки)» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "ac279596-3c8d-5d32-bf8b-b05ae0607fa3",
+              "official_id": "45.03.02:full-time:budget:target-quota:025d696308865684",
+              "title": "Лингвистика «Теория и методика преподавания иностранных языков и культур (английский, немецкий французский, арабский языки)» · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "49.03.01:Физическая культура «Спортивная тренировка в избранном виде спорта»:full-time",
+          "title": "Физическая культура «Спортивная тренировка в избранном виде спорта»",
+          "code": "49.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 37,
+          "admission_totals": {
+            "budget_total": 37,
+            "special_quota": 4,
+            "target_quota": 2,
+            "separate_quota": 4
+          },
+          "groups": [
+            {
+              "id": "8280531f-4d29-5817-a7bd-9df18c30a0ee",
+              "official_id": "49.03.01:full-time:budget:general:cd64dab280501e4d",
+              "title": "Физическая культура «Спортивная тренировка в избранном виде спорта» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 27
+            },
+            {
+              "id": "a0ab0ecf-a62d-57cc-98db-94b46d5996c1",
+              "official_id": "49.03.01:full-time:budget:special-quota:cd64dab280501e4d",
+              "title": "Физическая культура «Спортивная тренировка в избранном виде спорта» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 4
+            },
+            {
+              "id": "330413df-b53d-5052-a23e-d2ed33e63bfd",
+              "official_id": "49.03.01:full-time:budget:separate-quota:cd64dab280501e4d",
+              "title": "Физическая культура «Спортивная тренировка в избранном виде спорта» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "d555de03-683c-5e96-8708-440171a359e9",
+              "official_id": "49.03.01:full-time:budget:target-quota:cd64dab280501e4d",
+              "title": "Физическая культура «Спортивная тренировка в избранном виде спорта» · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "02.03.03:Математическое обеспечение и администрирование информационных систем «Технологии программирования»:part-time",
+          "title": "Математическое обеспечение и администрирование информационных систем «Технологии программирования»",
+          "code": "02.03.03",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14,
+            "special_quota": 2,
+            "target_quota": 0,
+            "separate_quota": 2
+          },
+          "groups": [
+            {
+              "id": "51d0a9fc-6679-5566-8335-9e54bff555f8",
+              "official_id": "02.03.03:part-time:budget:general:65482f47801ff311",
+              "title": "Математическое обеспечение и администрирование информационных систем «Технологии программирования» · общий конкурс",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 10
+            },
+            {
+              "id": "d56ddfaa-76cc-5f12-bf41-1d555b3f68ab",
+              "official_id": "02.03.03:part-time:budget:special-quota:65482f47801ff311",
+              "title": "Математическое обеспечение и администрирование информационных систем «Технологии программирования» · особая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "17b4a166-fbe0-5377-9dcc-780a76ef93c9",
+              "official_id": "02.03.03:part-time:budget:separate-quota:65482f47801ff311",
+              "title": "Математическое обеспечение и администрирование информационных систем «Технологии программирования» · отдельная квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "37.03.01:Психология «Психологическое консультирование и психология управления»:part-time",
+          "title": "Психология «Психологическое консультирование и психология управления»",
+          "code": "37.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "special_quota": 3,
+            "target_quota": 0,
+            "separate_quota": 3
+          },
+          "groups": [
+            {
+              "id": "d4fcc7d2-c602-53c9-9090-665aecb27d62",
+              "official_id": "37.03.01:part-time:budget:general:1ed230a621969d5d",
+              "title": "Психология «Психологическое консультирование и психология управления» · общий конкурс",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 19
+            },
+            {
+              "id": "fcd74472-3eab-5dad-8a76-31cb037ef837",
+              "official_id": "37.03.01:part-time:budget:special-quota:1ed230a621969d5d",
+              "title": "Психология «Психологическое консультирование и психология управления» · особая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "d3113e80-13f4-56b9-839b-b9f1b61c570d",
+              "official_id": "37.03.01:part-time:budget:separate-quota:1ed230a621969d5d",
+              "title": "Психология «Психологическое консультирование и психология управления» · отдельная квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 3
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.01:Реклама и связи с общественностью «Реклама и связи с общественностью в социально- культурной сфере»:part-time",
+          "title": "Реклама и связи с общественностью «Реклама и связи с общественностью в социально- культурной сфере»",
+          "code": "42.03.01",
+          "study_form": "part-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 11,
+          "admission_totals": {
+            "budget_total": 11,
+            "special_quota": 2,
+            "target_quota": 0,
+            "separate_quota": 2
+          },
+          "groups": [
+            {
+              "id": "b94fde17-e773-510c-af35-7ce8e5fc6a1a",
+              "official_id": "42.03.01:part-time:budget:general:54109c77f5aa0cf1",
+              "title": "Реклама и связи с общественностью «Реклама и связи с общественностью в социально- культурной сфере» · общий конкурс",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 7
+            },
+            {
+              "id": "238e184f-74ed-5577-bac5-4ae0dbbbe021",
+              "official_id": "42.03.01:part-time:budget:special-quota:54109c77f5aa0cf1",
+              "title": "Реклама и связи с общественностью «Реклама и связи с общественностью в социально- культурной сфере» · особая квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "462e6032-38b9-50c9-a0dc-4ae39044d91d",
+              "official_id": "42.03.01:part-time:budget:separate-quota:54109c77f5aa0cf1",
+              "title": "Реклама и связи с общественностью «Реклама и связи с общественностью в социально- культурной сфере» · отдельная квота",
+              "study_form": "part-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "42.03.02:Журналистика «Журналистика печатных СМИ»:extramural",
+          "title": "Журналистика «Журналистика печатных СМИ»",
+          "code": "42.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 15,
+          "admission_totals": {
+            "budget_total": 15,
+            "special_quota": 2,
+            "target_quota": 0,
+            "separate_quota": 2
+          },
+          "groups": [
+            {
+              "id": "1a5f1c16-eb86-581b-aa64-7f7ffb30cccb",
+              "official_id": "42.03.02:extramural:budget:general:5bff28c8ac27c323",
+              "title": "Журналистика «Журналистика печатных СМИ» · общий конкурс",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 11
+            },
+            {
+              "id": "0d2563b0-3bc6-5aaf-a125-01600d0793b3",
+              "official_id": "42.03.02:extramural:budget:special-quota:5bff28c8ac27c323",
+              "title": "Журналистика «Журналистика печатных СМИ» · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "071039e6-880a-5754-8d52-15b40a458648",
+              "official_id": "42.03.02:extramural:budget:separate-quota:5bff28c8ac27c323",
+              "title": "Журналистика «Журналистика печатных СМИ» · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "43.03.02:Туризм «Управление комплексным обслуживанием в индустрии туризма и гостеприимства»:extramural",
+          "title": "Туризм «Управление комплексным обслуживанием в индустрии туризма и гостеприимства»",
+          "code": "43.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 1,
+          "admission_totals": {
+            "budget_total": 1,
+            "special_quota": 0,
+            "target_quota": 0,
+            "separate_quota": 1
+          },
+          "groups": [
+            {
+              "id": "da322719-f662-50f3-8aa1-8b6db0d800ff",
+              "official_id": "43.03.02:extramural:budget:separate-quota:d664c6884c8d955a",
+              "title": "Туризм «Управление комплексным обслуживанием в индустрии туризма и гостеприимства» · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование:extramural",
+          "title": "Педагогическое образование",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 60,
+          "admission_totals": {
+            "budget_total": 60,
+            "special_quota": 7,
+            "target_quota": 0,
+            "separate_quota": 7
+          },
+          "groups": [
+            {
+              "id": "bf8d607a-63ea-5603-a869-a9d83caaa099",
+              "official_id": "44.03.01:extramural:budget:general:6a2054233b360158",
+              "title": "Педагогическое образование · общий конкурс",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "general",
+              "seats": 46
+            },
+            {
+              "id": "e09ad8b8-1415-5e2d-89ee-a09fe2292dc7",
+              "official_id": "44.03.01:extramural:budget:special-quota:6a2054233b360158",
+              "title": "Педагогическое образование · особая квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 7
+            },
+            {
+              "id": "b7f93260-42ca-512e-b170-4aa6ad0b783d",
+              "official_id": "44.03.01:extramural:budget:separate-quota:6a2054233b360158",
+              "title": "Педагогическое образование · отдельная квота",
+              "study_form": "extramural",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "agu-specialist-kcp-2026",
+      "university_id": "miccedu-1",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "agu-specialist-kcp-2026",
+      "study_form": null,
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Адыгейский государственный университет»",
+      "university_url": "http://adygnet.ru",
+      "region": "Республика Адыгея",
+      "url": "https://cloud.adygnet.ru/index.php/s/AG7tme8WwZYwG9s/download",
+      "final_url": "https://cloud.adygnet.ru/index.php/s/AG7tme8WwZYwG9s/download",
+      "original_sha256": "697b51e38a2ad243571889d2db5aa4dc400924ae1b5432844ecf199c6955556a",
+      "fetched_at": "2026-12-06T12:31:10+00:00",
+      "checked_at": "2026-12-06T12:31:10+00:00",
+      "publication_date": "2026-04-15",
+      "content_type": "application/pdf",
+      "extractor_version": "agu-kcp-2026-v1",
+      "completeness": "partial",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "selection": [
+        {
+          "source_key": "52.05.04:Литературное творчество. Литературный работник. Литературный работник, переводчик художественной литературы. «Литературный работник, переводчик художественной литературы»:full-time"
+        }
+      ],
+      "review_method": "Official Adyghe State University KCP quota-group document (item 14 of the 2026 admission campaign page). Checked the university heading, the quota table and the official PDF hash. The document lists bachelor and specialist programmes by study form with the KCP total and the separate, special and target quota parts; the general-competition part is the remainder and must be non-negative. The totals were cross-checked against the separate no-quota KCP document of the same campaign: bachelor 628 full-time + 50 part-time + 76 extramural = 754, specialist 10 full-time. The revision stays partial because the paid document is a separate source and master rows are outside the selected bachelor/specialist scope.",
+      "programs": [
+        {
+          "source_key": "52.05.04:Литературное творчество. Литературный работник. Литературный работник, переводчик художественной литературы. «Литературный работник, переводчик художественной литературы»:full-time",
+          "title": "Литературное творчество. Литературный работник. Литературный работник, переводчик художественной литературы. «Литературный работник, переводчик художественной литературы»",
+          "code": "52.05.04",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "special_quota": 1,
+            "target_quota": 0,
+            "separate_quota": 1
+          },
+          "groups": [
+            {
+              "id": "c83f848c-7ebc-5225-9cd1-8a656bdc4c9f",
+              "official_id": "52.05.04:full-time:budget:general:4830f0684456a9fc",
+              "title": "Литературное творчество. Литературный работник. Литературный работник, переводчик художественной литературы. «Литературный работник, переводчик художественной литературы» · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 8
+            },
+            {
+              "id": "d0df1643-2daa-59f5-ab0f-ab58fa190d93",
+              "official_id": "52.05.04:full-time:budget:special-quota:4830f0684456a9fc",
+              "title": "Литературное творчество. Литературный работник. Литературный работник, переводчик художественной литературы. «Литературный работник, переводчик художественной литературы» · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "d9898515-9003-526d-b179-a74e8156a08f",
+              "official_id": "52.05.04:full-time:budget:separate-quota:4830f0684456a9fc",
+              "title": "Литературное творчество. Литературный работник. Литературный работник, переводчик художественной литературы. «Литературный работник, переводчик художественной литературы» · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

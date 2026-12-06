@@ -43,6 +43,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'hse-design-2027', 'hse-urban-planning-2027', 'nntu-metallurgy-2027',
         'itmo-announcements-2027', 'rudn-admission-2027', 'sfu-admission-2027'}
     assert [s.key for s in select_sources(2026)] == [
+        'agu-bachelor-kcp-2026', 'agu-specialist-kcp-2026',
         'altgau-bachelor-plan-2026', 'altgau-specialist-plan-2026',
         'altgpu-bachelor-count-2026', 'altgpu-specialist-count-2026',
         'altgtu-bachelor-places-2026', 'altgtu-specialist-places-2026',

@@ -89,6 +89,8 @@ def test_new_structures_are_rejected_even_after_a_new_checksum_is_declared(befor
 def test_review_package_keeps_actual_target_and_archive_years_separate():
     reviews = load_reviews()
     assert {r['key']: (r['university_id'], r['year']) for r in reviews} == {
+        'agu-bachelor-kcp-2026': ('miccedu-1', 2026),
+        'agu-specialist-kcp-2026': ('miccedu-1', 2026),
         'altgau-bachelor-plan-2026': ('miccedu-1682', 2026),
         'altgau-specialist-plan-2026': ('miccedu-1682', 2026),
         'altgpu-bachelor-count-2026': ('miccedu-2', 2026),
@@ -1496,6 +1498,68 @@ def test_altgpu_2026_reviews_reconcile_the_published_seat_count():
     assert specialist['admission_totals'] == {
         'budget_total': 0, 'special_quota': 0, 'target_quota': 0,
         'separate_quota': 0, 'paid_total': 15}
+
+
+def test_agu_2026_reviews_reconcile_the_quota_group_document():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-1'}
+    assert set(reviews) == {
+        'agu-bachelor-kcp-2026',
+        'agu-specialist-kcp-2026',
+    }
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'agu-bachelor-kcp-2026': (26, 82, 754),
+        'agu-specialist-kcp-2026': (1, 3, 10),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url'] == \
+            'https://cloud.adygnet.ru/index.php/s/AG7tme8WwZYwG9s/download'
+        assert review['content_type'] == 'application/pdf'
+        assert review['study_form'] is None
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        for programme in review['programs']:
+            totals = programme['admission_totals']
+            assert set(totals) == {
+                'budget_total', 'special_quota', 'target_quota', 'separate_quota'}
+            assert (programme['funding'], programme['seats']) == \
+                ('budget', totals['budget_total'])
+            assert all(group['funding'] == 'budget' for group in programme['groups'])
+            assert sum(group['seats'] for group in programme['groups']) == \
+                totals['budget_total']
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert {p['study_form'] for p in programmes} == {
+        'full-time', 'part-time', 'extramural'}
+    zero_general = next(p for p in programmes
+                        if p['code'] == '01.03.01' and p['study_form'] == 'full-time')
+    assert zero_general['admission_totals'] == {
+        'budget_total': 12, 'special_quota': 2, 'target_quota': 8,
+        'separate_quota': 2}
+    assert [(g['category'], g['seats']) for g in zero_general['groups']] == [
+        ('special-quota', 2), ('separate-quota', 2), ('target-quota', 8)]
+    large = next(p for p in programmes
+                 if p['code'] == '44.03.01' and p['study_form'] == 'full-time')
+    assert large['admission_totals'] == {
+        'budget_total': 60, 'special_quota': 8, 'target_quota': 42,
+        'separate_quota': 8}
+    assert [(g['category'], g['seats']) for g in large['groups']] == [
+        ('general', 2), ('special-quota', 8), ('separate-quota', 8),
+        ('target-quota', 42)]
+    single_quota = next(p for p in programmes
+                        if p['code'] == '38.03.02' and p['study_form'] == 'full-time')
+    assert single_quota['admission_totals'] == {
+        'budget_total': 1, 'special_quota': 0, 'target_quota': 0,
+        'separate_quota': 1}
+    assert [(g['category'], g['seats']) for g in single_quota['groups']] == [
+        ('separate-quota', 1)]
+    specialist = next(p for p in programmes if p['code'] == '52.05.04')
+    assert specialist['admission_totals'] == {
+        'budget_total': 10, 'special_quota': 1, 'target_quota': 0,
+        'separate_quota': 1}
+    assert [(g['category'], g['seats']) for g in specialist['groups']] == [
+        ('general', 8), ('special-quota', 1), ('separate-quota', 1)]
 
 
 def test_utmn_2026_reviews_keep_only_unambiguous_rows():
