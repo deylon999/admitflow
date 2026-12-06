@@ -114,8 +114,8 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
 
     await page.goto('/app/settings');
     const email = page.getByLabel('Частота email');
-    await expect(email.locator('option[value=weekly]')).toBeDisabled();
-    await expect(email.locator('option[value=daily]')).toBeDisabled();
+    await expect(email.locator('option[value=weekly]')).toHaveJSProperty('disabled', true);
+    await expect(email.locator('option[value=daily]')).toHaveJSProperty('disabled', true);
     expect((await page.request.put(api + '/account/notification-preferences', { headers: await csrf(page),
         data: { emailEnabled: true, frequency: 'daily' } })).status()).toBe(422);
     await expect(page.getByText('Почтовый сервис сейчас недоступен.')).toBeVisible();
