@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-05",
-  "currentTask": null,
+  "currentTask": "T344",
   "nextTask": null,
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S246",
-  "resumeAction": "Ревью исправлений KAN-225 в PR #57. PR #55 находится в main, изменения #56 — в backend-ветке. Проверки последнего SHA и локальной интеграции с #50 записаны в PR #57.",
+  "lastSession": "S247",
+  "resumeAction": "KAN-224: SQL, сохранённые фильтры с согласием и React v3 в стеке на PR #57.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",

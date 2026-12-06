@@ -10568,6 +10568,26 @@
         }
       ],
       "blockedReason": null
+    },
+    {
+      "id": "T344",
+      "title": "KAN-224: персональная подборка программ",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "in_progress",
+      "dependsOn": [],
+      "deliverables": [
+        "docs/KAN-224-IMPLEMENTATION-REPORT.md"
+      ],
+      "steps": [
+        "SQL-фильтры и порядок факторов, отдельное хранение предпочтений с согласием, интерфейс React v3 и три последовательных PR."
+      ],
+      "acceptance": [
+        "Детерминированная SQL-подборка с точным total, честным unknown и происхождением данных. Сохранение по явному действию и с действующим согласием. Изоляция пользователя и публичный URL. PostgreSQL, браузеры, Actions и проверка расширенного каталога."
+      ],
+      "evidence": [],
+      "blockedReason": null
     }
   ]
 }
