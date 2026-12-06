@@ -10641,7 +10641,7 @@
       "phase": "E7",
       "priority": "P1",
       "size": "L",
-      "status": "in_progress",
+      "status": "review",
       "dependsOn": [],
       "deliverables": [
         "docs/KAN-231-IMPLEMENTATION-REPORT.md"
@@ -10652,7 +10652,20 @@
       "acceptance": [
         "Две реальные ленты, URL-фильтры по полной выдаче, read-state, явные настройки, обзор без демоданных, изоляция владельца и три проверенных PR."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/KAN-231-IMPLEMENTATION-REPORT.md",
+          "note": "Контракт, миграции, условия выпуска, проверки и стек PR."
+        },
+        {
+          "path": "frontend/tests/notifications-live.spec.ts",
+          "note": "Chromium, Firefox и WebKit с настоящим API и отдельной PostgreSQL."
+        },
+        {
+          "path": "backend/tests/test_notification_ui_contract.py",
+          "note": "Фильтры до пагинации, owner isolation и безопасный сброс."
+        }
+      ],
       "blockedReason": null
     }
   ]
