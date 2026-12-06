@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-06",
-  "currentTask": null,
+  "currentTask": "T345",
   "nextTask": null,
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S248",
-  "resumeAction": "Ревью исправлений KAN-224 в PR #58, #59 и #60. Для расширения покрытия нужны сверенные документы ЕГЭ с точной привязкой к опубликованным группам.",
+  "lastSession": "S249",
+  "resumeAction": "KAN-230: журнал событий, tenant-ограниченные подписки и очередь доставки поверх проверенного PR #60.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",

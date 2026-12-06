@@ -147,8 +147,15 @@ def fail(engine,lease,code,*,retry_after=None,now=None):
         job.next_run_at=now+timedelta(seconds=delay)
         job.last_error_code=safe_code
         pointer=db.get(PublishedSnapshot,lease.source_id)
-        db.add(SourceCheck(source_id=lease.source_id,checked_at=now,outcome='failed',error_code=safe_code,snapshot_id=pointer.snapshot_id if pointer else None,run_id=lease.run_id))
+        check = SourceCheck(source_id=lease.source_id, checked_at=now, outcome='failed', error_code=safe_code,
+                            snapshot_id=pointer.snapshot_id if pointer else None, run_id=lease.run_id)
+        db.add(check)
         if source.last_checked_at is None or utc(source.last_checked_at)<=now:
+            if pointer:
+                from app.admissions import SourceSnapshot
+                from app.notifications.events import source_failed
+                db.flush()
+                source_failed(db, source, db.get(SourceSnapshot, pointer.snapshot_id), safe_code, check_id=check.id, now=now)
             source.last_checked_at=now
             source.last_error_code=safe_code
         db.commit()
