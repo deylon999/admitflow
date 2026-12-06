@@ -1,4 +1,5 @@
 """Query and public result contracts for program discovery."""
+from datetime import datetime
 from functools import lru_cache
 from typing import Annotated, Literal
 
@@ -48,12 +49,21 @@ class DiscoveryFilters(CamelModel):
     subjects: list[Annotated[str, Field(min_length=1, max_length=120)]] = Field(default_factory=list, max_length=len(SUBJECTS))
     source_kind: Literal['admissions', 'archive'] | None = None
     exclude_ineligible: bool = False
+    include_unverified: bool = False
     sort: Sort = 'name'
 
     @field_validator('subject')
     @classmethod
     def subject_code(cls, value):
         return known_subject(value) if value else ''
+
+    @field_validator('subjects', mode='before')
+    @classmethod
+    def subject_list(cls, values):
+        if not isinstance(values, list):
+            return values
+        return [part.strip() if isinstance(part, str) else part
+                for value in values for part in (value.split(',') if isinstance(value, str) else [value])]
 
     @field_validator('subjects')
     @classmethod
@@ -76,7 +86,18 @@ class DiscoveryQuery(DiscoveryFilters, extra='ignore'):
     def extended(self):
         return (self.discovery or self.sort == 'relevance' or bool(self.region or self.study_form or self.funding
                 or self.level or self.subject or self.subjects or self.source_kind or self.min_budget_seats
-                or self.exclude_ineligible or self.has_budget_seats is not None))
+                or self.exclude_ineligible or self.include_unverified or self.has_budget_seats is not None))
+
+
+class SubjectFacet(CamelModel):
+    subject: str
+    count: int
+
+
+class GroupRequirementSource(CamelModel):
+    url: str
+    sha256: str
+    checked_at: datetime
 
 
 class DiscoveryRank(CamelModel):
@@ -86,6 +107,14 @@ class DiscoveryRank(CamelModel):
     matched_study_form: bool
     matched_funding: bool
     has_budget_seats: bool | None
+    budget_seats: int | None
+    budget_seats_minimum: int | None
+    budget_seats_basis: Literal['plan', 'direct', 'group-minimum'] | None
+    requirements_known: bool
+    requirements_source: GroupRequirementSource | None
+    matched_group_id: str | None
+    matched_group_title: str | None
+    matched_group_reason: Literal['meets-minimums', 'below-minimum', 'insufficient-data', 'unverified-requirements']
     requirements: Literal['missing', 'partial', 'complete']
     text_match: Literal['exact', 'prefix', 'title', 'other'] | None
     source_completeness: Literal['partial', 'complete'] | None
@@ -94,3 +123,5 @@ class DiscoveryRank(CamelModel):
 class DiscoveryPage(ProgramPage):
     regions: list[str]
     ranking: list[DiscoveryRank]
+    subject_facets: list[SubjectFacet]
+    hidden_without_requirements: int
