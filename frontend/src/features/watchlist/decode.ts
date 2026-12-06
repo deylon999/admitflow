@@ -8,12 +8,14 @@ export function subscriptions(value: unknown) {
     });
 }
 export type Subscription = ReturnType<typeof subscriptions>[number];
+export function changeEvent(value: unknown) {
+    const item = object(value);
+    return { id: identifier(item.id), title: text(item.title), createdAt: date(item.createdAt),
+        seenAt: nullable(item.seenAt, date) };
+}
 export function events(value: unknown) {
     const p = object(value);
-    const items = array(p.items, v => {
-        const x = object(v);
-        return { ...x, id: identifier(x.id), title: text(x.title), createdAt: date(x.createdAt) };
-    });
+    const items = array(p.items, changeEvent);
     const total = count(p.total), unreadCount = count(p.unreadCount);
     if (items.length > total || unreadCount > total) invalid();
     return { ...p, items, total, unreadCount, nextCursor: nullable(p.nextCursor, identifier) };

@@ -210,3 +210,34 @@ test('public catalog 401 retries its GET without suggesting a guest session', as
   await expect(page.locator('.af-program-card')).toHaveCount(12);
   expect(starts).toBe(0);
 });
+
+test('notifications preserve acknowledged state and let the user retry a failed write', async ({ page }) => {
+  const event = { id: 'event-1', title: 'Проверенная программа', createdAt: '2026-11-03T10:00:00Z' };
+  let seenAt: string | null = null;
+  let writes = 0;
+  await page.route(/\/api\/v1\/changes(?:\?.*)?$/, route => {
+    const unreadOnly = new URL(route.request().url()).searchParams.get('unread') === 'true';
+    return route.fulfill({ json: {
+      items: unreadOnly && seenAt ? [] : [{ ...event, seenAt }],
+      total: 1, unreadCount: seenAt ? 0 : 1, nextCursor: null,
+    } });
+  });
+  await page.route('**/api/v1/changes/event-1/seen', route => {
+    expect(route.request().method()).toBe('POST');
+    if (++writes === 1) return route.abort('failed');
+    seenAt = '2026-11-03T11:00:00Z';
+    return route.fulfill({ json: { ...event, seenAt } });
+  });
+
+  await page.goto('/app/notifications');
+  const mark = page.getByRole('button', { name: 'Отметить прочитанным' });
+  await mark.click();
+  await expect(page.getByRole('alert')).toContainText('Не удалось отметить уведомление');
+  await mark.click();
+  await expect(page.getByText('Прочитано', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Прочитано', { exact: true })).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Только непрочитанные' }).check();
+  await expect(page.getByText('Непрочитанных изменений нет')).toBeVisible();
+  expect(writes).toBe(2);
+});

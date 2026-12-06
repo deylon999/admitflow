@@ -1,22 +1,82 @@
-import { useEffect, useState } from 'react';
-import { sessionChanged, sessionExpired } from '../../shared/api';
+import { useEffect, useRef, useState } from 'react';
+import { invalid, request, sessionChanged, sessionExpired } from '../../shared/api';
 import { useResource } from '../../shared/resource';
 import { ResourceState } from '../../shared/ResourceState';
 import { EmptyMessage, PageTitle, Surface } from '../../shared/UI';
-import { events } from './decode';
+import { day } from '../competitions/format';
+import { changeEvent, events } from './decode';
 
 export function LiveEvents() {
     const [cursors, setCursors] = useState<string[]>([]);
+    const [unread, setUnread] = useState(false);
+    const [pending, setPending] = useState(false);
+    const [writeError, setWriteError] = useState('');
+    const write = useRef<AbortController | null>(null);
     const cursor = cursors.at(-1);
+    const query = new URLSearchParams();
+    if (cursor) query.set('before', cursor);
+    if (unread) query.set('unread', 'true');
+    const r = useResource(query.size ? `changes?${query}` : 'changes', events);
+
     useEffect(() => {
-        const clear = () => setCursors([]);
+        const clear = () => {
+            write.current?.abort();
+            write.current = null;
+            setPending(false);
+            setWriteError('');
+            setCursors([]);
+        };
         window.addEventListener(sessionChanged, clear);
         window.addEventListener(sessionExpired, clear);
         return () => {
+            write.current?.abort();
             window.removeEventListener(sessionChanged, clear);
             window.removeEventListener(sessionExpired, clear);
         };
     }, []);
-    const r = useResource(`changes${cursor ? '?before=' + encodeURIComponent(cursor) : ''}`, events);
-    return <><PageTitle kicker="API · СОБЫТИЯ" title="Изменения сохранённых списков"/><ResourceState {...r} hasData={!!r.data}>{r.data && <>{r.data.items.length ? r.data.items.map(e => <Surface key={e.id} title={e.title}><time dateTime={e.createdAt}>{e.createdAt}</time></Surface>) : <EmptyMessage title="Изменений пока нет" description="Здесь появятся события по вашим подпискам."/>}<button className="af-action af-action--outline" disabled={!cursors.length || r.loading} onClick={() => setCursors(s => s.slice(0, -1))}>Назад</button><button className="af-action af-action--outline" disabled={!r.data.nextCursor || r.loading} onClick={() => setCursors(s => [...s, r.data!.nextCursor!])}>Далее</button></>}</ResourceState></>;
+
+    async function acknowledge(id: string) {
+        if (write.current) return;
+        const controller = new AbortController();
+        write.current = controller;
+        setPending(true);
+        setWriteError('');
+        try {
+            await request(`changes/${encodeURIComponent(id)}/seen`, value => {
+                const event = changeEvent(value);
+                if (event.id !== id || !event.seenAt) invalid();
+                return event;
+            }, { method: 'POST', signal: controller.signal });
+            r.retry();
+        } catch {
+            if (!controller.signal.aborted) setWriteError('Не удалось отметить уведомление. Повторите попытку.');
+        } finally {
+            if (write.current === controller) {
+                write.current = null;
+                if (!controller.signal.aborted) setPending(false);
+            }
+        }
+    }
+
+    return <>
+        <PageTitle kicker="API · СОБЫТИЯ" title="Изменения сохранённых списков"/>
+        <ResourceState {...r} hasData={!!r.data}>{r.data && <>
+            <label><input type="checkbox" checked={unread} onChange={event => {
+                setUnread(event.target.checked);
+                setCursors([]);
+            }}/> Только непрочитанные</label>
+            <p aria-live="polite">Непрочитанных: {r.data.unreadCount}</p>
+            {writeError && <p role="alert">{writeError}</p>}
+            {r.data.items.length ? r.data.items.map(event => <Surface key={event.id} title={event.title}>
+                <time dateTime={event.createdAt}>{day(event.createdAt)}</time>
+                {event.seenAt ? <p>Прочитано</p> : <button type="button" className="af-action af-action--outline"
+                    disabled={pending || r.loading} onClick={() => void acknowledge(event.id)}>Отметить прочитанным</button>}
+            </Surface>) : <EmptyMessage title={unread ? 'Непрочитанных изменений нет' : 'Изменений пока нет'}
+                description={unread ? 'Вы можете посмотреть все изменения.' : 'Здесь появятся события по вашим подпискам.'}/>}
+            <button type="button" className="af-action af-action--outline" disabled={!cursors.length || r.loading}
+                onClick={() => setCursors(items => items.slice(0, -1))}>Назад</button>
+            <button type="button" className="af-action af-action--outline" disabled={!r.data.nextCursor || r.loading}
+                onClick={() => { if (r.data?.nextCursor) setCursors(items => [...items, r.data!.nextCursor!]); }}>Далее</button>
+        </>}</ResourceState>
+    </>;
 }
