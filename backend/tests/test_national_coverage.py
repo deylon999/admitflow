@@ -134,3 +134,21 @@ def test_failed_source_is_visible_as_a_problem(source_engine, tmp_path):
     problem = report['sources']['problems'][0]
     assert problem['sourceId'] == 'source-1' and problem['state'] in ('source_error', 'stale', 'quarantined')
     assert report['operations']['jobs']['byState']
+
+
+def test_list_coverage_separates_campaigns_and_counts_unique_competitions():
+    from app.catalog.national_coverage import list_coverage
+
+    rows = [
+        (2026, 'university', 'archive-group', 'archive', 'fresh'),
+        (2026, 'university', 'archive-group', 'archive', 'archive'),
+        (2026, 'branch', 'branch-group', 'archive', 'archive'),
+        (2027, 'university', 'live-group', 'live', 'stale'),
+        (2027, 'university', 'live-group', 'live', 'fresh'),
+    ]
+    report = list_coverage(rows, {'university': '123'})
+    assert report['groups'] == 3 and report['coveredHeads'] == 1
+    assert report['byYear'] == [
+        dict(year=2027, coveredHeads=1, groups=1, liveGroups=1, freshGroups=1, archiveGroups=0),
+        dict(year=2026, coveredHeads=1, groups=2, liveGroups=0, freshGroups=0, archiveGroups=2),
+    ]

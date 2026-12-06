@@ -159,6 +159,10 @@ export function CoveragePage() {
             <div className="af-info-row"><span>Конкурсов с импортированным списком</span><b>{report.lists.groups}</b></div>
             <div className="af-info-row"><span>Из них свежих</span><b>{report.lists.freshGroups}</b></div>
             <div className="af-info-row"><span>Из них архивных</span><b>{report.lists.archiveGroups}</b></div>
+            {report.lists.byYear.map(campaign => <div className="af-info-row" key={campaign.year}>
+              <span>{campaign.year} · головных вузов {campaign.coveredHeads}</span>
+              <b>Конкурсов {campaign.groups} · оперативных {campaign.liveGroups} · архивных {campaign.archiveGroups}</b>
+            </div>)}
             {Object.entries(report.sources.byState).map(([state, n]) => <div className="af-info-row" key={state}><span>{stateName[state] ?? state}</span><b>{n}</b></div>)}
             {report.sources.problems.length > 0 && <div className="af-coverage-problems" role="alert">
               <b>Требуют внимания</b>

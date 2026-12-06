@@ -49,9 +49,9 @@ def head_ogrn_by_university(registry, catalog):
     return result
 
 
-def imported_lists(db, registry):
-    """University ids with a complete published snapshot, and the per-group freshness."""
-    universities, states = set(), []
+def imported_lists(db, registry, *, now):
+    """Complete published snapshots with competition and campaign identity."""
+    records = []
     for source in db.scalars(select(Source).where(Source.enabled.is_(True)).order_by(Source.id)).all():
         pointer = db.get(PublishedSnapshot, source.id)
         snapshot = db.get(SourceSnapshot, pointer.snapshot_id) if pointer else None
@@ -59,10 +59,27 @@ def imported_lists(db, registry):
             continue
         group = db.get(CompetitionGroup, source.group_id)
         campaign = db.get(Campaign, group.campaign_id)
-        universities.add(campaign.university_id)
-        status = source_status(db, source.id, registry=registry)
-        states.append((campaign.year, status['state'] if status else 'unknown', status['dataKind'] if status else None))
-    return universities, states
+        status = source_status(db, source.id, now=now, registry=registry)
+        records.append((campaign.year, campaign.university_id, group.id, snapshot.kind,
+                        status['state'] if status else 'unknown'))
+    return records
+
+
+def list_coverage(records, to_ogrn):
+    def metrics(entries):
+        return dict(
+            coveredHeads=len({to_ogrn[uid] for _, uid, _, _, _ in entries if uid in to_ogrn}),
+            groups=len({group for _, _, group, _, _ in entries}),
+            liveGroups=len({group for _, _, group, kind, _ in entries if kind == 'live'}),
+            freshGroups=len({group for _, _, group, kind, state in entries if kind == 'live' and state == 'fresh'}),
+            archiveGroups=len({group for _, _, group, kind, _ in entries if kind == 'archive'}),
+        )
+
+    by_year = {}
+    for entry in records:
+        by_year.setdefault(entry[0], []).append(entry)
+    return metrics(records) | dict(byYear=[dict(year=year, **metrics(entries))
+                                           for year, entries in sorted(by_year.items(), reverse=True)])
 
 
 def sources_report(db, registry, now):
@@ -101,9 +118,8 @@ def national_coverage(db, *, now=None, registry_rules=PRODUCTION_REGISTRY, targe
             by_year[year]['exams'].add(ogrn)
     exam_heads = set().union(*(v['exams'] for v in by_year.values())) if by_year else set()
 
-    list_universities, list_states = imported_lists(db, registry_rules)
-    list_heads = {to_ogrn[u] for u in list_universities if u in to_ogrn}
-    fresh_groups = sum(state == 'fresh' for _, state, _ in list_states)
+    list_records = imported_lists(db, registry_rules, now=now)
+    list_heads = {to_ogrn[uid] for _, uid, _, _, _ in list_records if uid in to_ogrn}
 
     total = registry.denominator
     catalog_heads = sum(1 for o in heads.values() if o.catalog_registry_id)
@@ -141,8 +157,7 @@ def national_coverage(db, *, now=None, registry_rules=PRODUCTION_REGISTRY, targe
                   ambiguousCatalogHeads=sum(len(v) for v in registry.ambiguous.values()),
                   registryOnly=len(registry.registry_only), branchProgramsNotCounted=branch_programs,
                   headsWithoutPrograms=total - len(program_heads)),
-        lists=dict(groups=len(list_states), freshGroups=fresh_groups,
-                   archiveGroups=sum(kind == 'archive' for _, _, kind in list_states)),
+        lists=list_coverage(list_records, to_ogrn),
         regions=sorted(regions.values(), key=lambda r: (-r['total'], r['region'])),
         sources=sources_report(db, registry_rules, now),
         operations=system_status(db, now=now, registry=registry_rules),
