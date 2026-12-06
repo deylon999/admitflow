@@ -11109,6 +11109,56 @@ EXTRACTORS['astgmu-places-2026-v1'] = astgmu_places_2026
 EXTRACTORS['bgpu-places-2026-v1'] = bgpu_places_2026
 
 
+def bryanskstu_places_2026(body, review):
+    import pdfplumber
+
+    level, form = _friend_b_scope(review, 'miccedu-25')
+    column = {'full-time': 3, 'part-time': 9, 'extramural': 15}[form]
+    expected_level = {'03': 'бакалавриата', '05': 'специалитета'}[level]
+    records = []
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        header = clean(pdf.pages[0].extract_text() or '')
+        if len(pdf.pages) != (2 if level == '03' else 1) or not all(text in header for text in (
+            f'ПРОГРАММАМ {expected_level.upper()}', 'НА 2026-2027 УЧЕБНЫЙ ГОД',
+        )):
+            raise ValueError('catalog_campaign_mismatch')
+        for page in pdf.pages:
+            tables = [t for t in page.extract_tables() if len(t[0]) == 21]
+            if len(tables) != 1 or any(len(row) != 21 for row in tables[0]):
+                raise ValueError('catalog_source_structure_changed')
+            rows = [tuple(clean(c or '') for c in row) for row in tables[0]]
+            if (rows[0][1] != f'Образовательная программа {expected_level}'
+                    or rows[1][3::6] != ('очная', 'очно-заочная', 'заочная')
+                    or rows[3][column] != 'всего мест'
+                    or rows[4][column + 1] != 'основной конкурс'
+                    or rows[5][column + 2:column + 5] != ('особая', 'целе вая', 'отдель ная')
+                    or rows[2][column + 5] != 'плат но'):
+                raise ValueError('catalog_source_structure_changed')
+            for row in rows[6:]:
+                code, direction, profile = row[:3]
+                if not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code):
+                    continue
+                title = re.sub(r'^профиль\s*[-–—]\s*', '', profile, flags=re.I) or direction
+                seats = row[column:column + 6]
+                if any(value not in ('', '-', '–', '—') and not value.isdecimal() for value in seats):
+                    continue
+                budget, general, special, target, separate, paid = map(_ncsa_slots, seats)
+                if (not title or not (budget or paid)
+                        or (budget or 0) != sum(x or 0 for x in (general, special, target, separate))):
+                    continue
+                record = _friend_b_program(code, title, form, budget, paid,
+                                           separate, special, target)
+                _attach_place_groups(record, review, code, form, title, general=general,
+                                     special=special, separate=separate, target=target, paid=paid)
+                records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['bryanskstu-places-2026-v1'] = bryanskstu_places_2026
+
+
 def togu_places_2026(doc, review):
     """Pacific National University's official 2026 bachelor/specialist places.
 
