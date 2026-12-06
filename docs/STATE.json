@@ -6,8 +6,8 @@
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S250",
-  "resumeAction": "T346 на ревью. Проверить #65 → #66 → #67 поверх KAN-230. Для выпуска нужны подтверждённые живые источники и внешний SMTP.",
+  "lastSession": "S251",
+  "resumeAction": "Повторное ревью T345/T346. Проверить обновлённый стек #62–#67. Срок retention и подготовку SMTP согласовать перед выпуском.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
@@ -17,6 +17,7 @@
     "2026-11-14 real SMTP setup: no provider host/credentials/verified sender/HTTPS staging/controlled inbox supplied; drafts21/22 and frontend stack prepared, live register/resend/recovery receipt pending."
   ],
   "lastCompleted": [
+    "S251: внесены исправления повторного ревью KAN-230 и KAN-231. Миграция 0022, измерение журнала, ограниченная гостевая лента и новые E2E. Задачи остаются на ревью.",
     "S250: KAN-231 готова к ревью. Центр, настройки и обзор React v3 проверены через реальный FastAPI и PostgreSQL. Chromium/Firefox/WebKit — по 18.",
     "S249: backend KAN-230 реализован в трёх этапах. PostgreSQL, реальный локальный TLS SMTP и контракт KAN-231 проверены. T345 передана на ревью.",
     "S248: исправлены групповые фильтры, статус unknown, фасеты, бюджет и приватность поиска KAN-224. Обновление заполненной БД с KAN-218 сохранило 111 опубликованных ID и 268 связей.",

@@ -10631,6 +10631,10 @@
         {
           "path": "backend/tests/test_notification_smtp_e2e.py",
           "note": "Изолированные PostgreSQL, API и worker, локальный TLS SMTP, retry, timeout, дайджест и отписка."
+        },
+        {
+          "path": "backend/tests/test_notification_email_consistency.py",
+          "note": "Повторное ревью. Нормализация email и проверка 0022 на заполненной PostgreSQL."
         }
       ],
       "blockedReason": null
@@ -10664,6 +10668,10 @@
         {
           "path": "backend/tests/test_notification_ui_contract.py",
           "note": "Фильтры до пагинации, owner isolation и безопасный сброс."
+        },
+        {
+          "path": "backend/tests/test_notification_guest_query.py",
+          "note": "Повторное ревью. Точный гостевой счётчик и серверные фильтры без обхода ленты."
         }
       ],
       "blockedReason": null
