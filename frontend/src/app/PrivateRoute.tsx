@@ -1,4 +1,5 @@
 import { LiveDirections, LiveEvents, LiveSources, LiveAdd, Unsupported } from '../pages/LivePages';
+import { PositionHistory } from '../features/watchlist/PositionHistory';
 import { CoveragePage } from '../pages/CoveragePage';
 import { ExamMatchPage } from '../features/matching/ExamMatchPage';
 import { CompetitionPage, CompetitionsIndex, CompetitorsPage } from '../pages/CompetitionPages';
@@ -42,7 +43,7 @@ export function PrivateRoute({ path, tracked, onToggle }: {
     case '/app/watchlist/add': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><AddWatch tracked={tracked} onToggle={onToggle} /></Unsupported> : <LiveAdd />;
     case '/app/competitions/mtuci-se/competitors': return <Unsupported><Competitors /></Unsupported>;
     case '/app/compare': return <Unsupported><Compare /></Unsupported>;
-    case '/app/history': return <LiveEvents />;
+    case '/app/history': return <PositionHistory />;
     case '/app/notifications': return <LiveEvents />;
     case '/app/settings': return <RequireAccount path={path}><LiveSettingsPage /></RequireAccount>;
     case '/app/sources': return <LiveSources />;

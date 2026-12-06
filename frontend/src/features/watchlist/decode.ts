@@ -48,3 +48,22 @@ export function saved(value: unknown) {
     date(p.createdAt);
     return identifier(p.id);
 }
+
+export function positionHistory(value: unknown) {
+    const page = object(value);
+    return {
+        items: array(page.items, input => {
+            const item = object(input);
+            if (!bool(item.available)) invalid();
+            return {
+                id: identifier(item.id),
+                subscriptionId: identifier(item.subscriptionId),
+                fetchedAt: date(item.fetchedAt),
+                rank: nullable(item.officialRank, positive),
+                kind: oneOf(item.dataKind, ['live', 'archive']),
+                rules: text(object(item.result).modelVersion),
+            };
+        }),
+        nextCursor: nullable(page.nextCursor, identifier),
+    };
+}
