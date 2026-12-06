@@ -7520,6 +7520,125 @@ def kostroma_plan_2026(body, review):
 PDF_EXTRACTORS['kostroma-plan-2026-v1'] = kostroma_plan_2026
 
 
+ALTGTU_FORMS = {'очная': 'full-time', 'очно-заочная': 'part-time', 'заочная': 'extramural'}
+ALTGTU_LEVELS = {'03': 'bachelor', '05': 'specialist'}
+
+
+def _altgtu_places(value):
+    value = clean(value)
+    if not re.fullmatch(r'\d{1,4}', value):
+        raise ValueError('catalog_invalid_places')
+    return int(value)
+
+
+def _altgtu_title(value):
+    value = clean(value)
+    value = re.sub(r'\(\s+', '(', value)
+    value = re.sub(r'\s+\)', ')', value)
+    value = re.sub(r'\s*,\s*', ', ', value)
+    return value
+
+
+def altgtu_places_2026(doc, review):
+    """AltSTU's official 2026 bachelor/specialist admission-plan page.
+
+    The page publishes the detailed April KCP table with the total and the
+    general, special, target and separate quota columns, and the paid-contract
+    table.  The January aggregate table on the same page still shows one more
+    budget seat for 09.03.01 and 10.03.01 than the detailed table; the detailed
+    table is internally consistent and is used.  Paid-only programmes are kept
+    without inventing budget seats.
+    """
+    if (review['university_id'] != 'miccedu-3' or review['year'] != 2026
+            or review['level'] not in ('bachelor', 'specialist')):
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'АлтГТУ' not in text or '2026' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    if 'Места в рамках контрольных цифр приема' not in text:
+        raise ValueError('catalog_source_structure_changed')
+    budget = {}
+    paid = {}
+    budget_tables = 0
+    paid_tables = 0
+    for table in doc.find_all('table'):
+        rows = table.find_all('tr')
+        if not rows:
+            continue
+        header = clean(' '.join(cell.get_text(' ', strip=True) for cell in rows[0].find_all(['th', 'td'])))
+        if 'по общему конкурсу' in header and 'особой квоты' in header:
+            expected = 8
+            target_map = budget
+            budget_tables += 1
+        elif 'Места по договорам об образовании' in header:
+            expected = 4
+            target_map = paid
+            paid_tables += 1
+        else:
+            continue
+        for row in rows[1:]:
+            cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+            if len(cells) != expected:
+                raise ValueError('catalog_source_structure_changed')
+            form = ALTGTU_FORMS.get(cells[0])
+            code = cells[1]
+            title = _altgtu_title(cells[2])
+            if form is None or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+                raise ValueError('catalog_source_structure_changed')
+            if ALTGTU_LEVELS.get(code.split('.')[1]) != review['level']:
+                continue
+            identity = (code, title, form)
+            if expected == 8:
+                total, general, special, target, separate = (
+                    _altgtu_places(cell) for cell in cells[3:8])
+                if total != general + special + target + separate:
+                    raise ValueError('catalog_source_structure_changed')
+                if identity in target_map:
+                    raise ValueError('catalog_program_identity_ambiguous')
+                target_map[identity] = (total, general, special, target, separate)
+            else:
+                seat = _altgtu_places(cells[3])
+                if identity in target_map:
+                    raise ValueError('catalog_program_identity_ambiguous')
+                target_map[identity] = seat
+    if budget_tables != 2 or paid_tables != 2:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for identity in list(budget) + [item for item in paid if item not in budget]:
+        code, title, form = identity
+        key = f'{code}:{title}:{form}'
+        if len(title) > 300 or len(key) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        detailed = budget.get(identity)
+        contract = paid.get(identity, 0)
+        totals = dict(
+            budget_total=detailed[0] if detailed else 0,
+            special_quota=detailed[2] if detailed else 0,
+            separate_quota=detailed[4] if detailed else 0,
+            target_quota=detailed[3] if detailed else 0,
+            paid_total=contract,
+        )
+        record = _record(key, title, code, form, totals)
+        if detailed and detailed[0] > 0:
+            record['funding'], record['seats'] = 'budget', detailed[0]
+        elif contract > 0:
+            record['funding'], record['seats'] = 'paid', contract
+        if detailed:
+            _attach_place_groups(record, review, code, form, title,
+                                 general=detailed[1], special=detailed[2],
+                                 separate=detailed[4], target=detailed[3],
+                                 paid=contract)
+        elif contract:
+            _attach_place_groups(record, review, code, form, title, paid=contract)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['altgtu-places-2026-v1'] = altgtu_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
