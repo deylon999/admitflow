@@ -11201,6 +11201,54 @@ def mspi_budget_places_2026(body, review):
 PDF_EXTRACTORS['mspi-budget-places-2026-v1'] = mspi_budget_places_2026
 
 
+# Order No. 38 of 27 March 2026, pages 2–3. The PDF has no text layer.
+# Preserve the row transcription under the exact document hash; do not apply it to a new scan.
+MSPI_PAID_SCAN_SHA256 = '354d6c77cee57f841b2b497b30eac78f6261e69d3a749febe2d7a9ee144d3d24'
+MSPI_PAID_SCAN_ROWS = (
+    ('44.03.03', 'Специальное (дефектологическое) образование', 'Логопедия', 25, 30, 25),
+    ('44.03.03', 'Специальное (дефектологическое) образование', 'Дефектология', 25, 30, 25),
+    ('44.03.03', 'Специальное (дефектологическое) образование', 'Специальная дошкольная педагогика и психология', 10, 10, 10),
+    ('44.03.03', 'Специальное (дефектологическое) образование', 'Специальная психология', 15, None, None),
+    ('44.03.02', 'Психолого-педагогическое образование', 'Психолого-педагогическое сопровождение инклюзивного образования', 20, 15, 15),
+    ('44.03.01', 'Педагогическое образование', 'Начальное образование', 25, None, 25),
+    ('44.03.01', 'Педагогическое образование', 'Английский язык. Медиакоммуникации', 25, None, None),
+    ('44.03.01', 'Педагогическое образование', 'Русский язык и литература. Медиакоммуникации', 25, None, None),
+    ('44.03.02', 'Психолого-педагогическое образование', 'Психология и социальная педагогика', None, None, 25),
+    ('44.03.02', 'Психолого-педагогическое образование', 'Практическая психология', 23, 10, None),
+    ('37.03.01', 'Психология', 'Практическая психология', 2, 15, None),
+)
+MSPI_BUDGET_PROFILE_IDS = frozenset({
+    ('44.03.01', 'Начальное образование'),
+    ('44.03.01', 'Английский язык. Медиакоммуникации'),
+    ('44.03.01', 'Русский язык и литература. Медиакоммуникации'),
+    ('44.03.02', 'Психолого-педагогическое сопровождение инклюзивного образования'),
+    ('44.03.02', 'Практическая психология'),
+})
+
+
+def mspi_paid_places_2026(body, review):
+    level, form = _friend_b_scope(review, 'miccedu-1960')
+    if level != '03':
+        raise ValueError('catalog_university_scope_mismatch')
+    if hashlib.sha256(body).hexdigest() != MSPI_PAID_SCAN_SHA256:
+        raise ValueError('catalog_source_structure_changed')
+    form_column = ('full-time', 'part-time', 'extramural').index(form)
+    records = []
+    for code, programme, profile, *places in MSPI_PAID_SCAN_ROWS:
+        seats = places[form_column]
+        # Five full-time programmes already have a source-backed budget record.
+        if seats is None or (form == 'full-time' and (code, profile) in MSPI_BUDGET_PROFILE_IDS):
+            continue
+        title = f'{programme}, профиль: {profile}'
+        record = _friend_b_program(code, title, form, None, seats, None, None, None)
+        _attach_place_groups(record, review, code, form, title, paid=seats)
+        records.append(record)
+    return records
+
+
+PDF_EXTRACTORS['mspi-paid-places-2026-v1'] = mspi_paid_places_2026
+
+
 def _dated_vikon_places_2026(doc, review, university_id, campaign_heading):
     level, form = _friend_b_scope(review, university_id)
     if not any(clean(text) == campaign_heading for text in doc.stripped_strings):

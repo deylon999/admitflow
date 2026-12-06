@@ -151,7 +151,7 @@ def test_new_structures_are_rejected_even_after_a_new_checksum_is_declared(befor
     ('miccedu-21', 41, 126, 448, 217),
     ('miccedu-25', 56, 179, 1034, 824),
     ('miccedu-1675', 17, 48, 636, 542),
-    ('miccedu-1960', 5, 0, 48, 0),
+    ('miccedu-1960', 22, 17, 48, 312),
     ('miccedu-1731', 16, 59, 1200, 490),
     ('miccedu-64', 36, 97, 848, 830),
     ('miccedu-267', 56, 196, 736, 1006),
@@ -692,7 +692,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'khakassia-bachelor-plan-2026': ('miccedu-322', 2026),
         'spbgu-bachelor-programs-2026': ('miccedu-1771', 2026),
         'spbgu-specialist-programs-2026': ('miccedu-1771', 2026),
+        'mspi-bachelor-extramural-paid-2026': ('miccedu-1960', 2026),
         'mspi-bachelor-full-time-kcp-2026': ('miccedu-1960', 2026),
+        'mspi-bachelor-full-time-paid-2026': ('miccedu-1960', 2026),
+        'mspi-bachelor-part-time-paid-2026': ('miccedu-1960', 2026),
         'msu-bachelor-plan-2026': ('miccedu-1725', 2026),
         'msu-specialist-plan-2026': ('miccedu-1725', 2026),
         'zabgu-bachelor-full-time-kcp-2026': ('miccedu-328', 2026),
@@ -2944,3 +2947,11 @@ def test_zabgu_2026_reviews_keep_only_closing_rows():
     assert [(g['category'], g['seats']) for g in specialist['groups']] == [
         ('general', 13), ('special-quota', 2), ('separate-quota', 5),
         ('general', 5)]
+
+
+def test_mspi_paid_transcription_is_bound_to_the_exact_scan():
+    from app.catalog.program_catalog_review import mspi_paid_places_2026
+
+    review = next(r for r in load_reviews() if r['key'] == 'mspi-bachelor-full-time-paid-2026')
+    with pytest.raises(ValueError, match='catalog_source_structure_changed'):
+        mspi_paid_places_2026(b'%PDF-other-scan', review)
