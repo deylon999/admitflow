@@ -66,9 +66,11 @@ def discovery_population(index, archive, query, context):
     direct = case((and_(form_scope, funding == 'budget'), seats))
     # A single group's value is a proven lower bound, even when quotas overlap.
     # A zero in a group alone does not establish a zero for the whole programme.
-    group_minimum = select(func.max(group_seats)).where(
-        group_link, group_scope, group_funding == 'budget', group_seats > 0,
-    ).correlate(Fact).scalar_subquery()
+    group_budget = select(
+        GroupFact.revision_id, GroupFact.program_id, func.max(group_seats).label('minimum_seats'),
+    ).where(group_scope, group_funding == 'budget', group_seats > 0
+    ).group_by(GroupFact.revision_id, GroupFact.program_id).subquery()
+    group_minimum = group_budget.c.minimum_seats
     budget_seats = func.coalesce(plan, direct)
     budget_bound = func.coalesce(budget_seats, group_minimum)
     budget_basis = case((plan.is_not(None), 'plan'), (direct.is_not(None), 'direct'),
@@ -112,6 +114,9 @@ def discovery_population(index, archive, query, context):
         budget_seats.label('budget_seats'), budget_bound.label('budget_bound'), budget_basis.label('budget_basis'),
         text_rank.label('text_rank'), Revision.completeness.label('completeness'),
     ).select_from(cohort).outerjoin(Fact, and_(Fact.revision_id == cohort.c.rid, Fact.program_id == cohort.c.pid))
+    population = population.outerjoin(group_budget, and_(
+        group_budget.c.revision_id == cohort.c.rid, group_budget.c.program_id == cohort.c.pid,
+    ))
     return population.outerjoin(Campaign, Campaign.id == Fact.campaign_id).outerjoin(
         Revision, Revision.id == cohort.c.rid,
     ).where(*filters).cte('discovery_population'), cohort
@@ -167,32 +172,31 @@ def discovery_statements(index, archive, query: DiscoveryQuery, context: Discove
     g = candidates.c
     status = case((g.bucket == 1, STATUS_ORDER['unknown']), else_=g.group_status)
     position = func.row_number().over(partition_by=g.id, order_by=(
-        g.bucket, status, g.form_match.desc(), g.funding_match.desc(),
+        status, g.bucket, g.form_match.desc(), g.funding_match.desc(),
         g.group_budget.desc(), g.quality.desc(), g.group_id,
     ))
-    numbered = select(candidates, status.label('status'), position.label('group_position')).subquery()
+    numbered = select(candidates, status.label('status'), position.label('group_position')
+                      ).where(g.bucket <= int(query.include_unverified)).subquery()
     best = select(numbered).where(numbered.c.group_position == 1)
     if query.exclude_ineligible:
         best = best.where(numbered.c.status != STATUS_ORDER['ineligible'])
     best = best.subquery()
     c = best.c
-    admitted = c.bucket <= int(query.include_unverified)
     order = (c.sort_text, c.id)
     if query.sort == 'name-desc':
         order = (c.sort_text.desc(), c.id.desc())
     elif query.sort == 'relevance':
         order = (c.status, c.region_match.desc(), c.form_match.desc(), c.funding_match.desc(),
                  (c.budget_bound > 0).is_(True).desc(), c.quality.desc(), c.text_rank, *order)
-    page = select(best).where(admitted).order_by(*order).offset(query.offset).limit(query.limit)
-    classifications = (best if query.exclude_ineligible else select(
-        func.min(g.bucket).label('bucket'),
-    ).group_by(g.id).subquery())
+    page = select(best).order_by(*order).offset(query.offset).limit(query.limit)
+    eligible_facet = g.group_status != STATUS_ORDER['ineligible'] if query.exclude_ineligible else true()
+    counted_bucket = case((eligible_facet, g.bucket), (g.bucket == 1, 1), else_=2)
+    classifications = select(func.min(counted_bucket).label('bucket')).group_by(g.id).subquery()
     bucket = classifications.c.bucket
     totals = select(
         func.count(case((bucket <= int(query.include_unverified), 1))).label('total'),
         func.count(case((and_(bucket == 1, not query.include_unverified), 1))).label('hidden'),
     ).select_from(classifications)
-    eligible_facet = g.group_status != STATUS_ORDER['ineligible'] if query.exclude_ineligible else true()
     facets = select(*(func.count(distinct(case((and_(eligible_facet, g.subjects_mask.op('&')(bit) > 0), g.id)))).label(subject)
                       for subject, bit in SUBJECT_BITS.items())).select_from(candidates)
     years = select(cohort.c.year).distinct().order_by(cohort.c.year.desc())
