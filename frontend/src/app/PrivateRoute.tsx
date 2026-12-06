@@ -1,5 +1,6 @@
 import { NotificationCenter } from '../features/notifications/NotificationFeed';
-import { LiveDirections, LiveEvents, LiveSources, LiveAdd, Unsupported } from '../pages/LivePages';
+import { LiveDirections, LiveSources, LiveAdd, Unsupported } from '../pages/LivePages';
+import { PositionHistory } from '../features/watchlist/PositionHistory';
 import { CoveragePage } from '../pages/CoveragePage';
 import { ExamMatchPage } from '../features/matching/ExamMatchPage';
 import { CompetitionPage, CompetitionsIndex, CompetitorsPage } from '../pages/CompetitionPages';
@@ -47,7 +48,7 @@ export function PrivateRoute({ path, search, tracked, onToggle }: {
     case '/app/competitions/mtuci-se/competitors': return <Unsupported><Competitors /></Unsupported>;
     case '/app/favorites': return <FavoritesPage />;
     case '/app/compare': return <ComparisonPage search={search} />;
-    case '/app/history': return <LiveEvents />;
+    case '/app/history': return <PositionHistory />;
     case '/app/notifications': return <NotificationCenter search={search} />;
     case '/app/settings': return <RequireAccount path={path}><LiveSettingsPage /></RequireAccount>;
     case '/app/sources': return <LiveSources />;

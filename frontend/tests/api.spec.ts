@@ -241,3 +241,21 @@ test('notifications preserve acknowledged state and let the user retry a failed 
   await expect(page.getByText('Непрочитанных изменений нет')).toBeVisible();
   expect(writes).toBe(2);
 });
+
+test('position history compares dated positions within one saved competition', async ({ page }) => {
+  await page.route('**/api/v1/subscriptions', route => route.fulfill({ json: [{
+    id: 'my-subscription', createdAt: '2026-07-01T10:00:00Z',
+    group: { id: 'g1', title: 'Информатика', universityName: 'Вуз', year: 2026,
+      seats: 17, sourceUrl: null, dataKind: 'archive' },
+  }] }));
+  await page.route('**/api/v1/subscriptions/my-subscription/scenario-history', route => route.fulfill({ json: {
+    items: [{ id: 'newer', fetchedAt: '2026-07-04T10:00:00Z', officialRank: 12 },
+      { id: 'older', fetchedAt: '2026-07-03T10:00:00Z', officialRank: 16 }]
+      .map(item => ({ ...item, available: true, subscriptionId: 'my-subscription',
+        dataKind: 'archive', result: { modelVersion: 'listed-consent-v1' } })),
+    nextCursor: null,
+  } }));
+  await page.goto('/app/history');
+  await expect(page.getByText('Место 12 · выше на 4')).toBeVisible();
+  await expect(page.getByText('Место 16', { exact: true })).toBeVisible();
+});

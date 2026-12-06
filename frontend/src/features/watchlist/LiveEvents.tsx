@@ -9,11 +9,13 @@ import { changeEvent, events } from './decode';
 export function LiveEvents() {
     const [cursors, setCursors] = useState<string[]>([]);
     const [unread, setUnread] = useState(false);
+    const [kind, setKind] = useState('');
     const [pending, setPending] = useState(false);
     const [writeError, setWriteError] = useState('');
     const write = useRef<AbortController | null>(null);
     const cursor = cursors.at(-1);
     const query = new URLSearchParams();
+    if (kind) query.set('kind', kind);
     if (cursor) query.set('before', cursor);
     if (unread) query.set('unread', 'true');
     const r = useResource(query.size ? `changes?${query}` : 'changes', events);
@@ -60,11 +62,20 @@ export function LiveEvents() {
 
     return <>
         <PageTitle kicker="API · СОБЫТИЯ" title="Изменения сохранённых списков"/>
-        <ResourceState {...r} hasData={!!r.data}>{r.data && <>
-            <label><input type="checkbox" checked={unread} onChange={event => {
+        <label>Тип изменения <select value={kind} onChange={event => {
+            setKind(event.target.value);
+            setCursors([]);
+        }}>
+            <option value="">Все изменения</option>
+            <option value="position">Позиция</option>
+            <option value="seats">Число мест</option>
+            <option value="consent">Согласие</option>
+        </select></label>
+        <label><input type="checkbox" checked={unread} onChange={event => {
                 setUnread(event.target.checked);
                 setCursors([]);
             }}/> Только непрочитанные</label>
+        <ResourceState {...r} hasData={!!r.data}>{r.data && <>
             <p aria-live="polite">Непрочитанных: {r.data.unreadCount}</p>
             {writeError && <p role="alert">{writeError}</p>}
             {r.data.items.length ? r.data.items.map(event => <Surface key={event.id} title={event.title}>
