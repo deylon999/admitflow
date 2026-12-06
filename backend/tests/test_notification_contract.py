@@ -21,7 +21,7 @@ def test_openapi_contract_for_guest_and_account(auth_client):
         EVENTS + '/unread-count': {'get'},
         EVENTS + '/{event_id}/read': {'post'},
         EVENTS + '/read-all': {'post'},
-        ACCOUNT + '/notification-preferences': {'get', 'put'},
+        ACCOUNT + '/notification-preferences': {'get', 'put', 'delete'},
         SUBSCRIPTIONS: {'get', 'post', 'delete'},
         '/api/v1/notification-unsubscribe': {'post'},
     }

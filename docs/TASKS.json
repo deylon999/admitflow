@@ -10634,6 +10634,26 @@
         }
       ],
       "blockedReason": null
+    },
+    {
+      "id": "T346",
+      "title": "KAN-231: центр уведомлений React v3",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "in_progress",
+      "dependsOn": [],
+      "deliverables": [
+        "docs/KAN-231-IMPLEMENTATION-REPORT.md"
+      ],
+      "steps": [
+        "Контракт KAN-230, центр уведомлений и настройки, обзор и изоляция, браузерные проверки."
+      ],
+      "acceptance": [
+        "Две реальные ленты, URL-фильтры по полной выдаче, read-state, явные настройки, обзор без демоданных, изоляция владельца и три проверенных PR."
+      ],
+      "evidence": [],
+      "blockedReason": null
     }
   ]
 }

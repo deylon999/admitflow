@@ -1,4 +1,5 @@
 """Account and guest routes with distinct authentication boundaries."""
+from datetime import date, datetime, time, timezone
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response
@@ -26,7 +27,28 @@ def event_dto(event, read_at=None):
     )
 
 
-def page(db, visibility, *, before, limit, event_type, object_type, reader=None, unread=False):
+def feed_filters(
+    event_type: Annotated[EventType | None, Query(alias='eventType')] = None,
+    object_type: Annotated[ObjectType | None, Query(alias='objectType')] = None,
+    object_id: Annotated[str | None, Query(alias='objectId', min_length=1, max_length=80, pattern=r'^[A-Za-z0-9_-]+$')] = None,
+    created_from: Annotated[date | None, Query(alias='createdFrom')] = None,
+    created_through: Annotated[date | None, Query(alias='createdThrough')] = None,
+):
+    if created_from and created_through and created_from > created_through:
+        raise AuthProblem(422, 'invalid_period', 'Проверьте даты начала и окончания.')
+    filters = [
+        column == value
+        for column, value in ((Event.event_type, event_type), (Event.object_type, object_type), (Event.object_id, object_id))
+        if value is not None
+    ]
+    if created_from:
+        filters.append(Event.created_at >= datetime.combine(created_from, time.min, timezone.utc))
+    if created_through:
+        filters.append(Event.created_at <= datetime.combine(created_through, time.max, timezone.utc))
+    return filters
+
+
+def page(db, visibility, *, before, limit, filters, reader=None, unread=False):
     query = select(Event).where(visibility)
     if before:
         cursor = db.scalar(query.where(Event.id == before))
@@ -34,10 +56,7 @@ def page(db, visibility, *, before, limit, event_type, object_type, reader=None,
             raise AuthProblem(404, 'not_found', 'Курсор уведомлений недоступен.')
         query = query.where(or_(Event.created_at < cursor.created_at,
                                 and_(Event.created_at == cursor.created_at, Event.id < cursor.id)))
-    if event_type:
-        query = query.where(Event.event_type == event_type)
-    if object_type:
-        query = query.where(Event.object_type == object_type)
+    query = query.where(*filters)
     if reader:
         query = query.outerjoin(NotificationReadState, read_join(reader)).add_columns(NotificationReadState.read_at)
         if unread:
@@ -63,19 +82,17 @@ def install(app, database, guest_owner, clock, config):
     def guest_notifications(owner: str = Depends(guest_owner), db: Session = Depends(database),
                             before: Annotated[str | None, Query(max_length=36)] = None,
                             limit: Annotated[int, Query(ge=1, le=50)] = 20,
-                            event_type: Annotated[EventType | None, Query(alias='eventType')] = None,
-                            object_type: Annotated[ObjectType | None, Query(alias='objectType')] = None):
-        return page(db, guest_visibility(owner), before=before, limit=limit, event_type=event_type, object_type=object_type)
+                            filters=Depends(feed_filters)):
+        return page(db, guest_visibility(owner), before=before, limit=limit, filters=filters)
 
     @router.get('/notifications', response_model=NotificationPage)
     def account_notifications(request: Request, db: Session = Depends(database),
                               before: Annotated[str | None, Query(max_length=36)] = None,
                               limit: Annotated[int, Query(ge=1, le=50)] = 20,
-                              event_type: Annotated[EventType | None, Query(alias='eventType')] = None,
-                              object_type: Annotated[ObjectType | None, Query(alias='objectType')] = None, unread: bool = False):
+                              filters=Depends(feed_filters), unread: bool = False):
         user = current_account(db, request, clock())[1]
-        return page(db, in_app_visibility(db, user.id), before=before, limit=limit, event_type=event_type,
-                    object_type=object_type, reader=user.id, unread=unread)
+        return page(db, in_app_visibility(db, user.id), before=before, limit=limit, filters=filters,
+                    reader=user.id, unread=unread)
 
     @router.get('/notifications/unread-count', response_model=UnreadCount)
     def unread_count(request: Request, db: Session = Depends(database)):
@@ -129,6 +146,22 @@ def install(app, database, guest_owner, clock, config):
             prefs.email_since = clock()
         for name, value in body.model_dump().items():
             setattr(prefs, name, value)
+        result = preference_dto(db, prefs, owner.id, config)
+        db.commit()
+        return result
+
+    @router.delete('/notification-preferences', response_model=PreferencesRead)
+    def reset_preferences(request: Request, db: Session = Depends(database)):
+        owner = write_account(db, request, clock)
+        prefs = db.get(NotificationPreferences, owner.id)
+        if prefs is not None:
+            if prefs.cleared_at is None:
+                db.delete(prefs)
+                prefs = None
+            else:
+                for name, value in PreferencesWrite().model_dump().items():
+                    setattr(prefs, name, value)
+                prefs.email_since = None
         result = preference_dto(db, prefs, owner.id, config)
         db.commit()
         return result

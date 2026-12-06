@@ -1,0 +1,49 @@
+"""PostgreSQL regression tests for the notification center contract."""
+from datetime import datetime, timedelta, timezone
+
+from fastapi.testclient import TestClient
+import pytest
+
+from account_support import HEADERS, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
+from test_notification_delivery import PREFERENCES, news, permit, prepared  # noqa: F401
+from test_notification_events import EVENTS, sign_in
+
+pytestmark = pytest.mark.postgres
+
+
+def test_filters_apply_before_pagination_and_keep_the_owner_scope(auth_client, auth_app, postgres_engine, prepared):
+    day = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    for index, offset in enumerate((timedelta(), timedelta(hours=23), timedelta(days=1))):
+        news(postgres_engine, prepared, day + offset, str(index))
+    params = {'objectType': 'competition_group', 'objectId': 'group-1',
+              'eventType': 'snapshot_added', 'limit': 1,
+              'createdFrom': day.date().isoformat(), 'createdThrough': day.date().isoformat()}
+    first = auth_client.get(EVENTS, params=params).json()
+    assert len(first['items']) == 1 and first['items'][0]['createdAt'].startswith(day.date().isoformat() + 'T23')
+    second = auth_client.get(EVENTS, params=params | {'before': first['nextCursor']}).json()
+    assert len(second['items']) == 1 and second['nextCursor'] is None
+    assert second['items'][0]['createdAt'].startswith(day.date().isoformat() + 'T00')
+    assert auth_client.get(EVENTS, params=params | {'objectId': 'unavailable'}).json()['items'] == []
+    for invalid in ({'createdFrom': '2026-02-29'}, {'objectId': 'private/member'}, {'createdFrom': '9999-12-31'}):
+        assert auth_client.get(EVENTS, params=params | invalid).status_code == 422
+    with TestClient(auth_app, client=('192.0.2.77', 5000)) as other:
+        sign_in(other, auth_app, 'notification-other-filter@example.org')
+        assert other.get(EVENTS, params=params).json()['items'] == []
+        assert other.get(EVENTS, params=params | {'before': first['nextCursor']}).status_code == 404
+
+
+def test_reset_preferences_requires_csrf_and_preserves_cleared_history(auth_client, postgres_engine, prepared):
+    permit(auth_client, 'daily')
+    now = datetime.now(timezone.utc)
+    news(postgres_engine, prepared, now, 'before-clear')
+    assert len(auth_client.get(EVENTS).json()['items']) == 1
+    assert auth_client.delete(EVENTS, headers=csrf(auth_client)).status_code == 204
+    assert auth_client.delete(PREFERENCES, headers=HEADERS).status_code == 403
+    for _ in range(2):
+        reset = auth_client.delete(PREFERENCES, headers=csrf(auth_client)).json()
+        assert reset['inApp'] and reset['notificationConsent']
+        assert not reset['emailEnabled'] and not reset['supportsWeekly'] and reset['frequency'] == 'off'
+        assert auth_client.get(PREFERENCES).json() == reset
+    assert auth_client.get(EVENTS).json()['items'] == []
+    news(postgres_engine, prepared, now + timedelta(minutes=1), 'after-clear')
+    assert auth_client.get(EVENTS + '/unread-count').json() == {'unreadCount': 1}
