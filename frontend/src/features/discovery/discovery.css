@@ -1,0 +1,9 @@
+.af-program-discovery, .af-discovery-saved { min-width: 0; }
+.af-program-discovery > .af-favorites-actions, .af-program-discovery > .af-field,
+.af-discovery-saved { margin: 14px 0; }
+.af-discovery-result { min-width: 0; }
+.af-discovery-meta { padding: 8px 12px; overflow-wrap: anywhere; }
+.af-discovery-meta .af-caption { margin: 6px 0; }
+.af-discovery-toggle { display: flex; align-items: center; gap: 8px; }
+.af-program-discovery button { max-width: 100%; white-space: normal; }
+.af-program-discovery .af-field input { min-width: 0; width: 100%; }

@@ -10575,7 +10575,7 @@
       "phase": "E7",
       "priority": "P1",
       "size": "L",
-      "status": "in_progress",
+      "status": "review",
       "dependsOn": [],
       "deliverables": [
         "docs/KAN-224-IMPLEMENTATION-REPORT.md"
@@ -10586,7 +10586,24 @@
       "acceptance": [
         "Детерминированная SQL-подборка с точным total, честным unknown и происхождением данных. Сохранение по явному действию и с действующим согласием. Изоляция пользователя и публичный URL. PostgreSQL, браузеры, Actions и проверка расширенного каталога."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "backend/tests/test_program_discovery.py",
+          "note": "SQL-фильтрация и сортировка, точный total, глубокие страницы, три статуса и запросы без N+1."
+        },
+        {
+          "path": "backend/tests/test_discovery_preferences.py",
+          "note": "PostgreSQL: согласие, CSRF, удаление при отзыве, изоляция владельца и сохранение между сессиями."
+        },
+        {
+          "path": "frontend/tests/discovery-live.spec.ts",
+          "note": "Три браузера, гостевая и личная подборка, shareable URL, ошибки, выход и пагинация расширенного каталога."
+        },
+        {
+          "path": "docs/KAN-224-IMPLEMENTATION-REPORT.md",
+          "note": "Три PR, команды и результаты, совместимость KAN-225/KAN-218, миграция и EXPLAIN ANALYZE."
+        }
+      ],
       "blockedReason": null
     }
   ]

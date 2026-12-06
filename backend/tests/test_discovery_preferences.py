@@ -88,7 +88,7 @@ def test_owner_isolation_and_persistence_across_new_login(auth_client, auth_app)
 
 @pytest.mark.parametrize('extra', [
     {'userId': 'not-your-account'}, {'score': 95}, {'exams': [{'subject': 'math', 'score': 95}]},
-    {'q': 'person@example.org'}, {'q': '90 91 89'}, {'q': 'token=private'}, {'universityId': 'private-id'},
+    {'q': 'person@example.org'}, {'q': '90 91 89'}, {'q': '90. 91. 89'}, {'q': 'token=private'}, {'universityId': 'private-id'},
 ])
 def test_private_fields_and_unsafe_search_cannot_be_saved(auth_client, auth_app, extra):
     sign_in(auth_client, auth_app, 'discovery-validation@example.org')

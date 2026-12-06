@@ -11,12 +11,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import uvicorn
 from app import account_api
-from app.catalog import seed_catalog
+from app.catalog import exam_requirements, seed_catalog
 from app.catalog.program_catalog_review import load_reviews
 from app.catalog_import import import_reviewed
 from app.config import Settings
 from app.main import create_app
 from app.migrations import upgrade_schema
+from discovery_group_fixtures import seed_group_discovery
 from pg_support import isolated_postgres
 from reviewed_program_fixtures import publish_catalog_review_fixture, publish_reviewed_program_fixtures
 
@@ -60,6 +61,10 @@ def main():
         if extra_key := os.environ.get('FAVORITES_TEST_EXTRA_REVIEW'):
             extra, = (review for review in load_reviews() if review['key'] == extra_key)
             publish_catalog_review_fixture(engine, extra)
+        rules_path = directory / 'exam-rules.json'
+        seed_group_discovery(engine, rules_path)
+        exam_requirements.DEFAULT_PATH = rules_path
+        exam_requirements.load.cache_clear()
         app = create_app(Settings(database_url=engine.url.render_as_string(hide_password=False),
                                   auto_create_schema=False, auth_enabled=True,
                                   auth_rate_key='isolated-browser-test-key-with-32-bytes',

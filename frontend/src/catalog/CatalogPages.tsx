@@ -1,9 +1,9 @@
-import { FavoriteFeedback } from '../features/favorites/FavoriteButton';
+export { ProgramDiscovery as ProgramsCatalog } from '../features/discovery/ProgramDiscovery';
 import { EmptyMessage, PageTitle, Pill } from '../shared/UI';
 import { CatalogCard, Pagination, ResourceState } from './parts';
 import { useCatalog, useCatalogFilters, useDebounced } from './state';
-import { programResults, universityResults } from './decode';
-import { SortField, YearField } from './fields';
+import { universityResults } from './decode';
+import { SortField } from './fields';
 
 export { SortField, YearField } from './fields';
 
@@ -37,38 +37,4 @@ export function UniversityCatalog() {
       </>}
     </ResourceState>
   </section>;
-}
-
-export function ProgramsCatalog() {
-  const { params, update } = useCatalogFilters();
-  const query = params.get('q') ?? '';
-  const subject = params.get('subject') ?? '';
-  const year = params.get('year') ?? '';
-  const sort = params.get('sort') ?? 'name';
-  const offset = Number(params.get('offset') ?? 0);
-  const request = new URLSearchParams({ q: query, subject, sort, offset: String(offset) });
-  if (year) request.set('year', year);
-  const universityId = params.get('universityId');
-  if (universityId) request.set('universityId', universityId);
-  const requestKey = useDebounced(request.toString());
-  const resource = useCatalog(`programs?${requestKey}`, programResults);
-  return <>
-    <PageTitle kicker="ПОДБОР ПРОГРАММ" title="Направление сначала. Вуз — следом." description="Выбирай специальность и проверяй параметры приёма." />
-    {resource.data?.items.some(item => item.provenance.kind === 'admissions') && <FavoriteFeedback />}
-    <div className="af-search-panel af-catalog-controls">
-      <label className="af-field af-field--grow"><span>НАПРАВЛЕНИЕ</span><input placeholder="Поиск по названию или коду" maxLength={120} value={query} onChange={e => update('q', e.target.value)} /></label>
-      <label className="af-field"><span>ПРЕДМЕТ</span><select value={subject} onChange={e => update('subject', e.target.value)}>
-        <option value="">Все предметы</option>{[...new Set([...(resource.data?.subjects ?? []), ...(subject ? [subject] : [])])].map(name => <option key={name}>{name}</option>)}
-      </select></label>
-      <YearField value={year} years={resource.data?.years ?? []} onChange={value => update('year', value)} />
-      <SortField value={sort} onChange={value => update('sort', value)} />
-    </div>
-    <ResourceState {...resource} loading={resource.loading || requestKey !== request.toString()}>
-      {resource.data && <>
-        <div className="af-program-grid">{resource.data.items.map(item => <CatalogCard program={item} favorites key={item.id} />)}</div>
-        {!resource.data.items.length && <EmptyMessage title="Ничего не нашлось" description="Подтверждённых программ по выбранным условиям пока нет." />}
-        <Pagination page={resource.data} offset={offset} onOffset={value => update('offset', String(value))} />
-      </>}
-    </ResourceState>
-  </>;
 }
