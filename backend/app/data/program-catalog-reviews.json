@@ -278339,6 +278339,133 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "mspi-bachelor-full-time-kcp-2026",
+      "university_id": "miccedu-1960",
+      "source_namespace": "mspi-bachelor-full-time-kcp-2026",
+      "year": 2026,
+      "level": "bachelor",
+      "study_form": "full-time",
+      "university_name": "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\"",
+      "university_url": "https://mspi.moscow",
+      "region": "г.Москва",
+      "url": "https://doc.mspi.moscow/ab/26/5.%20%D0%9A%D0%BE%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D0%BC%D0%B5%D1%81%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%B2%20%D1%80%D0%B0%D0%BC%D0%BA%D0%B0%D1%85%20%D0%9A%D0%A6%D0%9F%20%28%D0%B1%D0%B5%D0%B7%20%D1%83%D0%BA%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%BA%D0%B2%D0%BE%D1%82%29%20%D0%B2%202026-2027%20%D1%83%D1%87.%D0%B3..pdf",
+      "final_url": "https://doc.mspi.moscow/ab/26/5.%20%D0%9A%D0%BE%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%D0%BC%D0%B5%D1%81%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%D0%B2%20%D1%80%D0%B0%D0%BC%D0%BA%D0%B0%D1%85%20%D0%9A%D0%A6%D0%9F%20%28%D0%B1%D0%B5%D0%B7%20%D1%83%D0%BA%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%BA%D0%B2%D0%BE%D1%82%29%20%D0%B2%202026-2027%20%D1%83%D1%87.%D0%B3..pdf",
+      "original_sha256": "84915d9a096b295baa53266a1c19d96d4323a83cf4f543a141ee188e1706f733",
+      "fetched_at": "2026-12-06T22:38:32.606121+00:00",
+      "checked_at": "2026-12-06T22:39:21.835053+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "mspi-budget-places-2026-v1",
+      "completeness": "partial",
+      "document_type": "admission-plan",
+      "verification_status": "verified",
+      "review_method": "Official 2026/27 head-campus full-time bachelor university KCP. Explicit gross budget totals only; quotas and general-competition seats are absent.",
+      "programs": [
+        {
+          "source_key": "44.03.01:full-time:acf9cbe4b4a6897b20bf",
+          "title": "Педагогическое образование, профиль: Начальное образование",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 14,
+            "paid_total": null,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:full-time:6e53801ce36386781437",
+          "title": "Педагогическое образование, профиль: Русский язык и литература. Медиакоммуникации",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": null,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:full-time:e42061d41d6c80691cba",
+          "title": "Педагогическое образование, профиль: Английский язык. Медиакоммуникации",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 7,
+            "paid_total": null,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:full-time:c07a7198a30de3eb7c84",
+          "title": "Психолого-педагогическое образование, профиль: Практическая психология",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": null,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:full-time:c162f7b0170226f11091",
+          "title": "Психолого-педагогическое образование, профиль: Психолого-педагогическое сопровождение инклюзивного образования",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "paid_total": null,
+            "separate_quota": null,
+            "special_quota": null,
+            "target_quota": null
+          },
+          "groups": []
+        }
+      ],
+      "selection": [
+        {
+          "source_key": "44.03.01:full-time:acf9cbe4b4a6897b20bf"
+        },
+        {
+          "source_key": "44.03.01:full-time:6e53801ce36386781437"
+        },
+        {
+          "source_key": "44.03.01:full-time:e42061d41d6c80691cba"
+        },
+        {
+          "source_key": "44.03.02:full-time:c07a7198a30de3eb7c84"
+        },
+        {
+          "source_key": "44.03.02:full-time:c162f7b0170226f11091"
+        }
+      ]
     }
   ]
 }

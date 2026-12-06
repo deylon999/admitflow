@@ -11159,6 +11159,48 @@ def bryanskstu_places_2026(body, review):
 PDF_EXTRACTORS['bryanskstu-places-2026-v1'] = bryanskstu_places_2026
 
 
+def mspi_budget_places_2026(body, review):
+    from io import BytesIO
+    from pypdf import PdfReader
+
+    if _friend_b_scope(review, 'miccedu-1960') != ('03', 'full-time'):
+        raise ValueError('catalog_university_scope_mismatch')
+    pdf = PdfReader(BytesIO(body), strict=True)
+    if len(pdf.pages) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    lines = pdf.pages[0].extract_text(extraction_mode='layout').splitlines()
+    heading = ' '.join(clean(line) for line in lines)
+    if ('на 2026-2027 учебный год' not in heading or '(без указания квот)' not in heading
+            or 'Очная форма обучения' not in heading or 'БАКАЛАВРИАТ' not in heading):
+        raise ValueError('catalog_campaign_mismatch')
+    first_row = lines.index(next(line for line in lines if line.strip() == 'БАКАЛАВРИАТ')) + 1
+    entries = []
+    for line in lines[first_row:]:
+        if not line.strip() or line.lstrip().startswith('Факультет '):
+            continue
+        row = re.split(r' {8,}(?=\d+$)', line.strip())
+        title = clean(row[0])
+        if re.match(r'^\d{2}\.03\.\d{2} ', title):
+            code, title = title.split(' ', 1)
+            entries.append((code, [], []))
+        if not entries or not title:
+            raise ValueError('catalog_source_structure_changed')
+        _, parts, seats = entries[-1]
+        parts.append(title)
+        if len(row) == 2:
+            seats.append(_friend_b_number(row[1]))
+    if len(entries) != 5 or any(len(seats) != 1 for _, _, seats in entries):
+        raise ValueError('catalog_source_structure_changed')
+    return [
+        _friend_b_program(code, re.sub(r'(?<=\w)- (?=\w)', '-', ' '.join(parts)),
+                          'full-time', seats[0], None, None, None, None)
+        for code, parts, seats in entries
+    ]
+
+
+PDF_EXTRACTORS['mspi-budget-places-2026-v1'] = mspi_budget_places_2026
+
+
 def _dated_vikon_places_2026(doc, review, university_id, campaign_heading):
     level, form = _friend_b_scope(review, university_id)
     if not any(clean(text) == campaign_heading for text in doc.stripped_strings):
