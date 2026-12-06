@@ -2,12 +2,11 @@
 from copy import deepcopy
 
 import pytest
-from sqlalchemy import event, select
+from sqlalchemy import event
 from sqlalchemy.orm import Session
 
 from account_support import auth_app, auth_client, csrf, postgres_engine  # noqa: F401
 from app.catalog.catalog_identity import competition_group_id
-from app.catalog.discovery import eligibility
 from app.catalog.exam_matching import STATUS_ORDER, assess
 from app.catalog.program_catalog_review import load_reviews
 from app.catalog_import import import_reviewed
@@ -136,4 +135,4 @@ def test_profile_rank_uses_only_consented_scores_and_exact_campaign(
     from app.catalog.product_catalog import legacy_programs
     with Session(postgres_engine) as db:
         rules = next(row.exam_requirements for row in legacy_programs(db) if row.id == 'sgu-2026-4588')
-        assert db.scalar(select(eligibility(rules, scores))) == STATUS_ORDER[assess(rules, scores).status]
+        assert statuses['sgu-2026-4588'] == assess(rules, scores).status
