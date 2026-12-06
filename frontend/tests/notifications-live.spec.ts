@@ -12,7 +12,7 @@ const headers = { 'X-Requested-With': 'abiturient', Origin: 'http://127.0.0.1:53
 const cards = (page: Page) => page.locator('.af-notice-card');
 const localKey = 'admitflow-notification-read-v1';
 
-async function publish(value: '4' | '5' | 'guest') {
+async function publish(value: '4' | '5' | 'guest' | 'program-initial' | 'program-next') {
     const directory = process.env.AUTH_TEST_DIRECTORY!;
     const command = join(directory, 'notification-publish.txt');
     const receipt = join(directory, 'notification-receipt.txt');
@@ -146,6 +146,22 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     await page.getByRole('button', { name: 'Очистить историю' }).click();
     await page.getByRole('button', { name: 'Подтвердить очистку' }).click();
     await expect(page.getByRole('heading', { name: 'Уведомлений пока нет' })).toBeVisible();
+
+    await publish('program-initial');
+    const result = await page.request.get(api + '/catalog/programs?q=Example%20Fashion');
+    expect(result.status()).toBe(200);
+    const publicProgram = (await result.json()).items[0];
+    const programUrl = '/programs/' + publicProgram.id;
+    await page.goto(programUrl);
+    await page.getByRole('button', { name: 'Подписаться на уведомления' }).click();
+    await expect(page.getByRole('button', { name: 'Отключить уведомления' })).toBeVisible();
+    await publish('program-next');
+    await page.goto(center);
+    await expect(cards(page)).toHaveCount(1);
+    const publishedLink = cards(page).getByRole('link', { name: 'Reviewed updated title' });
+    await expect(publishedLink).toHaveAttribute('href', programUrl);
+    await publishedLink.click();
+    await expect(page.getByRole('heading', { name: 'Reviewed updated title', exact: true })).toBeVisible();
 });
 
 test('PostgreSQL notifications: private guest events, separate local state and changed guest session', async ({ page, browser, baseURL }, info) => {
