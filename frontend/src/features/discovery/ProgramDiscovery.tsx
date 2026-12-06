@@ -210,9 +210,13 @@ export function ProgramDiscovery() {
             </div>
           </div>;
         })}</div>
-        {!resource.data.items.length && request === currentQuery && <EmptyMessage
-          title={hidden ? 'Подтверждённых совпадений пока нет' : 'Ничего не нашлось'}
-          description={hidden ? 'Включите показ программ с неподтверждёнными требованиями.' : 'По выбранным условиям программ пока нет.'} />}
+        {!resource.data.items.length && request === currentQuery && (resource.data.total > 0
+          ? <EmptyMessage title="На этой странице нет программ" description="Вернитесь к началу выдачи."
+            action={<button type="button" className="af-action af-action--outline" onClick={() => update('offset', '')}>
+              К первой странице
+            </button>} />
+          : <EmptyMessage title={hidden ? 'Подтверждённых совпадений пока нет' : 'Ничего не нашлось'}
+            description={hidden ? 'Включите показ программ с неподтверждёнными требованиями.' : 'По выбранным условиям программ пока нет.'} />)}
         <Pagination page={resource.data} offset={offset} onOffset={value => update('offset', String(value))} />
       </>}
     </ResourceState>

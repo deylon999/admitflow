@@ -239,6 +239,11 @@ test('published subjects expose facets and unverified counts in a shareable gues
   await search(page).fill('Непубликуемое направление проверки');
   await expect(page.getByRole('heading', { name: 'Ничего не нашлось' })).toBeVisible();
   await expect(hidden(page)).toHaveCount(0);
+
+  await page.goto('/programs?q=Group+Discovery&subject=math&offset=60');
+  await expect(page.getByRole('heading', { name: 'На этой странице нет программ' })).toBeVisible();
+  await page.getByRole('button', { name: 'К первой странице' }).click();
+  await expect(cards(page)).toHaveCount(4);
 });
 
 test('the account picks the eligible group and restores explicit subject preferences', async ({ page }) => {
