@@ -4771,6 +4771,103 @@ def kubsu_kcp_2026(body, review):
 PDF_EXTRACTORS['kubsu-kcp-2026-v1'] = kubsu_kcp_2026
 
 
+KUZGTU_FORMS = ('full-time', 'part-time', 'extramural')
+KUZGTU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+KUZGTU_EXPECTED = {'bachelor': (36, 113, 754, 85, 85, 14),
+                   'specialist': (16, 45, 270, 30, 30, 2)}
+
+
+def kuzgtu_quota_2026(doc, review):
+    """Kuzbass State Technical University's 2026 head-university quota table.
+
+    The official head-university table publishes, per profile and study form,
+    the KCP total with separate, special and target quota parts. General places
+    are the remainder. A merged code cell repeats the direction for the next
+    profile. The published grand totals close at 872 full-time + 14 part-time +
+    138 extramural places, with 115 separate, 115 special and 16 target places.
+    Paid places are published separately and stay outside this budget review.
+    """
+    if review['university_id'] != 'miccedu-111' or review['level'] not in KUZGTU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'Приемная кампания 2026' not in text or 'ОТДЕЛЬНАЯ КВОТА' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    table = next((item for item in doc.find_all('table')
+                  if 'Направленность(профиль)' in clean(item.get_text(' ', strip=True))
+                  and 'ОТДЕЛЬНАЯ КВОТА' in clean(item.get_text(' ', strip=True))
+                  and 'ЦЕЛЕВАЯ КВОТА' in clean(item.get_text(' ', strip=True))), None)
+    if table is None:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    code = None
+    direction = None
+    grand = [0] * 12
+    for row in table.find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) == 15 and cells[0] not in ('Код', 'Итого:'):
+            code = cells[0].rstrip('.')
+            direction = cells[1]
+            profile = cells[2]
+            numbers = cells[3:]
+        elif len(cells) == 13 and code is not None and cells[0] != 'Итого:':
+            profile = cells[0]
+            numbers = cells[1:]
+        else:
+            continue
+        if len(numbers) != 12:
+            raise ValueError('catalog_source_structure_changed')
+        values = []
+        for value in numbers:
+            if not value:
+                values.append(0)
+            elif value.isdigit():
+                values.append(int(value))
+            else:
+                raise ValueError('catalog_invalid_places')
+        for index, value in enumerate(values):
+            grand[index] += value
+        title = direction if not profile or profile == direction else f'{direction} - {profile}'
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        if code.split('.')[1] != KUZGTU_LEVELS[review['level']]:
+            continue
+        for index, form in enumerate(KUZGTU_FORMS):
+            total = values[index]
+            if total == 0:
+                continue
+            separate, special, target = values[3 + index], values[6 + index], values[9 + index]
+            general = total - separate - special - target
+            if general < 0:
+                raise ValueError('catalog_source_structure_changed')
+            key = f'{code}:{title}:{form}'
+            if len(key) > 300 or any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=total, special_quota=special,
+                          separate_quota=separate, target_quota=target)
+            record = _record(key, title, code, form, totals)
+            record['funding'], record['seats'] = 'budget', total
+            _attach_place_groups(record, review, code, form, title, general=general,
+                                 special=special, separate=separate, target=target)
+            records.append(record)
+    if (tuple(grand[0:3]) != (872, 14, 138) or tuple(grand[3:6]) != (96, 2, 17)
+            or tuple(grand[6:9]) != (96, 2, 17) or tuple(grand[9:12]) != (14, 1, 1)):
+        raise ValueError('catalog_source_structure_changed')
+    observed = (len(records),
+                sum(len(record['groups']) for record in records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['separate_quota'] for record in records),
+                sum(record['admission_totals']['special_quota'] for record in records),
+                sum(record['admission_totals']['target_quota'] for record in records))
+    if observed != KUZGTU_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['kuzgtu-quota-2026-v1'] = kuzgtu_quota_2026
+
+
 UTMN_LEVELS = {'bachelor': '03', 'specialist': '05'}
 UTMN_EXPECTED = {'bachelor': (48, 1397, 1875), 'specialist': (5, 194, 186)}
 

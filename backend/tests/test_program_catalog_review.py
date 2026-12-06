@@ -232,6 +232,8 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'kostroma-specialist-full-time-plan-2026': ('miccedu-104', 2026),
         'kubsu-bachelor-kcp-2026': ('miccedu-109', 2026),
         'kubsu-specialist-kcp-2026': ('miccedu-109', 2026),
+        'kuzgtu-bachelor-quota-2026': ('miccedu-111', 2026),
+        'kuzgtu-specialist-quota-2026': ('miccedu-111', 2026),
         'magtu-bachelor-places-2026': ('miccedu-120', 2026),
         'magtu-specialist-places-2026': ('miccedu-120', 2026),
         'muctr-bachelor-places-2026': ('miccedu-223', 2026),
@@ -1642,6 +1644,77 @@ def test_kubsu_2026_reviews_reconcile_the_kcp_quota_appendix():
         'target_quota': 0}
     assert [(g['category'], g['seats']) for g in specialist['groups']] == [
         ('general', 7), ('special-quota', 2), ('separate-quota', 2)]
+    assert not any('paid_total' in p['admission_totals'] for p in programmes)
+
+
+def test_kuzgtu_2026_reviews_reconcile_the_head_university_quota_table():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-111'}
+    assert set(reviews) == {
+        'kuzgtu-bachelor-quota-2026',
+        'kuzgtu-specialist-quota-2026',
+    }
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum(p['admission_totals']['separate_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['special_quota'] for p in r['programs']),
+                  sum(p['admission_totals']['target_quota'] for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'kuzgtu-bachelor-quota-2026': (36, 113, 754, 85, 85, 14),
+        'kuzgtu-specialist-quota-2026': (16, 45, 270, 30, 30, 2),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url'] == \
+            'https://kuzstu.ru/abiturientu/priemnaya-kampaniya-2026/tsifri-priema/' \
+            'bakalavriat-spetsialitet-osobaya-tselevaya-otdelna/'
+        assert review['study_form'] is None
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        for programme in review['programs']:
+            totals = programme['admission_totals']
+            assert set(totals) == {
+                'budget_total', 'special_quota', 'separate_quota', 'target_quota'}
+            assert (programme['funding'], programme['seats']) == \
+                ('budget', totals['budget_total'])
+            assert all(group['funding'] == 'budget' for group in programme['groups'])
+            assert sum(group['seats'] for group in programme['groups']) == \
+                totals['budget_total']
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert {p['study_form'] for p in programmes} == {
+        'full-time', 'part-time', 'extramural'}
+    first = next(p for p in programmes if p['code'] == '08.03.01'
+                 and p['study_form'] == 'full-time'
+                 and 'Промышленное и гражданское строительство' in p['title'])
+    assert first['admission_totals'] == {
+        'budget_total': 36, 'special_quota': 5, 'separate_quota': 5,
+        'target_quota': 5}
+    assert [(g['category'], g['seats']) for g in first['groups']] == [
+        ('general', 21), ('special-quota', 5), ('separate-quota', 5),
+        ('target-quota', 5)]
+    no_target = next(p for p in programmes if p['code'] == '08.03.01'
+                     and p['study_form'] == 'full-time'
+                     and 'Экспертиза и управление недвижимостью' in p['title'])
+    assert no_target['admission_totals'] == {
+        'budget_total': 23, 'special_quota': 2, 'separate_quota': 2,
+        'target_quota': 0}
+    assert [(g['category'], g['seats']) for g in no_target['groups']] == [
+        ('general', 19), ('special-quota', 2), ('separate-quota', 2)]
+    specialist = next(p for p in programmes if p['code'] == '10.05.03'
+                      and p['study_form'] == 'full-time')
+    assert specialist['admission_totals'] == {
+        'budget_total': 23, 'special_quota': 3, 'separate_quota': 3,
+        'target_quota': 2}
+    assert [(g['category'], g['seats']) for g in specialist['groups']] == [
+        ('general', 15), ('special-quota', 3), ('separate-quota', 3),
+        ('target-quota', 2)]
+    extramural = next(p for p in programmes if p['code'] == '21.05.04'
+                      and p['study_form'] == 'extramural'
+                      and 'Подземная разработка' in p['title'])
+    assert extramural['admission_totals'] == {
+        'budget_total': 5, 'special_quota': 0, 'separate_quota': 0,
+        'target_quota': 0}
+    assert [(g['category'], g['seats']) for g in extramural['groups']] == [
+        ('general', 5)]
     assert not any('paid_total' in p['admission_totals'] for p in programmes)
 
 

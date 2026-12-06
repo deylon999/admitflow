@@ -89,6 +89,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'kostroma-bachelor-full-time-plan-2026', 'kostroma-bachelor-part-time-plan-2026',
         'kostroma-specialist-extramural-plan-2026', 'kostroma-specialist-full-time-plan-2026',
         'kubsu-bachelor-kcp-2026', 'kubsu-specialist-kcp-2026',
+        'kuzgtu-bachelor-quota-2026', 'kuzgtu-specialist-quota-2026',
         'leti-bachelor-places-2026', 'leti-specialist-places-2026',
         'lgtu-bachelor-extramural-kcp-2026', 'lgtu-bachelor-full-time-kcp-2026', 'lgtu-bachelor-part-time-kcp-2026',
         'lgtu-specialist-full-time-kcp-2026', 'madi-bachelor-places-2026', 'madi-specialist-places-2026',
