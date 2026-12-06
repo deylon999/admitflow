@@ -259,7 +259,7 @@ def publish_batch(engine, sources, raw_store, *, captured=None, originals=None):
         for source in sources:
             result = _scope(source)
             review = source.review
-            if review is None or review['verification_status'] != 'verified':
+            if review is None or review.get('verification_status') != 'verified':
                 items.append(result | {'outcome': 'review_required', 'error': 'catalog_unreviewed_document'})
                 continue
             body = None

@@ -550,12 +550,14 @@ def test_original_batch_isolates_missing_sources_and_replays_in_database(postgre
     hse_body, hse = reviewed('hse')
     sgu_body, sgu = reviewed('sgu')
     other = replace(hse, key='synthetic-unavailable', review=hse.review | {'original_sha256': 'a'*64})
+    incomplete = replace(hse, key='synthetic-incomplete',
+                         review={k: v for k, v in hse.review.items() if k != 'verification_status'})
     originals, raw_store = tmp_path/'originals', RawStore(tmp_path/'raw')
     originals.mkdir()
     for entry, data in ((hse,hse_body),(sgu,sgu_body)):
         (originals/(entry.review['original_sha256']+'.html')).write_bytes(data)
-    first = publish_batch(postgres_engine,[other,hse],raw_store,originals=originals)
-    assert [r['outcome'] for r in first['items']] == ['rejected','published']
+    first = publish_batch(postgres_engine,[other,hse,incomplete],raw_store,originals=originals)
+    assert [r['outcome'] for r in first['items']] == ['rejected','published','review_required']
     assert not first['allSourcesSucceeded']
     archive = publish_batch(postgres_engine,[sgu],raw_store,originals=originals)
     assert archive['items'][0]['outcome'] == 'published'

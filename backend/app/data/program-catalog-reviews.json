@@ -269467,7 +269467,9 @@
             }
           ]
         }
-      ]
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     },
     {
       "key": "spbgu-bachelor-programs-2026",
@@ -271294,7 +271296,9 @@
           },
           "groups": []
         }
-      ]
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     },
     {
       "key": "spbgu-specialist-programs-2026",
@@ -271540,7 +271544,9 @@
           },
           "groups": []
         }
-      ]
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     },
     {
       "key": "msu-bachelor-plan-2026",
@@ -277879,7 +277885,9 @@
             }
           ]
         }
-      ]
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     },
     {
       "key": "zabgu-specialist-full-time-kcp-2026",
@@ -278324,7 +278332,9 @@
             }
           ]
         }
-      ]
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }
