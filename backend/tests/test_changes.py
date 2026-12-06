@@ -36,10 +36,11 @@ def test_changefeed_is_private_deduplicated_and_seen_is_idempotent(lookup_contex
     path=f"/api/v1/subscriptions/{saved['id']}/scenarios/"
     assert client.get(path+item['scenario']['id']).json()==item['scenario']
     assert client.get(path+item['scenario']['previousId']).json()['changes']==[]
-    history=f"/api/v1/subscriptions/{saved['id']}/scenario-history"
+    history=f"/api/v1/subscriptions/{saved['id']}/history"
     positions=client.get(history).json()['items']
-    assert [row['officialRank'] for row in positions]==[20,20]
-    assert all(row['dataKind']=='archive' and row['result']['modelVersion']=='listed-consent-v1' for row in positions)
+    assert [row['candidate']['officialRank'] for row in positions]==[20,20]
+    assert all(row['group']['dataKind']=='archive' for row in positions)
+    assert [row['modelVersion'] for row in positions]==['source-facts-v1','source-confirmation-v1']
     assert client.get('/api/v1/changes',params={'kind':'consent'}).json()['items']==[item]
     assert client.get('/api/v1/changes',params={'kind':'position'}).json()['items']==[]
 

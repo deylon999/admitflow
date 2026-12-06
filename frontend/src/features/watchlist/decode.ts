@@ -54,14 +54,17 @@ export function positionHistory(value: unknown) {
     return {
         items: array(page.items, input => {
             const item = object(input);
-            if (!bool(item.available)) invalid();
+            const group = object(item.group);
+            const candidate = nullable(item.candidate, object);
+            if (bool(item.present) !== (candidate !== null)) invalid();
             return {
                 id: identifier(item.id),
-                subscriptionId: identifier(item.subscriptionId),
-                fetchedAt: date(item.fetchedAt),
-                rank: nullable(item.officialRank, positive),
-                kind: oneOf(item.dataKind, ['live', 'archive']),
-                rules: text(object(item.result).modelVersion),
+                groupId: identifier(group.id),
+                sourceId: identifier(group.sourceId),
+                fetchedAt: date(group.fetchedAt),
+                rank: candidate === null ? null : positive(candidate.officialRank),
+                kind: oneOf(group.dataKind, ['live', 'archive']),
+                model: oneOf(item.modelVersion, ['source-confirmation-v1', 'source-facts-v1']),
             };
         }),
         nextCursor: nullable(page.nextCursor, identifier),
