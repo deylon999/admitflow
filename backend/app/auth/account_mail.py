@@ -101,6 +101,11 @@ def deliver_smtp(config, message, recipient):
             raise MailDeliveryError()
     except TimeoutError:
         raise MailTimeoutError() from None
+    except smtplib.SMTPServerDisconnected as error:
+        # smtplib.getreply wraps socket read timeouts as disconnects.
+        if isinstance(error.__context__, TimeoutError):
+            raise MailTimeoutError() from None
+        raise MailDeliveryError() from None
     except Exception:
         raise MailDeliveryError() from None
     finally:
