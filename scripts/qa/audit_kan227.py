@@ -5,7 +5,7 @@ a worker. It reports what the checked-out repository can prove about reviewed
 competition-list sources and the national denominator.
 """
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / 'backend'))
 
 from app.catalog.accreditation_registry import load_registry
 from app.catalog.national_catalog import load_catalog
+from app.catalog.national_coverage import head_ogrn_by_university
 from app.sources.profile_catalog import active_catalog, read_profile_data
 from app.sources.structured_family import PROFILES as STRUCTURED_PROFILES
 from app.sources.table_profiles import PROFILES as TABLE_PROFILES
@@ -49,6 +50,39 @@ def profile_row(profile, family):
     }
 
 
+def head_inventory(registry, catalog, profiles):
+    """Include every domestic head, retaining unknown as an explicit state."""
+    head_by_university = head_ogrn_by_university(registry, catalog)
+    catalog_by_id = {row.registry_id: row for row in catalog.institutions}
+    profiles_by_head = defaultdict(list)
+    for profile in profiles:
+        ogrn = head_by_university.get(profile['universityId'])
+        if ogrn and profile['attested']:
+            profiles_by_head[ogrn].append(dict(
+                sourceId=profile['sourceId'], groupId=profile['groupId'], year=profile['year'],
+                kind=profile['kind'], adapterVersion=profile['adapterVersion'],
+                urlHost=profile['urlHost'], verifiedAt=profile['verifiedAt'],
+            ))
+
+    institutions = []
+    for head in sorted(registry.organisations, key=lambda row: row.ogrn):
+        if head.abroad:
+            continue
+        catalog_row = catalog_by_id.get(head.catalog_registry_id)
+        reviewed = sorted(profiles_by_head[head.ogrn], key=lambda row: row['sourceId'])
+        institutions.append(dict(
+            ogrn=head.ogrn, name=head.name, region=head.region, departmental=head.departmental,
+            universityId=catalog_row.id if catalog_row else None,
+            officialSite=(catalog_row.official_url if catalog_row else None) or head.official_url,
+            state='reviewed_profile' if reviewed else 'unverified',
+            profiles=reviewed,
+        ))
+    if len(institutions) != registry.denominator:
+        raise ValueError('head inventory does not match the accreditation denominator')
+    return dict(byState=dict(sorted(Counter(row['state'] for row in institutions).items())),
+                institutions=institutions)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, help='Write JSON report instead of stdout')
@@ -65,7 +99,8 @@ def main():
     profile_catalog_bytes = profile_catalog_path.read_bytes()
     profile_catalog = read_profile_data(profile_catalog_path)
 
-    heads = set()
+    inventory = head_inventory(registry, catalog, profiles)
+    reviewed_heads = inventory['byState'].get('reviewed_profile', 0)
     universities = set()
     missing_catalog = []
     for row in profiles:
@@ -74,9 +109,6 @@ def main():
             missing_catalog.append(row['sourceId'])
             continue
         universities.add(university.id)
-        matched = registry.by_catalog_id.get(university.registry_id)
-        if matched is not None:
-            heads.add(matched.ogrn)
 
     denominator = registry.denominator
     summary = {
@@ -91,8 +123,8 @@ def main():
         'reviewedProfileCatalogEntries': len(profile_catalog['profiles']),
         'attestedProfiles': sum(row['attested'] for row in profiles),
         'reviewedUniversities': len(universities),
-        'reviewedHeads': len(heads),
-        'reviewedHeadShare': round(len(heads) / denominator, 4) if denominator else None,
+        'reviewedHeads': reviewed_heads,
+        'reviewedHeadShare': round(reviewed_heads / denominator, 4) if denominator else None,
         'profilesWithoutCatalogUniversity': len(missing_catalog),
         'byYear': dict(sorted(Counter(row['year'] for row in profiles).items())),
         'byKind': dict(sorted(Counter(row['kind'] for row in profiles).items())),
@@ -116,6 +148,7 @@ def main():
         },
         'summary': summary,
         'profiles': profiles,
+        'headInventory': inventory,
         'gaps': {
             'profilesWithoutCatalogUniversity': missing_catalog,
             'noStructuredProfiles': len(STRUCTURED_PROFILES) == 0,
