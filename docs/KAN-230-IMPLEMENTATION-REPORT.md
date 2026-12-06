@@ -33,3 +33,32 @@ Email по умолчанию выключен. Проверяются подт�
 Ссылка отписки содержит подписанную возможность отключить только email своего пакета. Срок действия 14 дней. GET показывает подтверждение, изменение выполняется POST. Во внешнем письме используются HTTPS и TLS SMTP. Успешный `sent` означает принятие SMTP DATA. При сбое после внешнего принятия и до записи результата возможен повтор SMTP с тем же Message-ID. Уникальность записей PostgreSQL гарантируется независимо от этого окна.
 
 [Постановка и worker](../backend/app/notifications/delivery.py) · [Настройки](../backend/app/notifications/preferences.py) · [Отписка](../backend/app/notifications/unsubscribe.py) · [PostgreSQL-тесты доставки](../backend/tests/test_notification_delivery.py)
+
+## Контракт для KAN-231
+
+| Метод | Путь | Поведение |
+| --- | --- | --- |
+| GET | `/api/v1/notifications` | Лента по подтверждённым наблюдениям текущей гостевой сессии |
+| GET | `/api/v1/account/notifications` | Лента текущего аккаунта с `readAt` |
+| GET | `/api/v1/account/notifications/unread-count` | `{unreadCount}` для видимой истории |
+| POST | `/api/v1/account/notifications/{event_id}/read` | Пометить одно доступное событие, 204 |
+| POST | `/api/v1/account/notifications/read-all` | Пометить текущую видимую историю, 204 |
+| DELETE | `/api/v1/account/notifications` | Скрыть накопленную историю этого владельца, 204 |
+| GET, PUT | `/api/v1/account/notification-preferences` | `inApp`, `eventTypes`, `emailEnabled`, `frequency`. Ответ также содержит `notificationConsent`, `smtpConfigured`, `supportsWeekly` |
+| GET, POST | `/api/v1/account/notification-subscriptions` | Список и явное сохранение подписки с `objectType`, `objectId`, `eventTypes` |
+| DELETE | `/api/v1/account/notification-subscriptions?id=…` | Удалить подписку текущего владельца, 204 |
+| GET, POST | `/api/notification-unsubscribe`, `/api/v1/notification-unsubscribe` | Страница подтверждения по ссылке из письма и отдельный POST с `{token}` |
+
+Ленты возвращают `{items,nextCursor}` и принимают `eventType`, `objectType`, `limit` от 1 до 50 и `before` из предыдущего `nextCursor`. Аккаунт также принимает `unread=true`. Сортировка идёт по времени публикации события и ID по убыванию. Событие содержит `id`, `eventType`, `objectType`, `objectId`, `snapshotId`, `revisionId`, `source`, `before`, `after`, `createdAt`, `readAt` и `provenance`. `readAt` у гостя всегда `null`. Настройки и подписки аккаунта принимают только типы публичных событий. Изменения аккаунта используют CSRF текущей серверной сессии. Недоступные ID и курсоры дают 404. Ошибки формы и отсутствие согласия при включении почты дают 422. [Pydantic DTO](../backend/app/notifications/types.py) · [Маршруты FastAPI](../backend/app/notifications/api.py) · [Тест OpenAPI](../backend/tests/test_notification_contract.py)
+
+## Проверки и решение о выпуске
+
+- PR #62 основан на `feat/kan-224-discovery-ui`. Ветка `feat/kan-230-notification-events`, SHA `4f75d313a61c567c1b9290d10863071adcc81afe`. Целевые прогоны дали 60 и 41 успешную проверку. [PR #62](https://github.com/deylon999/admitflow/pull/62) · [Actions](https://github.com/deylon999/admitflow/actions/runs/47634065270)
+- PR #63 основан на `feat/kan-230-notification-events`. Ветка `feat/kan-230-notification-delivery`, SHA `f37f43e10893e5c3346152414ee4c3a59a8b2851`. Прошли 60 целевых проверок с PostgreSQL. [PR #63](https://github.com/deylon999/admitflow/pull/63) · [Actions](https://github.com/deylon999/admitflow/actions/runs/47634403053)
+- Финальная ветка `feat/kan-230-notification-e2e` основана на `feat/kan-230-notification-delivery`. Интеграционный код зафиксирован в `abb8f36`. Четыре целевых проверки прошли на PostgreSQL 17.11, включая запуск `python -m app.worker once`, настоящее TLS SMTP на loopback, отказ и таймаут провайдера, две записи в одном дайджесте и отписку. `alembic upgrade/check` на пустой PostgreSQL БД подтвердил единственный head `0021` и совпадение ORM. [Интеграционные тесты](../backend/tests/test_notification_smtp_e2e.py) · [Прогоны финальной ветки](https://github.com/deylon999/admitflow/actions/workflows/ci.yml?query=branch%3Afeat%2Fkan-230-notification-e2e)
+
+Для репетиции совместимости использовано временное дерево с PR #50 на `66695c6d68a79389209c22b6de0073d2326bb77f`. В нём 128 Linux/PostgreSQL-проверок уведомлений, публикации и пакетной загрузки каталога прошли без пропусков. PR #61 с отдельным расширением по местам проверен по метаданным и не входит в испытанное дерево. [PR #50](https://github.com/deylon999/admitflow/pull/50) · [PR #61](https://github.com/deylon999/admitflow/pull/61)
+
+Верифицированные артефакты KAN-227 относятся к архивам. Публикация новых подтверждённых снимков и ревизий каталога, сравнение мест, источник ошибок и приватные изменения проверены воспроизводимыми fixtures с реальными транзакциями. Пример группы или синтетическое изменение не подтверждают новые факты об абитуриентах. Для KAN-218 правила ЕГЭ с точной привязкой к опубликованным конкурсным группам по-прежнему требуют отдельной верификации. Две архивные группы СГУ сохраняют собственную область правил. [KAN-227](KAN-227-AUDIT.md) · [KAN-218](https://github.com/deylon999/admitflow/pull/50)
+
+Внешняя отправка требует HTTPS, запущенного worker, TLS SMTP-провайдера с подтверждённым отправителем и проверенной доставкой в контролируемый ящик. Успех локального TLS-теста подтверждает принятие SMTP DATA тестовым реле. Для проверки реальных изменений нужен опубликованный ряд сопоставимых живых снимков. Здесь тесты использовали изолированные данные и адреса `example.org`. Центр уведомлений в React относится к KAN-231.
