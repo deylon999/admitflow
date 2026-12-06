@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth.account_api import AuthRoute, current_account
+from app.auth.account_discovery_models import AccountDiscoveryPreference
 from app.auth.account_profile_models import AccountExamScore, AccountProfile
 from app.catalog.discovery import DiscoveryContext, discovery_page
 from app.catalog.discovery_types import DiscoveryPage, DiscoveryQuery, universities_by_region
@@ -30,8 +31,11 @@ def ranking_context(db: Session, user_id: str, query: DiscoveryQuery):
         return None
     scores = dict(db.execute(select(AccountExamScore.subject, AccountExamScore.score)
                              .where(AccountExamScore.user_id == user_id)).all())
+    saved = db.get(AccountDiscoveryPreference, user_id)
+    filters = saved.filters if saved else {}
     return DiscoveryContext(scores=scores, target_year=profile.target_year, region=query.region or profile_region(profile.city),
-                            study_form=query.study_form, funding=query.funding)
+                            study_form=query.study_form or filters.get('studyForm'),
+                            funding=query.funding or filters.get('funding'))
 
 
 def install(app, database, clock):

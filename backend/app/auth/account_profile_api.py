@@ -4,6 +4,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.auth.account_api import AuthProblem, AuthRoute, csrf_context, current_account, utc
+from app.auth.account_discovery_models import AccountDiscoveryPreference
 from app.auth.account_profile_dto import (
     AccountConsentsRead, AccountPreferencesRead, AccountProfileRead, AccountProfileWrite,
     ExamScoreRead, ExamSubject,
@@ -67,12 +68,15 @@ def install(app, database, clock):
         if body.consents.personal_data:
             for exam in body.exams:
                 db.add(AccountExamScore(user_id=user.id, subject=exam.subject, score=exam.score))
+        else:
+            db.execute(delete(AccountDiscoveryPreference).where(AccountDiscoveryPreference.user_id == user.id))
         db.commit()
         return profile_read(db, user.id)
 
     @router.delete('/profile', status_code=204, response_class=Response)
     def delete_profile(request: Request, db: Session = Depends(database)):
         user = owner(db, request)
+        db.execute(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
         db.execute(delete(AccountExamScore).where(AccountExamScore.user_id == user.id))
         db.execute(delete(AccountProfile).where(AccountProfile.user_id == user.id))
         db.commit()
