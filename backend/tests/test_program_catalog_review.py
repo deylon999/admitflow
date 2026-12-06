@@ -365,6 +365,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'togu-specialist-full-time-places-2026': ('miccedu-288', 2026),
         'vyatka-bachelor-full-time-kcp-2026': ('miccedu-50', 2026),
         'vyatka-specialist-full-time-kcp-2026': ('miccedu-50', 2026),
+        'cfuv-bachelor-extramural-plan-2026': ('miccedu-113416', 2026),
+        'cfuv-bachelor-full-time-plan-2026': ('miccedu-113416', 2026),
+        'cfuv-bachelor-part-time-plan-2026': ('miccedu-113416', 2026),
+        'cfuv-specialist-extramural-plan-2026': ('miccedu-113416', 2026),
+        'cfuv-specialist-full-time-plan-2026': ('miccedu-113416', 2026),
     }
     assert all(r['completeness'] == 'partial' for r in reviews)
     assert all(len(r['original_sha256']) == 64 for r in reviews)
@@ -2278,6 +2283,50 @@ def test_psu_2026_reviews_exclude_the_branch_and_note_the_unallocated_remainder(
     assert all(set(p['admission_totals']) == {'paid_total'}
                for p in reviews['psu-bachelor-extramural-kcp-2026']['programs'])
     assert all('СГПИ' not in p['title'] for p in programmes)
+
+
+def test_cfuv_2026_reviews_keep_only_the_head_organization():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-113416'}
+    assert set(reviews) == {
+        'cfuv-bachelor-full-time-plan-2026', 'cfuv-bachelor-part-time-plan-2026',
+        'cfuv-bachelor-extramural-plan-2026', 'cfuv-specialist-full-time-plan-2026',
+        'cfuv-specialist-extramural-plan-2026'}
+    assert {key: (len(r['programs']), sum(len(p['groups']) for p in r['programs']),
+                  sum(p['admission_totals'].get('budget_total') or 0 for p in r['programs']),
+                  sum(p['admission_totals'].get('paid_total') or 0 for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'cfuv-bachelor-full-time-plan-2026': (57, 238, 1509, 665),
+        'cfuv-bachelor-part-time-plan-2026': (4, 4, 0, 109),
+        'cfuv-bachelor-extramural-plan-2026': (13, 46, 112, 220),
+        'cfuv-specialist-full-time-plan-2026': (9, 35, 504, 926),
+        'cfuv-specialist-extramural-plan-2026': (1, 1, 0, 20),
+    }
+    for review in reviews.values():
+        assert review['completeness'] == 'partial'
+        assert review['url'] == review['final_url']
+        assert [item['source_key'] for item in review['selection']] == [
+            p['source_key'] for p in review['programs']]
+        assert {p['study_form'] for p in review['programs']} == {review['study_form']}
+        assert all(len(p['source_key']) <= 300 and len(p['title']) <= 300
+                   for p in review['programs'])
+        assert all('Ялта' not in p['title'] and 'Севастополь' not in p['title']
+                   and 'Евпатория' not in p['title'] and 'Армянск' not in p['title']
+                   for p in review['programs'])
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 84
+    assert sum(p['admission_totals'].get('budget_total') or 0 for p in programmes) == 2125
+    assert sum(p['admission_totals'].get('paid_total') or 0 for p in programmes) == 1940
+    assert sum(len(p['groups']) for p in programmes) == 324
+    exact = next(p for p in reviews['cfuv-bachelor-full-time-plan-2026']['programs']
+                 if p['code'] == '01.03.01')
+    assert exact['admission_totals'] == {
+        'budget_total': 20, 'paid_total': 10, 'separate_quota': 2,
+        'special_quota': 2, 'target_quota': 7}
+    assert [(g['category'], g['seats']) for g in exact['groups']] == [
+        ('general', 9), ('special-quota', 2), ('separate-quota', 2),
+        ('target-quota', 7), ('general', 10)]
+    assert all(set(p['admission_totals']) == {'paid_total'}
+               for p in reviews['cfuv-bachelor-part-time-plan-2026']['programs'])
 
 
 def test_buryat_bsu_2026_reviews_publish_first_year_places_and_quota_groups():

@@ -8027,6 +8027,124 @@ def vyatka_plan_2026(body, review):
 PDF_EXTRACTORS['vyatka-plan-2026-v1'] = vyatka_plan_2026
 
 
+CFUV_LEVELS = {'03': 'bachelor', '05': 'specialist'}
+CFUV_FORMS = ('full-time', 'part-time', 'extramural')
+CFUV_EXPECTED = {
+    ('bachelor', 'full-time'): (57, 1509, 665),
+    ('bachelor', 'part-time'): (4, 0, 109),
+    ('bachelor', 'extramural'): (13, 112, 220),
+    ('specialist', 'full-time'): (9, 504, 926),
+    ('specialist', 'extramural'): (1, 0, 20),
+}
+
+
+def _cfuv_number(cell):
+    value = clean(cell.get_text(' ', strip=True))
+    if value in ('', '—', '–', '-'):
+        return 0
+    match = re.match(r'^(\d+)', value)
+    if match is None:
+        raise ValueError('catalog_invalid_places')
+    return int(match.group(1))
+
+
+def cfuv_direction_2026(doc, review):
+    """Crimean Federal University's official 2026/2027 head-university plan.
+
+    The admissions direction page publishes one row per head-university
+    direction/specialty with full-time and extramural KCP totals, separate,
+    special and target quotas and commercial places; part-time rows publish
+    commercial places only. Branch rows are marked with a different data-br and
+    are not part of this review.
+    """
+    if review['university_id'] != 'miccedu-113416' or review['level'] not in (
+            'bachelor', 'specialist'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in CFUV_FORMS:
+        raise ValueError('catalog_university_scope_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if '2026/2027' not in text or 'Распределение КЦП' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    rows = []
+    for tr in doc.select('tr[data-br="cfuv"]'):
+        cells = tr.find_all('td', recursive=False)
+        if len(cells) < 15:
+            continue
+        code = clean(cells[0].get_text(' ', strip=True))
+        if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            continue
+        rows.append((code, clean(cells[1].get_text(' ', strip=True)), cells))
+    expected = CFUV_EXPECTED.get((review['level'], form))
+    if expected is None:
+        raise ValueError('catalog_university_scope_mismatch')
+    records = []
+    for code, title, cells in rows:
+        if code.split('.')[1] != ('03' if review['level'] == 'bachelor' else '05'):
+            continue
+        if form == 'full-time':
+            budget = _cfuv_number(cells[2])
+            separate = _cfuv_number(cells[3])
+            special = _cfuv_number(cells[4])
+            target = _cfuv_number(cells[5])
+            paid = _cfuv_number(cells[7])
+            general = budget - separate - special - target
+            if general < 0:
+                raise ValueError('catalog_source_structure_changed')
+            totals = dict(budget_total=budget, paid_total=paid,
+                          separate_quota=separate, special_quota=special,
+                          target_quota=target)
+        elif form == 'extramural':
+            budget = _cfuv_number(cells[8])
+            separate = _cfuv_number(cells[9])
+            special = _cfuv_number(cells[10])
+            target = _cfuv_number(cells[11])
+            paid = _cfuv_number(cells[13])
+            general = budget - separate - special - target
+            if general < 0:
+                raise ValueError('catalog_source_structure_changed')
+            totals = dict(budget_total=budget, paid_total=paid,
+                          separate_quota=separate, special_quota=special,
+                          target_quota=target)
+        else:
+            budget = separate = special = target = general = 0
+            paid = _cfuv_number(cells[14])
+            if not paid:
+                continue
+            totals = dict(paid_total=paid)
+        if form != 'part-time' and not budget and not paid:
+            continue
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        source_key = f'{code}:{title}:{form}'
+        if len(source_key) > 300 or any(
+                record['source_key'] == source_key for record in records):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(source_key, title, code, form, totals)
+        if budget:
+            record['funding'], record['seats'] = 'budget', budget
+        else:
+            record['funding'], record['seats'] = 'paid', paid
+        _attach_place_groups(record, review, code, form, title,
+                             general=general, special=special,
+                             separate=separate, target=target, paid=paid)
+        records.append(record)
+    actual = (len(records),
+              sum((record['admission_totals'] or {}).get('budget_total') or 0
+                  for record in records),
+              sum((record['admission_totals'] or {}).get('paid_total') or 0
+                  for record in records))
+    if actual != expected:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['cfuv-direction-2026-v1'] = cfuv_direction_2026
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

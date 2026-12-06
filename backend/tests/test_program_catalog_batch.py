@@ -64,6 +64,8 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'bmstu-45-03-02-bachelor-2026', 'bmstu-45-03-03-bachelor-2026', 'bmstu-54-03-01-bachelor-2026',
         'bsu-bachelor-extramural-plan-2026', 'bsu-bachelor-full-time-plan-2026', 'bsu-bachelor-kcp-2026',
         'bsu-bachelor-part-time-plan-2026', 'bsu-specialist-full-time-plan-2026', 'bsu-specialist-kcp-2026',
+        'cfuv-bachelor-extramural-plan-2026', 'cfuv-bachelor-full-time-plan-2026', 'cfuv-bachelor-part-time-plan-2026',
+        'cfuv-specialist-extramural-plan-2026', 'cfuv-specialist-full-time-plan-2026',
         'csu-bachelor-extramural-plan-2026', 'csu-bachelor-full-time-plan-2026', 'csu-bachelor-part-time-plan-2026',
         'csu-specialist-extramural-plan-2026', 'csu-specialist-full-time-plan-2026', 'gikit-bachelor-places-2026',
         'gikit-specialist-places-2026', 'gitis-bachelor-places-2026', 'gitis-specialist-places-2026',
