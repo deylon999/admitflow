@@ -10,6 +10,7 @@ PublicEvent = Literal['snapshot_added', 'seats_changed', 'source_error']
 EventType = Literal['snapshot_added', 'seats_changed', 'source_error', 'rank_changed', 'score_changed', 'consent_changed']
 ObjectType = Literal['program', 'competition_group']
 PUBLIC_EVENTS = ('snapshot_added', 'seats_changed', 'source_error')
+EventId = Annotated[str, Field(pattern=r'^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$')]
 Identifier = Annotated[str, Field(min_length=1, max_length=80, pattern=r'^[A-Za-z0-9_-]+$')]
 
 
@@ -29,6 +30,7 @@ class SubscriptionWrite(CamelModel):
 class SubscriptionRead(SubscriptionWrite, from_attributes=True):
     id: str
     created_at: datetime
+    display_title: str | None = None
 
 
 class Provenance(CamelModel):
@@ -60,3 +62,15 @@ class NotificationPage(CamelModel):
 
 class UnreadCount(CamelModel):
     unread_count: int
+
+
+class GuestReadState(CamelModel):
+    # At most 39 KB of UUIDs, below the request middleware's 64 KiB budget.
+    read_ids: list[EventId] = Field(default_factory=list, max_length=1000)
+    read_through: EventId | None = None
+
+
+class GuestNotificationPage(NotificationPage):
+    unread_count: int
+    latest_id: str | None
+    read_ids: list[EventId]
