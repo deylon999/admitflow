@@ -4298,6 +4298,96 @@ def asu_places_2026(body, review):
 PDF_EXTRACTORS['asu-places-2026-v1'] = asu_places_2026
 
 
+ALTGAU_FORMS = {7: 'full-time', 14: 'part-time', 21: 'extramural'}
+ALTGAU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+ALTGAU_EXPECTED = {'bachelor': (23, 81, 558, 583), 'specialist': (2, 9, 100, 35)}
+
+
+def _altgau_title(value):
+    value = clean(value)
+    value = re.sub(r'\(\s+', '(', value)
+    value = re.sub(r'\s+\)', ')', value)
+    return value
+
+
+def altgau_plan_2026(doc, review):
+    """Altai State Agricultural University's official 2026 all-form plan.
+
+    The page publishes one row per programme with the grand total and, for the
+    all-form column and each study form, the KCP total split into special,
+    target, separate and general-competition places plus paid places. Each form
+    block also publishes its own total. Every row closes to its grand total and
+    the form totals sum to it. Only bachelor and specialist rows are published;
+    the SPO and master rows on the same page are out of scope.
+    """
+    if review['university_id'] != 'miccedu-1682' or review['level'] not in ALTGAU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    text = clean(doc.get_text(' ', strip=True))
+    if 'План приёма по всем формам обучения на 2026-2027 учебный год' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    table = next((item for item in doc.find_all('table')
+                  if 'План приема по всем формам обучения' in clean(item.get_text(' ', strip=True))
+                  and 'План приёма по очной форме обучения' in clean(item.get_text(' ', strip=True))), None)
+    if table is None:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for row in table.find_all('tr'):
+        cells = [clean(cell.get_text(' ', strip=True)) for cell in row.find_all(['th', 'td'])]
+        if len(cells) != 30 or not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', cells[0]):
+            continue
+        code = cells[0]
+        if code.split('.')[1] != ALTGAU_LEVELS[review['level']]:
+            continue
+        title = _altgau_title(cells[1])
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        try:
+            data = [int(value) for value in cells[2:]]
+        except ValueError as error:
+            raise ValueError('catalog_invalid_places') from error
+        if len(data) != 28:
+            raise ValueError('catalog_source_structure_changed')
+        grand = data[0]
+        all_kcp, all_special, all_target, all_separate, all_general, all_paid = data[1:7]
+        if all_kcp != all_special + all_target + all_separate + all_general or grand != all_kcp + all_paid:
+            raise ValueError('catalog_source_structure_changed')
+        form_total = 0
+        for start, form in ALTGAU_FORMS.items():
+            total, kcp, special, target, separate, general, paid = data[start:start + 7]
+            if kcp != special + target + separate + general or total != kcp + paid:
+                raise ValueError('catalog_source_structure_changed')
+            form_total += total
+            if total == 0:
+                continue
+            key = f'{code}:{title}:{form}'
+            if len(key) > 300 or any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=kcp, special_quota=special, target_quota=target,
+                          separate_quota=separate, paid_total=paid)
+            record = _record(key, title, code, form, totals)
+            if kcp > 0:
+                record['funding'], record['seats'] = 'budget', kcp
+            else:
+                record['funding'], record['seats'] = 'paid', paid
+            _attach_place_groups(record, review, code, form, title, general=general,
+                                 special=special, separate=separate, target=target, paid=paid)
+            records.append(record)
+        if form_total != grand:
+            raise ValueError('catalog_source_structure_changed')
+    observed = (len(records),
+                sum(len(record['groups']) for record in records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['paid_total'] for record in records))
+    if observed != ALTGAU_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+EXTRACTORS['altgau-plan-2026-v1'] = altgau_plan_2026
+
+
 UTMN_LEVELS = {'bachelor': '03', 'specialist': '05'}
 UTMN_EXPECTED = {'bachelor': (48, 1397, 1875), 'specialist': (5, 194, 186)}
 
