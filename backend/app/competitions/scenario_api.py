@@ -1,6 +1,6 @@
 """Owner-scoped immutable conditional scenarios;GET never calculates or writes."""
 from datetime import datetime
-from typing import Any, Literal
+from typing import Any
 from fastapi import Depends,HTTPException,Path,Query
 from sqlalchemy import and_,func,or_,select
 from sqlalchemy.orm import Session
@@ -33,8 +33,6 @@ class ScenarioRead(CamelModel):
     notice:str|None=None
     explanation:Explanation|None=None
     previous_id:str|None=None
-    official_rank:int|None=None
-    data_kind:Literal['live','archive']|None=None
 
 
 class ScenarioPage(CamelModel):
@@ -47,8 +45,7 @@ def read(assessment,snapshot):
     result=ScenarioResult.model_validate(assessment.facts['result'])
     explanation=Explanation.model_validate(assessment.facts['explanation']) if assessment.facts.get('explanation') else explain(result,assessment.facts['diff'])
     return ScenarioRead(subscription_id=assessment.subscription_id,group_id=assessment.group_id,source_id=snapshot.source_id,available=True,id=assessment.id,snapshot_id=snapshot.id,fetched_at=utc(snapshot.fetched_at),source_updated_at=utc(snapshot.source_updated_at) if snapshot.source_updated_at else None,
-        assessed_at=utc(assessment.assessed_at),result=result,changes=[Change.model_validate(x) for x in assessment.facts['diff']],explanation=explanation,previous_id=assessment.facts.get('previousAssessmentId'),
-        official_rank=(assessment.facts.get('candidate') or {}).get('officialRank'),data_kind=snapshot.kind)
+        assessed_at=utc(assessment.assessed_at),result=result,changes=[Change.model_validate(x) for x in assessment.facts['diff']],explanation=explanation,previous_id=assessment.facts.get('previousAssessmentId'))
 
 
 def install(app,database,owner,registry):

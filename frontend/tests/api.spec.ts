@@ -248,11 +248,12 @@ test('position history compares dated positions within one saved competition', a
     group: { id: 'g1', title: 'Информатика', universityName: 'Вуз', year: 2026,
       seats: 17, sourceUrl: null, dataKind: 'archive' },
   }] }));
-  await page.route('**/api/v1/subscriptions/my-subscription/scenario-history', route => route.fulfill({ json: {
+  await page.route('**/api/v1/subscriptions/my-subscription/history', route => route.fulfill({ json: {
     items: [{ id: 'newer', fetchedAt: '2026-07-04T10:00:00Z', officialRank: 12 },
       { id: 'older', fetchedAt: '2026-07-03T10:00:00Z', officialRank: 16 }]
-      .map(item => ({ ...item, available: true, subscriptionId: 'my-subscription',
-        dataKind: 'archive', result: { modelVersion: 'listed-consent-v1' } })),
+      .map(item => ({ id: item.id, present: true, candidate: { officialRank: item.officialRank },
+        group: { id: 'g1', sourceId: 'source', fetchedAt: item.fetchedAt, dataKind: 'archive' },
+        modelVersion: item.id === 'newer' ? 'source-facts-v1' : 'source-confirmation-v1' })),
     nextCursor: null,
   } }));
   await page.goto('/app/history');

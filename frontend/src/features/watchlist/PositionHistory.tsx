@@ -5,23 +5,23 @@ import { useResource } from '../../shared/resource';
 import { day } from '../competitions/format';
 import { positionHistory, subscriptions } from './decode';
 
-function Positions({ subscriptionId }: { subscriptionId: string }) {
+function Positions({ subscriptionId, groupId }: { subscriptionId: string; groupId: string }) {
     const [cursors, setCursors] = useState<string[]>([]);
     const cursor = cursors.at(-1);
     const query = cursor ? `?before=${encodeURIComponent(cursor)}` : '';
-    const resource = useResource(`subscriptions/${encodeURIComponent(subscriptionId)}/scenario-history${query}`, positionHistory);
+    const resource = useResource(`subscriptions/${encodeURIComponent(subscriptionId)}/history${query}`, positionHistory);
     const page = resource.data;
-    const items = page?.items.filter(item => item.subscriptionId === subscriptionId) ?? [];
+    const items = page?.items.filter(item => item.groupId === groupId) ?? [];
     return <ResourceState {...resource} hasData={!!page}>
         {page && (items.length ? <Surface title="Позиции по снимкам">
             {items.map((item, index) => {
                 const previous = items[index + 1];
                 const delta = item.rank !== null && previous?.rank != null && item.kind === previous.kind &&
-                    item.rules === previous.rules && Date.parse(item.fetchedAt) > Date.parse(previous.fetchedAt)
+                    item.sourceId === previous.sourceId && Date.parse(item.fetchedAt) > Date.parse(previous.fetchedAt)
                     ? previous.rank - item.rank : null;
                 return <div key={item.id} className="af-info-row">
                     <span><time dateTime={item.fetchedAt}>{day(item.fetchedAt)}</time>{item.kind === 'archive' && ' · Архив'}<br/>
-                        <small>Версия правил {item.rules}</small></span>
+                        <small>Версия записи {item.model}</small></span>
                     <b>{item.rank === null ? 'Позиция неизвестна' : `Место ${item.rank}`}
                         {delta !== null && (delta === 0 ? ' · без изменений' : delta > 0 ? ` · выше на ${delta}` : ` · ниже на ${-delta}`)}</b>
                 </div>;
@@ -49,7 +49,7 @@ export function PositionHistory() {
                     {!current && <option value="" disabled>Выберите сохранённый конкурс</option>}
                     {items.map(item => <option key={item.id} value={item.id}>{item.group.title} · {item.group.universityName} · {item.group.year}</option>)}
                 </select></label>
-                {current ? <Positions key={current.id} subscriptionId={current.id} /> :
+                {current ? <Positions key={current.id} subscriptionId={current.id} groupId={current.group.id} /> :
                     <EmptyMessage title="Этот конкурс не сохранён" description="Можно посмотреть историю другого сохранённого конкурса." />}
             </> : resource.data && <EmptyMessage title="Нет сохранённых конкурсов" description="Сохраните свою позицию, чтобы увидеть историю конкурса." />}
         </ResourceState>
