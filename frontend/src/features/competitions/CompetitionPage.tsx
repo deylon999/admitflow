@@ -1,3 +1,4 @@
+import { SubscriptionAction } from '../notifications/NotificationSettings';
 import { ResourceState } from '../../shared/ResourceState';
 import { Action, EmptyMessage, Metric, PageTitle, Pill, Surface } from '../../shared/UI';
 import { consentName, day, participationName, unknown } from './format';
@@ -13,6 +14,7 @@ export function CompetitionPage({ id }: { id: string }) {
     {data && <>
       <PageTitle kicker={`КОНКУРСНЫЙ СПИСОК · ${data.year}`} title={data.title} description={`${data.universityName} · ${data.funding === 'budget' ? 'Бюджет' : data.funding === 'contract' ? 'Платное' : data.funding}`}
         action={<Action to={`/app/competitions/${encodeURIComponent(id)}/competitors`} variant="outline">Анализ конкуренции ↗</Action>} />
+      <SubscriptionAction objectType="competition_group" objectId={id} />
       <div className="af-grid-metrics">
         <Metric label="Ваша позиция" value={data.myRank ?? '—'} hint={data.myRank ? 'по официальному порядку' : 'подтвердите запись в «Мои направления»'} tone="lime" />
         <Metric label="Мест" value={data.snapshot.seats ?? unknown} hint="по данным источника" />

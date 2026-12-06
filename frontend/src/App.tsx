@@ -11,6 +11,7 @@ import { DemoAuthPage } from './pages/AuthPages';
 import { enableAccount } from './shared/account';
 import { FavoritesProvider } from './features/favorites/FavoritesContext';
 import './features/favorites/favorites.css';
+import './features/notifications/notifications.css';
 import { accountSessionEnabled } from './app/access';
 import './catalog/catalog.css';
 import './styles.css';

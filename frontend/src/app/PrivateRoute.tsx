@@ -1,3 +1,4 @@
+import { NotificationCenter } from '../features/notifications/NotificationFeed';
 import { LiveDirections, LiveEvents, LiveSources, LiveAdd, Unsupported } from '../pages/LivePages';
 import { CoveragePage } from '../pages/CoveragePage';
 import { ExamMatchPage } from '../features/matching/ExamMatchPage';
@@ -47,7 +48,7 @@ export function PrivateRoute({ path, search, tracked, onToggle }: {
     case '/app/favorites': return <FavoritesPage />;
     case '/app/compare': return <ComparisonPage search={search} />;
     case '/app/history': return <LiveEvents />;
-    case '/app/notifications': return <LiveEvents />;
+    case '/app/notifications': return <NotificationCenter search={search} />;
     case '/app/settings': return <RequireAccount path={path}><LiveSettingsPage /></RequireAccount>;
     case '/app/sources': return <LiveSources />;
     case '/app/coverage': return <CoveragePage />;
