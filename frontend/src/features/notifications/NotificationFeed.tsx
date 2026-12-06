@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { navigate } from '../../app/navigation';
 import { RouteLink } from '../../app/RouteLink';
 import { program } from '../../catalog/decode';
@@ -13,8 +13,8 @@ import { ResourceState } from '../../shared/ResourceState';
 import { Action, EmptyMessage, PageTitle, Pill, Surface } from '../../shared/UI';
 import { useAccount } from '../../shared/useAccount';
 import { decodeFilters, encodeFilters, type Filters } from './notificationFilters';
-import { clearHistory, collectGuestFeed, eventLabels, eventTypes, feedPath, guestSession, page, readAll, readOne, stableId,
-    subscriptions, subscriptionsPath, unreadCount, type Notice } from './notificationApi';
+import { clearHistory, eventLabels, eventTypes, feedPath, GUEST_QUERY_LIMIT, guestFeedPath, guestPage, guestSession, page,
+    queryGuestPage, readAll, readOne, stableId, subscriptions, subscriptionsPath, unreadCount, type GuestRead, type Notice } from './notificationApi';
 
 type Owner = { kind: 'guest' | 'account'; key: string };
 const guestReadKey = 'admitflow-notification-read-v1';
@@ -36,33 +36,47 @@ function NotificationOwner({ children, summary = false }: { children: (owner: Ow
     return <p role="status">Проверяем доступ к уведомлениям…</p>;
 }
 
-function readGuestState(scope: string): Set<string> {
+function readGuestState(scope: string): GuestRead {
     try {
         const saved = JSON.parse(localStorage.getItem(guestReadKey) ?? 'null');
         if (saved?.scope === scope && Array.isArray(saved.read)) {
-            return new Set(saved.read.filter((value: unknown) => typeof value === 'string' && stableId.test(value)));
+            return { read: [...new Set<string>(saved.read.filter((value: unknown) => typeof value === 'string' && stableId.test(value)))],
+                readThrough: typeof saved.readThrough === 'string' && stableId.test(saved.readThrough) ? saved.readThrough : null };
         }
     } catch { /* The current session starts with unread events. */ }
-    return new Set();
+    return { read: [], readThrough: null };
 }
 
 function useGuestRead(owner: Owner) {
-    const [read, setRead] = useState(() => owner.kind === 'guest' ? readGuestState(owner.key) : new Set<string>());
+    const [state, set] = useState<GuestRead>(() => owner.kind === 'guest' ? readGuestState(owner.key) : { read: [], readThrough: null });
     useEffect(() => {
         if (owner.kind !== 'guest') return;
         function onStorage(event: StorageEvent) {
-            if (event.key === guestReadKey || event.key === null) setRead(readGuestState(owner.key));
+            if (event.key === guestReadKey || event.key === null) set(readGuestState(owner.key));
         }
         window.addEventListener('storage', onStorage);
         return () => window.removeEventListener('storage', onStorage);
     }, [owner.kind, owner.key]);
-    function mark(ids: string[]) {
-        const next = new Set([...readGuestState(owner.key), ...read, ...ids.filter(id => stableId.test(id))]);
-        try { localStorage.setItem(guestReadKey, JSON.stringify({ scope: owner.key, read: [...next] })); }
-        catch { /* Reads still work in memory. */ }
-        setRead(next);
+    function save(next: GuestRead) {
+        try {
+            localStorage.setItem(guestReadKey, JSON.stringify({
+                scope: owner.key, read: next.read, ...(next.readThrough ? { readThrough: next.readThrough } : {}),
+            }));
+        } catch { /* Reads still work in memory. */ }
+        set(next);
     }
-    return { read, mark };
+    function mark(id: string) {
+        const latest = readGuestState(owner.key);
+        const sameAnchor = latest.readThrough === state.readThrough;
+        save({
+            read: [...new Set([...(sameAnchor ? [...latest.read, ...state.read] : latest.read), id])],
+            readThrough: latest.readThrough ?? state.readThrough,
+        });
+    }
+    const load = useCallback((path: string, decode: typeof guestPage, signal: AbortSignal) =>
+        queryGuestPage(path, decode, signal, state), [state]);
+    return { ids: new Set(state.read), complete: state.read.length <= GUEST_QUERY_LIMIT, load, mark,
+        markThrough: (id: string) => save({ read: [], readThrough: id }) };
 }
 
 const stamp = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
@@ -111,10 +125,10 @@ function FilterForm({ owner, filters }: { owner: Owner; filters: Filters }) {
     const guestObjects = useResource('subscriptions', guestSubscriptions, owner.kind === 'guest' ? owner.key : null);
     const [error, setError] = useState('');
     const known = new Map<string, string>();
-    for (const sub of accountObjects.data ?? []) known.set(sub.objectType + ':' + sub.objectId, sub.objectId);
+    for (const sub of accountObjects.data ?? []) known.set(sub.objectType + ':' + sub.objectId, sub.displayTitle ?? (sub.objectType === 'program' ? 'Программа недоступна' : 'Конкурсная группа недоступна'));
     for (const sub of guestObjects.data ?? []) known.set('competition_group:' + sub.group.id, sub.group.title);
     const selected = filters.objectId ? filters.objectType + ':' + filters.objectId : '';
-    if (selected && !known.has(selected)) known.set(selected, filters.objectId);
+    if (selected && !known.has(selected)) known.set(selected, 'Выбранный объект недоступен');
     function apply(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const values = new FormData(event.currentTarget);
@@ -163,20 +177,19 @@ function Feed({ owner, filters }: { owner: Owner; filters: Filters }) {
     const account = owner.kind === 'account';
     const state = useGuestRead(owner);
     const [cursorStack, setCursors] = useState<string[]>([]);
-    const [guestPage, setGuestPage] = useState(1);
     const [clearing, setClearing] = useState(false);
     const submission = useSubmission();
     const params = encodeFilters(filters);
     if (cursorStack.length) params.set('before', cursorStack.at(-1)!);
-    const resource = useResource((account ? feedPath : 'notifications') + '?' + params, page, owner.key, account ? undefined : collectGuestFeed);
-    const guestAll = useResource('notifications', page, account || !filters.unread && params.size === 0 ? null : owner.key, collectGuestFeed);
+    const accountList = useResource(feedPath + '?' + params, page, account ? owner.key : null);
+    const guestList = useResource(guestFeedPath + '?' + params, guestPage, account ? null : owner.key, state.load);
+    const resource = account ? accountList : guestList;
     const counter = useResource(feedPath + '/unread-count', unreadCount, account ? owner.key : null);
-    const visible = resource.data?.items.filter(item => account || !filters.unread || !state.read.has(item.id));
-    const guestEvents = (params.size ? guestAll : resource).data?.items;
-    const unread = account ? counter.loading ? undefined : counter.data : guestEvents?.filter(item => !state.read.has(item.id)).length;
-    const countError = account ? counter.error : (params.size ? guestAll : resource).error;
-    const shown = account ? visible : visible?.slice(0, guestPage * 20);
-    const more = account ? !!resource.data?.nextCursor : !!visible && visible.length > guestPage * 20;
+    const guestMarks = new Set(guestList.data?.readIds);
+    const shown = resource.data?.items.filter(item => account || !filters.unread || !state.ids.has(item.id));
+    const unread = account ? counter.loading ? undefined : counter.data : state.complete ? guestList.data?.unreadCount : undefined;
+    const next = resource.data?.nextCursor;
+    const cursorError = next && cursorStack.includes(next) ? new ApiError(502, 'Сервер вернул повторяющийся курсор.') : undefined;
     function change(action: (signal: AbortSignal) => Promise<unknown>, message: string, reset = false) {
         void submission.run(async signal => {
             await action(signal);
@@ -188,11 +201,18 @@ function Feed({ owner, filters }: { owner: Owner; filters: Filters }) {
     }
     return <>
         <FilterForm owner={owner} filters={filters} />
-        {countError ? <p role="alert">Не удалось загрузить счётчик. <button className={button} type="button" onClick={account ? counter.retry : params.size ? guestAll.retry : resource.retry}>Повторить</button></p>
-            : unread === undefined ? <p role="status">Загружаем счётчик…</p> : <p>Непрочитанных <b>{unread}</b></p>}
+        {account && counter.error ? <p role="alert">Не удалось загрузить счётчик. <button className={button} type="button" onClick={counter.retry}>Повторить</button></p>
+            : !account && !state.complete ? <p>Точный счётчик недоступен. Отметьте всю историю прочитанной, чтобы восстановить счётчик.</p>
+            : unread !== undefined && !resource.error ? <p>Непрочитанных <b>{unread}</b></p>
+            : resource.loading || counter.loading ? <p role="status">Загружаем счётчик…</p> : null}
         <div className="af-notice-actions">
-            <button type="button" className={button} disabled={!unread || submission.busy || resource.loading} onClick={() =>
-                account ? change(readAll, 'Все уведомления отмечены прочитанными.', true) : state.mark(guestEvents?.map(item => item.id) ?? [])}>Отметить все прочитанными</button>
+            <button type="button" className={button} disabled={submission.busy || resource.loading || (account ? !unread : !guestList.data?.latestId || unread === 0)} onClick={() => {
+                if (account) change(readAll, 'Все уведомления отмечены прочитанными.', true);
+                else if (guestList.data?.latestId) {
+                    state.markThrough(guestList.data.latestId);
+                    setCursors([]);
+                }
+            }}>Отметить все прочитанными</button>
             {account && <button type="button" className={button} disabled={submission.busy || resource.loading} onClick={() => setClearing(true)}>Очистить историю</button>}
         </div>
         {clearing && <div role="group" aria-label="Подтверждение очистки истории">
@@ -201,18 +221,21 @@ function Feed({ owner, filters }: { owner: Owner; filters: Filters }) {
             <button type="button" className={button} onClick={() => { setClearing(false); change(clearHistory, 'История очищена.', true); }}>Подтвердить очистку</button>
         </div>}
         {submission.notices}
-        <ResourceState {...resource} hasData={!!resource.data && !resource.error}>
+        <ResourceState {...resource} error={resource.error ?? cursorError} hasData={!!resource.data && !resource.error && !cursorError}>
             {resource.loading && !resource.data ? null : shown?.length ? <div className="af-notice-list">{shown.map(notice =>
                 <NoticeCard key={notice.id} notice={notice} busy={submission.busy || resource.loading}
-                    read={account ? notice.readAt !== null : state.read.has(notice.id)}
-                    onRead={() => account ? change(signal => readOne(notice.id, signal), 'Уведомление прочитано.') : state.mark([notice.id])} />)}</div>
-                : <EmptyMessage title="Уведомлений пока нет" description="По выбранным условиям событий нет." />}
+                    read={account ? notice.readAt !== null : state.ids.has(notice.id) || guestMarks.has(notice.id)}
+                    onRead={() => {
+                        if (account) change(signal => readOne(notice.id, signal), 'Уведомление прочитано.');
+                        else state.mark(notice.id);
+                    }} />)}</div>
+                : <EmptyMessage title={next || cursorStack.length ? 'На этой странице уведомлений нет' : 'Уведомлений пока нет'}
+                    description={next ? 'Можно проверить следующую страницу.' : 'По выбранным условиям событий нет.'} />}
             <div className="af-notice-actions">
-                {account && cursorStack.length > 0 && <button type="button" className={button} disabled={resource.loading}
+                {cursorStack.length > 0 && <button type="button" className={button} disabled={resource.loading}
                     onClick={() => setCursors(items => items.slice(0, -1))}>Предыдущая страница</button>}
-                {more && <button type="button" className={button} disabled={resource.loading || submission.busy} onClick={() =>
-                    account ? setCursors(items => [...items, resource.data!.nextCursor!]) : setGuestPage(n => n + 1)}>
-                    {account ? 'Следующая страница' : 'Загрузить ещё'}</button>}
+                {next && !cursorError && <button type="button" className={button} disabled={resource.loading || submission.busy} onClick={() =>
+                    setCursors(items => [...items, next])}>Следующая страница</button>}
             </div>
         </ResourceState>
     </>;
@@ -228,13 +251,15 @@ export function NotificationCenter({ search }: { search: string }) {
 function Summary({ owner }: { owner: Owner }) {
     const account = owner.kind === 'account';
     const state = useGuestRead(owner);
-    const list = useResource(account ? feedPath + '?limit=3' : 'notifications', page, owner.key, account ? undefined : collectGuestFeed);
+    const accountList = useResource(feedPath + '?limit=3', page, account ? owner.key : null);
+    const guestList = useResource(guestFeedPath + '?limit=3', guestPage, account ? null : owner.key, state.load);
+    const list = account ? accountList : guestList;
     const count = useResource(feedPath + '/unread-count', unreadCount, account ? owner.key : null);
     const error = list.error ?? count.error;
-    const unread = account ? count.data : list.data?.items.filter(item => !state.read.has(item.id)).length;
+    const unread = account ? count.data : state.complete ? guestList.data?.unreadCount : undefined;
     return <ResourceState error={error} loading={list.loading || count.loading} retry={() => { list.retry(); count.retry(); }}>
-        {unread !== undefined && list.data && <><p>Непрочитанных <b>{unread}</b></p>
-            {list.data.items.length ? <ul>{list.data.items.slice(0, 3).map(item =>
+        {list.data && <>{unread !== undefined ? <p>Непрочитанных <b>{unread}</b></p> : !account && !state.complete && <p>Точный счётчик недоступен.</p>}
+            {list.data.items.length ? <ul>{list.data.items.map(item =>
                 <li key={item.id}><time dateTime={item.createdAt}>{stamp.format(new Date(item.createdAt))}</time> · {eventLabels[item.eventType]}</li>)}</ul>
                 : <p>Уведомлений пока нет.</p>}</>}
     </ResourceState>;

@@ -34,6 +34,7 @@ function Editor({ current, reload, consent }: { current: Preferences; reload: ()
             <legend>В приложении</legend>
             <label className="af-check"><input type="checkbox" checked={form.inApp} onChange={event => set({ ...form, inApp: event.target.checked })} />
                 Показывать уведомления в приложении</label>
+            {form.eventTypes.length === 0 && <p>Типы не выбраны. Уведомления для этого аккаунта будут скрыты.</p>}
             {publicTypes.map(type => <label className="af-check" key={type}>
                 <input type="checkbox" checked={form.eventTypes.includes(type)} onChange={event =>
                     set({ ...form, eventTypes: event.target.checked ? [...form.eventTypes, type] : form.eventTypes.filter(value => value !== type) })} />
@@ -43,7 +44,7 @@ function Editor({ current, reload, consent }: { current: Preferences; reload: ()
             <legend>По email</legend>
             <p>Почта подтверждена. Согласие на рассылку {consent ? 'выдано' : 'не выдано'}.</p>
             {!consent && <p>Дайте согласие в настройках приватности ниже и сохраните его, чтобы включить email.</p>}
-            {!current.smtpConfigured && <p>Почтовый сервис сейчас недоступен.</p>}
+            {!current.smtpConfigured && <p>Почтовый сервис сейчас недоступен. Включить доставку можно после настройки сервиса.</p>}
             <label className="af-field"><span>Частота email</span>
                 <select value={form.frequency} onChange={event => {
                     const value = frequencies.find(value => value === event.target.value);

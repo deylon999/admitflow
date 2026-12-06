@@ -55,12 +55,13 @@ export type PreferenceForm = Pick<Preferences, 'inApp' | 'eventTypes' | 'emailEn
 export function subscriptions(value: unknown) {
     return array(value, entry => {
         const v = object(entry);
-        return { id: checkId(v.id), objectId: checkId(v.objectId), objectType: oneOf(v.objectType, objectTypes),
+        return { id: checkId(v.id), displayTitle: nullable(v.displayTitle ?? null, text), objectId: checkId(v.objectId), objectType: oneOf(v.objectType, objectTypes),
             eventTypes: array(v.eventTypes, item => oneOf(item, publicTypes)) };
     });
 }
 export type NotificationSubscription = ReturnType<typeof subscriptions>[number];
-type Payload = PreferenceForm | Omit<NotificationSubscription, 'id'>;
+type SubscriptionForm = Pick<NotificationSubscription, 'objectId' | 'objectType' | 'eventTypes'>;
+type Payload = PreferenceForm | SubscriptionForm;
 
 async function write<T>(path: string, method: 'PUT' | 'POST' | 'DELETE', decode: (value: unknown) => T,
     expectedStatus: number, signal: AbortSignal, json?: Payload) {
@@ -81,19 +82,18 @@ export const readAll = (signal: AbortSignal) => write(feedPath + '/read-all', 'P
 export const clearHistory = (signal: AbortSignal) => write(feedPath, 'DELETE', noContent, 204, signal);
 export const savePreferences = (form: PreferenceForm, signal: AbortSignal) => write(preferencesPath, 'PUT', preferences, 200, signal, form);
 export const resetPreferences = (signal: AbortSignal) => write(preferencesPath, 'DELETE', preferences, 200, signal);
-export const subscribe = (form: Omit<NotificationSubscription, 'id'>, signal: AbortSignal) => write(subscriptionsPath, 'POST', v => subscriptions([v])[0], 200, signal, form);
+export const subscribe = (form: SubscriptionForm, signal: AbortSignal) => write(subscriptionsPath, 'POST', v => subscriptions([v])[0], 200, signal, form);
 export const unsubscribe = (id: string, signal: AbortSignal) => write(subscriptionsPath + '?id=' + encodeURIComponent(id), 'DELETE', noContent, 204, signal);
 
-export async function collectGuestFeed(path: string, decode: typeof page, signal: AbortSignal): Promise<NoticePage> {
-    const query = new URLSearchParams(path.split('?')[1]);
-    query.set('limit', '50');
-    const items = new Map<string, Notice>(), cursors = new Set<string>();
-    while (true) {
-        const response = await request('notifications?' + query, decode, { signal });
-        for (const item of response.items) if (!items.has(item.id)) items.set(item.id, item);
-        if (!response.nextCursor) return { items: [...items.values()], nextCursor: null };
-        if (cursors.has(response.nextCursor)) return invalid();
-        cursors.add(response.nextCursor);
-        query.set('before', response.nextCursor);
-    }
+export const GUEST_QUERY_LIMIT = 1000;
+export type GuestRead = { read: string[]; readThrough: string | null };
+export const guestFeedPath = 'notifications/query';
+export function guestPage(value: unknown) {
+    const v = object(value);
+    return { ...page(value), unreadCount: unreadCount(v), latestId: nullable(v.latestId, eventId), readIds: array(v.readIds, eventId) };
+}
+export function queryGuestPage<T>(path: string, decode: (value: unknown) => T, signal: AbortSignal, state: GuestRead) {
+    return request(path, decode, {
+        method: 'POST', signal, json: { readIds: state.read.slice(0, GUEST_QUERY_LIMIT), readThrough: state.readThrough },
+    });
 }
