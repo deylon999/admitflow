@@ -4582,6 +4582,195 @@ def agu_kcp_2026(body, review):
 PDF_EXTRACTORS['agu-kcp-2026-v1'] = agu_kcp_2026
 
 
+KUBSU_FORMS = ('full-time', 'part-time', 'extramural')
+KUBSU_LEVELS = {'bachelor': '03', 'specialist': '05'}
+KUBSU_BOUNDS = {
+    'full-time': (385.2, 420.8, 456.2, 491.6, 527.0),
+    'part-time': (527.0, 562.5, 597.9, 633.3, 668.9),
+    'extramural': (668.9, 704.3, 738.2, 770.8, 802.8),
+}
+KUBSU_CODE_RANGE = (328.0, 360.0)
+KUBSU_TITLE_LIMIT = 328.0
+KUBSU_SKIP = ('Институт/факультеты', 'специальности, направления подготовки',
+              'Контрольные цифры', 'Количество мест', 'Приложение', 'Правилам приема')
+KUBSU_EXPECTED = {'bachelor': (89, 257, 2130, 233, 233, 125),
+                  'specialist': (10, 33, 171, 21, 21, 7)}
+
+
+def _kubsu_normalize_title(value):
+    value = clean(value)
+    value = re.sub(r'^[-–]\s*', '', value)
+    return re.sub(r'\s+-\s+', '-', value)
+
+
+def _kubsu_titles(pdf):
+    from pypdf.errors import PyPdfError
+
+    rows = []
+    pending = []
+    current = None
+    page_number = 0
+    for page in pdf.pages:
+        page_number += 1
+        text = page.extract_text() or ''
+        if 'Квота по направлению подготовки' in text:
+            break
+        try:
+            layout = page.extract_text(extraction_mode='layout') or ''
+        except PyPdfError as error:
+            raise ValueError('catalog_invalid_pdf') from error
+        pending = []
+        current = None
+        for line in layout.splitlines():
+            stripped = line.strip()
+            if not stripped:
+                pending = []
+                current = None
+                continue
+            if stripped.isupper() and len(stripped) > 3:
+                continue
+            match = re.search(r'(?<!\d)(\d{2}\.\d{2}\.\d{2})(?!\d)', line)
+            if match and re.search(r'\d', line[match.end():]):
+                before = line[:match.start()].strip()
+                row = {'page': page_number, 'code': match.group(1),
+                       'title': _kubsu_normalize_title(' '.join(pending + ([before] if before else [])))}
+                pending = []
+                rows.append(row)
+                current = row
+                continue
+            if current is not None and not pending and (
+                    current['title'].count('(') > current['title'].count(')')
+                    or stripped.startswith('(')):
+                current['title'] = _kubsu_normalize_title(
+                    current['title'] + ' ' + stripped)
+            else:
+                pending.append(stripped)
+    return rows
+
+
+def _kubsu_values(pdf):
+    rows = []
+    page_number = 0
+    for page in pdf.pages:
+        page_number += 1
+        text = page.extract_text() or ''
+        if 'Квота по направлению подготовки' in text:
+            break
+        if page_number == 1:
+            continue
+        fragments = []
+        def visitor(value, cm, tm, font_dict, font_size):
+            if value.strip():
+                fragments.append((round(tm[5], 1), round(tm[4], 1), value.strip()))
+        page.extract_text(visitor_text=visitor)
+        page_rows = []
+        for y, x, value in fragments:
+            if (KUBSU_CODE_RANGE[0] <= x <= KUBSU_CODE_RANGE[1]
+                    and re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', value)):
+                page_rows.append({'page': page_number, 'code': value, 'y': y})
+        page_rows.sort(key=lambda row: -row['y'])
+        for row in page_rows:
+            values = {}
+            for y, x, value in fragments:
+                if abs(y - row['y']) > 2.0 or x < KUBSU_CODE_RANGE[0]:
+                    continue
+                for form, bounds in KUBSU_BOUNDS.items():
+                    for index, name in enumerate(('total', 'target', 'special', 'separate')):
+                        if bounds[index] <= x < bounds[index + 1]:
+                            values[(form, name)] = value
+            row['values'] = values
+            rows.append(row)
+    return rows
+
+
+def kubsu_kcp_2026(body, review):
+    """Kuban State University's official 2026 quota-group KCP appendix.
+
+    The appendix publishes, per programme and study form, the KCP total with
+    target, special and separate quota parts. General-competition places are the
+    remainder only when the target quota is numeric; asterisk-marked target
+    quota cells are pooled by direction in the appendix and stay unallocated.
+    Study-form titles are read from the layout text and values from positioned
+    fragments, then matched in document order.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-109' or review['level'] not in KUBSU_LEVELS:
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted:
+        raise ValueError('catalog_source_structure_changed')
+    heading = clean(' '.join((page.extract_text() or '') for page in pdf.pages[:1]))
+    if ('Количество мест для приема на обучение по различным условиям поступления'
+            not in heading or '2026-2027 учебном году' not in heading):
+        raise ValueError('catalog_campaign_mismatch')
+    titles = _kubsu_titles(pdf)
+    values = _kubsu_values(pdf)
+    if len(titles) != len(values) or any(
+            (title['page'], title['code']) != (value['page'], value['code'])
+            for title, value in zip(titles, values)):
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for title_row, value_row in zip(titles, values):
+        code = title_row['code']
+        title = title_row['title']
+        if code.split('.')[1] != KUBSU_LEVELS[review['level']]:
+            continue
+        if not title or len(title) > 300:
+            raise ValueError('catalog_program_identity_ambiguous')
+        for form in KUBSU_FORMS:
+            total_text = value_row['values'].get((form, 'total'), '')
+            if not total_text.isdigit() or int(total_text) == 0:
+                continue
+            total = int(total_text)
+            parts = {}
+            for name in ('special', 'separate'):
+                text = value_row['values'].get((form, name), '')
+                if text and not text.isdigit():
+                    raise ValueError('catalog_source_structure_changed')
+                parts[name] = int(text) if text else 0
+            target_text = value_row['values'].get((form, 'target'), '')
+            target_digits = re.search(r'(\d+)', target_text)
+            target_known = bool(target_digits) or not target_text
+            target = int(target_digits.group(1)) if target_digits else 0
+            general = 0
+            if target_known:
+                general = total - parts['special'] - parts['separate'] - target
+                if general < 0:
+                    raise ValueError('catalog_source_structure_changed')
+            key = f'{code}:{title}:{form}'
+            if len(key) > 300 or any(record['source_key'] == key for record in records):
+                raise ValueError('catalog_program_identity_ambiguous')
+            totals = dict(budget_total=total, special_quota=parts['special'],
+                          separate_quota=parts['separate'])
+            if target_known:
+                totals['target_quota'] = target
+            record = _record(key, title, code, form, totals)
+            record['funding'], record['seats'] = 'budget', total
+            _attach_place_groups(record, review, code, form, title, general=general,
+                                 special=parts['special'], separate=parts['separate'],
+                                 target=target if target_known else 0)
+            records.append(record)
+    observed = (len(records),
+                sum(len(record['groups']) for record in records),
+                sum(record['admission_totals']['budget_total'] for record in records),
+                sum(record['admission_totals']['special_quota'] for record in records),
+                sum(record['admission_totals']['separate_quota'] for record in records),
+                sum(record['admission_totals'].get('target_quota', 0) for record in records))
+    if observed != KUBSU_EXPECTED[review['level']]:
+        raise ValueError('catalog_source_structure_changed')
+    return records
+
+
+PDF_EXTRACTORS['kubsu-kcp-2026-v1'] = kubsu_kcp_2026
+
+
 UTMN_LEVELS = {'bachelor': '03', 'specialist': '05'}
 UTMN_EXPECTED = {'bachelor': (48, 1397, 1875), 'specialist': (5, 194, 186)}
 
