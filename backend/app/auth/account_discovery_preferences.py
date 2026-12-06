@@ -12,13 +12,15 @@ from app.auth.account_profile_models import AccountProfile
 from app.auth.accounts import AccountUser
 from app.auth.discovery_search import public_search
 from app.catalog.accreditation_registry import load_registry
-from app.catalog.discovery_types import DiscoveryFilters
+from app.catalog.discovery_types import DiscoveryFilters, Sort
 from app.catalog.national_catalog import load_catalog
 from app.catalog.product_catalog import catalogue_snapshot
 from app.core.schema_base import CamelModel
 
 
 class SavedFilters(DiscoveryFilters):
+    sort: Sort = 'relevance'
+
     @field_validator('q')
     @classmethod
     def public_text(cls, value):
@@ -60,7 +62,15 @@ def install(app, database, clock):
         if not profile or not profile.personal_data_consent:
             return SavedPreferences(can_save=False)
         row = db.get(AccountDiscoveryPreference, owner.id)
-        return SavedPreferences(can_save=True, filters=row.filters, updated_at=utc(row.updated_at)) if row else SavedPreferences(can_save=True)
+        if row is None:
+            return SavedPreferences(can_save=True)
+        filters = dict(row.filters)
+        try:
+            filters['q'] = public_search(filters.get('q', ''))
+        except ValueError:
+            # Records saved under the former policy must never echo private text.
+            filters['q'] = ''
+        return SavedPreferences(can_save=True, filters=filters, updated_at=utc(row.updated_at))
 
     @router.put('/discovery-preferences', response_model=SavedPreferences)
     def save_preferences(filters: SavedFilters, request: Request, db: Session = Depends(database)):

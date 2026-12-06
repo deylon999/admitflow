@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from account_support import HEADERS, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
@@ -113,3 +113,18 @@ def test_public_search_policy_and_redaction(auth_client, auth_app):
         assert response.status_code == 200, value
         assert response.json()['filters']['q'] == value
         assert auth_client.get(BASE).json()['filters']['q'] == value
+
+
+def test_group_filter_preferences_and_safe_legacy_reads(auth_client, auth_app, postgres_engine):
+    sign_in(auth_client, auth_app, 'discovery-group-filters@example.org')
+    assert consent(auth_client).status_code == 200
+    applied = save(auth_client, {'subject': 'math', 'subjects': ['informatics'], 'includeUnverified': True}).json()
+    assert applied['filters']['includeUnverified'] is True
+    assert applied['filters']['sort'] == 'relevance'
+    assert auth_client.get(BASE).json() == applied
+    private_search = '+7 (999) 123-45-67'
+    with Session(postgres_engine) as db, db.begin():
+        db.execute(update(AccountDiscoveryPreference).values(filters=applied['filters'] | {'q': private_search}))
+    response = auth_client.get(BASE)
+    assert response.status_code == 200 and private_search not in response.text
+    assert response.json() == applied
