@@ -3,14 +3,14 @@ import { Action, EmptyMessage, PageTitle, Surface } from '../../shared/UI';
 import { logout, retryAccount } from '../../shared/account';
 import { EXAM_SUBJECTS, subjectTitle, type ExamSubject } from '../../shared/examSubjects';
 import { deleteAccountProfile, saveAccountProfile } from '../../shared/profile';
-import { accountProfile, type AccountProfile, type AccountProfileWrite, type ProfileTheme } from '../../shared/profileDto';
+import { accountProfile, type AccountProfile, type AccountProfileWrite, type NotificationRefresh, type ProfileTheme } from '../../shared/profileDto';
 import { useResource } from '../../shared/resource';
 import { useAccount } from '../../shared/useAccount';
 import { useSubmission } from '../auth/useSubmission';
 
 type ExamRow = { key: number; subject: ExamSubject; score: string };
 type ProfileForm = { displayName: string; city: string; targetYear: string; personalData: boolean; exams: ExamRow[] };
-type SettingsForm = { theme: ProfileTheme; notifications: boolean; notificationsConsent: boolean };
+type SettingsForm = { theme: ProfileTheme; notifications: boolean; notificationRefresh: NotificationRefresh; notificationsConsent: boolean };
 
 const THEMES: { value: ProfileTheme; title: string }[] = [
     { value: 'system', title: 'Системная' },
@@ -38,6 +38,7 @@ function settingsForm(profile: AccountProfile): SettingsForm {
     return {
         theme: profile.preferences.theme,
         notifications: profile.preferences.notifications,
+        notificationRefresh: profile.preferences.notificationRefresh ?? 'manual',
         notificationsConsent: profile.consents.notifications,
     };
 }
@@ -203,7 +204,7 @@ function ProfileEditor({ email }: { email: string }) {
 function SettingsEditor({ email }: { email: string }) {
     const resource = useResource('account/profile', accountProfile);
     const submission = useSubmission(), deletion = useSubmission();
-    const [form, setForm] = useState<SettingsForm>({ theme: 'system', notifications: false, notificationsConsent: false });
+    const [form, setForm] = useState<SettingsForm>({ theme: 'system', notifications: false, notificationRefresh: 'manual', notificationsConsent: false });
     const [loaded, setLoaded] = useState(false);
     const [confirm, setConfirm] = useState(false);
     const cancel = useRef<HTMLButtonElement>(null);
@@ -230,7 +231,7 @@ function SettingsEditor({ email }: { email: string }) {
             city: resource.data.city,
             targetYear: resource.data.targetYear,
             exams: resource.data.exams,
-            preferences: { theme: form.theme, notifications: form.notifications },
+            preferences: { theme: form.theme, notifications: form.notifications, notificationRefresh: form.notificationRefresh },
             consents: { personalData: resource.data.consents.personalData, notifications: form.notificationsConsent },
         };
         void submission.run(async signal => {
@@ -246,7 +247,7 @@ function SettingsEditor({ email }: { email: string }) {
         void deletion.run(async signal => {
             await deleteAccountProfile(signal);
             signal.throwIfAborted();
-            setForm({ theme: 'system', notifications: false, notificationsConsent: false });
+            setForm({ theme: 'system', notifications: false, notificationRefresh: 'manual', notificationsConsent: false });
             resource.retry();
         }, 'Данные профиля, баллы и согласия удалены.');
     }
@@ -267,6 +268,16 @@ function SettingsEditor({ email }: { email: string }) {
                     <label className="af-check"><input type="checkbox" checked={form.notifications}
                         onChange={event => setForm(current => ({ ...current, notifications: event.target.checked }))} />
                         <span>Показывать изменения по выбранным программам</span></label>
+                    <label className="af-field"><span>Проверять новые уведомления</span>
+                        <select value={form.notificationRefresh} disabled={!form.notifications}
+                            onChange={event => setForm(current => ({
+                                ...current, notificationRefresh: event.target.value as NotificationRefresh,
+                            }))}>
+                            <option value="manual">При открытии ленты</option>
+                            <option value="minute">Каждую минуту в открытой ленте</option>
+                            <option value="five_minutes">Каждые 5 минут в открытой ленте</option>
+                        </select>
+                    </label>
                     <label className="af-check"><input type="checkbox" checked={form.notificationsConsent}
                         onChange={event => setForm(current => ({ ...current, notificationsConsent: event.target.checked }))} />
                         <span>Согласен получать уведомления по email</span></label>

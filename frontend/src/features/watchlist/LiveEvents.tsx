@@ -1,12 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { invalid, request, sessionChanged, sessionExpired } from '../../shared/api';
+import { accountProfile } from '../../shared/profileDto';
+import { useAccount } from '../../shared/useAccount';
 import { useResource } from '../../shared/resource';
 import { ResourceState } from '../../shared/ResourceState';
 import { EmptyMessage, PageTitle, Surface } from '../../shared/UI';
 import { day } from '../competitions/format';
 import { changeEvent, events } from './decode';
 
+function RefreshNotifications({ refresh }: { refresh: () => void }) {
+    const { data } = useResource('account/profile', accountProfile);
+    const preference = data?.preferences.notifications ? data.preferences.notificationRefresh : 'manual';
+    useEffect(() => {
+        if (preference !== 'minute' && preference !== 'five_minutes') return;
+        const timer = window.setInterval(() => {
+            if (document.visibilityState === 'visible') refresh();
+        }, preference === 'minute' ? 60_000 : 300_000);
+        return () => window.clearInterval(timer);
+    }, [preference, refresh]);
+    return null;
+}
+
 export function LiveEvents() {
+    const account = useAccount();
     const [cursors, setCursors] = useState<string[]>([]);
     const [unread, setUnread] = useState(false);
     const [kind, setKind] = useState('');
@@ -61,6 +77,7 @@ export function LiveEvents() {
     }
 
     return <>
+        {account.status === 'authenticated' && <RefreshNotifications key={account.session.account.id} refresh={r.retry} />}
         <PageTitle kicker="API · СОБЫТИЯ" title="Изменения сохранённых списков"/>
         <label>Тип изменения <select value={kind} onChange={event => {
             setKind(event.target.value);

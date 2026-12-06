@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { accountChanged, accountInvalidated, apiScope, ApiError, request, sessionBound, sessionChanged, sessionExpired, type Decoder } from './api';
 type State<T> = {
     key: string;
@@ -55,5 +55,6 @@ export function useResource<T>(path: string, decode: Decoder<T>) {
             window.removeEventListener(sessionExpired, expired);
         };
     }, [path, decode, attempt]);
-    return { ...(state.key === path ? state : { key: path, loading: true }), retry: () => setAttempt(n => n + 1) };
+    const retry = useCallback(() => setAttempt(n => n + 1), []);
+    return { ...(state.key === path ? state : { key: path, loading: true }), retry };
 }

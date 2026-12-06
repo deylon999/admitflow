@@ -18,7 +18,7 @@ DEFAULT = {
     'city': None,
     'targetYear': None,
     'exams': [],
-    'preferences': {'theme': 'system', 'notifications': False},
+    'preferences': {'theme': 'system', 'notifications': False, 'notificationRefresh': 'manual'},
     'consents': {'personalData': False, 'notifications': False},
     'updatedAt': None,
 }
@@ -58,7 +58,9 @@ def test_empty_profile_is_an_explicit_server_state(auth_client, auth_app):
 
 def test_profile_round_trip_is_visible_after_another_login(auth_client, auth_app):
     user_id = authenticated(auth_client, auth_app)
-    response = put(auth_client, full_profile())
+    response = put(auth_client, full_profile(preferences={
+        'theme': 'dark', 'notifications': True, 'notificationRefresh': 'minute',
+    }))
     assert response.status_code == 200, response.text
     saved = response.json()
     assert set(saved) == set(DEFAULT)
@@ -66,7 +68,7 @@ def test_profile_round_trip_is_visible_after_another_login(auth_client, auth_app
     assert saved['city'] == 'Москва'
     assert saved['targetYear'] == 2027
     assert saved['exams'] == [{'subject': 'math', 'score': 90}, {'subject': 'russian', 'score': 88}]
-    assert saved['preferences'] == {'theme': 'dark', 'notifications': True}
+    assert saved['preferences'] == {'theme': 'dark', 'notifications': True, 'notificationRefresh': 'minute'}
     assert saved['consents'] == {'personalData': True, 'notifications': True}
     assert datetime.fromisoformat(saved['updatedAt'].replace('Z', '+00:00')).tzinfo is not None
     assert user_id not in response.text and 'profile@example.org' not in response.text
@@ -74,6 +76,7 @@ def test_profile_round_trip_is_visible_after_another_login(auth_client, auth_app
     with TestClient(auth_app, client=('192.0.2.30', 5000)) as second_device:
         assert login(second_device, email='profile@example.org').status_code == 200
         assert second_device.get('/api/v1/account/profile').json() == saved
+    assert put(auth_client, full_profile()).json()['preferences']['notificationRefresh'] == 'minute'
     with Session(auth_app.state.engine) as db:
         profile = db.get(AccountProfile, user_id)
         assert profile is not None and profile.user_id == user_id
@@ -158,7 +161,7 @@ def test_consent_revocation_clears_personal_fields_but_keeps_private_preferences
     assert revoked.status_code == 200
     assert revoked.json()['displayName'] is None
     assert revoked.json()['exams'] == []
-    assert revoked.json()['preferences'] == {'theme': 'dark', 'notifications': True}
+    assert revoked.json()['preferences'] == {'theme': 'dark', 'notifications': True, 'notificationRefresh': 'manual'}
     assert revoked.json()['consents'] == {'personalData': False, 'notifications': True}
     with Session(auth_app.state.engine) as db:
         assert db.get(AccountProfile, user_id).personal_data_consent is False
