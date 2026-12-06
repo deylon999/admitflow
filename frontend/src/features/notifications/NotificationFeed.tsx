@@ -20,16 +20,18 @@ type Owner = { kind: 'guest' | 'account'; key: string };
 const guestReadKey = 'admitflow-notification-read-v1';
 const button = 'af-action af-action--outline';
 
-function GuestScope({ children }: { children: (owner: Owner) => ReactNode }) {
+function GuestScope({ children, summary }: { children: (owner: Owner) => ReactNode; summary: boolean }) {
     const resource = useResource('session', guestSession);
+    if (summary && resource.error instanceof ApiError && resource.error.requiresSession)
+        return <p>Начните гостевую сессию, чтобы увидеть уведомления.</p>;
     return <ResourceState {...resource}>{resource.data && children({ kind: 'guest', key: resource.data })}</ResourceState>;
 }
 
-function NotificationOwner({ children }: { children: (owner: Owner) => ReactNode }) {
+function NotificationOwner({ children, summary = false }: { children: (owner: Owner) => ReactNode; summary?: boolean }) {
     const account = useAccount();
     if (account.status === 'authenticated') return children({ kind: 'account', key: account.session.account.id });
     if (account.status === 'anonymous' || (account.status === 'error' && account.error instanceof ApiError
-        && account.error.code === 'auth_unavailable')) return <GuestScope>{children}</GuestScope>;
+        && account.error.code === 'auth_unavailable')) return <GuestScope summary={summary}>{children}</GuestScope>;
     if (account.status === 'error') return <ResourceState error={account.error} loading={false} retry={retryAccount}>{null}</ResourceState>;
     return <p role="status">Проверяем доступ к уведомлениям…</p>;
 }
@@ -240,7 +242,7 @@ function Summary({ owner }: { owner: Owner }) {
 
 export function NotificationSummary() {
     return <Surface title="Уведомления" className="af-notice-summary">
-        <NotificationOwner>{owner => <Summary key={owner.kind + ':' + owner.key} owner={owner} />}</NotificationOwner>
+        <NotificationOwner summary>{owner => <Summary key={owner.kind + ':' + owner.key} owner={owner} />}</NotificationOwner>
         <Action to="/app/notifications" variant="outline">Центр уведомлений ↗</Action>
     </Surface>;
 }
