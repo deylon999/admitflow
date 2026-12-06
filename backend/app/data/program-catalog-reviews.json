@@ -161745,6 +161745,1075 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "krasgmu-specialist-full-time-kcp-2026",
+      "university_id": "miccedu-1589",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "krasgmu-specialist-full-time-kcp-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования «Красноярский государственный медицинский университет имени профессора В.Ф. Войно-Ясенецкого» Министерства здравоохранения Российской Федерации",
+      "university_url": "http://www.krasgmu.ru",
+      "region": "Красноярский край",
+      "url": "https://abiturient.krasgmu.ru/content/file/0c723133b076f05671d5dde0e6640fea",
+      "final_url": "https://abiturient.krasgmu.ru/content/file/0c723133b076f05671d5dde0e6640fea",
+      "original_sha256": "1c660427b7cbe64b8308e3c229707436e1f15d68b2a58ebcad011ee0d9b23acb",
+      "fetched_at": "2026-12-06T12:35:57.361726+00:00",
+      "checked_at": "2026-12-06T12:35:57.361726+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "krasgmu-kcp-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "30.05.02:Медицинская биофизика:full-time"
+        },
+        {
+          "source_key": "30.05.03:Медицинская кибернетика:full-time"
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело:full-time"
+        },
+        {
+          "source_key": "31.05.02:Педиатрия:full-time"
+        },
+        {
+          "source_key": "31.05.03:Стоматология:full-time"
+        },
+        {
+          "source_key": "32.05.01:Медико-профилактическое дело:full-time"
+        },
+        {
+          "source_key": "33.05.01:Фармация:full-time"
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология:full-time"
+        }
+      ],
+      "review_method": "Официальное приложение №1 к приказу о КЦП 2026, головной вуз. Опубликованы бюджетные места, основные конкурсные места и квоты; платные места — отдельное официальное приложение и в этот отзыв не переносились.",
+      "programs": [
+        {
+          "source_key": "30.05.02:Медицинская биофизика:full-time",
+          "title": "Медицинская биофизика",
+          "code": "30.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 4,
+          "admission_totals": {
+            "budget_total": 4,
+            "target_quota": 1,
+            "special_quota": 1,
+            "separate_quota": 0
+          },
+          "groups": [
+            {
+              "id": "19251fd5-ebf0-54fb-bac9-8259fb4cfc21",
+              "official_id": "30.05.02:full-time:budget:general:62f24645f83673e4",
+              "title": "Медицинская биофизика · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 2
+            },
+            {
+              "id": "7a7c114d-f79e-568b-b398-f08c7e17c135",
+              "official_id": "30.05.02:full-time:budget:special-quota:62f24645f83673e4",
+              "title": "Медицинская биофизика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "0e1a5fde-dc18-5a0c-8cac-55cd6ae7bab6",
+              "official_id": "30.05.02:full-time:budget:target-quota:62f24645f83673e4",
+              "title": "Медицинская биофизика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "30.05.03:Медицинская кибернетика:full-time",
+          "title": "Медицинская кибернетика",
+          "code": "30.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "target_quota": 2,
+            "special_quota": 2,
+            "separate_quota": 0
+          },
+          "groups": [
+            {
+              "id": "0463a059-76ee-5f3f-a760-2626f2a76b31",
+              "official_id": "30.05.03:full-time:budget:general:cb52817139f2a786",
+              "title": "Медицинская кибернетика · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "95830c63-5975-5b78-a998-4b003db3c376",
+              "official_id": "30.05.03:full-time:budget:special-quota:cb52817139f2a786",
+              "title": "Медицинская кибернетика · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "c2f9c020-b765-5a6e-b501-794f596ddeab",
+              "official_id": "30.05.03:full-time:budget:target-quota:cb52817139f2a786",
+              "title": "Медицинская кибернетика · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.01:Лечебное дело:full-time",
+          "title": "Лечебное дело",
+          "code": "31.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 300,
+          "admission_totals": {
+            "budget_total": 300,
+            "target_quota": 30,
+            "special_quota": 30,
+            "separate_quota": 0
+          },
+          "groups": [
+            {
+              "id": "a1efe92f-854c-5fc0-9e27-93f3a6d90de8",
+              "official_id": "31.05.01:full-time:budget:general:46edfdac8e33f28f",
+              "title": "Лечебное дело · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 240
+            },
+            {
+              "id": "5e384a23-7673-559d-9bb0-c2fdbecb2cda",
+              "official_id": "31.05.01:full-time:budget:special-quota:46edfdac8e33f28f",
+              "title": "Лечебное дело · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 30
+            },
+            {
+              "id": "0b18411e-20ec-5ad7-9fb4-58d239788cdd",
+              "official_id": "31.05.01:full-time:budget:target-quota:46edfdac8e33f28f",
+              "title": "Лечебное дело · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 30
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.02:Педиатрия:full-time",
+          "title": "Педиатрия",
+          "code": "31.05.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 159,
+          "admission_totals": {
+            "budget_total": 159,
+            "target_quota": 16,
+            "special_quota": 16,
+            "separate_quota": 4
+          },
+          "groups": [
+            {
+              "id": "c11c8a9d-f0e3-52cd-bb07-138dc29eee9d",
+              "official_id": "31.05.02:full-time:budget:general:6415cb1d79c52a6d",
+              "title": "Педиатрия · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 123
+            },
+            {
+              "id": "ee6f15a6-5198-57e5-a77c-e7fc1c48eedb",
+              "official_id": "31.05.02:full-time:budget:special-quota:6415cb1d79c52a6d",
+              "title": "Педиатрия · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 16
+            },
+            {
+              "id": "335084d9-4558-5833-a0ae-14e2bb793b41",
+              "official_id": "31.05.02:full-time:budget:separate-quota:6415cb1d79c52a6d",
+              "title": "Педиатрия · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 4
+            },
+            {
+              "id": "9c1a383b-40ec-532d-8fdf-68eade8a093b",
+              "official_id": "31.05.02:full-time:budget:target-quota:6415cb1d79c52a6d",
+              "title": "Педиатрия · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 16
+            }
+          ]
+        },
+        {
+          "source_key": "31.05.03:Стоматология:full-time",
+          "title": "Стоматология",
+          "code": "31.05.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13,
+            "target_quota": 2,
+            "special_quota": 2,
+            "separate_quota": 0
+          },
+          "groups": [
+            {
+              "id": "b3bc3088-9183-5103-94f0-82d3d283fa25",
+              "official_id": "31.05.03:full-time:budget:general:34977996b567c66e",
+              "title": "Стоматология · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 9
+            },
+            {
+              "id": "338a1998-2654-5307-8625-7f084ffa8c44",
+              "official_id": "31.05.03:full-time:budget:special-quota:34977996b567c66e",
+              "title": "Стоматология · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "74cbef2a-07f1-52c3-836a-cbe1e0ffdef6",
+              "official_id": "31.05.03:full-time:budget:target-quota:34977996b567c66e",
+              "title": "Стоматология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "32.05.01:Медико-профилактическое дело:full-time",
+          "title": "Медико-профилактическое дело",
+          "code": "32.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10,
+            "target_quota": 1,
+            "special_quota": 1,
+            "separate_quota": 2
+          },
+          "groups": [
+            {
+              "id": "1cbdbf37-267a-543f-8dc8-1c9c4cdba493",
+              "official_id": "32.05.01:full-time:budget:general:e379d170174e3169",
+              "title": "Медико-профилактическое дело · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 6
+            },
+            {
+              "id": "63db8914-17b0-5ae8-9573-29ab0e49c19d",
+              "official_id": "32.05.01:full-time:budget:special-quota:e379d170174e3169",
+              "title": "Медико-профилактическое дело · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 1
+            },
+            {
+              "id": "c97f2037-736a-54f5-83ae-045887c79873",
+              "official_id": "32.05.01:full-time:budget:separate-quota:e379d170174e3169",
+              "title": "Медико-профилактическое дело · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 2
+            },
+            {
+              "id": "19614137-fcca-5152-8606-dc7a644097dc",
+              "official_id": "32.05.01:full-time:budget:target-quota:e379d170174e3169",
+              "title": "Медико-профилактическое дело · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 1
+            }
+          ]
+        },
+        {
+          "source_key": "33.05.01:Фармация:full-time",
+          "title": "Фармация",
+          "code": "33.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20,
+            "target_quota": 2,
+            "special_quota": 2,
+            "separate_quota": 11
+          },
+          "groups": [
+            {
+              "id": "9992b014-f749-5ce2-bae0-97538a5dfe59",
+              "official_id": "33.05.01:full-time:budget:general:5b083a5d30836975",
+              "title": "Фармация · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 5
+            },
+            {
+              "id": "5f196f80-b5fd-5dc8-aa93-9ae8e41d431b",
+              "official_id": "33.05.01:full-time:budget:special-quota:5b083a5d30836975",
+              "title": "Фармация · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 2
+            },
+            {
+              "id": "da137a43-198f-5380-8afb-6a3a291426ba",
+              "official_id": "33.05.01:full-time:budget:separate-quota:5b083a5d30836975",
+              "title": "Фармация · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 11
+            },
+            {
+              "id": "85f1103e-af69-5fab-8c10-741a06c87abd",
+              "official_id": "33.05.01:full-time:budget:target-quota:5b083a5d30836975",
+              "title": "Фармация · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 2
+            }
+          ]
+        },
+        {
+          "source_key": "37.05.01:Клиническая психология:full-time",
+          "title": "Клиническая психология",
+          "code": "37.05.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25,
+            "target_quota": 3,
+            "special_quota": 3,
+            "separate_quota": 15
+          },
+          "groups": [
+            {
+              "id": "86a756b3-bc4c-546d-ad00-875c30ad2f3b",
+              "official_id": "37.05.01:full-time:budget:general:3a89c6982b6c6b6e",
+              "title": "Клиническая психология · общий конкурс",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "general",
+              "seats": 4
+            },
+            {
+              "id": "255a7e72-1f3f-5ae0-b0e0-9ec0e0afa2b2",
+              "official_id": "37.05.01:full-time:budget:special-quota:3a89c6982b6c6b6e",
+              "title": "Клиническая психология · особая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "special-quota",
+              "seats": 3
+            },
+            {
+              "id": "fa8b3f0e-ab05-5d4a-90a7-36851e609e83",
+              "official_id": "37.05.01:full-time:budget:separate-quota:3a89c6982b6c6b6e",
+              "title": "Клиническая психология · отдельная квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "separate-quota",
+              "seats": 15
+            },
+            {
+              "id": "f94c33ba-8169-5c65-9819-daedb81703ab",
+              "official_id": "37.05.01:full-time:budget:target-quota:3a89c6982b6c6b6e",
+              "title": "Клиническая психология · целевая квота",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "target-quota",
+              "seats": 3
+            }
+          ]
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kspu-bachelor-full-time-plan-2026",
+      "university_id": "miccedu-106",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "kspu-bachelor-full-time-plan-2026",
+      "study_form": "full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Красноярский государственный педагогический университет им. В.П. Астафьева\"",
+      "university_url": "http://www.kspu.ru",
+      "region": "Красноярский край",
+      "url": "https://postupi.kspu.ru/",
+      "final_url": "https://postupi.kspu.ru/",
+      "original_sha256": "0705cd4240c69d23550576651dc13551424e68c15be7d5466927484bb57e3441",
+      "fetched_at": "2026-12-06T12:35:58.250496+00:00",
+      "checked_at": "2026-12-06T12:35:58.250496+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "kspu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "44.03.01:Педагогическое образование / Дошкольная педагогика с основами психологии:full-time"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Изобразительное искусство:full-time"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Иностранный язык (английский язык):full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Практическая психология в образовании; Детская психология:full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Психология и педагогика начального образования:full-time"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Психология и социальная педагогика:full-time"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Дошкольная дефектология:full-time"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Логопедия и олигофренопедагогика:full-time"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Специальная психология в образовательной и медицинской практике:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Биология и химия; География и биология:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и испанский язык):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и немецкий язык); Иностранный язык и иностранный язык (немецкий язык и английский язык):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и французский язык):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / История и иностранный язык (английский язык); История и право; История и обществознание:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Математика и информатика; Физика и математика; Математика и дополнительное образование (экономика и финансовая грамотность):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Начальное образование и русский язык:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Русский язык и иностранный язык (английский язык); Русский язык и литература:full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Технология и дополнительное образование (по направлению робототехника, аддитивные и иммерсивные технологии):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Физическая культура и дополнительное образование (спортивная подготовка):full-time"
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Физическая культура и основы безопасности и защиты Родины:full-time"
+        },
+        {
+          "source_key": "49.03.01:Физическая культура / Спортивная тренировка:full-time"
+        }
+      ],
+      "review_method": "Официальный каталог приёмной кампании 2026/27, головной вуз. Опубликованы бюджетные места по программам и формам обучения; платные места в каталоге не публикуются, квоты не детализированы, поэтому paid и groups не создавались.",
+      "programs": [
+        {
+          "source_key": "44.03.01:Педагогическое образование / Дошкольная педагогика с основами психологии:full-time",
+          "title": "Педагогическое образование / Дошкольная педагогика с основами психологии",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Изобразительное искусство:full-time",
+          "title": "Педагогическое образование / Изобразительное искусство",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Иностранный язык (английский язык):full-time",
+          "title": "Педагогическое образование / Иностранный язык (английский язык)",
+          "code": "44.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Практическая психология в образовании; Детская психология:full-time",
+          "title": "Психолого-педагогическое образование / Практическая психология в образовании; Детская психология",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 55,
+          "admission_totals": {
+            "budget_total": 55
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Психология и педагогика начального образования:full-time",
+          "title": "Психолого-педагогическое образование / Психология и педагогика начального образования",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Психология и социальная педагогика:full-time",
+          "title": "Психолого-педагогическое образование / Психология и социальная педагогика",
+          "code": "44.03.02",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Дошкольная дефектология:full-time",
+          "title": "Специальное (дефектологическое) образование / Дошкольная дефектология",
+          "code": "44.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 24,
+          "admission_totals": {
+            "budget_total": 24
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Логопедия и олигофренопедагогика:full-time",
+          "title": "Специальное (дефектологическое) образование / Логопедия и олигофренопедагогика",
+          "code": "44.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Специальная психология в образовательной и медицинской практике:full-time",
+          "title": "Специальное (дефектологическое) образование / Специальная психология в образовательной и медицинской практике",
+          "code": "44.03.03",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Биология и химия; География и биология:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Биология и химия; География и биология",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 55,
+          "admission_totals": {
+            "budget_total": 55
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и испанский язык):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и испанский язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и немецкий язык); Иностранный язык и иностранный язык (немецкий язык и английский язык):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и немецкий язык); Иностранный язык и иностранный язык (немецкий язык и английский язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 48,
+          "admission_totals": {
+            "budget_total": 48
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и французский язык):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Иностранный язык и иностранный язык (английский язык и французский язык)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 17,
+          "admission_totals": {
+            "budget_total": 17
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / История и иностранный язык (английский язык); История и право; История и обществознание:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / История и иностранный язык (английский язык); История и право; История и обществознание",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 81,
+          "admission_totals": {
+            "budget_total": 81
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Математика и информатика; Физика и математика; Математика и дополнительное образование (экономика и финансовая грамотность):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Математика и информатика; Физика и математика; Математика и дополнительное образование (экономика и финансовая грамотность)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 88,
+          "admission_totals": {
+            "budget_total": 88
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Начальное образование и русский язык:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Начальное образование и русский язык",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 50,
+          "admission_totals": {
+            "budget_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Русский язык и иностранный язык (английский язык); Русский язык и литература:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Русский язык и иностранный язык (английский язык); Русский язык и литература",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 86,
+          "admission_totals": {
+            "budget_total": 86
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Технология и дополнительное образование (по направлению робототехника, аддитивные и иммерсивные технологии):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Технология и дополнительное образование (по направлению робототехника, аддитивные и иммерсивные технологии)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Физическая культура и дополнительное образование (спортивная подготовка):full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Физическая культура и дополнительное образование (спортивная подготовка)",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 28,
+          "admission_totals": {
+            "budget_total": 28
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.05:Педагогическое образование (с двумя профилями подготовки) / Физическая культура и основы безопасности и защиты Родины:full-time",
+          "title": "Педагогическое образование (с двумя профилями подготовки) / Физическая культура и основы безопасности и защиты Родины",
+          "code": "44.03.05",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 25,
+          "admission_totals": {
+            "budget_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "49.03.01:Физическая культура / Спортивная тренировка:full-time",
+          "title": "Физическая культура / Спортивная тренировка",
+          "code": "49.03.01",
+          "study_form": "full-time",
+          "funding": "budget",
+          "category": null,
+          "seats": 21,
+          "admission_totals": {
+            "budget_total": 21
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kspu-bachelor-extramural-plan-2026",
+      "university_id": "miccedu-106",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "kspu-bachelor-extramural-plan-2026",
+      "study_form": "extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Красноярский государственный педагогический университет им. В.П. Астафьева\"",
+      "university_url": "http://www.kspu.ru",
+      "region": "Красноярский край",
+      "url": "https://postupi.kspu.ru/",
+      "final_url": "https://postupi.kspu.ru/",
+      "original_sha256": "0705cd4240c69d23550576651dc13551424e68c15be7d5466927484bb57e3441",
+      "fetched_at": "2026-12-06T12:35:58.250496+00:00",
+      "checked_at": "2026-12-06T12:35:58.250496+00:00",
+      "publication_date": null,
+      "content_type": "text/html",
+      "extractor_version": "kspu-places-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "44.03.01:Педагогическое образование / Биология:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / География:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Изобразительное искусство:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / История:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Математика:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Начальное образование:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Технология:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Физическая культура с основами безопасности и защиты Родины:extramural"
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Филологическое образование:extramural"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Педагогика и психология дошкольного образования:extramural"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Практическая психология в образовании:extramural"
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Психология и социальная педагогика:extramural"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Дошкольная дефектология:extramural"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Логопедия:extramural"
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Специальная психология в образовательной и медицинской практике:extramural"
+        }
+      ],
+      "review_method": "Официальный каталог приёмной кампании 2026/27, головной вуз. Опубликованы бюджетные места по программам и формам обучения; платные места в каталоге не публикуются, квоты не детализированы, поэтому paid и groups не создавались.",
+      "programs": [
+        {
+          "source_key": "44.03.01:Педагогическое образование / Биология:extramural",
+          "title": "Педагогическое образование / Биология",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / География:extramural",
+          "title": "Педагогическое образование / География",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 18,
+          "admission_totals": {
+            "budget_total": 18
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Изобразительное искусство:extramural",
+          "title": "Педагогическое образование / Изобразительное искусство",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / История:extramural",
+          "title": "Педагогическое образование / История",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Математика:extramural",
+          "title": "Педагогическое образование / Математика",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 20,
+          "admission_totals": {
+            "budget_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Начальное образование:extramural",
+          "title": "Педагогическое образование / Начальное образование",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 10,
+          "admission_totals": {
+            "budget_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Технология:extramural",
+          "title": "Педагогическое образование / Технология",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 16,
+          "admission_totals": {
+            "budget_total": 16
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Физическая культура с основами безопасности и защиты Родины:extramural",
+          "title": "Педагогическое образование / Физическая культура с основами безопасности и защиты Родины",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.01:Педагогическое образование / Филологическое образование:extramural",
+          "title": "Педагогическое образование / Филологическое образование",
+          "code": "44.03.01",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 14,
+          "admission_totals": {
+            "budget_total": 14
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Педагогика и психология дошкольного образования:extramural",
+          "title": "Психолого-педагогическое образование / Педагогика и психология дошкольного образования",
+          "code": "44.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Практическая психология в образовании:extramural",
+          "title": "Психолого-педагогическое образование / Практическая психология в образовании",
+          "code": "44.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 13,
+          "admission_totals": {
+            "budget_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.02:Психолого-педагогическое образование / Психология и социальная педагогика:extramural",
+          "title": "Психолого-педагогическое образование / Психология и социальная педагогика",
+          "code": "44.03.02",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 8,
+          "admission_totals": {
+            "budget_total": 8
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Дошкольная дефектология:extramural",
+          "title": "Специальное (дефектологическое) образование / Дошкольная дефектология",
+          "code": "44.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Логопедия:extramural",
+          "title": "Специальное (дефектологическое) образование / Логопедия",
+          "code": "44.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "44.03.03:Специальное (дефектологическое) образование / Специальная психология в образовательной и медицинской практике:extramural",
+          "title": "Специальное (дефектологическое) образование / Специальная психология в образовательной и медицинской практике",
+          "code": "44.03.03",
+          "study_form": "extramural",
+          "funding": "budget",
+          "category": null,
+          "seats": 12,
+          "admission_totals": {
+            "budget_total": 12
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

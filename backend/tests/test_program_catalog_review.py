@@ -217,6 +217,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'kgsu-bachelor-part-time-plan-2026': ('miccedu-112', 2026),
         'kgsu-specialist-extramural-plan-2026': ('miccedu-112', 2026),
         'kgsu-specialist-full-time-plan-2026': ('miccedu-112', 2026),
+        'krasgmu-specialist-full-time-kcp-2026': ('miccedu-1589', 2026),
+        'kspu-bachelor-extramural-plan-2026': ('miccedu-106', 2026),
+        'kspu-bachelor-full-time-plan-2026': ('miccedu-106', 2026),
         'magtu-bachelor-places-2026': ('miccedu-120', 2026),
         'magtu-specialist-places-2026': ('miccedu-120', 2026),
         'muctr-bachelor-places-2026': ('miccedu-223', 2026),
@@ -2436,3 +2439,44 @@ def test_vyatka_2026_reviews_read_full_time_place_columns():
     assert [(g['category'], g['seats']) for g in specialist['groups']] == [
         ('general', 23), ('special-quota', 3), ('separate-quota', 3),
         ('target-quota', 1), ('general', 10)]
+
+
+def test_krasgmu_2026_kcp_review_keeps_budget_and_quota_groups():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-1589'}
+    assert set(reviews) == {'krasgmu-specialist-full-time-kcp-2026'}
+    review = reviews['krasgmu-specialist-full-time-kcp-2026']
+    assert len(review['programs']) == 8
+    assert sum(p['admission_totals']['budget_total'] for p in review['programs']) == 544
+    assert all(p['groups'] for p in review['programs'])
+    assert sum(len(p['groups']) for p in review['programs']) == 28
+    exact = next(p for p in review['programs'] if p['code'] == '31.05.02')
+    assert exact['admission_totals'] == {
+        'budget_total': 159, 'target_quota': 16, 'special_quota': 16,
+        'separate_quota': 4}
+    assert exact['funding'] == 'budget' and exact['seats'] == 159
+    assert len(exact['groups']) == 4
+
+
+def test_kspu_2026_reviews_publish_the_catalogue_budget_places():
+    reviews = {r['key']: r for r in load_reviews() if r['university_id'] == 'miccedu-106'}
+    assert set(reviews) == {
+        'kspu-bachelor-full-time-plan-2026', 'kspu-bachelor-extramural-plan-2026',
+    }
+    assert {key: (len(r['programs']),
+                  sum(p['admission_totals']['budget_total'] for p in r['programs']),
+                  sum((p['admission_totals'].get('paid_total') or 0)
+                      for p in r['programs']),
+                  sum(len(p['groups']) for p in r['programs']))
+            for key, r in reviews.items()} == {
+        'kspu-bachelor-full-time-plan-2026': (21, 775, 0, 0),
+        'kspu-bachelor-extramural-plan-2026': (15, 203, 0, 0),
+    }
+    programmes = [p for r in reviews.values() for p in r['programs']]
+    assert len(programmes) == 36
+    assert sum(p['admission_totals']['budget_total'] for p in programmes) == 978
+    assert all(p['groups'] == [] for p in programmes)
+    exact = next(p for p in programmes
+                 if p['code'] == '44.03.01' and p['study_form'] == 'full-time'
+                 and 'Дошкольная педагогика' in p['title'])
+    assert exact['admission_totals'] == {'budget_total': 28}
+    assert exact['funding'] == 'budget' and exact['seats'] == 28

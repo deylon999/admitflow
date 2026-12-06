@@ -8027,6 +8027,167 @@ def vyatka_plan_2026(body, review):
 PDF_EXTRACTORS['vyatka-plan-2026-v1'] = vyatka_plan_2026
 
 
+KRASGMU_EXPECTED = (8, 544)
+
+
+def krasgmu_kcp_2026(body, review):
+    """Krasnoyarsk State Medical University's official 2026 KCP appendix.
+
+    The signed appendix publishes specialist total, main, target, special and
+    separate places. Paid places are a separate official appendix and are not
+    merged here; no paid total is invented.
+    """
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    if review['university_id'] != 'miccedu-1589' or review['level'] != 'specialist':
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026 or review.get('study_form') != 'full-time':
+        raise ValueError('catalog_campaign_mismatch')
+    try:
+        pdf = PdfReader(BytesIO(body), strict=True)
+    except PyPdfError as error:
+        raise ValueError('catalog_invalid_pdf') from error
+    if pdf.is_encrypted or len(pdf.pages) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    text = pdf.pages[0].extract_text() or ''
+    if '2026' not in text or 'контрольных цифр' not in text:
+        raise ValueError('catalog_campaign_mismatch')
+    rows = []
+    current = None
+    for line in (clean(value) for value in text.splitlines()):
+        if not line:
+            continue
+        match = re.match(r'^(\d{2}\.\d{2}\.\d{2})\s*(.*)$', line)
+        if match:
+            if current and len(current['numbers']) == 5:
+                rows.append(current)
+            current = {'code': match.group(1), 'words': [], 'numbers': []}
+            rest = match.group(2)
+            for token in rest.split():
+                if re.fullmatch(r'\d{1,4}|-', token):
+                    current['numbers'].append(token)
+                else:
+                    current['words'].append(token)
+            continue
+        if current is None:
+            continue
+        for token in line.split():
+            if re.fullmatch(r'\d{1,4}|-', token):
+                current['numbers'].append(token)
+            else:
+                current['words'].append(token)
+        if len(current['numbers']) == 5:
+            rows.append(current)
+            current = None
+    if current and len(current['numbers']) == 5:
+        rows.append(current)
+    records = []
+    for row in rows:
+        if row['code'].split('.')[1] != '05':
+            continue
+        title = clean(' '.join(row['words']))
+        values = [0 if value == '-' else int(value) for value in row['numbers']]
+        total, general, target, special, separate = values
+        if total != general + target + special + separate:
+            raise ValueError('catalog_source_structure_changed')
+        key = f'{row["code"]}:{title}:full-time'
+        if (not title or len(title) > 300 or len(key) > 300
+                or any(record['source_key'] == key for record in records)):
+            raise ValueError('catalog_program_identity_ambiguous')
+        totals = dict(budget_total=total, target_quota=target,
+                      special_quota=special, separate_quota=separate)
+        record = _record(key, title, row['code'], 'full-time', totals)
+        record['funding'], record['seats'] = 'budget', total
+        _attach_place_groups(record, review, row['code'], 'full-time', title,
+                             general=general, special=special,
+                             separate=separate, target=target, paid=0)
+        records.append(record)
+    observed = (len(records),
+                sum(record['admission_totals']['budget_total'] for record in records))
+    if observed != KRASGMU_EXPECTED:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['krasgmu-kcp-2026-v1'] = krasgmu_kcp_2026
+
+
+KSPU_FORMS = {'ОЧНАЯ': 'full-time', 'ОЧНО-ЗАОЧНАЯ': 'part-time',
+              'ЗАОЧНАЯ': 'extramural'}
+KSPU_EXPECTED = {('bachelor', 'full-time'): (21, 775),
+                 ('bachelor', 'extramural'): (15, 203)}
+
+
+def kspu_places_2026(doc, review):
+    """Krasnoyarsk State Pedagogical University's official 2026 programme list.
+
+    The admissions catalogue publishes one budget-place total per programme and
+    study form. Paid places are not part of this catalogue and no paid total is
+    invented; quota details are not published there, so no group is created.
+    """
+    if review['university_id'] != 'miccedu-106' or review['level'] != 'bachelor':
+        raise ValueError('catalog_university_scope_mismatch')
+    if review['year'] != 2026:
+        raise ValueError('catalog_campaign_mismatch')
+    form = review.get('study_form')
+    if form not in KSPU_FORMS.values():
+        raise ValueError('catalog_university_scope_mismatch')
+    source_form = next(key for key, value in KSPU_FORMS.items() if value == form)
+    text = clean(doc.get_text(' ', strip=True))
+    if '2026-2027' not in text or 'количество бюджетных мест' not in text.lower():
+        raise ValueError('catalog_campaign_mismatch')
+    cards = doc.select('div.card.item')
+    if not cards:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for card in cards:
+        classes = card.get('class', [])
+        code_node = card.select_one('.col-4 .row .col')
+        level_node = card.select_one('.col-4 .row .col.text-right')
+        title_node = card.select_one('.col-4 strong')
+        form_node = card.select_one('.col-1 p.card-text.bold')
+        places_nodes = card.select('.col-2 .card-text.bold')
+        if not (code_node and level_node and title_node and form_node and places_nodes):
+            continue
+        code = clean(code_node.get_text(' ', strip=True))
+        level = clean(level_node.get_text(' ', strip=True)).upper()
+        title = clean(title_node.get_text(' ', strip=True))
+        card_form = clean(form_node.get_text(' ', strip=True)).upper()
+        if level != 'БАКАЛАВРИАТ' or card_form != source_form:
+            continue
+        if not re.fullmatch(r'\d{2}\.\d{2}\.\d{2}', code):
+            raise ValueError('catalog_program_identity_ambiguous')
+        if 'possibility_of_receiving_the_budget' not in classes:
+            continue
+        places_match = re.search(r'(\d{1,4})\s*мест',
+                                 clean(places_nodes[-1].get_text(' ', strip=True)))
+        if places_match is None:
+            raise ValueError('catalog_source_structure_changed')
+        seats = int(places_match.group(1))
+        if not seats:
+            continue
+        key = f'{code}:{title}:{form}'
+        if (not title or len(title) > 300 or len(key) > 300
+                or any(record['source_key'] == key for record in records)):
+            raise ValueError('catalog_program_identity_ambiguous')
+        record = _record(key, title, code, form, dict(budget_total=seats))
+        record['funding'], record['seats'] = 'budget', seats
+        records.append(record)
+    observed = (len(records),
+                sum(record['admission_totals']['budget_total'] for record in records))
+    if observed != KSPU_EXPECTED[(review['level'], form)]:
+        raise ValueError('catalog_source_structure_changed')
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['kspu-places-2026-v1'] = kspu_places_2026
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
