@@ -19,6 +19,8 @@ from app.main import create_app
 from app.migrations import upgrade_schema
 from discovery_group_fixtures import seed_group_discovery
 from pg_support import isolated_postgres
+from notification_browser_fixtures import start_publications
+from test_sgu_adapter import KEY as SOURCE_FIXTURE_KEY
 from reviewed_program_fixtures import publish_catalog_review_fixture, publish_reviewed_program_fixtures
 
 
@@ -65,16 +67,21 @@ def main():
         seed_group_discovery(engine, rules_path)
         exam_requirements.DEFAULT_PATH = rules_path
         exam_requirements.load.cache_clear()
+        os.environ['SOURCE_IDENTITY_KEY'] = SOURCE_FIXTURE_KEY.hex()
         app = create_app(Settings(database_url=engine.url.render_as_string(hide_password=False),
                                   auto_create_schema=False, auth_enabled=True,
                                   auth_rate_key='isolated-browser-test-key-with-32-bytes',
                                   public_origin='http://127.0.0.1:5301'), registration_mailer=FileMailer())
+        stop_publications = start_publications(app, engine, directory)
         server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=5303, log_level='warning'))
         def control():
             sys.stdin.readline()
             server.should_exit = True
         threading.Thread(target=control, daemon=True).start()
-        server.run()
+        try:
+            server.run()
+        finally:
+            stop_publications()
 
 
 if __name__ == '__main__':
