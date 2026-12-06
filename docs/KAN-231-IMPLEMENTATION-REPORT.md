@@ -32,7 +32,7 @@
 | PR | База | SHA и Checks |
 | --- | --- | --- |
 | [#65 Контракт](https://github.com/deylon999/admitflow/pull/65) | `feat/kan-230-notification-e2e` | `17f8ea1d8f1abdfaa4fbad51b44a2381b59dece7` · [Actions](https://github.com/deylon999/admitflow/actions/runs/47666096849) |
-| [#66 React v3](https://github.com/deylon999/admitflow/pull/66) | `feat/kan-231-notification-contract` | `4aaf5a4b8c5a663064f8934ce27434e384f8963d` · [Actions](https://github.com/deylon999/admitflow/actions/runs/47667741506) |
+| [#66 React v3](https://github.com/deylon999/admitflow/pull/66) | `feat/kan-231-notification-contract` | `c68c213c18811935825f1d9149442be4c18d2518` · [Actions](https://github.com/deylon999/admitflow/pull/66/checks) |
 | [#67 Интеграция и E2E](https://github.com/deylon999/admitflow/pull/67) | `feat/kan-231-notification-ui` | `5fb58a9` — проверенная реализация перед обновлением отчёта · [Checks итогового SHA](https://github.com/deylon999/admitflow/pull/67/checks) |
 
 Целевой контракт и регрессия KAN-230 дали 19 успешных PostgreSQL-проверок. Lint, typecheck, build и 407 frontend-тестов прошли. Alembic upgrade/check подтвердил head `0021` и отсутствие drift. [API-тесты](../backend/tests/test_notification_ui_contract.py) · [Browser E2E](../frontend/tests/notifications-live.spec.ts)
