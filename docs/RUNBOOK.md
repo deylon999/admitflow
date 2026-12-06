@@ -39,7 +39,7 @@ docker compose -f compose.prod.yaml up -d --build --wait
 docker compose -f compose.prod.yaml exec backend python -m app.observability status
 ```
 
-[Auth overlay](../compose.auth.yaml) явно включает аккаунты и сетевой выход backend. Нужны стабильный независимый `AUTH_RATE_KEY`, проверенный отправитель, SPF/DKIM/DMARC, SMTP STARTTLS или implicit TLS и контролируемый ящик. Проверяйте объединённый Compose через `config --quiet`, затем запускайте `python -m app.smtp_check` в backend. Для одиночного письма используйте `--send` с `AUTH_TEST_EMAIL`, переданным через `docker compose exec -e AUTH_TEST_EMAIL`.
+[Auth overlay](../compose.auth.yaml) явно включает аккаунты, сетевой выход backend и настройки SMTP для worker. Подключайте этот overlay только в окружении, где разрешены SMTP-письма. Backend и worker используют один `AUTH_RATE_KEY` для подписанных ссылок отписки. Нужны стабильный независимый `AUTH_RATE_KEY`, проверенный отправитель, SPF/DKIM/DMARC, SMTP STARTTLS или implicit TLS и контролируемый ящик. Проверяйте объединённый Compose через `config --quiet`, затем запускайте `python -m app.smtp_check` в backend. Для одиночного письма используйте `--send` с `AUTH_TEST_EMAIL`, переданным через `docker compose exec -e AUTH_TEST_EMAIL`.
 
 Приёмка требует фактического получения писем в HTTPS-окружении: регистрация, повторное подтверждение, вход и восстановление с отзывом старых сессий. Проверяйте ошибку доставки и ограничения частоты. Записывайте только среду и результат. Автоматические сценарии с тестовым SMTP подтверждают логику приложения, внешние HTTPS и доставка проверяются отдельно.
 

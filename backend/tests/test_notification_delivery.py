@@ -149,6 +149,26 @@ def test_daily_digest_and_parallel_worker_reserve_one_batch(auth_client, postgre
     assert deliveries(postgres_engine) == [('sent', None), ('sent', None)]
 
 
+def test_daily_digest_never_appends_to_a_finished_day(auth_client, postgres_engine, prepared):
+    permit(auth_client, frequency='daily')
+    first = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
+    following = first.replace(hour=0) + timedelta(days=1)
+    box = Mailbox()
+
+    news(postgres_engine, prepared, first, 'published-before-midnight')
+    assert run_once(postgres_engine, box, clock=lambda: first) == 'idle'
+    assert run_once(postgres_engine, box, clock=lambda: following) == 'sent'
+    news(postgres_engine, prepared, first, 'committed-during-rollover')
+    with Session(postgres_engine) as db, db.begin():
+        assert stage_email(db, first) == 0
+    assert deliveries(postgres_engine) == [('sent', None)]
+    assert run_once(postgres_engine, box, clock=lambda: following) == 'idle'
+    assert run_once(postgres_engine, box, clock=lambda: following + timedelta(days=1)) == 'sent'
+    assert len(box.messages) == 2
+    assert set(box.messages[0][2]).isdisjoint(box.messages[1][2])
+    assert deliveries(postgres_engine) == [('sent', None)] * 2
+
+
 @pytest.mark.parametrize('rate_key', ['provider_limit', 'user_limit'])
 def test_rate_limit_and_expired_worker_claim(auth_client, postgres_engine, prepared, rate_key):
     permit(auth_client)

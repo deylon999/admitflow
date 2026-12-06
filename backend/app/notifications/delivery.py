@@ -59,16 +59,24 @@ def stage_email(db, now, limit=100):
         .distinct().order_by(Event.created_at, Event.id, Subscription.user_id).limit(limit)).all()
     day = utc(now).date()
     tomorrow = datetime.combine(day + timedelta(days=1), time.min, tzinfo=timezone.utc)
+    scheduled = 0
     for event_id, _, user_id, frequency in pairs:
         key = 'daily:' + day.isoformat() if frequency == 'daily' else 'event:' + event_id
         batch_id = db.scalar(insert(Batch).values(
             user_id=user_id, batch_key=key, frequency=frequency, next_attempt_at=tomorrow if frequency == 'daily' else now,
         ).on_conflict_do_nothing(index_elements=['user_id', 'batch_key']).returning(Batch.id))
         if batch_id is None:
-            batch_id = db.scalar(select(Batch.id).where(Batch.user_id == user_id, Batch.batch_key == key))
+            batch_id = db.scalar(select(Batch.id).where(
+                Batch.user_id == user_id, Batch.batch_key == key, Batch.finished_at.is_(None),
+            ).with_for_update())
+            # A poll that crossed UTC midnight can find its previous day closed.
+            # Leave the event in the journal so the next poll can schedule it.
+            if batch_id is None:
+                continue
         db.execute(insert(Delivery).values(event_id=event_id, user_id=user_id, channel='email', batch_id=batch_id,
                                           updated_at=now).on_conflict_do_nothing())
-    return len(pairs)
+        scheduled += 1
+    return scheduled
 
 
 def finish(db, batch, now, state, reason=None):
