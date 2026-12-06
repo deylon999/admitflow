@@ -10602,6 +10602,306 @@ def gatchina_places_2026(doc, review):
 EXTRACTORS['gatchina-places-2026-v1'] = gatchina_places_2026
 
 
+# The signed VolSU plans are raster PDFs. Only rows with their own code and
+# unmerged seat columns are included. Each transcription is bound to the scan.
+VOLSU_SCAN_ROWS = {
+    '67a2ffcf5499de627dda0b1a8dfa8c95b38d3ee4283cf0028b633a00a676601e': {
+        'full-time': (
+            ('01.03.02', 'Математические основы и технологии искусственного интеллекта', 90, 9, 1, 9, 10, 8, 2),
+            ('05.03.01', 'Гидрогеология и инженерная геология', 30, 3, 0, 3, 4, 2, 2),
+            ('05.03.03', 'Геоинформатика', 30, 3, 0, 3, 4, 2, 2),
+            ('05.03.06', 'Экология и охрана окружающей среды', 30, 3, 2, 3, 4, 2, 2),
+            ('06.03.01', 'Биоразнообразие и управление биотическими сообществами', 50, 5, 0, 5, 10, 7, 3),
+            ('09.03.01', 'Цифровые технологии и моделирование', 29, 3, 0, 3, 5, 3, 2),
+            ('09.03.04', 'Разработка программного обеспечения', 142, 15, 0, 15, 10, 8, 2),
+            ('09.03.03', 'Интеллектуальный анализ данных', 29, 3, 0, 3, 5, 3, 2),
+            ('10.03.01', 'Безопасность компьютерных систем (в сфере связи, информационных и коммуникационных технологий)',
+             50, 5, 0, 5, 14, 14, 0),
+            ('27.03.02', 'Стандартизация, метрология и цифровое управление системами и технологиями', 28, 3, 0, 3, 6, 6, 0),
+            ('28.03.01', 'Наноматериалы в технике и технологиях', 90, 10, 0, 10, 6, 4, 2),
+            ('37.03.01', 'Практическая психология управления и психологическое консультирование', 5, 1, 0, 1, 3, 3, 0),
+            ('38.03.01', 'Экономика и цифровая трансформация бизнеса', 4, 1, 0, 1, 16, 16, 0),
+            ('39.03.02', 'Цифровые технологии в социальной сфере', 18, 2, 0, 2, 16, 14, 2),
+            ('40.03.01', 'Общий профиль', 7, 1, 5, 1, 77, 73, 4),
+            ('41.03.04', 'Современная российская политика', 19, 2, 0, 2, 15, 14, 1),
+            ('41.03.05', 'Мировые политические процессы', 22, 3, 0, 3, 8, 6, 2),
+            ('42.03.01', 'PR-менеджмент в бизнесе и политике', 0, 0, 0, 0, 25, 25, 0),
+            ('42.03.02', 'Медиакоммуникации в цифровом пространстве', 6, 1, 0, 1, 11, 11, 0),
+            ('43.03.02', 'Организация туристской и экскурсионной деятельности', 17, 2, 0, 2, 17, 13, 4),
+            ('43.03.03', 'Управление гостиничным бизнесом', 16, 2, 0, 2, 18, 14, 4),
+            ('44.03.02', 'Психолого-педагогическое сопровождение работы с различными группами населения', 25, 3, 0, 3, 9, 6, 3),
+            ('44.03.05', 'Социальная педагогика. Организация проектной деятельности в образовании', 25, 3, 0, 3, 9, 6, 3),
+            ('44.03.05', 'Английский язык. Немецкий язык', 26, 3, 1, 3, 25, 8, 17),
+            ('44.03.05', 'Английский язык. Испанский язык', 34, 4, 0, 4, 17, 3, 14),
+            ('44.03.05', 'Русский язык. Литература', 40, 4, 0, 4, 50, 16, 34),
+            ('45.03.01', 'Отечественная филология', 8, 1, 0, 1, 5, 5, 0),
+            ('45.03.02', 'Языки международной коммуникации: английский и китайский языки', 4, 1, 0, 1, 13, 13, 0),
+            ('45.03.02', 'Перевод и иностранные языки', 4, 1, 0, 1, 19, 19, 0),
+            ('45.03.03', 'Лингвистика и информационные технологии', 5, 1, 0, 1, 9, 9, 0),
+            ('46.03.01', 'Исторические исследования и археология', 21, 3, 0, 3, 13, 5, 8),
+        ),
+        'part-time': (
+            ('05.03.06', 'Экология и охрана окружающей среды', 5, 1, 0, 1, 29, 29, 0),
+            ('10.03.01', 'Безопасность компьютерных систем (в сфере связи, информационных и коммуникационных технологий)',
+             21, 3, 0, 3, 13, 13, 0),
+            ('44.03.02', 'Психолого-педагогическое сопровождение работы с различными группами населения',
+             10, 1, 0, 1, 24, 24, 0),
+        ),
+        'extramural': (
+            ('05.03.01', 'Гидрогеология и инженерная геология', 6, 1, 0, 1, 28, 28, 0),
+            ('39.03.02', 'Социальная защита в государственном и негосударственном секторах', 28, 3, 0, 3, 6, 6, 0),
+            ('42.03.01', 'PR-менеджмент в бизнесе и политике', 0, 0, 0, 0, 29, 29, 0),
+            ('44.03.01', 'Организация профильного обучения: психолого-педагогические классы', 25, 3, 0, 3, 9, 9, 0),
+            ('44.03.05', 'Профессиональное образование. Организация работы с молодежью', 25, 3, 0, 3, 9, 9, 0),
+        ),
+    },
+    'a3f8ecc4ff56f781c4882fabf788156785ab0a1976296a026f122eb0f6ccc65e': {
+        'full-time': (
+            ('06.05.01', 'Биоинженерия и биоинформатика', 29, 3, 0, 3, 5, 3, 2),
+            ('11.05.01', 'Радиоэлектронные системы передачи информации', 90, 10, 0, 10, 6, 6, 0),
+            ('38.05.01', 'Финансово-учетное обеспечение экономической безопасности государства и организаций',
+             11, 2, 0, 2, 10, 10, 0),
+            ('40.05.03', 'Экспертизы веществ, материалов и изделий', 11, 2, 0, 2, 8, 8, 0),
+            ('40.05.04', 'Прокурорская деятельность', 3, 1, 0, 1, 47, 47, 0),
+        ),
+        'extramural': (
+            ('38.05.01', 'Финансово-учетное обеспечение экономической безопасности государства и организаций',
+             0, 0, 0, 0, 33, 33, 0),
+            ('40.05.04', 'Прокурорская деятельность', 0, 0, 0, 0, 65, 65, 0),
+        ),
+    },
+}
+
+
+def volsu_places_2026(body, review):
+    level, form = _friend_b_scope(review, 'miccedu-36')
+    document = VOLSU_SCAN_ROWS.get(hashlib.sha256(body).hexdigest())
+    if document is None:
+        raise ValueError('catalog_source_structure_changed')
+    records = []
+    for code, title, budget, special, target, separate, paid, domestic, foreign in document.get(form, ()):
+        if code.split('.')[1] != level:
+            continue
+        if special + target + separate > budget or domestic + foreign != paid:
+            raise ValueError('catalog_invalid_places')
+        record = _friend_b_program(code, title, form, budget, paid,
+                                   separate, special, target)
+        record['admission_totals']['paid_foreign'] = foreign
+        _attach_place_groups(record, review, code, form, title, special=special,
+                             separate=separate, target=target, paid=domestic, foreign=foreign)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['volsu-places-2026-v1'] = volsu_places_2026
+
+
+def altstu_places_2026(doc, review):
+    level, form = _friend_b_scope(review, 'miccedu-3')
+    if not any(clean(text) == 'Информация о приёмной кампании 2026 года'
+               for text in doc.stripped_strings):
+        raise ValueError('catalog_campaign_mismatch')
+    direction = {'03': 'Направление подготовки', '05': 'Специальность'}[level]
+    header = ('Форма обучения', 'Код', direction)
+    budget_header = (*header, 'Всего', 'Места в рамках контрольных цифр приема (по общему конкурсу)',
+                     'Места в пределах особой квоты', 'Места в пределах целевой квоты',
+                     'Места в пределах отдельной квоты')
+    paid_header = (*header, 'Места по договорам об образовании')
+    published = {}
+    for table in doc.select('#common_content table'):
+        rows = list(map(_friend_b_cells, table.find_all('tr')))
+        if not rows or rows[0] not in (budget_header, paid_header):
+            continue
+        if rows[0] in published:
+            raise ValueError('catalog_source_structure_changed')
+        places = {}
+        for label, code, name, *values in rows[1:]:
+            if (not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code)
+                    or label not in SUSU_FORMS or len(values) != len(rows[0]) - 3):
+                raise ValueError('catalog_source_structure_changed')
+            if SUSU_FORMS[label] != form:
+                continue
+            title = re.sub(r'\(\s+|\s+\)', lambda m: m[0].strip(), name)
+            key = (code, title)
+            if key in places:
+                raise ValueError('catalog_program_identity_ambiguous')
+            places[key] = tuple(map(_ncsa_slots, values))
+        published[rows[0]] = places
+    if set(published) != {budget_header, paid_header}:
+        raise ValueError('catalog_source_structure_changed')
+    budgets, payments = published[budget_header], published[paid_header]
+    records = []
+    for code, title in budgets.keys() | payments.keys():
+        key = (code, title)
+        budget, general, special, target, separate = budgets.get(key, (None,) * 5)
+        paid, = payments.get(key, (None,))
+        if (not (budget or paid)
+                or (budget or 0) != sum(x or 0 for x in (general, special, target, separate))):
+            continue
+        record = _friend_b_program(code, title, form, budget, paid,
+                                   separate, special, target)
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target, paid=paid)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return sorted(records, key=lambda record: record['source_key'])
+
+
+def bstu_shukhov_places_2026(doc, review):
+    level, form = _friend_b_scope(review, 'miccedu-16')
+    if level != '03':
+        raise ValueError('catalog_university_scope_mismatch')
+    if not any(clean(text) == 'Информация о приеме 2026 г.' for text in doc.stripped_strings):
+        raise ValueError('catalog_campaign_mismatch')
+    tables = [list(map(_friend_b_cells, table.find_all('tr'))) for table in doc.find_all('table')]
+    match = [rows for rows in tables if rows and rows[0] ==
+             ('Код и наименование направления подготовки', 'Контрольные цифры приема')]
+    if len(match) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    rows = match[0]
+    if (rows[1] != ('Очно', 'Очно-заочно', 'Заочно')
+            or rows[2] != ('Всего', 'Целевые места', 'Отдельная квота',
+                           'Особая квота', 'Общий конкурс') * 3):
+        raise ValueError('catalog_source_structure_changed')
+    offset = {'full-time': 0, 'part-time': 5, 'extramural': 10}[form]
+    records = []
+    for direction, *values in rows[3:]:
+        item = re.fullmatch(r'(\d{2}\.03\.\d{2})\s+[–—-]\s+(.+)', direction)
+        if not item:
+            continue
+        if len(values) != 15:
+            raise ValueError('catalog_source_structure_changed')
+        budget, target, separate, special, general = map(_ncsa_slots, values[offset:offset + 5])
+        if not budget or budget != sum(x or 0 for x in (special, separate, target, general)):
+            continue
+        code, title = item.groups()
+        record = _friend_b_program(code, title, form, budget, None, separate, special, target)
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def dgmu_places_2026(doc, review):
+    level, form = _friend_b_scope(review, 'miccedu-1558')
+    if (level, form) != ('05', 'full-time'):
+        raise ValueError('catalog_university_scope_mismatch')
+    if not any(clean(text).startswith('Материалы приёмной кампании 2026 года')
+               for text in doc.stripped_strings):
+        raise ValueError('catalog_campaign_mismatch')
+    form_header = ('Код', 'Специальность', 'Срок обучения', 'Форма обучения', 'Квалификация',
+                   'Прием на бюджет', 'Прием на внебюджет')
+    budget_header = ('Код', 'Специальность', 'ВСЕГО', 'За счет бюджетных ассигнований федерального бюджета',
+                     'За счет бюджетных ассигнований бюджета субъекта РФ',
+                     'За счет бюджетных ассигнований местного бюджета', 'Целевая квота',
+                     'Особая квота', 'Отдельная квота', 'Общий конкурс')
+    paid_header = ('Код', 'Специальность', 'Платные места', 'Отдельный конкурс для иностранных граждан')
+    tables = [list(map(_friend_b_cells, table.find_all('tr'))) for table in doc.find_all('table')]
+    match = {rows[0]: rows[1:] for rows in tables if rows and rows[0] in
+             (form_header, budget_header, paid_header)}
+    if set(match) != {form_header, budget_header, paid_header}:
+        raise ValueError('catalog_source_structure_changed')
+    forms = {(row[0], row[1]): row[3] for row in match[form_header]}
+    paid_rows = {(row[0], row[1]): row[2:] for row in match[paid_header]}
+    records = []
+    for code, title, *values in match[budget_header]:
+        if not re.fullmatch(r'\d{2}\.05\.\d{2}', code) or forms.get((code, title)) != 'очная':
+            raise ValueError('catalog_source_structure_changed')
+        budget, federal, regional, local, target, special, separate, general = map(int, values)
+        if budget != federal + regional + local or budget != general + target + special + separate:
+            continue
+        paid, foreign = map(int, paid_rows[code, title])
+        record = _friend_b_program(code, title, form, budget, paid, separate, special, target)
+        record['admission_totals']['paid_foreign'] = foreign
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target,
+                             paid=paid, foreign=foreign)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+EXTRACTORS['altstu-places-2026-v1'] = altstu_places_2026
+EXTRACTORS['bstu-shukhov-places-2026-v1'] = bstu_shukhov_places_2026
+EXTRACTORS['dgmu-places-2026-v1'] = dgmu_places_2026
+
+
+def bspu_akmulla_places_2026(body, review):
+    level, form = _friend_b_scope(review, 'miccedu-14')
+    if hashlib.sha256(body).hexdigest() != '35341f4c07e516b6dc447e323b3c7a3bc58c2216d3fbcc60812f2ce24b372f78':
+        raise ValueError('catalog_source_structure_changed')
+    # Signed scan, direction totals by form. Profiles and their direction totals overlap.
+    rows = (
+        ('03.03.01', 'Прикладные математика и физика', (15, 2, 2), None, None),
+        ('05.03.06', 'Экология и природопользование', (15, 2, 2), None, None),
+        ('06.03.01', 'Биология', (30, 4, 4), None, None),
+        ('09.03.02', 'Информационные системы и технологии', (15, 2, 2), None, None),
+        ('09.03.03', 'Прикладная информатика', None, (17, 2, 2), None),
+        ('11.03.04', 'Электроника и наноэлектроника', (22, 3, 3), None, None),
+        ('39.03.02', 'Социальная работа', None, None, (20, 2, 2)),
+        ('44.03.01', 'Педагогическое образование', (105, 11, 11), (20, 2, 2), (228, 26, 26)),
+        ('44.03.02', 'Психолого-педагогическое образование', (74, 8, 8), None, (70, 7, 7)),
+        ('44.03.03', 'Специальное (дефектологическое) образование', (25, 3, 3), None, (45, 5, 5)),
+        ('44.03.04', 'Профессиональное обучение (по отраслям)', (70, 8, 8), None, (60, 7, 7)),
+        ('44.03.05', 'Педагогическое образование (с двумя профилями подготовки)', (356, 37, 37), None, None),
+        ('45.03.02', 'Лингвистика', (30, 3, 3), None, None),
+        ('44.05.01', 'Педагогика и психология девиантного поведения', (22, 3, 3), None, None),
+    )
+    column = {'full-time': 0, 'part-time': 1, 'extramural': 2}[form]
+    records = []
+    for code, title, *forms in rows:
+        values = forms[column]
+        if code.split('.')[1] != level or values is None:
+            continue
+        budget, special, separate = values
+        record = _friend_b_program(code, title, form, budget, None, separate, special, None)
+        _attach_place_groups(record, review, code, form, title, special=special, separate=separate)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def viepp_places_2026(body, review):
+    level, form = _friend_b_scope(review, 'miccedu-110167')
+    if level != '03':
+        raise ValueError('catalog_university_scope_mismatch')
+    if hashlib.sha256(body).hexdigest() != '7960eb81c603d7812b6ec08ba0fd99f9ae5cd7e385b0100f72743712d03ffa77':
+        raise ValueError('catalog_source_structure_changed')
+    # Verified against the signed annex to order No. 43п, dated 14 April 2026.
+    rows = (
+        ('full-time', '44.03.02',
+         'Психолого-педагогическое сопровождение образования и педагогическая деятельность в дошкольном образовании',
+         15, 10, 2, 2, 1),
+        ('full-time', '44.03.02', 'Психология и безопасность педагогики в цифровой среде', 10, 7, 1, 1, 1),
+        ('full-time', '44.03.04', 'Индустриальная педагогика', 25, 16, 3, 3, 3),
+        ('extramural', '44.03.04', 'Индустриальная педагогика', 25, 16, 3, 3, 3),
+    )
+    records = []
+    for row_form, code, title, budget, general, special, separate, target in rows:
+        if row_form != form:
+            continue
+        if budget != general + special + separate + target:
+            raise ValueError('catalog_invalid_places')
+        record = _friend_b_program(code, title, form, budget, None, separate, special, target)
+        _attach_place_groups(record, review, code, form, title, general=general,
+                             special=special, separate=separate, target=target)
+        records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+PDF_EXTRACTORS['bspu-akmulla-places-2026-v1'] = bspu_akmulla_places_2026
+PDF_EXTRACTORS['viepp-places-2026-v1'] = viepp_places_2026
+
+
 def togu_places_2026(doc, review):
     """Pacific National University's official 2026 bachelor/specialist places.
 
