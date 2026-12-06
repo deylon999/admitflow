@@ -17,6 +17,7 @@ def test_openapi_contract_for_guest_and_account(auth_client):
     schema = auth_client.get('/api/openapi.json').json()
     expected = {
         '/api/v1/notifications': {'get'},
+        '/api/v1/notifications/query': {'post'},
         EVENTS: {'get', 'delete'},
         EVENTS + '/unread-count': {'get'},
         EVENTS + '/{event_id}/read': {'post'},

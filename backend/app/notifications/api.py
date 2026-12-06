@@ -3,7 +3,7 @@ from datetime import date, datetime, time, timezone
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import and_, false, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.auth.account_api import AuthProblem, AuthRoute, csrf_invalid, current_account, read_csrf_context
@@ -14,8 +14,9 @@ from .delivery_models import NotificationPreferences, NotificationReadState
 from .preferences import (PreferencesRead, PreferencesWrite, consented, ensure_preferences,
                           in_app_visibility, preference_dto)
 from .read_state import mark_read, read_join, unread_for
-from .subscriptions import available_object, guest_visibility
-from .types import EventType, Identifier, NotificationPage, NotificationRead, ObjectType, SubscriptionRead, SubscriptionWrite, UnreadCount
+from .subscriptions import display_titles, guest_visibility
+from .types import (EventType, GuestNotificationPage, GuestReadState, Identifier, NotificationPage, NotificationRead,
+                    ObjectType, SubscriptionRead, SubscriptionWrite, UnreadCount)
 
 
 def event_dto(event, read_at=None):
@@ -84,6 +85,24 @@ def install(app, database, guest_owner, clock, config):
                             limit: Annotated[int, Query(ge=1, le=50)] = 20,
                             filters=Depends(feed_filters)):
         return page(db, guest_visibility(owner), before=before, limit=limit, filters=filters)
+
+    @guest.post('/notifications/query', response_model=GuestNotificationPage)
+    def guest_query(body: GuestReadState, owner: str = Depends(guest_owner), db: Session = Depends(database),
+                    before: Annotated[str | None, Query(max_length=36)] = None,
+                    limit: Annotated[int, Query(ge=1, le=50)] = 20,
+                    filters=Depends(feed_filters), unread: bool = False):
+        visibility = guest_visibility(owner)
+        read_ids = set(body.read_ids)
+        read = Event.id.in_(read_ids) if read_ids else false()
+        anchor = db.execute(select(Event.created_at, Event.id).where(visibility, Event.id == body.read_through)).one_or_none() if body.read_through else None
+        if anchor:
+            read = read | (Event.created_at < anchor.created_at) | ((Event.created_at == anchor.created_at) & (Event.id <= anchor.id))
+        latest = db.scalar(select(Event.id).where(visibility).order_by(Event.created_at.desc(), Event.id.desc()).limit(1))
+        count = db.scalar(select(func.count()).select_from(Event).where(visibility, ~read))
+        result = page(db, visibility, before=before, limit=limit, filters=[*filters, ~read] if unread else filters)
+        marked = [item.id for item in result.items if item.id in read_ids or
+                  (anchor and (item.created_at, item.id) <= (utc(anchor.created_at), anchor.id))]
+        return GuestNotificationPage(**result.model_dump(), unread_count=count, latest_id=latest, read_ids=marked)
 
     @router.get('/notifications', response_model=NotificationPage)
     def account_notifications(request: Request, db: Session = Depends(database),
@@ -169,13 +188,21 @@ def install(app, database, guest_owner, clock, config):
     @router.get('/notification-subscriptions', response_model=list[SubscriptionRead])
     def list_subscriptions(request: Request, db: Session = Depends(database)):
         owner = current_account(db, request, clock())[1]
-        return db.scalars(select(Subscription).where(Subscription.user_id == owner.id)
+        rows = db.scalars(select(Subscription).where(Subscription.user_id == owner.id)
                           .order_by(Subscription.created_at, Subscription.id)).all()
+        titles = display_titles(db, {row.object_id for row in rows if row.object_type == 'program'},
+                                {row.object_id for row in rows if row.object_type == 'competition_group'})
+        return [SubscriptionRead.model_validate(row).model_copy(update={
+            'display_title': titles.get((row.object_type, row.object_id)),
+        }) for row in rows]
 
     @router.post('/notification-subscriptions', response_model=SubscriptionRead)
     def save_subscription(body: SubscriptionWrite, request: Request, db: Session = Depends(database)):
         owner = write_account(db, request, clock)
-        if not available_object(db, body.object_type, body.object_id):
+        key = (body.object_type, body.object_id)
+        title = display_titles(db, {body.object_id} if body.object_type == 'program' else set(),
+                               {body.object_id} if body.object_type == 'competition_group' else set()).get(key)
+        if title is None:
             raise AuthProblem(404, 'not_found', 'Объект подписки недоступен.')
         subscription = db.scalar(select(Subscription).where(Subscription.user_id == owner.id,
             Subscription.object_type == body.object_type, Subscription.object_id == body.object_id))
@@ -187,7 +214,7 @@ def install(app, database, guest_owner, clock, config):
         elif subscription.event_types != body.event_types:
             subscription.event_types, subscription.eligible_since = body.event_types, now
         db.flush()
-        result = SubscriptionRead.model_validate(subscription)
+        result = SubscriptionRead.model_validate(subscription).model_copy(update={'display_title': title})
         db.commit()
         return result
 

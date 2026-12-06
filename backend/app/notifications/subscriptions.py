@@ -1,7 +1,7 @@
 """Resolve notification scopes against explicitly published catalogue identities."""
-from sqlalchemy import String, and_, cast, exists, or_, select, literal
+from sqlalchemy import String, and_, cast, exists, or_, select, literal, tuple_
 
-from app.admissions import PublishedSnapshot, Source, SourceSnapshot, Subscription
+from app.admissions import CompetitionGroup, PublishedSnapshot, Source, SourceSnapshot, Subscription
 from app.catalog.product_catalog import legacy_programs, published_keys
 from app.catalog.program_catalog_models import (
     ProgramCatalogFact as Fact, ProgramCatalogGroupFact as GroupFact,
@@ -18,16 +18,33 @@ def published_groups():
     ).where(Revision.verification_status == 'verified').subquery()
 
 
-def available_object(db, object_type, object_id):
-    if object_type == 'program':
-        return bool(published_keys(db, [object_id]))
-    link = published_groups()
-    current = select(1).select_from(Source).join(PublishedSnapshot, PublishedSnapshot.source_id == Source.id).join(
-        SourceSnapshot, SourceSnapshot.id == PublishedSnapshot.snapshot_id,
-    ).where(Source.group_id == object_id, Source.enabled.is_(True), SourceSnapshot.complete.is_(True),
-            SourceSnapshot.normalized_hash.is_not(None))
-    return (any(card.id == object_id for card in legacy_programs(db))
-            or bool(db.scalar(select(exists(current) | exists(select(1).where(link.c.group_id == object_id))))))
+def display_titles(db, program_ids, group_ids):
+    titles = {}
+    if program_ids:
+        keys = published_keys(db, list(program_ids))
+        if keys:
+            pairs = [(row.rid, row.pid) for row in keys]
+            titles.update(
+                (('program', public_id), title) for public_id, title in db.execute(
+                    select(Fact.public_id, Fact.title).where(tuple_(Fact.revision_id, Fact.program_id).in_(pairs))
+                )
+            )
+    if group_ids:
+        link = published_groups()
+        current = select(1).select_from(Source).join(PublishedSnapshot, PublishedSnapshot.source_id == Source.id).join(
+            SourceSnapshot, SourceSnapshot.id == PublishedSnapshot.snapshot_id,
+        ).where(Source.group_id == CompetitionGroup.id, Source.enabled.is_(True), SourceSnapshot.complete.is_(True),
+                SourceSnapshot.normalized_hash.is_not(None)).correlate(CompetitionGroup)
+        eligible = exists(current) | exists(select(1).where(link.c.group_id == CompetitionGroup.id).correlate(CompetitionGroup))
+        titles.update(
+            (('competition_group', group_id), title) for group_id, title in db.execute(
+                select(CompetitionGroup.id, CompetitionGroup.title).where(CompetitionGroup.id.in_(group_ids), eligible)
+            )
+        )
+        for program in legacy_programs(db, with_program_links=False):
+            if program.id in group_ids:
+                titles.setdefault(('competition_group', program.id), program.title)
+    return titles
 
 
 def matching_subscription():
