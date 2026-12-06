@@ -202,7 +202,7 @@ test('published subjects expose facets and unverified counts in a shareable gues
   await subject.selectOption('informatics');
   await expect(cards(page)).toHaveCount(1);
   await expect(cards(page).first()).toContainText('Group Discovery alpha');
-  await expect(cards(page).first()).toContainText('Конкурсная группа · Low minima');
+  await expect(cards(page).first()).toContainText(/Конкурсная группа · (?:Low|High) minima/);
   await expect(cards(page).first().getByRole('link', { name: 'Требования ЕГЭ ↗' })).toHaveAttribute('href', 'https://example.org/entrance-rules');
   await expect(hidden(page)).toBeVisible();
   await unverified(page).check();

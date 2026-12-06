@@ -26,10 +26,11 @@ export function safeSearch(input: string) {
   const withoutCodes = value.replace(/(?<![\p{Nd}.])[0-9]{2}\.[0-9]{2}\.[0-9]{2}(?![\p{Nd}.])/gu, 'x');
   const numberText = withoutCodes.replace(/(?<![\p{L}\p{N}_])(?:серия|номер|series|number)(?![\p{L}\p{N}_])/giu, ' ');
   const tokenLike = [...value.matchAll(/[a-z0-9_-]{20,}/gi)].some(([part]) => part === value || /[0-9_]/.test(part));
+  const tokenLabel = /(?<![\p{L}\p{N}_])(?:токен|token|key|ключ|bearer)\s+[a-z0-9_-]{16,}(?![a-z0-9_-])/iu;
   const uuid = /(?<![0-9a-f])[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?![0-9a-f])/i;
   const numeric = /^[\p{Nd} .,+()№\u2010-\u2015-]+$/u;
   const identifier = /\p{Nd}(?:[ .,+()№\u2010-\u2015-]*\p{Nd}){6,}/u;
-  return Array.from(publicValue).length <= 120 && !tokenLike && !uuid.test(value)
+  return Array.from(publicValue).length <= 120 && !tokenLike && !tokenLabel.test(value) && !uuid.test(value)
     && !numeric.test(withoutCodes) && !identifier.test(numberText)
     && /^[\p{L}\p{Nd}_ .,&+()'«»№\u2010-\u2015-]*$/u.test(value);
 }

@@ -210,7 +210,7 @@ export function ProgramDiscovery() {
             </div>
           </div>;
         })}</div>
-          {!resource.data.items.length && request === currentQuery && <EmptyMessage
+        {!resource.data.items.length && request === currentQuery && <EmptyMessage
           title={hidden ? 'Подтверждённых совпадений пока нет' : 'Ничего не нашлось'}
           description={hidden ? 'Включите показ программ с неподтверждёнными требованиями.' : 'По выбранным условиям программ пока нет.'} />}
         <Pagination page={resource.data} offset={offset} onOffset={value => update('offset', String(value))} />
