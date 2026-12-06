@@ -176,6 +176,7 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
 
 test('PostgreSQL notifications: private guest events, separate local state and changed guest session', async ({ page, browser, baseURL }, info) => {
     test.setTimeout(60_000);
+    clock(0);
     info.annotations.push({ type: 'browser-engine', description: browser.browserType().name() });
     const isolated = await browser.newContext({ baseURL });
     try {
