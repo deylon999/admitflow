@@ -126,3 +126,15 @@ PostgreSQL 17.11, Linux Docker и отдельная тестовая схема
 ### Проверка сохранения данных
 
 На отдельных схемах Postgres пройдены свежая миграция и переход с уже заполненной `0018` на `0019`. При обновлении в репетиции с #50 сохранились все 111 опубликованных ID и 268 связей с группами. Через API проверены 113 карточек. По математике возвращены две сверенные архивные карточки, 111 опубликованных карточек попали в счётчик неизвестных. После включения показа неизвестных повторные страницы охватили все 113 карточек с уникальными ID. [Сценарий обновления](../backend/tests/check_discovery_populated_upgrade.py)
+
+### Приёмка ревью и PR
+
+Целевой `pytest --require-postgres` прошёл 90 проверок каталога, правил, публикаций и избранного. Для предпочтений, согласия, профиля, миграций и диагностик PostgreSQL прошли 59 проверок. В обоих наборах падений и пропусков нет.
+
+На коде `c46c1c619c2f0dd243a8e2b14583f7ce553b3df0` прошли `npm run lint`, `npm run typecheck`, `npm run build` и 407 тестов `npm test`. `npm run test:auth` прошёл по 16 сценариев в Chromium, Firefox и WebKit. В репетиции с #50 на `071c80d6f86e0e3f02be4fd447d6979349250fcf` прошли по 18 сценариев в каждом движке. Падений и пропусков нет. Полные прогоны Linux/PostgreSQL и ссылки на точные SHA зафиксированы в описании #60.
+
+| PR | Содержание | GitHub Actions |
+| --- | --- | --- |
+| [#58](https://github.com/deylon999/admitflow/pull/58) | SQL-группы, фасеты и места, `435aff737eb636e44f2c3a4e1976796b7f7dbc65` | [Checks](https://github.com/deylon999/admitflow/actions/runs/47630309254) |
+| [#59](https://github.com/deylon999/admitflow/pull/59) | Приватность поиска, изоляция и предпочтения, `485e974ecce03695c541e3349722ce2d3c82fa06` | [Checks](https://github.com/deylon999/admitflow/actions/runs/47630309437) |
+| [#60](https://github.com/deylon999/admitflow/pull/60) | React v3, браузеры и совместная репетиция | [Checks последнего SHA](https://github.com/deylon999/admitflow/pull/60/checks) |
