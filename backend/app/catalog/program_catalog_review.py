@@ -11159,6 +11159,66 @@ def bryanskstu_places_2026(body, review):
 PDF_EXTRACTORS['bryanskstu-places-2026-v1'] = bryanskstu_places_2026
 
 
+def _dated_vikon_places_2026(doc, review, university_id, campaign_heading):
+    level, form = _friend_b_scope(review, university_id)
+    if not any(clean(text) == campaign_heading for text in doc.stripped_strings):
+        raise ValueError('catalog_campaign_mismatch')
+    section = 'Высшее образование - Бакалавриат' if level == '03' else 'Высшее образование - Специалитет'
+    table_rows = [list(map(_friend_b_cells, table.find_all('tr')))
+                  for table in doc.select('table[id="priem_kol_mest_table"]')]
+    matching = [rows for rows in table_rows if len(rows) > 2 and rows[2] == (section,)]
+    if not matching:
+        raise ValueError('catalog_incomplete_document')
+    if len(matching) != 1 or matching[0][1] != (
+        'Всего по КЦП', 'Основные места', 'Целевая квота', 'Особая квота', 'Отдельная квота',
+    ):
+        raise ValueError('catalog_source_structure_changed')
+    directions = {}
+    for row in matching[0][3:]:
+        if len(row) != 11:
+            raise ValueError('catalog_source_structure_changed')
+        _, _, direction, label, *values = row
+        code, _, title = direction.partition(' ')
+        if (not re.fullmatch(rf'\d{{2}}\.{level}\.\d{{2}}', code)
+                or not title or label not in SUSU_FORMS):
+            raise ValueError('catalog_source_structure_changed')
+        directions.setdefault((code, title), []).append((SUSU_FORMS[label], *map(_ncsa_slots, values)))
+    records = []
+    for (code, title), programmes in directions.items():
+        stated_totals = {row[1] for row in programmes}
+        if (len(stated_totals) != 1
+                or sum((row[2] or 0) + (row[-1] or 0) for row in programmes) not in stated_totals
+                or len({row[0] for row in programmes}) != len(programmes)):
+            continue
+        for row_form, _, budget, general, target, special, separate, paid in programmes:
+            if row_form != form or not (budget or paid):
+                continue
+            if (budget or 0) != sum(x or 0 for x in (general, target, special, separate)):
+                continue
+            record = _friend_b_program(code, title, form, budget, paid,
+                                       separate, special, target)
+            _attach_place_groups(record, review, code, form, title, general=general,
+                                 special=special, separate=separate, target=target, paid=paid)
+            records.append(record)
+    if not records:
+        raise ValueError('catalog_incomplete_document')
+    return records
+
+
+def belgau_places_2026(doc, review):
+    return _dated_vikon_places_2026(doc, review, 'miccedu-1675',
+                                   'Приемная кампания на 2026/2027 учебный год')
+
+
+def bashgmu_places_2026(doc, review):
+    return _dated_vikon_places_2026(doc, review, 'miccedu-1731',
+                                   'Приемная кампания на 2026-2027 учебный год')
+
+
+EXTRACTORS['belgau-places-2026-v1'] = belgau_places_2026
+EXTRACTORS['bashgmu-places-2026-v1'] = bashgmu_places_2026
+
+
 def togu_places_2026(doc, review):
     """Pacific National University's official 2026 bachelor/specialist places.
 
