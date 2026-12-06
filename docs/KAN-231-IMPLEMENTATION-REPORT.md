@@ -64,8 +64,8 @@
 | PR | SHA перепроверки |
 | --- | --- |
 | #62 | `7f40ac1b2fdcd73d1dfc0784cf3908b8e79a9ab5` |
-| #63 | `92eb1c1d8b8db3d023c1b3a3a4671ff2a4403cb8` |
-| #64 | `15f6198aa257313896461854ebddb8a311721881` |
-| #65 | `a1061943bc9532286fbf94ce3df9cf347ac9bf20` |
-| #66 | `4a8f8936a416af4551f8a68c00b6115fdf0595d5` |
+| #63 | `a9ffe0c0873254d4031133fcc8802df4141f17f6` |
+| #64 | `f5f0843d051a0a8a4c43bf8293a806b3e0cbf58d` |
+| #65 | `c0a85d71030a22e01b5a76d270dd3bd8a3fcca5e` |
+| #66 | `0284cc8443ca21738b5691f0883316b87d0b9131` |
 | #67 | `6a4bd8b9e65701d07153283c6409d02c9c69c374` (код браузерной проверки), [Checks последнего SHA](https://github.com/deylon999/admitflow/pull/67/checks) |
