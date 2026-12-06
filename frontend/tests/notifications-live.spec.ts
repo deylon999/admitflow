@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { clock, login, register } from './auth-live-support';
+import favoritePrograms from '../../shared/favorites-reviewed.json' with { type: 'json' };
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 const center = '/app/notifications';
@@ -42,6 +43,10 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     const first = 'notification-primary@example.org', second = 'notification-secondary@example.org';
     await register(page, first);
     await login(page, first);
+    const program = favoritePrograms[0];
+    await page.goto('/programs/' + program.id);
+    await page.getByRole('button', { name: 'В избранное: ' + program.title, exact: true }).click();
+    expect(await (await page.request.get(api + '/account/notification-subscriptions')).json()).toEqual([]);
     await page.goto('/app/competitions/group-1');
     await page.getByRole('button', { name: 'Подписаться на уведомления' }).click();
     await expect(page.getByRole('button', { name: 'Отключить уведомления' })).toBeVisible();
@@ -71,9 +76,9 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     expect(filtered.searchParams.get('objectId')).toBe('group-1');
     expect(filtered.searchParams.get('eventType')).toBe('snapshot_added');
     expect([...filtered.searchParams.keys()].sort()).toEqual(['createdFrom', 'createdThrough', 'eventType', 'objectId', 'objectType']);
-    await page.goBack();
+    await page.evaluate(() => history.back());
     await expect(page.getByRole('heading', { name: 'Уведомлений пока нет' })).toBeVisible();
-    await page.goForward();
+    await page.evaluate(() => history.forward());
     await expect(cards(page)).toHaveCount(2);
     await expect(cards(page).first().getByRole('link', { name: 'Synthetic group' })).toHaveAttribute('href', '/app/competitions/group-1');
 
