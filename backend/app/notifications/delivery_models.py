@@ -13,6 +13,7 @@ class NotificationPreferences(Base):
     __tablename__ = 'notification_preferences'
     __table_args__ = (
         CheckConstraint("frequency IN ('off','instant','daily')", name='notification_preference_frequency'),
+        CheckConstraint("email_enabled OR frequency = 'off'", name='notification_preference_disabled_frequency'),
         CheckConstraint("(email_enabled AND frequency <> 'off' AND email_since IS NOT NULL)"
                         " OR (NOT email_enabled AND email_since IS NULL)", name='notification_preference_email'),
     )

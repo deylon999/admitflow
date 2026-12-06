@@ -29,7 +29,9 @@ class PreferencesWrite(CamelModel):
 
     @model_validator(mode='after')
     def email_frequency(self):
-        if self.email_enabled and self.frequency == 'off':
+        if not self.email_enabled:
+            self.frequency = 'off'
+        elif self.frequency == 'off':
             raise ValueError('email_frequency_required')
         return self
 

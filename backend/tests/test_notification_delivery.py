@@ -2,14 +2,17 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlsplit
+from threading import Event
 
 from fastapi.testclient import TestClient
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
 from account_support import HEADERS, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
 from app.auth.account_mail import MailTimeoutError
+from app.auth.accounts import AccountUser
 from app.config import Settings
 from app.notifications.delivery import claim_batch, deliver, run_once, stage_email
 from app.notifications.delivery_models import NotificationDelivery, NotificationMailAttempt, NotificationMailBatch
@@ -192,7 +195,6 @@ def test_rate_limit_and_expired_worker_claim(auth_client, postgres_engine, prepa
 
 @pytest.mark.parametrize('change', ['revoke', 'delete', 'unverified', 'unsubscribe'])
 def test_delivery_rechecks_authorization_after_claim(auth_client, auth_app, postgres_engine, prepared, change):
-    from app.auth.accounts import AccountUser
     permit(auth_client)
     now = datetime.now(timezone.utc) + timedelta(seconds=1)
     news(postgres_engine, prepared, now, change)
@@ -229,3 +231,29 @@ def test_delivery_rechecks_authorization_after_claim(auth_client, auth_app, post
         assert deliver(db, claim, box, lambda: now) == 'suppressed'
     assert deliveries(postgres_engine) == [('suppressed', 'authorization_changed')]
     assert box.messages == []
+
+
+def test_in_flight_smtp_serializes_a_concurrent_owner_write(auth_client, postgres_engine, prepared):
+    permit(auth_client)
+    now = datetime.now(timezone.utc) + timedelta(seconds=1)
+    news(postgres_engine, prepared, now, 'lock-measurement')
+    entered, release = Event(), Event()
+
+    class HeldTransport(Mailbox):
+        def send(self, recipient, batch, events, now):
+            entered.set()
+            assert release.wait(5)
+            super().send(recipient, batch, events, now)
+
+    transport = HeldTransport()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(run_once, postgres_engine, transport, clock=lambda: now)
+        try:
+            assert entered.wait(5)
+            with Session(postgres_engine) as db, pytest.raises(DBAPIError) as error:
+                db.execute(text("SET LOCAL lock_timeout = '250ms'"))
+                db.execute(select(AccountUser.id).with_for_update())
+            assert error.value.orig.sqlstate == '55P03'
+        finally:
+            release.set()
+        assert future.result(timeout=5) == 'sent'

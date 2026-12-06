@@ -1,12 +1,20 @@
 """PostgreSQL regression tests for the notification center contract."""
 from datetime import datetime, timedelta, timezone
+import hashlib
 
 from fastapi.testclient import TestClient
+from sqlalchemy import event, select
+from sqlalchemy.orm import Session
 import pytest
 
 from account_support import HEADERS, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
 from test_notification_delivery import PREFERENCES, news, permit, prepared  # noqa: F401
-from test_notification_events import EVENTS, sign_in
+from app.auth.accounts import AccountUser
+from app.notifications.models import NotificationSubscription
+from app.program_catalog_import import import_document
+from app.sources.storage import RawStore
+from test_notification_events import EVENTS, SUBSCRIPTIONS, sign_in
+from test_program_catalog_import import source
 
 pytestmark = pytest.mark.postgres
 
@@ -47,3 +55,46 @@ def test_reset_preferences_requires_csrf_and_preserves_cleared_history(auth_clie
     assert auth_client.get(EVENTS).json()['items'] == []
     news(postgres_engine, prepared, now + timedelta(minutes=1), 'after-clear')
     assert auth_client.get(EVENTS + '/unread-count').json() == {'unreadCount': 1}
+
+
+
+def test_subscription_titles_are_current_scoped_and_loaded_in_batches(auth_client, auth_app, postgres_engine, prepared, tmp_path):
+    body, review = source()
+    title = ('Example Fashion ' + 'Long synthetic catalogue title ' * 3).strip()
+    body = body.replace(b'Example Fashion', title.encode())
+    review['original_sha256'] = hashlib.sha256(body).hexdigest()
+    review['programs'][0]['title'] = title
+    assert import_document(postgres_engine, review, body, RawStore(tmp_path/'titles'))['outcome'] == 'published'
+    public_id = auth_client.get('/api/v1/catalog/programs', params={'q': 'Example Fashion'}).json()['items'][0]['id']
+    added = auth_client.post(SUBSCRIPTIONS, headers=csrf(auth_client), json={
+        'objectType': 'program', 'objectId': public_id, 'eventTypes': ['snapshot_added'],
+    })
+    assert added.status_code == 200 and added.json()['displayTitle'] == title.strip()
+
+    def read_titles():
+        statements = []
+        def count(_conn, _cursor, statement, _params, _context, _many):
+            statements.append(statement)
+        event.listen(postgres_engine, 'before_cursor_execute', count)
+        try:
+            rows = auth_client.get(SUBSCRIPTIONS).json()
+        finally:
+            event.remove(postgres_engine, 'before_cursor_execute', count)
+        return {row['objectId']: row['displayTitle'] for row in rows}, len(statements)
+
+    before, initial_queries = read_titles()
+    assert before == {'group-1': 'Synthetic group', public_id: title.strip()}
+    with Session(postgres_engine) as db, db.begin():
+        owner = db.scalar(select(AccountUser.id))
+        now = datetime.now(timezone.utc)
+        for i in range(12):
+            db.add(NotificationSubscription(user_id=owner, object_type='competition_group',
+                                            object_id=f'removed-{i}', event_types=['snapshot_added'],
+                                            created_at=now, eligible_since=now))
+    after, new_queries = read_titles()
+    assert after == before | {f'removed-{i}': None for i in range(12)}
+    assert new_queries == initial_queries
+
+    with TestClient(auth_app, client=('192.0.2.77', 5000)) as other:
+        sign_in(other, auth_app, 'notification-other-label@example.org')
+        assert other.get(SUBSCRIPTIONS).json() == []
