@@ -153,7 +153,7 @@ async function performRequest<T>(path: string, decode: Decoder<T>, init: Request
             throw new ApiError(response.status, message, sessionBound(path), code, retryAfter);
         }
         if (expectedStatus !== undefined && response.status !== expectedStatus) invalid();
-        if ((method === 'DELETE' || sessionWrite) && response.status !== 204) invalid();
+        if ((sessionWrite || (method === 'DELETE' && expectedStatus === undefined)) && response.status !== 204) invalid();
         let value: unknown = null;
         if (response.status !== 204) {
             if (response.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') throw new ApiError(502, 'Сервер вернул некорректные данные.');
