@@ -22,7 +22,7 @@ async function publish(value: '4' | '5' | 'guest') {
 }
 
 async function csrf(page: Page) {
-    const result = await page.request.get(api + '/auth/csrf');
+    const result = await page.request.get(api + '/auth/csrf', { headers });
     expect(result.status()).toBe(200);
     return { ...headers, 'X-CSRF-Token': (await result.json()).csrfToken };
 }
