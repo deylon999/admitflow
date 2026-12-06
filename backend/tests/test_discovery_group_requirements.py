@@ -103,6 +103,14 @@ def test_best_group_determines_personal_status_and_scope(auth_client, auth_app, 
     }
     assert ranks[groups['unknown']['id']]['status'] == 'unknown'
     assert ranks[groups['unknown']['id']]['matchedGroupId'] == groups['unknown']['groups'][1]
+    scoped = auth_client.get(PERSONAL, params=query | {'q': 'Group Discovery unknown', 'subject': 'math'}).json()
+    assert scoped['ranking'][0]['status'] == 'ineligible'
+    revealed = auth_client.get(PERSONAL, params=query | {'q': 'Group Discovery unknown', 'subject': 'math',
+                                                       'includeUnverified': True, 'excludeIneligible': True}).json()
+    assert revealed['ranking'][0]['status'] == 'unknown'
+    hidden = auth_client.get(PERSONAL, params=query | {'q': 'Group Discovery unknown', 'subject': 'math',
+                                                     'excludeIneligible': True}).json()
+    assert (hidden['total'], hidden['hiddenWithoutRequirements']) == (0, 1)
     assert ranks[groups['partial']['id']]['status'] == 'unknown'
     assert ranks[groups['partial']['id']]['requirements'] == 'partial'
     assert ranks[groups['mismatched']['id']]['requirements'] == 'missing'
