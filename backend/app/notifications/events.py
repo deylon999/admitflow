@@ -4,7 +4,7 @@ import json
 from urllib.parse import urlsplit, urlunsplit
 from uuid import NAMESPACE_URL, uuid5
 
-from sqlalchemy import and_, select
+from sqlalchemy import and_, inspect, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import aliased
@@ -113,7 +113,11 @@ def source_failed(db, source, snapshot, code, *, check_id, now):
 
 
 def publish_programs(db, document, revision, previous, *, now):
-    if revision.verification_status != 'verified':
+    # The importer also prepares populated databases at historical revisions.
+    # Start recording events only after the journal migration is installed.
+    if revision.verification_status != 'verified' or not inspect(db.connection()).has_table(
+        NotificationEvent.__tablename__
+    ):
         return
     old = aliased(ProgramCatalogFact)
     current = ProgramCatalogFact
