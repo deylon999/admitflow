@@ -22,20 +22,33 @@ ADDITIONAL_URL = ('https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski
 ADDITIONAL_HEADER = ['№', 'Уникальный код', 'Сумма баллов', 'Вид документа', 'Представление приказа',
                      'Без вступительных испытаний', 'Текущий оригинал из ЕПГУ',
                      'Дата подачи заявления', 'Номер заявления', '', '']
-GROUP = re.compile(r'Конкурсная группа - (\d{2}\.0[35]\.\d{2})(_.+_Очно_Бюджет(?:_Доп)?)')
+STANDARD_ORDERS = {
+    DIGEST: (URL, ORDER, 'full-time', ('Очно',), 32),
+    '2b5dc70470616ddc46a0883e8b788971b444016c333bc810898625b57f237cc1': (
+        URL.replace('/ochno.htm', '/ochno-zaochno.htm'), '№ 1876 от 09.08.2024',
+        'part-time', ('Очно-Заочно', 'Очно-Заочная'), 2,
+    ),
+    '034b335f0890694ff4fce2c2c7829d1cd8556c7714d60a55530573cc04a69a43': (
+        URL.replace('/ochno.htm', '/zaochno.htm'), '№ 1877 от 09.08.2024',
+        'extramural', ('Заочно', 'Заочная'), 9,
+    ),
+}
+GROUP = re.compile(r'Конкурсная группа - (\d{2}\.0[35]\.\d{2})(_.+)_([^_]+)_Бюджет(_Доп)?')
 COUNTS = re.compile(r'Всего мест: (\d+)\. Зачислено: (\d+)\. К зачислению: (\d+)\.')
 
 
 def extract(raw):
     digest = sha256(raw).hexdigest()
-    if digest == DIGEST:
-        url, order, date = URL, ORDER, '2024-08-09'
+    if digest in STANDARD_ORDERS:
+        url, order, study_form, form_labels, expected_groups = STANDARD_ORDERS[digest]
+        date = '2024-08-09'
         header, header_index, count_index, order_index = HEADER, 9, 7, 5
-        additional, expected_groups = False, 32
+        additional = False
     elif digest == ADDITIONAL_DIGEST:
         url, order, date = ADDITIONAL_URL, '№ 1967 от 28.08.2024', '2024-08-28'
         header, header_index, count_index, order_index = ADDITIONAL_HEADER, 8, 6, 4
         additional, expected_groups = True, 7
+        study_form, form_labels = 'full-time', ('Очно',)
     else:
         raise ValueError('Original SHA-256 mismatch')
     document = BeautifulSoup(raw, 'html.parser')
@@ -50,11 +63,11 @@ def extract(raw):
         candidates = rows[header_index + 1:]
         title = GROUP.fullmatch(rows[4][0])
         counts = COUNTS.fullmatch(rows[count_index][0])
-        if (not title or title[2].endswith('_Доп') != additional or not counts
+        if (not title or bool(title[4]) != additional or title[3] not in form_labels or not counts
                 or rows[5][0] != 'Основание поступления - Бюджетная основа'
                 or (not additional and rows[2][0] != 'Дата формирования - 09.08.2024. Время формирования - 12:47:00.')):
             raise ValueError(f'Unexpected group metadata: {i}')
-        published_name = title[1] + title[2]
+        published_name = title[0].removeprefix('Конкурсная группа - ')
         if published_name in groups:
             raise ValueError(f'Duplicate competition group: {i}')
         groups.add(published_name)
@@ -73,7 +86,7 @@ def extract(raw):
 
     if len(records) != expected_groups:
         raise ValueError('Unexpected group count')
-    return dict(universityId='miccedu-1', year=2024, studyForm='full-time', funding='budget',
+    return dict(universityId='miccedu-1', year=2024, studyForm=study_form, funding='budget',
                 orderNumber=order.split()[1], orderDate=date,
                 source=dict(url=url, sha256=digest), records=records,
                 coverage=dict(groups=len(records), enrolled=sum(row['enrolledByOrder'] for row in records)),

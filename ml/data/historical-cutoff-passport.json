@@ -70,6 +70,32 @@
       ]
     },
     {
+      "path": "adyg-enrollment/order-1876-2024.json",
+      "sha256": "13d33eda312efe28802b4016964d897fe7068459fff7f39faeebd02eace28eed",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1877-2024.json",
+      "sha256": "327d257be1edef344b7beafb599b9baf635e9e3e116d32c2437680b12d76d43e",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
       "path": "adyg-enrollment/order-1967-2024.json",
       "sha256": "398921f5a8ad5936bb069d63909bf089459513055019ecaf37ec3562f92db9cb",
       "universityId": "miccedu-1",

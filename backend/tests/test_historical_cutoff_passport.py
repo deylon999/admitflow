@@ -31,3 +31,14 @@ def test_adyg_orders_keep_additional_competitions_separate():
     names = {row['competitionGroup'] for row in additional['records']}
     assert len(names) == 7 and all(name.endswith('_Доп') for name in names)
     assert names.isdisjoint(row['competitionGroup'] for row in initial['records'])
+
+
+def test_adyg_part_time_and_extramural_orders_preserve_study_form():
+    folder = passport.ROOT / 'adyg-enrollment'
+    part_time = json.loads((folder / 'order-1876-2024.json').read_bytes())
+    extramural = json.loads((folder / 'order-1877-2024.json').read_bytes())
+    assert part_time['studyForm'] == 'part-time'
+    assert extramural['studyForm'] == 'extramural'
+    assert part_time['coverage'] == {'groups': 2, 'enrolled': 33}
+    assert extramural['coverage'] == {'groups': 9, 'enrolled': 97}
+    assert len({row['competitionGroup'] for order in (part_time, extramural) for row in order['records']}) == 11
