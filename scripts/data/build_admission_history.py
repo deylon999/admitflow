@@ -23,6 +23,7 @@ Usage:
 """
 import argparse
 from collections import Counter, defaultdict
+from datetime import datetime
 import csv
 import gzip
 import hashlib
@@ -231,6 +232,7 @@ def passport(rows, meta, *, heads):
         grain='university x admission year (head organisations of the 2025 monitoring catalog)',
         dataYearRule=dict(rule='admission_year = edition - 1', evidence=DATA_YEAR_EVIDENCE),
         leakageRule=dict(rule=f'for campaign T use only admission_year <= T - {PUBLICATION_LAG_YEARS}',
+                         datedRule='For a dated prediction, require an aware capture timestamp strictly before as_of.',
                          reason='Edition 2025 (admission 2024) was published on 03.02.2026; data of a campaign appears in the next edition, published the year after.'),
         capture=dict(sha256=meta['captureSha256'], fetchedFrom=meta['fetched'][0] if meta['fetched'] else None,
                      fetchedTo=meta['fetched'][1] if meta['fetched'] else None, pages=meta['pages'],
@@ -296,11 +298,24 @@ def write(capture, *, originals=None):
     return to_csv(rows), (json.dumps(card, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
-def training_rows(rows, campaign_year):
-    """Rows a model for the campaign of `campaign_year` may see: published before that campaign."""
+def training_rows(rows, campaign_year, *, as_of=None):
+    """Apply the publication lag and, when dated, require evidence before prediction."""
     if type(campaign_year) is not int:
         raise TypeError('campaign_year must be an int')
-    return [r for r in rows if int(r['admission_year']) <= campaign_year - PUBLICATION_LAG_YEARS]
+    if as_of is not None and (not isinstance(as_of, datetime) or as_of.utcoffset() is None):
+        raise ValueError('as_of must be a timezone-aware datetime')
+    eligible = [r for r in rows if int(r['admission_year']) <= campaign_year - PUBLICATION_LAG_YEARS]
+    if as_of is None:
+        return eligible
+    result = []
+    for row in eligible:
+        try:
+            fetched = datetime.fromisoformat(row['fetched_at'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if fetched.utcoffset() is not None and fetched < as_of:
+            result.append(row)
+    return result
 
 
 def main(argv=None):

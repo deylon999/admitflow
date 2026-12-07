@@ -189,3 +189,19 @@ def test_passport_exposes_campaign_denominator_and_score_coverage(tmp_path):
         assert report['recordedPages'] == sum(item['edition'] == edition for item in items)
         assert report['notCaptured'] + report['recordedPages'] == report['denominator']
         assert 0 <= report['universitiesWithScore'] <= report['outcomes'].get('parsed', 0)
+
+
+def test_dated_training_rejects_late_or_unproven_evidence():
+    from datetime import datetime, timezone
+
+    cutoff = datetime(2026, 12, 8, tzinfo=timezone.utc)
+    rows = [
+        {'admission_year': 2024, 'fetched_at': '2026-12-07T10:00:00+00:00'},
+        {'admission_year': 2024, 'fetched_at': '2026-12-08T03:00:00+03:00'},
+        {'admission_year': 2024, 'fetched_at': '2026-12-07T10:00:00'},
+        {'admission_year': 2024},
+        {'admission_year': 2025, 'fetched_at': '2026-12-07T10:00:00+00:00'},
+    ]
+    assert history.training_rows(rows, 2026, as_of=cutoff) == rows[:1]
+    with pytest.raises(ValueError, match='timezone-aware'):
+        history.training_rows(rows, 2026, as_of=cutoff.replace(tzinfo=None))

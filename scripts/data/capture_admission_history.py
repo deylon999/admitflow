@@ -67,10 +67,9 @@ def store_original(directory, body, digest):
 
 def record(registry_id, edition, fetch, *, originals=None):
     url = PAGE.format(edition=edition, id=registry_id)
-    row = dict(registryId=registry_id, edition=edition, url=url, fetchedAt=datetime.now(timezone.utc).isoformat(),
-               status=None, bytes=0, sha256=None, info=None, edu=None, result=None)
     status, body = fetch(url)
-    row['status'] = status
+    row = dict(registryId=registry_id, edition=edition, url=url, fetchedAt=datetime.now(timezone.utc).isoformat(),
+               status=status, bytes=0, sha256=None, info=None, edu=None, result=None)
     if status == 200:
         row.update(bytes=len(body), sha256=hashlib.sha256(body).hexdigest(), **extract(body))
         if originals is not None:
