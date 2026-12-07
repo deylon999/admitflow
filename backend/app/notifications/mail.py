@@ -16,7 +16,7 @@ LABELS = {'snapshot_added': 'Опубликованы конкурсные да�
 class NotificationMailer:
     def __init__(self, config):
         self.config = config
-        self.available = bool(config.auth_enabled and config.smtp_host)
+        self.available = config.notification_smtp_configured
 
     def send(self, recipient, batch, events, now):
         message = EmailMessage()

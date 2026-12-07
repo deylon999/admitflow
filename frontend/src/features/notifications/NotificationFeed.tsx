@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { navigate } from '../../app/navigation';
 import { RouteLink } from '../../app/RouteLink';
-import { program } from '../../catalog/decode';
 import { programPath } from '../../catalog/parts';
 import { useSubmission } from '../auth/useSubmission';
-import { competition } from '../competitions/decode';
 import { subscriptions as guestSubscriptions } from '../watchlist/decode';
 import { retryAccount } from '../../shared/account';
 import { ApiError } from '../../shared/api';
@@ -13,7 +11,7 @@ import { ResourceState } from '../../shared/ResourceState';
 import { Action, EmptyMessage, PageTitle, Pill, Surface } from '../../shared/UI';
 import { useAccount } from '../../shared/useAccount';
 import { decodeFilters, encodeFilters, type Filters } from './notificationFilters';
-import { clearHistory, eventLabels, eventTypes, feedPath, GUEST_QUERY_LIMIT, guestFeedPath, guestPage, guestSession, page,
+import { clearHistory, eventLabels, eventTypes, feedPath, GUEST_QUERY_LIMIT, guestFeedPath, guestPage, guestSession, page, publicTypes,
     queryGuestPage, readAll, readOne, stableId, subscriptions, subscriptionsPath, unreadCount, type GuestRead, type Notice } from './notificationApi';
 
 type Owner = { kind: 'guest' | 'account'; key: string };
@@ -82,13 +80,11 @@ function useGuestRead(owner: Owner) {
 const stamp = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
 function NoticeObject({ notice }: { notice: Notice }) {
     const isProgram = notice.objectType === 'program';
-    const id = encodeURIComponent(notice.objectId);
-    const programInfo = useResource('catalog/programs/' + id, program, isProgram ? notice.objectId : null);
-    const groupInfo = useResource('competitions/' + id, competition, isProgram ? null : notice.objectId);
-    if (isProgram && programInfo.data?.id === notice.objectId) return <RouteLink to={programPath(notice.objectId)}>{programInfo.data.title}</RouteLink>;
-    if (!isProgram && groupInfo.data?.groupId === notice.objectId) return <RouteLink to={'/app/competitions/' + id}>{groupInfo.data.title}</RouteLink>;
-    const resource = isProgram ? programInfo : groupInfo;
-    return <span>{isProgram ? 'Программа' : 'Конкурсная группа'} · {notice.objectId}{resource.error ? ' · сейчас недоступна' : ''}</span>;
+    if (notice.objectTitle) {
+        const path = isProgram ? programPath(notice.objectId) : '/app/competitions/' + encodeURIComponent(notice.objectId);
+        return <RouteLink to={path}>{notice.objectTitle}</RouteLink>;
+    }
+    return <span>{isProgram ? 'Программа' : 'Конкурсная группа'} · {notice.objectId} · сейчас недоступна</span>;
 }
 
 const facts = [
@@ -156,7 +152,7 @@ function FilterForm({ owner, filters }: { owner: Owner; filters: Filters }) {
     }
     return <Surface title="Фильтры"><form className="af-notice-filters" onSubmit={apply}>
         <label className="af-field"><span>Тип события</span><select name="eventType" defaultValue={filters.eventType}>
-            <option value="">Все события</option>{eventTypes.map(type => <option value={type} key={type}>{eventLabels[type]}</option>)}
+            <option value="">Все события</option>{(owner.kind === 'account' ? publicTypes : eventTypes).map(type => <option value={type} key={type}>{eventLabels[type]}</option>)}
         </select></label>
         <label className="af-field"><span>Тип объекта</span><select name="objectType" defaultValue={filters.objectType}>
             <option value="">Все объекты</option><option value="program">Программы</option><option value="competition_group">Конкурсные группы</option>
@@ -203,7 +199,7 @@ function Feed({ owner, filters }: { owner: Owner; filters: Filters }) {
         <FilterForm owner={owner} filters={filters} />
         {account && counter.error ? <p role="alert">Не удалось загрузить счётчик. <button className={button} type="button" onClick={counter.retry}>Повторить</button></p>
             : !account && !state.complete ? <p>Точный счётчик недоступен. Отметьте всю историю прочитанной, чтобы восстановить счётчик.</p>
-            : unread !== undefined && !resource.error ? <p>Непрочитанных <b>{unread}</b></p>
+            : unread !== undefined && !resource.error ? <p>Всего непрочитанных <b>{unread}</b></p>
             : resource.loading || counter.loading ? <p role="status">Загружаем счётчик…</p> : null}
         <div className="af-notice-actions">
             <button type="button" className={button} disabled={submission.busy || resource.loading || (account ? !unread : !guestList.data?.latestId || unread === 0)} onClick={() => {
@@ -258,7 +254,7 @@ function Summary({ owner }: { owner: Owner }) {
     const error = list.error ?? count.error;
     const unread = account ? count.data : state.complete ? guestList.data?.unreadCount : undefined;
     return <ResourceState error={error} loading={list.loading || count.loading} retry={() => { list.retry(); count.retry(); }}>
-        {list.data && <>{unread !== undefined ? <p>Непрочитанных <b>{unread}</b></p> : !account && !state.complete && <p>Точный счётчик недоступен.</p>}
+        {list.data && <>{unread !== undefined ? <p>Всего непрочитанных <b>{unread}</b></p> : !account && !state.complete && <p>Точный счётчик недоступен.</p>}
             {list.data.items.length ? <ul>{list.data.items.map(item =>
                 <li key={item.id}><time dateTime={item.createdAt}>{stamp.format(new Date(item.createdAt))}</time> · {eventLabels[item.eventType]}</li>)}</ul>
                 : <p>Уведомлений пока нет.</p>}</>}

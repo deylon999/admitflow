@@ -7,7 +7,8 @@ from sqlalchemy import event, select
 from sqlalchemy.orm import Session
 import pytest
 
-from account_support import HEADERS, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
+from account_support import csrf, postgres_engine  # noqa: F401
+from notification_account_support import HEADERS, ORIGIN, smtp_app, smtp_client as auth_client  # noqa: F401
 from test_notification_delivery import PREFERENCES, news, permit, prepared  # noqa: F401
 from app.auth.accounts import AccountUser
 from app.notifications.models import NotificationSubscription
@@ -19,7 +20,7 @@ from test_program_catalog_import import source
 pytestmark = pytest.mark.postgres
 
 
-def test_filters_apply_before_pagination_and_keep_the_owner_scope(auth_client, auth_app, postgres_engine, prepared):
+def test_filters_apply_before_pagination_and_keep_the_owner_scope(auth_client, smtp_app, postgres_engine, prepared):
     day = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
     for index, offset in enumerate((timedelta(), timedelta(hours=23), timedelta(days=1))):
         news(postgres_engine, prepared, day + offset, str(index))
@@ -34,8 +35,8 @@ def test_filters_apply_before_pagination_and_keep_the_owner_scope(auth_client, a
     assert auth_client.get(EVENTS, params=params | {'objectId': 'unavailable'}).json()['items'] == []
     for invalid in ({'createdFrom': '2026-02-29'}, {'objectId': 'private/member'}, {'createdFrom': '9999-12-31'}):
         assert auth_client.get(EVENTS, params=params | invalid).status_code == 422
-    with TestClient(auth_app, client=('192.0.2.77', 5000)) as other:
-        sign_in(other, auth_app, 'notification-other-filter@example.org')
+    with TestClient(smtp_app, base_url=ORIGIN, client=('192.0.2.77', 5000)) as other:
+        sign_in(other, smtp_app, 'notification-other-filter@example.org')
         assert other.get(EVENTS, params=params).json()['items'] == []
         assert other.get(EVENTS, params=params | {'before': first['nextCursor']}).status_code == 404
 
@@ -58,7 +59,7 @@ def test_reset_preferences_requires_csrf_and_preserves_cleared_history(auth_clie
 
 
 
-def test_subscription_titles_are_current_scoped_and_loaded_in_batches(auth_client, auth_app, postgres_engine, prepared, tmp_path):
+def test_subscription_titles_are_current_scoped_and_loaded_in_batches(auth_client, smtp_app, postgres_engine, prepared, tmp_path):
     body, review = source()
     title = ('Example Fashion ' + 'Long synthetic catalogue title ' * 3).strip()
     body = body.replace(b'Example Fashion', title.encode())
@@ -95,6 +96,31 @@ def test_subscription_titles_are_current_scoped_and_loaded_in_batches(auth_clien
     assert after == before | {f'removed-{i}': None for i in range(12)}
     assert new_queries == initial_queries
 
-    with TestClient(auth_app, client=('192.0.2.77', 5000)) as other:
-        sign_in(other, auth_app, 'notification-other-label@example.org')
+    with TestClient(smtp_app, base_url=ORIGIN, client=('192.0.2.77', 5000)) as other:
+        sign_in(other, smtp_app, 'notification-other-label@example.org')
         assert other.get(SUBSCRIPTIONS).json() == []
+
+
+def test_feed_loads_card_titles_with_a_constant_query_budget(auth_client, postgres_engine, prepared):
+    now = datetime.now(timezone.utc)
+    for index in range(20):
+        news(postgres_engine, prepared, now + timedelta(seconds=index), f'feed-{index}')
+
+    def read_page(limit):
+        statements = []
+
+        def count(_conn, _cursor, statement, _params, _context, _many):
+            statements.append(statement)
+
+        event.listen(postgres_engine, 'before_cursor_execute', count)
+        try:
+            response = auth_client.get(EVENTS, params={'limit': limit})
+        finally:
+            event.remove(postgres_engine, 'before_cursor_execute', count)
+        assert response.status_code == 200
+        items = response.json()['items']
+        assert len(items) == limit
+        assert {item['objectTitle'] for item in items} == {'Synthetic group'}
+        return len(statements)
+
+    assert read_page(1) == read_page(20)

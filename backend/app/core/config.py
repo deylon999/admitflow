@@ -23,8 +23,15 @@ class Settings:
     smtp_from: str | None = field(default=None, repr=False)
     smtp_security: str = 'starttls'
     smtp_timeout_seconds: int = 5
+    notification_lock_timeout_ms: int = 1000
+
+    @property
+    def notification_smtp_configured(self) -> bool:
+        return bool(self.auth_enabled and self.smtp_host)
 
     def __post_init__(self):
+        if type(self.notification_lock_timeout_ms) is not int or not 1 <= self.notification_lock_timeout_ms <= 5000:
+            raise RuntimeError('NOTIFICATION_LOCK_TIMEOUT_MS must be 1..5000.')
         if self.smtp_security not in ('starttls', 'ssl'):
             raise RuntimeError('SMTP_SECURITY must be starttls or ssl.')
         if type(self.smtp_port) is not int or not 1 <= self.smtp_port <= 65535:
@@ -111,5 +118,6 @@ class Settings:
             smtp_from=os.getenv('SMTP_FROM') or None,
             smtp_security=os.getenv('SMTP_SECURITY', 'starttls'),
             smtp_timeout_seconds=integer('SMTP_TIMEOUT_SECONDS', 5),
+            notification_lock_timeout_ms=integer('NOTIFICATION_LOCK_TIMEOUT_MS', 1000),
         )
         return config

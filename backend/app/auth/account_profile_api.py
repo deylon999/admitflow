@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app.auth.account_api import AuthProblem, AuthRoute, csrf_context, current_account, utc
+from app.auth.account_api import account_write_lock_timeout, AuthProblem, AuthRoute, csrf_context, current_account, utc
 from app.auth.account_discovery_models import AccountDiscoveryPreference
 from app.auth.account_profile_dto import (
     AccountConsentsRead, AccountPreferencesRead, AccountProfileRead, AccountProfileWrite,
@@ -32,7 +32,7 @@ def profile_read(db: Session, user_id: str) -> AccountProfileRead:
     )
 
 
-def install(app, database, clock):
+def install(app, database, clock, config):
     router = APIRouter(prefix='/api/v1/account', route_class=AuthRoute)
 
     def owner(db: Session, request: Request):
@@ -48,7 +48,8 @@ def install(app, database, clock):
     def replace_profile(body: AccountProfileWrite, request: Request, db: Session = Depends(database)):
         user: AccountUser = owner(db, request)
         # Keep a single writer per account without exposing or accepting an account id.
-        db.execute(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
+        with account_write_lock_timeout(db, config):
+            db.execute(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
         has_personal_data = bool(body.display_name is not None or body.city is not None
                                  or body.target_year is not None or body.exams)
         if has_personal_data and not body.consents.personal_data:
@@ -79,7 +80,8 @@ def install(app, database, clock):
     @router.delete('/profile', status_code=204, response_class=Response)
     def delete_profile(request: Request, db: Session = Depends(database)):
         user = owner(db, request)
-        db.execute(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
+        with account_write_lock_timeout(db, config):
+            db.execute(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
         db.execute(delete(AccountExamScore).where(AccountExamScore.user_id == user.id))
         revoke_email(db, user.id)
         db.execute(delete(AccountProfile).where(AccountProfile.user_id == user.id))
