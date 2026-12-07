@@ -36,6 +36,13 @@ python scripts/build_admission_history.py capture.jsonl.gz [--check]
 
 The capture itself is not committed; its SHA-256 is in the passport.
 
+To verify a limited batch, run
+`python scripts/capture_admission_history.py --editions 2025 --max-pages 20 --pause 2 --output capture.jsonl.gz`.
+Repeat with the same output to continue. Network timeouts, HTTP 408, 429 and
+5xx remain eligible for the next run. The build reports unavailable pages and
+coverage separately from rows with verified indicators.
+
+
 ## KBSU historical cutoff pilot (KAN-232)
 
 [`data/kbsu-cutoffs/cutoffs.csv`](data/kbsu-cutoffs/cutoffs.csv) contains 260

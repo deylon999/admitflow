@@ -23,6 +23,7 @@ import threading
 import time
 import sys
 from urllib.error import HTTPError
+from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -71,30 +72,65 @@ def http(url):
     return response.status, body
 
 
+def editions(value):
+    """Parse one official monitoring edition or an inclusive range."""
+    try:
+        parts = value.split('-')
+        start, end = int(parts[0]), int(parts[-1])
+        if len(parts) > 2 or not (EDITIONS[0] <= start <= end <= EDITIONS[-1]):
+            raise ValueError()
+    except ValueError:
+        raise argparse.ArgumentTypeError(f'expected an edition or range within {EDITIONS[0]}–{EDITIONS[-1]}') from None
+    return tuple(range(start, end + 1))
+
+
+def positive_count(value):
+    try:
+        count = int(value)
+        if count <= 0:
+            raise ValueError()
+        return count
+    except ValueError:
+        raise argparse.ArgumentTypeError('expected a positive page count') from None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--pause', type=float, default=0.5)
+    parser.add_argument('--editions', type=editions, default=EDITIONS)
+    parser.add_argument('--max-pages', type=positive_count, help='Limit new requests in this invocation')
     args = parser.parse_args(argv)
     heads = [r['registryId'] for r in json.loads(CATALOG.read_text(encoding='utf-8'))['institutions'] if not r['isBranch']]
     done = set()
     if args.output.exists():
         with gzip.open(args.output, 'rt', encoding='utf-8') as source:
             done = {(r['registryId'], r['edition']) for r in map(json.loads, source)}
-    todo = [(i, e) for e in sorted(EDITIONS, reverse=True) for i in heads if (i, e) not in done]
+    todo = [(i, e) for e in sorted(args.editions, reverse=True) for i in heads if (i, e) not in done]
+    todo = todo[:args.max_pages]
     lock = threading.Lock()
 
     def run(item):
-        row = record(*item, http)
-        time.sleep(args.pause)
+        try:
+            row = record(*item, http)
+            if row['status'] in (408, 429) or 500 <= row['status'] < 600:
+                return False
+        except (URLError, TimeoutError):
+            return False
+        finally:
+            time.sleep(args.pause)
         with lock, gzip.open(args.output, 'at', encoding='utf-8') as sink:
             sink.write(json.dumps(row, ensure_ascii=False) + '\n')
+        return True
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        for count, _ in enumerate(pool.map(run, todo), 1):
+        stored = 0
+        for count, written in enumerate(pool.map(run, todo), 1):
+            stored += written
             if count % 100 == 0:
                 print(f'{count}/{len(todo)}', flush=True)
-    return 0
+    print(f'Attempted: {len(todo)}, saved: {stored}, retry on next run: {len(todo) - stored}', flush=True)
+    return int(stored != len(todo))
 
 
 if __name__ == '__main__':

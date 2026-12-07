@@ -114,3 +114,32 @@ def test_capture_keeps_only_the_needed_tables():
     values, _ = history.parse_edu(row['edu'])
     assert values == history.parse_edu(sample['edu'])[0]
     assert capture.record('1', 2025, lambda url: (404, b''))['edu'] is None
+
+
+def test_capture_resumes_transient_failures_with_edition_and_page_limits(tmp_path, monkeypatch):
+    import gzip
+    from scripts.data import capture_admission_history as job
+
+    catalog = tmp_path / 'catalog.json'
+    catalog.write_text(json.dumps({'institutions': [
+        {'registryId': '1', 'isBranch': False}, {'registryId': '2', 'isBranch': False},
+    ]}))
+    monkeypatch.setattr(job, 'CATALOG', catalog)
+    response_codes = iter([503, 404, 404])
+    requests = []
+
+    def fetch(url):
+        requests.append(url)
+        return next(response_codes), b''
+
+    monkeypatch.setattr(job, 'http', fetch)
+    path = tmp_path / 'history.jsonl.gz'
+    args = ['--output', str(path), '--editions', '2024', '--max-pages', '1', '--pause', '0']
+    assert job.main(args) == 1
+    assert not path.exists()
+    assert job.main(args) == 0
+    assert job.main(args) == 0
+    assert job.main(args) == 0
+    assert requests[0] == requests[1] and '/2024/' in requests[2]
+    with gzip.open(path, 'rt') as stream:
+        assert [row['registryId'] for row in map(json.loads, stream)] == ['1', '2']
