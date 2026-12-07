@@ -71,6 +71,32 @@
       ]
     },
     {
+      "path": "adyg-enrollment/order-1727-2023.json",
+      "sha256": "fe94e907b1be2ea27c4b519be97e4d6e6681986ec2cce030d5f71b7e782990e5",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2023
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The table does not give stable group IDs or seat counts.",
+        "The original contains applicant codes and is held outside Git."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1738-2023.json",
+      "sha256": "c80ea91f013a6a13c6e9d2d34bd4a2a1115d6de99f80fb04da138645d064b6c0",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2023
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The table does not give stable group IDs or seat counts.",
+        "The original contains applicant codes and is held outside Git."
+      ]
+    },
+    {
       "path": "adyg-enrollment/order-1851-2024.json",
       "sha256": "f5a1d2ee2581d357bcbacd464bf2ef5df1173c96dbbeb144ac14f06401142305",
       "universityId": "miccedu-1",

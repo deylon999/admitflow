@@ -1,4 +1,4 @@
-"""Aggregate the official ASU order 1725 without publishing applicant codes."""
+"""Aggregate the official ASU 2023 budget enrollment orders without publishing applicant codes."""
 import argparse
 from hashlib import sha256
 import json
@@ -8,27 +8,41 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[2] / 'ml/data/adyg-enrollment'
-DIGEST = 'bd792d4ea7f35c2e2ab829b527e058d71a021aeff645f0a88ae99aaa25712224'
-URL = 'https://adygnet.ru/applicants/priemnaya-kampaniya-2023/spiski-zachisl/doc/1%201725.pdf'
-ORDER_MARKER = '№ 1725 от 09.08.2023'
-GROUP = re.compile(r'(\d{2}\.0[35]\.\d{2})_.+_Очно_Бюджет')
+BASE_URL = 'https://adygnet.ru/applicants/priemnaya-kampaniya-2023/spiski-zachisl/doc/'
+SOURCES = {
+    'bd792d4ea7f35c2e2ab829b527e058d71a021aeff645f0a88ae99aaa25712224': (
+        '1%201725.pdf', '1725', '2023-08-09', 'full-time', 'Очно', 30, 472,
+    ),
+    '7db84e6ffe88e69f1303b2e2f478db719940b045d7c092d20744c879f5a9ab54': (
+        '2%201727.pdf', '1727', '2023-08-09', 'extramural', 'Заочно', 5, 53,
+    ),
+    '760af25fc5bc3409533a3bf2c4ca2eafccf5a070a498a46653d24d991b5aba27': (
+        '2%201738.pdf', '1738', '2023-08-14', 'extramural', 'Заочно', 1, 2,
+    ),
+}
+
 
 
 def extract(raw):
-    if sha256(raw).hexdigest() != DIGEST:
+    digest = sha256(raw).hexdigest()
+    if digest not in SOURCES:
         raise ValueError('Original SHA-256 mismatch')
+    filename, order, date, form, published_form, groups, enrollment_rows = SOURCES[digest]
+    year, month, day = date.split('-')
+    order_marker = f'№ {order} от {day}.{month}.{year}'
+    group_pattern = re.compile(r'(\d{2}\.0[35]\.\d{2})_.+_' + published_form + '_Бюджет')
     layout = subprocess.check_output(['pdftotext', '-layout', '-nopgbrk', '-', '-'], input=raw).decode('utf-8')
     sections = re.split(r'^Конкурсная группа - ', layout, flags=re.MULTILINE)[1:]
-    if len(sections) != 30 or layout.count(ORDER_MARKER) != 472:
+    if len(sections) != groups or layout.count(order_marker) != enrollment_rows:
         raise ValueError('Unexpected group or order count')
     records = []
     skipped = 0
     for i, section in enumerate(sections, start=1):
         title, *lines = section.splitlines()
         title = title.strip()
-        programme = GROUP.fullmatch(title)
+        programme = group_pattern.fullmatch(title)
         if not programme:
-            if title != '44.03.05_Педагогическое-образование_Безопасность-жизнедеятельности-и-Физическая-':
+            if order != '1725' or title != '44.03.05_Педагогическое-образование_Безопасность-жизнедеятельности-и-Физическая-':
                 raise ValueError(f'Unexpected group title: {i}')
             skipped += 1
             continue
@@ -40,11 +54,11 @@ def extract(raw):
         scores = []
         applicant_codes = set()
         for line in lines:
-            if ORDER_MARKER not in line:
+            if order_marker not in line:
                 continue
             cells = re.split(r'\s{2,}', line.strip())
             if (len(cells) not in (9, 10) or not cells[0].isdecimal() or cells[1] in applicant_codes
-                    or cells[-1] != ORDER_MARKER or not all(c.isdecimal() for c in cells[2:-1])):
+                    or cells[-1] != order_marker or not all(c.isdecimal() for c in cells[2:-1])):
                 raise ValueError(f'Unexpected score row: group {i}')
             total, exams, *_, achievements = map(int, cells[2:-1])
             if total != exams + achievements or total <= 0:
@@ -56,8 +70,8 @@ def extract(raw):
         records.append(dict(programmeCode=programme[1], competitionGroup=title, competitionGroupId=None,
                             sourceGroup=i, seats=None, enrolledByOrder=len(scores),
                             minimumEnrolledScore=min(scores)))
-    return dict(universityId='miccedu-1', year=2023, studyForm='full-time', funding='budget',
-                orderNumber='1725', orderDate='2023-08-09', source=dict(url=URL, sha256=DIGEST),
+    return dict(universityId='miccedu-1', year=2023, studyForm=form, funding='budget',
+                orderNumber=order, orderDate=date, source=dict(url=BASE_URL + filename, sha256=digest),
                 records=records, coverage=dict(groups=len(records), enrolled=sum(r['enrolledByOrder'] for r in records),
                                                groupsWithTruncatedNames=skipped),
                 trainingEligibleRows=0,
@@ -71,8 +85,9 @@ def main():
     parser.add_argument('original', type=Path)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    output = ROOT / 'order-1725-2023.json'
-    body = (json.dumps(extract(args.original.read_bytes()), ensure_ascii=False, indent=2) + '\n').encode()
+    data = extract(args.original.read_bytes())
+    output = ROOT / f"order-{data['orderNumber']}-2023.json"
+    body = (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode()
     if args.check:
         if output.read_bytes() != body:
             parser.exit(1, 'Published order aggregate is out of date\n')

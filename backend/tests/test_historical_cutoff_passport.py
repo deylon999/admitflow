@@ -72,3 +72,12 @@ def test_adyg_2023_does_not_fill_truncated_group_or_missing_seats():
     assert order['coverage'] == {'groups': 29, 'enrolled': 460, 'groupsWithTruncatedNames': 1}
     assert order['orderDate'] == '2023-08-09'
     assert all(row['sourceGroup'] != 17 and row['seats'] is None for row in order['records'])
+
+
+def test_adyg_2023_extramural_orders_keep_dates_and_counts():
+    folder = passport.ROOT / 'adyg-enrollment'
+    for number, day, groups, enrolled in (('1727', '09', 5, 53), ('1738', '14', 1, 2)):
+        order = json.loads((folder / f'order-{number}-2023.json').read_bytes())
+        assert order['studyForm'] == 'extramural'
+        assert order['orderDate'] == f'2023-08-{day}'
+        assert order['coverage'] == {'groups': groups, 'enrolled': enrolled, 'groupsWithTruncatedNames': 0}
