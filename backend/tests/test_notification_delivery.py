@@ -3,20 +3,22 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlsplit
 from threading import Event
+from time import monotonic
 
 from fastapi.testclient import TestClient
 import pytest
-from sqlalchemy import select, text
-from sqlalchemy.exc import DBAPIError
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from account_support import HEADERS, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
+from account_support import csrf, postgres_engine  # noqa: F401
+from notification_account_support import HEADERS, ORIGIN, smtp_app, smtp_client as auth_client  # noqa: F401
 from app.auth.account_mail import MailTimeoutError
 from app.auth.accounts import AccountUser
 from app.config import Settings
-from app.notifications.delivery import claim_batch, deliver, run_once, stage_email
+from app.notifications.delivery import claim_batch, deliver, finish, run_once, stage_email
 from app.notifications.delivery_models import NotificationDelivery, NotificationMailAttempt, NotificationMailBatch
 from app.notifications.events import append_event
+from app.notifications.models import NotificationEvent
 from app.notifications.unsubscribe import unsubscribe_link
 from app.sources.storage import RawStore
 from source_helpers import NOW, seed_source
@@ -40,10 +42,10 @@ class Mailbox:
 
 
 @pytest.fixture
-def prepared(auth_client, auth_app, postgres_engine, tmp_path):
+def prepared(auth_client, smtp_app, postgres_engine, tmp_path):
     seed_source(postgres_engine)
     snapshot = publish_synthetic(postgres_engine, RawStore(tmp_path/'raw'), at=NOW)
-    sign_in(auth_client, auth_app)
+    sign_in(auth_client, smtp_app)
     assert subscribe(auth_client).status_code == 200
     return snapshot
 
@@ -68,15 +70,15 @@ def deliveries(engine):
         return [(row.status, row.reason) for row in db.scalars(select(NotificationDelivery)).all()]
 
 
-def test_account_read_clear_and_preferences_are_owner_scoped(auth_client, auth_app, postgres_engine, prepared):
+def test_account_read_clear_and_preferences_are_owner_scoped(auth_client, smtp_app, postgres_engine, prepared):
     assert auth_client.get(PREFERENCES).json()['supportsWeekly'] is False
     assert auth_client.put(PREFERENCES, headers=csrf(auth_client), json={'frequency': 'weekly'}).status_code == 422
     assert auth_client.put(PREFERENCES, headers=csrf(auth_client), json={
         'emailEnabled': True, 'frequency': 'daily',
     }).status_code == 422
-    with TestClient(auth_app, client=('192.0.2.17', 5000)) as other:
+    with TestClient(smtp_app, base_url=ORIGIN, client=('192.0.2.17', 5000)) as other:
         email = 'notification-reader@example.org'
-        sign_in(other, auth_app, email)
+        sign_in(other, smtp_app, email)
         assert subscribe(other).status_code == 200
         now = datetime.now(timezone.utc)
         for i in range(2):
@@ -108,14 +110,23 @@ def test_account_read_clear_and_preferences_are_owner_scoped(auth_client, auth_a
         assert other.get(EVENTS + '/unread-count').json() == {'unreadCount': 2}
 
 
-def test_missing_smtp_is_suppressed_without_fake_sent(auth_client, postgres_engine, prepared):
+def test_missing_smtp_defers_until_restored(auth_client, postgres_engine, prepared):
     permit(auth_client)
     now = datetime.now(timezone.utc) + timedelta(seconds=1)
     news(postgres_engine, prepared, now, 'offline')
     box = Mailbox(available=False)
-    assert run_once(postgres_engine, box, clock=lambda: now) == 'suppressed'
     assert run_once(postgres_engine, box, clock=lambda: now) == 'idle'
-    assert box.messages == [] and deliveries(postgres_engine) == [('suppressed', 'smtp_unavailable')]
+    assert run_once(postgres_engine, box, clock=lambda: now) == 'idle'
+    assert box.messages == [] and deliveries(postgres_engine) == []
+    with Session(postgres_engine) as db:
+        event_id = db.scalar(select(NotificationEvent.id).where(NotificationEvent.created_at == now))
+        assert event_id
+        assert db.scalar(select(NotificationMailBatch.id)) is None
+        assert db.scalar(select(NotificationMailAttempt.id)) is None
+    restored = Mailbox()
+    assert run_once(postgres_engine, restored, clock=lambda: now) == 'sent'
+    assert run_once(postgres_engine, restored, clock=lambda: now) == 'idle'
+    assert len(restored.messages) == 1 and restored.messages[0][2] == (event_id,)
 
 
 def test_timeout_retry_backoff_and_terminal_attempt_limit(auth_client, postgres_engine, prepared, caplog):
@@ -162,7 +173,7 @@ def test_rate_limit_and_expired_worker_claim(auth_client, postgres_engine, prepa
     with Session(postgres_engine) as db, db.begin():
         assert stage_email(db, now) == 2
     with Session(postgres_engine) as db, db.begin():
-        abandoned = claim_batch(db, now, available=True)
+        abandoned = claim_batch(db, now)
     assert run_once(postgres_engine, box, clock=lambda: now, **{rate_key: 1}) == 'idle'
     assert box.messages == []
     with Session(postgres_engine) as db, db.begin():
@@ -174,7 +185,7 @@ def test_rate_limit_and_expired_worker_claim(auth_client, postgres_engine, prepa
 
 
 @pytest.mark.parametrize('change', ['revoke', 'delete', 'unverified', 'unsubscribe'])
-def test_delivery_rechecks_authorization_after_claim(auth_client, auth_app, postgres_engine, prepared, change):
+def test_delivery_rechecks_authorization_after_claim(auth_client, smtp_app, postgres_engine, prepared, change):
     permit(auth_client)
     now = datetime.now(timezone.utc) + timedelta(seconds=1)
     news(postgres_engine, prepared, now, change)
@@ -182,7 +193,7 @@ def test_delivery_rechecks_authorization_after_claim(auth_client, auth_app, post
     with Session(postgres_engine) as db, db.begin():
         stage_email(db, now)
     with Session(postgres_engine) as db, db.begin():
-        claim = claim_batch(db, now, available=True)
+        claim = claim_batch(db, now)
     if change == 'revoke':
         assert auth_client.put(ACCOUNT + '/profile', headers=csrf(auth_client), json={}).status_code == 200
         assert auth_client.get(PREFERENCES).json()['emailEnabled'] is False
@@ -197,7 +208,7 @@ def test_delivery_rechecks_authorization_after_claim(auth_client, auth_app, post
                           public_origin='http://testserver')
         link = urlsplit(unsubscribe_link(config, claim.batch_id, now))
         token = parse_qs(link.fragment)['token'][0]
-        with TestClient(auth_app) as anonymous:
+        with TestClient(smtp_app, base_url=ORIGIN) as anonymous:
             assert anonymous.get(link.path).status_code == 200
             assert auth_client.get(PREFERENCES).json()['emailEnabled'] is True
             path = '/api/v1/notification-unsubscribe'
@@ -225,15 +236,54 @@ def test_in_flight_smtp_serializes_a_concurrent_owner_write(auth_client, postgre
             assert release.wait(5)
             super().send(recipient, batch, events, now)
 
+    headers = csrf(auth_client)
     transport = HeldTransport()
     with ThreadPoolExecutor(max_workers=1) as pool:
         future = pool.submit(run_once, postgres_engine, transport, clock=lambda: now)
         try:
             assert entered.wait(5)
-            with Session(postgres_engine) as db, pytest.raises(DBAPIError) as error:
-                db.execute(text("SET LOCAL lock_timeout = '250ms'"))
-                db.execute(select(AccountUser.id).with_for_update())
-            assert error.value.orig.sqlstate == '55P03'
+            requests = [
+                lambda: auth_client.put(ACCOUNT + '/profile', headers=headers, json={}),
+                lambda: auth_client.put(PREFERENCES, headers=headers, json={'emailEnabled': False}),
+                lambda: auth_client.get('/api/v1/auth/csrf', headers=HEADERS),
+            ]
+            for request in requests:
+                started = monotonic()
+                response = request()
+                assert response.status_code == 503 and response.json()['code'] == 'account_busy'
+                assert response.headers['Retry-After'] == '1'
+                assert 0.15 <= monotonic() - started < 1.5
+            assert auth_client.get(PREFERENCES).json()['emailEnabled'] is True
         finally:
             release.set()
         assert future.result(timeout=5) == 'sent'
+
+    assert auth_client.put(ACCOUNT + '/profile', headers=csrf(auth_client), json={}).status_code == 200
+    assert auth_client.get(PREFERENCES).json()['emailEnabled'] is False
+    news(postgres_engine, prepared, now + timedelta(seconds=1), 'after-revoke')
+    assert run_once(postgres_engine, transport, clock=lambda: now + timedelta(seconds=2)) == 'idle'
+    assert len(transport.messages) == 1
+
+
+def test_paused_worker_preserves_claims_and_does_not_replay_historical_suppression(auth_client, postgres_engine, prepared):
+    permit(auth_client)
+    now = datetime.now(timezone.utc) + timedelta(seconds=1)
+    for value in ('old', 'pending'):
+        news(postgres_engine, prepared, now, value)
+    with Session(postgres_engine) as db, db.begin():
+        stage_email(db, now)
+    with Session(postgres_engine) as db, db.begin():
+        historical = claim_batch(db, now)
+        batch = db.get(NotificationMailBatch, historical.batch_id)
+        finish(db, batch, now, 'suppressed', 'smtp_unavailable')
+    with Session(postgres_engine) as db, db.begin():
+        claim = claim_batch(db, now)
+    paused = Mailbox(available=False)
+    assert run_once(postgres_engine, paused, clock=lambda: now + timedelta(minutes=4)) == 'idle'
+    with Session(postgres_engine) as db:
+        assert db.get(NotificationMailBatch, claim.batch_id).lease_token == claim.token
+    restored = Mailbox()
+    assert run_once(postgres_engine, restored, clock=lambda: now + timedelta(minutes=4)) == 'sent'
+    assert run_once(postgres_engine, restored, clock=lambda: now + timedelta(days=8)) == 'idle'
+    assert len(restored.messages) == 1
+    assert {status for status, _ in deliveries(postgres_engine)} == {'sent', 'suppressed'}
