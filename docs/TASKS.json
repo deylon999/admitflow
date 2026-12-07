@@ -10612,7 +10612,7 @@
       "phase": "E7",
       "priority": "P1",
       "size": "L",
-      "status": "in_progress",
+      "status": "review",
       "dependsOn": [],
       "deliverables": [
         "docs/KAN-230-IMPLEMENTATION-REPORT.md"
@@ -10623,7 +10623,16 @@
       "acceptance": [
         "Подтверждённая публикация, идемпотентность, строгая изоляция, PostgreSQL, TLS SMTP в тестовой среде, дайджест, отписка и проверки трёх последовательных PR."
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "path": "docs/KAN-230-IMPLEMENTATION-REPORT.md",
+          "note": "События, API, правила согласия, очередь, дайджест, ограничения live и стек PR."
+        },
+        {
+          "path": "backend/tests/test_notification_smtp_e2e.py",
+          "note": "Изолированные PostgreSQL, API и worker, локальный TLS SMTP, retry, timeout, дайджест и отписка."
+        }
+      ],
       "blockedReason": null
     }
   ]

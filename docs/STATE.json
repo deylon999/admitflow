@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-06",
-  "currentTask": "T345",
+  "currentTask": null,
   "nextTask": null,
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
   "lastSession": "S249",
-  "resumeAction": "KAN-230: журнал событий, tenant-ограниченные подписки и очередь доставки поверх проверенного PR #60.",
+  "resumeAction": "T345 на ревью. Проверить стек KAN-230 по порядку после KAN-224. Для выпуска нужны подтверждённые живые снимки и отдельно проверенный SMTP-провайдер.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
@@ -17,6 +17,7 @@
     "2026-11-14 real SMTP setup: no provider host/credentials/verified sender/HTTPS staging/controlled inbox supplied; drafts21/22 and frontend stack prepared, live register/resend/recovery receipt pending."
   ],
   "lastCompleted": [
+    "S249: backend KAN-230 реализован в трёх этапах. PostgreSQL, реальный локальный TLS SMTP и контракт KAN-231 проверены. T345 передана на ревью.",
     "S248: исправлены групповые фильтры, статус unknown, фасеты, бюджет и приватность поиска KAN-224. Обновление заполненной БД с KAN-218 сохранило 111 опубликованных ID и 268 связей.",
     "T344 на ревью. Подборка, согласие и React v3 проверены на PostgreSQL 17.11, Chromium, Firefox и WebKit, включая расширение KAN-218.",
     "S246: замечания к #57 исправлены. Закреплены ID четырёх программ, проверены CSRF, идентификаторы и ошибки сравнения. Интеграционный E2E с #50 прошёл в трёх браузерах на 77 карточках.",
