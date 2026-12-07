@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from types import MappingProxyType
 from .registry import Attestation
-from .table_family import TableProfile,SECTION_VERSION
+from .table_family import TableProfile,SECTION_VERSIONS
 from .profile_catalog import active_catalog,read_profile_data
 
 
@@ -29,8 +29,8 @@ def build_profiles(data):
             profile=profiles[name]
             if (profile.proof is None or profile.proof.source_url!=profile.url or profile.proof.year!=profile.year
                 or profile.proof.kind!=profile.kind or profile.proof.adapter_version!=profile.version
-                or (profile.proof.sample_rows<profile.rows if profile.version==SECTION_VERSION else profile.proof.sample_rows!=profile.rows)):raise ValueError()
-            scope=(profile.version,profile.url,profile.section_index) if profile.version==SECTION_VERSION else (profile.version,profile.url)
+                or (profile.proof.sample_rows<profile.rows if profile.version in SECTION_VERSIONS else profile.proof.sample_rows!=profile.rows)):raise ValueError()
+            scope=(profile.version,profile.url,profile.section_index) if profile.version in SECTION_VERSIONS else (profile.version,profile.url)
             if scope in scopes:raise ValueError()
             scopes.add(scope)
         return MappingProxyType(profiles)

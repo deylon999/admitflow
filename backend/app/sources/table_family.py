@@ -11,6 +11,8 @@ from .registry import Adapter,Attestation
 VERSION='reviewed-html-table-v1'
 SCHEMA_SET_VERSION='reviewed-html-table-v2'
 SECTION_VERSION='reviewed-section-table-v1'
+DETAILS_VERSION='reviewed-details-table-v1'
+SECTION_VERSIONS=(SECTION_VERSION, DETAILS_VERSION)
 FILTERED_VERSION='reviewed-filtered-table-v1'
 
 
@@ -66,12 +68,14 @@ class TableProfile:
             and isinstance(self.headers,tuple) and bool(self.headers) and isinstance(self.identity,tuple) and bool(self.identity)
             and len({name for name,_ in self.columns})==len(self.columns) and {'rank','code','score'}<={name for name,_ in self.columns}
             and all(name in ('rank','code','score','consent','priority','status') and ((type(column) is int and 0<=column<self.cell_count) or (isinstance(column,str) and column in self.cell_labels)) for name,column in self.columns))
-        if (not valid or self.version not in (VERSION,SCHEMA_SET_VERSION,SECTION_VERSION,FILTERED_VERSION)
+        if (not valid or self.version not in (VERSION,SCHEMA_SET_VERSION,*SECTION_VERSIONS,FILTERED_VERSION)
             or self.version==VERSION and self.unordered_label_groups
             or any(len(group)<2 or len(set(group))!=len(group) or any(not isinstance(x,str) or not x for x in group) for group in self.unordered_label_groups)):
             raise ValueError('invalid_table_profile')
-        if self.version==SECTION_VERSION:
-            if (not isinstance(self.season_selector,str) or not self.season_selector or not isinstance(self.section_selector,str)
+        if self.version in SECTION_VERSIONS:
+            if (self.version==SECTION_VERSION and (not isinstance(self.season_selector,str) or not self.season_selector)
+                or self.version==DETAILS_VERSION and (self.kind!='archive' or self.season_selector is not None)
+                or not isinstance(self.section_selector,str)
                 or not self.section_selector or type(self.section_index) is not int or type(self.section_count) is not int
                 or not 0<=self.section_index<self.section_count<=100 or not isinstance(self.section_metadata,str) or not self.section_metadata
                 or type(self.zero_priority_unknown) is not bool or len(self.header_spans)!=len(self.headers)
@@ -124,9 +128,14 @@ def parse_table(response,binding,secret,profile):
         if response.content_type!='text/html' or (response.charset or 'utf-8').lower() not in ('utf-8','utf8') or hashlib.sha256(response.body).hexdigest()!=response.payload_hash or not response.body.rstrip().endswith(b'</html>'):raise ValueError()
         soup=document(response.body)
         if soup.select('.pagination,.pager,a[rel="next"]'):raise ValueError()
-        season_texts=(node.get_text(' ',strip=True) for node in soup.select(profile.season_selector)) if profile.season_selector else soup.find_all(string=True)
-        seasons={int(match[1]) for text in season_texts if (match:=re.search(profile.season_pattern,text.strip()))}
-        if seasons!={profile.year}:raise ValueError()
+        if profile.version==DETAILS_VERSION:
+            # The campaign is attested through the dated archive index. A child
+            # page with different bytes requires another independent review.
+            if profile.proof is None or response.payload_hash!=profile.proof.original_sha256:raise ValueError()
+        else:
+            season_texts=(node.get_text(' ',strip=True) for node in soup.select(profile.season_selector)) if profile.season_selector else soup.find_all(string=True)
+            seasons={int(match[1]) for text in season_texts if (match:=re.search(profile.season_pattern,text.strip()))}
+            if seasons!={profile.year}:raise ValueError()
         if profile.declared_count:
             nodes=soup.select(profile.declared_count[0])
             if len(nodes)!=1 or nodes[0].find('table') is not None:raise ValueError()
@@ -137,11 +146,16 @@ def parse_table(response,binding,secret,profile):
         for selector,expected in identity.items():
             if sorted(clean(node.get_text(' ',strip=True)) for node in soup.select(selector))!=sorted(expected):raise ValueError()
         context=soup
-        if profile.version==SECTION_VERSION:
+        if profile.version in SECTION_VERSIONS:
             sections=soup.select(profile.section_selector)
             if len(sections)!=profile.section_count:raise ValueError()
-            context=sections[profile.section_index];previous=context.find_previous_sibling('tr')
-            if previous is None or 'tr-accordion' not in previous.get('class',[]) or section_metadata(previous)!=profile.section_metadata:raise ValueError()
+            context=sections[profile.section_index]
+            if profile.version==DETAILS_VERSION:
+                previous=context.find_previous_sibling('strong') if context.name=='details' else None
+            else:
+                previous=context.find_previous_sibling('tr')
+                if previous is not None and 'tr-accordion' not in previous.get('class',[]):raise ValueError()
+            if previous is None or section_metadata(previous)!=profile.section_metadata:raise ValueError()
         tables=context.select(profile.table_selector)
         if len(tables)!=1:raise ValueError()
         table=tables[0];headers=tuple(clean(h.get_text(' ',strip=True)) for h in table.select('th'))
@@ -207,7 +221,7 @@ def make_table_adapter(secret,profiles,*,version=VERSION):
     if not isinstance(secret,bytes) or len(secret)<32:raise ValueError('source_identity_key_required')
     profiles=tuple(profiles)
     if not profiles or any(p.proof is None or p.version!=version for p in profiles):raise ValueError('reviewed_profiles_required')
-    if version!=SECTION_VERSION and len({p.url for p in profiles})!=len(profiles):raise ValueError('reviewed_profiles_required')
+    if version not in SECTION_VERSIONS and len({p.url for p in profiles})!=len(profiles):raise ValueError('reviewed_profiles_required')
     by_url={profile.url:profile for profile in profiles}
     by_scope={(p.source_id,p.group_id,p.url,p.year,p.kind):p for p in profiles}
     if len(by_scope)!=len(profiles):raise ValueError('duplicate_reviewed_scope')
@@ -218,13 +232,20 @@ def make_table_adapter(secret,profiles,*,version=VERSION):
                 or sorted(p.section_index for p in sections)!=list(range(sections[0].section_count))
                 or sum(p.rows for p in sections)!=sections[0].proof.sample_rows):
                 raise ValueError('incomplete_page_attestation')
+    if version==DETAILS_VERSION:
+        for url in by_url:
+            sections=[p for p in profiles if p.url==url]
+            if (len({p.section_count for p in sections})!=1
+                or len({p.section_index for p in sections})!=len(sections)
+                or sum(p.rows for p in sections)!=sections[0].proof.sample_rows):
+                raise ValueError('incomplete_page_attestation')
     proofs={}
     for p in profiles:
         key=(p.url,p.year,p.kind)
         if key in proofs and proofs[key]!=p.proof:raise ValueError('conflicting_page_attestation')
         proofs[key]=p.proof
     def decode(response,binding):
-        profile=by_scope.get((binding.source_id,binding.group_id,binding.url,binding.year,binding.kind)) if version==SECTION_VERSION else by_url.get(binding.url)
+        profile=by_scope.get((binding.source_id,binding.group_id,binding.url,binding.year,binding.kind)) if version in SECTION_VERSIONS else by_url.get(binding.url)
         if profile is None:raise AdapterError('invalid_binding')
         return parse_table(response,binding,secret,profile)
     return Adapter(version,frozenset(urlsplit(p.url).hostname for p in profiles),decode,attested=True,attestations=tuple(proofs.values()),max_bytes=8*1024*1024)
