@@ -50,7 +50,7 @@ def _private_write(path,body):
 
 def _fetch_child(folder,binding,domains,max_bytes=5*1024*1024):
     # This process only talks to the network: it must not inherit private settings.
-    for name in ('SOURCE_IDENTITY_KEY','DATABASE_URL'):
+    for name in ('SOURCE_IDENTITY_KEY', 'DATABASE_URL', 'AUTH_RATE_KEY', 'SMTP_USERNAME', 'SMTP_PASSWORD'):
         os.environ.pop(name,None)
     folder=Path(folder)
     try:
@@ -217,7 +217,11 @@ def main(argv=None):
     args=parser.parse_args(argv)
     if not 1<=args.poll_seconds<=60:
         parser.error('poll-seconds must be between 1 and 60')
-    engine=make_engine(Settings.from_env().database_url)
+    config = Settings.from_env()
+    engine=make_engine(config.database_url)
+    from app.notifications.delivery import run_once as run_email_once
+    from app.notifications.mail import NotificationMailer
+    mailer = NotificationMailer(config)
     store=RawStore(os.getenv('RAW_STORE_PATH','./var/raw'))
     worker_id=str(uuid4())
     started_at=clock()
@@ -239,10 +243,17 @@ def main(argv=None):
             except Exception as error:
                 log_event('worker_error',workerId=worker_id,errorType=type(error).__name__)
                 result={'state':'worker_error'}
+            try:
+                delivery_state = run_email_once(engine, mailer)
+            except Exception as error:
+                log_event('notification_worker_error', errorType=type(error).__name__)
+                delivery_state = 'worker_error'
+            if delivery_state != 'idle':
+                result['notificationDelivery'] = delivery_state
             print(json.dumps(result),flush=True)
             heartbeat(result['state'])
             if args.mode=='once':
-                return 1 if result['state'] in ('failed','worker_error') else 0
+                return 1 if result['state'] in ('failed','worker_error') or delivery_state == 'worker_error' else 0
             # Polling is bounded even after persistent DB/adapter failures.
             time.sleep(args.poll_seconds)
     except KeyboardInterrupt:

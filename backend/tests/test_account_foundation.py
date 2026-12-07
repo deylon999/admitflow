@@ -99,7 +99,7 @@ def test_additive_migration_preserves_all_guest_tables(postgres_engine):
         tables = [t for t in inspect(conn).get_table_names() if t != 'alembic_version']
         before = {t: conn.execute(text(f'SELECT * FROM "{t}"')).all() for t in tables}
         command.upgrade(cfg, 'head'); command.check(cfg)
-        # Upgrade to head includes programme identity/evidence/read migrations through 0020.
+        # Upgrade to head includes programme identity/evidence/read migrations through 0022.
         assert set(inspect(conn).get_table_names()) - set(tables) == {
             'alembic_version', 'account_users', 'account_sessions', 'account_refresh_tokens',
             'account_action_tokens', 'account_csrf_contexts', 'account_rate_buckets',
@@ -110,7 +110,8 @@ def test_additive_migration_preserves_all_guest_tables(postgres_engine):
             'program_catalog_read_scope', 'program_catalog_read_facts',
             'program_catalog_read_totals',
             'program_catalog_read_code_totals',
-            'notification_events', 'notification_subscriptions',
+            'notification_events', 'notification_subscriptions', 'notification_preferences', 'notification_read_state',
+            'notification_mail_batches', 'notification_deliveries', 'notification_mail_attempts',
         }
         assert before == {t: conn.execute(text(f'SELECT * FROM "{t}"')).all() for t in tables}
         command.downgrade(cfg, '0011'); command.upgrade(cfg, 'head'); command.check(cfg)

@@ -16,6 +16,10 @@ class MailDeliveryError(RuntimeError):
         super().__init__('Account mail delivery is unavailable.')
 
 
+class MailTimeoutError(MailDeliveryError):
+    pass
+
+
 class RegistrationMailer(Protocol):
     available: bool
 
@@ -74,33 +78,39 @@ class SmtpAccountMailer:
                        'Если вы не отправляли запрос, не переходите по ссылке и проигнорируйте письмо.')
         # ASCII wire representation also works with relays lacking 8BITMIME.
         message.set_content(content, cte='quoted-printable')
-        if not _SEND_SLOTS.acquire(blocking=False):
-            raise MailDeliveryError()
-        client = None
-        try:
-            context = ssl.create_default_context()
-            options = dict(timeout=self.config.smtp_timeout_seconds)
-            if self.config.smtp_security == 'ssl':
-                client = smtplib.SMTP_SSL(self.config.smtp_host, self.config.smtp_port, context=context, **options)
-            else:
-                client = smtplib.SMTP(self.config.smtp_host, self.config.smtp_port, **options)
-                client.ehlo()
-                client.starttls(context=context)  # Missing STARTTLS fails closed; never downgrade.
+        deliver_smtp(self.config, message, recipient)
+
+
+def deliver_smtp(config, message, recipient):
+    if not _SEND_SLOTS.acquire(blocking=False):
+        raise MailDeliveryError()
+    client = None
+    try:
+        context = ssl.create_default_context()
+        options = dict(timeout=config.smtp_timeout_seconds)
+        if config.smtp_security == 'ssl':
+            client = smtplib.SMTP_SSL(config.smtp_host, config.smtp_port, context=context, **options)
+        else:
+            client = smtplib.SMTP(config.smtp_host, config.smtp_port, **options)
             client.ehlo()
-            client.login(self.config.smtp_username, self.config.smtp_password)
-            refused = client.send_message(message, from_addr=message['From'], to_addrs=[recipient])
-            if refused:
-                raise MailDeliveryError()
-        except Exception:
-            raise MailDeliveryError() from None
-        finally:
-            if client is not None:
-                try:
-                    client.quit()
-                except Exception:
-                    try: client.close()
-                    except Exception: pass
-            _SEND_SLOTS.release()
+            client.starttls(context=context)  # Missing STARTTLS fails closed; never downgrade.
+        client.ehlo()
+        client.login(config.smtp_username, config.smtp_password)
+        refused = client.send_message(message, from_addr=message['From'], to_addrs=[recipient])
+        if refused:
+            raise MailDeliveryError()
+    except TimeoutError:
+        raise MailTimeoutError() from None
+    except Exception:
+        raise MailDeliveryError() from None
+    finally:
+        if client is not None:
+            try:
+                client.quit()
+            except Exception:
+                try: client.close()
+                except Exception: pass
+        _SEND_SLOTS.release()
 
 
 def configured_mailer(config):

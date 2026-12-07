@@ -103,7 +103,7 @@ def create_app(settings: Settings | None = None, *, registration_mailer=None):
     from .auth.account_api import install as install_accounts
     auth_clock = install_accounts(app, database, config, engine, mailer=registration_mailer)
     from .auth.account_profile_api import install as install_account_profiles
-    install_account_profiles(app, database, auth_clock)
+    install_account_profiles(app, database, auth_clock, config)
     from .auth.account_discovery_api import install as install_account_discovery
     install_account_discovery(app, database, auth_clock)
     from .auth.account_discovery_preferences import install as install_discovery_preferences
@@ -125,7 +125,9 @@ def create_app(settings: Settings | None = None, *, registration_mailer=None):
     from app.watchlist.changes import install as install_changes
     install_changes(app,database,owner,write_owner,clock)
     from app.notifications.api import install as install_notifications
-    install_notifications(app, database, owner, auth_clock)
+    install_notifications(app, database, owner, auth_clock, config)
+    from app.notifications.unsubscribe import install as install_unsubscribe
+    install_unsubscribe(app, database, config, auth_clock)
 
     install_status_routes(app, database)
     install_legacy_catalog(app, database, source_registry)

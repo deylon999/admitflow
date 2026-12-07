@@ -56,3 +56,7 @@ class NotificationRead(CamelModel):
 class NotificationPage(CamelModel):
     items: list[NotificationRead]
     next_cursor: str | None
+
+
+class UnreadCount(CamelModel):
+    unread_count: int
