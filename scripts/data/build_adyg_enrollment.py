@@ -34,11 +34,24 @@ STANDARD_ORDERS = {
     ),
 }
 GROUP = re.compile(r'Конкурсная группа - (\d{2}\.0[35]\.\d{2})(_.+)_([^_]+)_Бюджет(_Доп)?')
+QUOTA_ORDERS = {
+    '6020ab758fee4c5fc2a2e75645750038c289d7bf578f2e22a6e6b3b0ea55f3f6': (
+        '1851', 'celevoj_ochno.htm', 'target', 'Бюджет_Целевой', 'Целевой прием', 8,
+    ),
+    '11e8f44dab46d17a04e2373147d1d9f3d08a0417333893e0bc5db305addd1775': (
+        '1853', 'osoboe-pravo_ochno.htm', 'special', '(?:Бюджет_)?Особое-право', 'Бюджетная основа', 20,
+    ),
+    '5f9518ac53089cf56691c6024d0495e5200978f6b820ccda95d087fc2b5ac65d': (
+        '1857', 'otdelnaja_ochno.htm', 'separate', '(?:Бюджет_)?Спец', 'Бюджетная основа', 10,
+    ),
+}
 COUNTS = re.compile(r'Всего мест: (\d+)\. Зачислено: (\d+)\. К зачислению: (\d+)\.')
 
 
 def extract(raw):
     digest = sha256(raw).hexdigest()
+    quota = None
+    basis = 'Бюджетная основа'
     if digest in STANDARD_ORDERS:
         url, order, study_form, form_labels, expected_groups = STANDARD_ORDERS[digest]
         date = '2024-08-09'
@@ -49,6 +62,13 @@ def extract(raw):
         header, header_index, count_index, order_index = ADDITIONAL_HEADER, 8, 6, 4
         additional, expected_groups = True, 7
         study_form, form_labels = 'full-time', ('Очно',)
+    elif digest in QUOTA_ORDERS:
+        number, filename, quota, suffix, basis, expected_groups = QUOTA_ORDERS[digest]
+        url = URL.split('/09.08.2024/')[0] + '/30.07.2024/prikaz-30.07.2024/' + filename
+        order, date = f'№ {number} от 30.07.2024', '2024-07-30'
+        study_form = 'full-time'
+        header, header_index, order_index = HEADER, 8, 5
+        group_pattern = re.compile(r'Конкурсная группа - (\d{2}\.0[35]\.\d{2})_.+_Очно_' + suffix)
     else:
         raise ValueError('Original SHA-256 mismatch')
     document = BeautifulSoup(raw, 'html.parser')
@@ -61,19 +81,25 @@ def extract(raw):
                 or rows[header_index] != header):
             raise ValueError(f'Unexpected table structure: {i}')
         candidates = rows[header_index + 1:]
-        title = GROUP.fullmatch(rows[4][0])
-        counts = COUNTS.fullmatch(rows[count_index][0])
-        if (not title or bool(title[4]) != additional or title[3] not in form_labels or not counts
-                or rows[5][0] != 'Основание поступления - Бюджетная основа'
-                or (not additional and rows[2][0] != 'Дата формирования - 09.08.2024. Время формирования - 12:47:00.')):
+        title = (group_pattern if quota else GROUP).fullmatch(rows[4][0])
+        if not title or rows[5][0] != f'Основание поступления - {basis}':
             raise ValueError(f'Unexpected group metadata: {i}')
+        if quota:
+            if rows[6][0]:
+                raise ValueError(f'Unexpected quota count row: {i}')
+            seats, enrolled, remaining = None, len(candidates), None
+        else:
+            counts = COUNTS.fullmatch(rows[count_index][0])
+            if (not counts or bool(title[4]) != additional or title[3] not in form_labels
+                    or (not additional and rows[2][0] != 'Дата формирования - 09.08.2024. Время формирования - 12:47:00.')):
+                raise ValueError(f'Unexpected group metadata: {i}')
+            seats, enrolled, remaining = map(int, counts.groups())
+            if enrolled != len(candidates) or seats != enrolled + remaining:
+                raise ValueError(f'Inconsistent seat or enrollment counts: {i}')
         published_name = title[0].removeprefix('Конкурсная группа - ')
         if published_name in groups:
             raise ValueError(f'Duplicate competition group: {i}')
         groups.add(published_name)
-        seats, enrolled, remaining = map(int, counts.groups())
-        if enrolled != len(candidates) or seats != enrolled + remaining:
-            raise ValueError(f'Inconsistent seat or enrollment counts: {i}')
         scores = []
         for position, row in enumerate(candidates, start=1):
             if (len(row) != len(header) or row[0] != str(position) or row[order_index] != order
@@ -86,7 +112,7 @@ def extract(raw):
 
     if len(records) != expected_groups:
         raise ValueError('Unexpected group count')
-    return dict(universityId='miccedu-1', year=2024, studyForm=study_form, funding='budget',
+    return dict(**({'quota': quota} if quota else {}), universityId='miccedu-1', year=2024, studyForm=study_form, funding='budget',
                 orderNumber=order.split()[1], orderDate=date,
                 source=dict(url=url, sha256=digest), records=records,
                 coverage=dict(groups=len(records), enrolled=sum(row['enrolledByOrder'] for row in records)),

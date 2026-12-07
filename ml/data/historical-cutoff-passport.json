@@ -57,6 +57,45 @@
   "scope": "Committed university cutoff pilots with original evidence. University monitoring aggregates are excluded from this report.",
   "inputs": [
     {
+      "path": "adyg-enrollment/order-1851-2024.json",
+      "sha256": "f5a1d2ee2581d357bcbacd464bf2ef5df1173c96dbbeb144ac14f06401142305",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1853-2024.json",
+      "sha256": "a08be8e5a2129f30e7b93ef44cb5e243bbe1918768852ff6ccf62aadfb956ca7",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1857-2024.json",
+      "sha256": "2dbbdecf96c0b2bbe7b20b67683aabf7c6219722627ad0ea5a5cec3fc17ea352",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
       "path": "adyg-enrollment/order-1875-2024.json",
       "sha256": "a24a5fa5111536006bc04fe8629e31acaed8c270a0b19393ad35361ae4d9b7ca",
       "universityId": "miccedu-1",

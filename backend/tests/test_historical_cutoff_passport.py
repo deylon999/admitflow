@@ -42,3 +42,16 @@ def test_adyg_part_time_and_extramural_orders_preserve_study_form():
     assert part_time['coverage'] == {'groups': 2, 'enrolled': 33}
     assert extramural['coverage'] == {'groups': 9, 'enrolled': 97}
     assert len({row['competitionGroup'] for order in (part_time, extramural) for row in order['records']}) == 11
+
+
+def test_adyg_quota_orders_keep_seats_unknown():
+    folder = passport.ROOT / 'adyg-enrollment'
+    for number, quota, groups, enrolled in (
+        ('1851', 'target', 8, 11),
+        ('1853', 'special', 20, 33),
+        ('1857', 'separate', 10, 12),
+    ):
+        order = json.loads((folder / f'order-{number}-2024.json').read_bytes())
+        assert order['quota'] == quota
+        assert order['coverage'] == {'groups': groups, 'enrolled': enrolled}
+        assert all(row['seats'] is None and row['seatsRemaining'] is None for row in order['records'])
