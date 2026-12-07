@@ -4,11 +4,13 @@ import os
 from alembic import command
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from account_support import HEADERS, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
+from notification_account_support import HEADERS, ORIGIN, notification_app, smtp_app, smtp_client  # noqa: F401
+from account_support import auth_app, auth_client, csrf, postgres_engine  # noqa: F401
 from app.auth.accounts import AccountUser
 from pg_support import isolated_postgres
 from test_migrations import config
@@ -20,8 +22,9 @@ pytestmark = pytest.mark.postgres
 
 
 @pytest.mark.parametrize('frequency', ['daily', 'instant'])
-def test_disable_normalizes_even_for_direct_api_clients(auth_client, auth_app, postgres_engine, frequency):
-    sign_in(auth_client, auth_app)
+def test_disable_normalizes_even_for_direct_api_clients(smtp_client, smtp_app, postgres_engine, frequency):
+    auth_client = smtp_client
+    sign_in(auth_client, smtp_app)
     body = {'emailEnabled': False, 'frequency': frequency}
     assert auth_client.put(PREFERENCES, headers=HEADERS, json=body).status_code == 403
     permit(auth_client, frequency)
@@ -76,3 +79,30 @@ def test_populated_upgrade_normalizes_disabled_rows_and_rejects_direct_writes():
             with pytest.raises(IntegrityError, match='notification_preference_disabled_frequency'):
                 with engine.begin() as conn:
                     conn.execute(text(statement))
+
+
+@pytest.mark.parametrize('frequency', ['daily', 'instant'])
+def test_smtp_unavailable_rejects_enable(auth_client, auth_app, frequency):
+    sign_in(auth_client, auth_app)
+    assert auth_client.put('/api/v1/account/profile', headers=csrf(auth_client),
+                           json={'consents': {'notifications': True}}).status_code == 200
+    response = auth_client.put(PREFERENCES, headers=csrf(auth_client),
+                               json={'emailEnabled': True, 'frequency': frequency})
+    assert response.status_code == 422 and response.json()['code'] == 'smtp_unavailable'
+    assert auth_client.put(PREFERENCES, headers=csrf(auth_client),
+                           json={'emailEnabled': False, 'frequency': frequency}).json()['frequency'] == 'off'
+
+
+def test_paused_smtp_preserves_previously_enabled_preferences(smtp_client, smtp_app, postgres_engine):
+    sign_in(smtp_client, smtp_app)
+    permit(smtp_client, 'daily')
+    offline = notification_app(postgres_engine, configured=False)
+    with TestClient(offline, base_url=ORIGIN, cookies=smtp_client.cookies) as client:
+        before = client.get(PREFERENCES).json()
+        assert before['emailEnabled'] and not before['smtpConfigured']
+        response = client.put(PREFERENCES, headers=csrf(client), json={'emailEnabled': True, 'frequency': 'instant'})
+        assert response.status_code == 422 and response.json()['code'] == 'smtp_unavailable'
+        assert client.get(PREFERENCES).json() == before
+        assert client.put(PREFERENCES, headers=csrf(client), json={'emailEnabled': False}).json()['frequency'] == 'off'
+    permit(smtp_client, 'daily')
+    assert smtp_client.get(PREFERENCES).json()['smtpConfigured']

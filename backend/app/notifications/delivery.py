@@ -87,7 +87,7 @@ def finish(db, batch, now, state, reason=None):
     return state
 
 
-def claim_batch(db, now, *, available, provider_limit=30, user_limit=10):
+def claim_batch(db, now, *, provider_limit=30, user_limit=10):
     if not advisory(db, PROVIDER_LOCK):
         return None
     batch = db.scalar(select(Batch).where(
@@ -99,20 +99,18 @@ def claim_batch(db, now, *, available, provider_limit=30, user_limit=10):
     if batch.attempts >= MAX_ATTEMPTS:
         finish(db, batch, now, 'failed', 'attempt_limit')
         return None
-    if available:
-        provider_count = db.scalar(select(func.count()).where(Attempt.attempted_at > now - PROVIDER_WINDOW))
-        user_count = db.scalar(select(func.count()).where(
-            Attempt.user_id == batch.user_id, Attempt.attempted_at > now - USER_WINDOW,
-        ))
-        if provider_count >= provider_limit or user_count >= user_limit:
-            batch.next_attempt_at = now + PROVIDER_WINDOW
-            batch.lease_token = batch.lease_until = None
-            return None
+    provider_count = db.scalar(select(func.count()).where(Attempt.attempted_at > now - PROVIDER_WINDOW))
+    user_count = db.scalar(select(func.count()).where(
+        Attempt.user_id == batch.user_id, Attempt.attempted_at > now - USER_WINDOW,
+    ))
+    if provider_count >= provider_limit or user_count >= user_limit:
+        batch.next_attempt_at = now + PROVIDER_WINDOW
+        batch.lease_token = batch.lease_until = None
+        return None
     batch.lease_token = str(uuid4())
     batch.lease_until = now + LEASE
-    if available:
-        batch.attempts += 1
-        db.add(Attempt(id=batch.lease_token, user_id=batch.user_id, batch_id=batch.id, attempted_at=now))
+    batch.attempts += 1
+    db.add(Attempt(id=batch.lease_token, user_id=batch.user_id, batch_id=batch.id, attempted_at=now))
     return Claim(batch.id, batch.lease_token)
 
 
@@ -133,6 +131,8 @@ def current_events(db, batch, owner, now):
 def deliver(db, claim, mailer, clock):
     # This lock is also taken by consent, preference and subscription writes.
     # It closes the race between a final authorization check and SMTP.
+    if not mailer.available:
+        return 'idle'
     target = db.get(Batch, claim.batch_id)
     if target is None:
         return 'skipped'
@@ -153,8 +153,6 @@ def deliver(db, claim, mailer, clock):
     events = current_events(db, batch, owner, now)
     if not events:
         return finish(db, batch, now, 'suppressed', 'authorization_changed')
-    if not mailer.available:
-        return finish(db, batch, now, 'suppressed', 'smtp_unavailable')
     db.execute(update(Delivery).where(Delivery.batch_id == batch.id, Delivery.status == 'pending',
         Delivery.event_id.not_in([event.id for event in events]))
         .values(status='suppressed', reason='subscription_changed', updated_at=now))
@@ -175,13 +173,13 @@ def deliver(db, claim, mailer, clock):
 
 
 def run_once(engine, mailer, *, clock=lambda: datetime.now(timezone.utc), provider_limit=30, user_limit=10):
-    if engine.dialect.name != 'postgresql':
+    if not mailer.available or engine.dialect.name != 'postgresql':
         return 'idle'
     now = clock()
     with Session(engine) as db, db.begin():
         stage_email(db, now)
     with Session(engine) as db, db.begin():
-        claim = claim_batch(db, now, available=mailer.available, provider_limit=provider_limit, user_limit=user_limit)
+        claim = claim_batch(db, now, provider_limit=provider_limit, user_limit=user_limit)
     if claim is None:
         return 'idle'
     with Session(engine) as db, db.begin():
