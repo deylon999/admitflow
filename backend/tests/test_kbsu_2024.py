@@ -16,11 +16,14 @@ def test_published_profiles_rebuild_from_original():
     dataset = kbsu.extract(raw)
     assert dataset == json.loads((kbsu.ROOT / 'cutoffs-2024.json').read_bytes())
     assert dataset['coverage'] == {
-        'profileRows': 39,
-        'publishedScores': {'general': 32, 'special': 13, 'separate': 10, 'target': 12, 'contract': 31},
-        'exclusions': {'score_row_without_explicit_identity': 15, 'page_with_different_grid': 1},
+        'profileRows': 53,
+        'publishedScores': {'general': 44, 'special': 17, 'separate': 12, 'target': 14, 'contract': 43},
+        'exclusions': {'score_row_without_explicit_identity': 1, 'page_with_different_grid': 1},
     }
     assert dataset['trainingEligibleRows'] == 0
+    merged, = (row for row in dataset['records'] if (row['sourcePage'], row['sourceRow']) == (1, 12))
+    assert merged['programmeCode'] == '04.03.01' and merged['programmeCodeSourceRow'] == 11
+    assert all((row['sourcePage'], row['sourceRow']) != (3, 2) for row in dataset['records'])
     pediatrics, = (row for row in dataset['records'] if row['programmeCode'] == '31.05.02')
     assert pediatrics['cutoffs'] == {'general': 248, 'special': 187, 'separate': 180, 'target': 126, 'contract': 210}
 

@@ -46,26 +46,40 @@ def extract(raw):
                 or 'бакалавриата и программам специалитета' not in heading):
             raise ValueError('Unexpected campaign heading')
         for page in pdf.pages:
-            table, = (t for t in page.extract_tables() if len(t[0]) > 1)
+            grid, = (t for t in page.find_tables() if len(t.rows[0].cells) > 1)
+            table = grid.extract()
             if page.page_number == 1 and tuple(map(label, table[1][7:12])) != tuple(COLUMNS.values()):
                 raise ValueError('Unexpected funding and quota columns')
             if len(table[0]) != 13:
                 skipped['page_with_different_grid'] += 1
                 continue
             data_start = 2 if page.page_number == 1 else 0
+            code_cells = []
             for line, row in enumerate(table[data_start:], start=data_start + 1):
-                position, _, code, _, _, _, profile = map(label, row[:7])
+                position, _, code = map(label, row[:3])
+                bounds = grid.rows[line - 1].cells[2]
+                if position.isdecimal() and re.fullmatch(r'\d{2}\.0[35]\.\d{2}', code) and bounds:
+                    code_cells.append((line, code, bounds[1], bounds[3]))
+            for line, row in enumerate(table[data_start:], start=data_start + 1):
+                profile = label(row[6])
                 values = list(map(label, row[7:12]))
                 if not any(values):
                     continue
-                if not position.isdecimal() or not re.fullmatch(r'\d{2}\.0[35]\.\d{2}', code) or not profile:
+                bounds = grid.rows[line - 1].cells[6]
+                if not profile or bounds is None:
                     skipped['score_row_without_explicit_identity'] += 1
                     continue
+                matches = [(anchor, code) for anchor, code, top, bottom in code_cells
+                           if top <= bounds[1] and bounds[3] <= bottom]
+                if len(matches) != 1:
+                    skipped['score_row_without_explicit_identity'] += 1
+                    continue
+                code_row, code = matches[0]
                 if (code, profile) in seen:
                     raise ValueError(f'Ambiguous profile on page {page.page_number}, row {line}')
                 seen.add((code, profile))
                 records.append(dict(programmeCode=code, profile=profile, sourcePage=page.page_number,
-                                    sourceRow=line, cutoffs=dict(zip(COLUMNS, map(score, values), strict=True))))
+                                    sourceRow=line, programmeCodeSourceRow=code_row, cutoffs=dict(zip(COLUMNS, map(score, values), strict=True))))
 
     return dict(universityId='miccedu-85', year=2024, studyForm='full-time',
                 source=dict(url=URL, sha256=DIGEST), records=records,
@@ -73,7 +87,7 @@ def extract(raw):
                               publishedScores={c: sum(r['cutoffs'][c] is not None for r in records) for c in COLUMNS},
                               exclusions=dict(skipped)),
                 trainingEligibleRows=0,
-                limitations=['Only rows with an explicit programme code and profile were extracted.',
+                limitations=['A profile must be contained in a single explicit programme-code cell on the same PDF page.',
                              'The table does not give competition-group IDs or point-in-time release dates.'])
 
 
