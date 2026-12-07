@@ -43,7 +43,9 @@ Repeat with the same output to continue. Network timeouts, HTTP 408, 429 and
 coverage separately from rows with verified indicators. Use `--originals PATH` to
 retain exact HTML bytes under their SHA-256 for newly fetched pages. Pass the
 same `--originals PATH` to the build command to re-extract tables from retained
-files and report how many successful captures have an exact original.
+files and report how many successful captures have an exact original. The passport
+reports recorded pages, parsed tables, and universities with a usable score
+separately for each monitoring edition.
 
 
 ## KBSU historical cutoff pilot (KAN-232)

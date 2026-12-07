@@ -173,3 +173,19 @@ def test_originals_verify_both_bytes_and_extracted_tables(tmp_path):
     (tmp_path / (row['sha256'] + '.html')).write_bytes(b'changed')
     with pytest.raises(history.CaptureError, match='hash or size mismatch'):
         history.verify_originals([row], tmp_path)
+
+
+def test_passport_exposes_campaign_denominator_and_score_coverage(tmp_path):
+    items = records()
+    path = tmp_path / 'capture.jsonl'
+    path.write_text(''.join(json.dumps(item) + '\n' for item in items), encoding='utf-8')
+    _, passport = history.write(path)
+    card = json.loads(passport)
+    editions = {row['edition']: row for row in card['capture']['byEdition']}
+    assert set(editions) == set(history.EDITIONS)
+    for edition, report in editions.items():
+        assert report['admissionYear'] == edition - 1
+        assert report['denominator'] == card['headsInCatalog']
+        assert report['recordedPages'] == sum(item['edition'] == edition for item in items)
+        assert report['notCaptured'] + report['recordedPages'] == report['denominator']
+        assert 0 <= report['universitiesWithScore'] <= report['outcomes'].get('parsed', 0)
