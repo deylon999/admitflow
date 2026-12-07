@@ -149,3 +149,15 @@ def test_capture_resumes_transient_failures_with_edition_and_page_limits(tmp_pat
 def test_reported_zero_score_is_missing_but_zero_count_is_kept(published):
     assert history.number(published, integer=False) is None
     assert history.number(published, integer=True) == 0
+
+
+def test_capture_optionally_stores_exact_original_and_checks_existing_hash(tmp_path):
+    raw = b'<html><body></body></html>\n'
+    fetch = lambda url: (200, raw)
+    row = capture.record('1', 2025, fetch, originals=tmp_path)
+    stored = tmp_path / (row['sha256'] + '.html')
+    assert stored.read_bytes() == raw
+    assert capture.record('1', 2025, fetch, originals=tmp_path)['sha256'] == row['sha256']
+    stored.write_bytes(b'changed')
+    with pytest.raises(ValueError, match='cached historical page hash mismatch'):
+        capture.record('1', 2025, fetch, originals=tmp_path)

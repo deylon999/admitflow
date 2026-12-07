@@ -19,6 +19,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import tempfile
 import threading
 import time
 import sys
@@ -46,7 +47,24 @@ def extract(body):
     return {k: None if v is None else str(v) for k, v in dict(info=info, edu=edu, result=result).items()}
 
 
-def record(registry_id, edition, fetch):
+def store_original(directory, body, digest):
+    target = directory / f'{digest}.html'
+    if target.exists():
+        if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+            raise ValueError('cached historical page hash mismatch')
+        return
+    filename = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=directory, delete=False) as pending:
+            filename = Path(pending.name)
+            pending.write(body)
+        filename.replace(target)
+    finally:
+        if filename is not None:
+            filename.unlink(missing_ok=True)
+
+
+def record(registry_id, edition, fetch, *, originals=None):
     url = PAGE.format(edition=edition, id=registry_id)
     row = dict(registryId=registry_id, edition=edition, url=url, fetchedAt=datetime.now(timezone.utc).isoformat(),
                status=None, bytes=0, sha256=None, info=None, edu=None, result=None)
@@ -54,6 +72,8 @@ def record(registry_id, edition, fetch):
     row['status'] = status
     if status == 200:
         row.update(bytes=len(body), sha256=hashlib.sha256(body).hexdigest(), **extract(body))
+        if originals is not None:
+            store_original(originals, body, row['sha256'])
     return row
 
 
@@ -100,7 +120,10 @@ def main(argv=None):
     parser.add_argument('--pause', type=float, default=0.5)
     parser.add_argument('--editions', type=editions, default=EDITIONS)
     parser.add_argument('--max-pages', type=positive_count, help='Limit new requests in this invocation')
+    parser.add_argument('--originals', type=Path, help='Save the exact bytes of new successful pages by SHA-256')
     args = parser.parse_args(argv)
+    if args.originals is not None:
+        args.originals.mkdir(mode=0o700, parents=True, exist_ok=True)
     heads = [r['registryId'] for r in json.loads(CATALOG.read_text(encoding='utf-8'))['institutions'] if not r['isBranch']]
     done = set()
     if args.output.exists():
@@ -112,7 +135,7 @@ def main(argv=None):
 
     def run(item):
         try:
-            row = record(*item, http)
+            row = record(*item, http, originals=args.originals)
             if row['status'] in (408, 429) or 500 <= row['status'] < 600:
                 return False
         except (URLError, TimeoutError):

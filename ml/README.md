@@ -40,7 +40,8 @@ To verify a limited batch, run
 `python scripts/capture_admission_history.py --editions 2025 --max-pages 20 --pause 2 --output capture.jsonl.gz`.
 Repeat with the same output to continue. Network timeouts, HTTP 408, 429 and
 5xx remain eligible for the next run. The build reports unavailable pages and
-coverage separately from rows with verified indicators.
+coverage separately from rows with verified indicators. Use `--originals PATH` to
+retain exact HTML bytes under their SHA-256 for newly fetched pages.
 
 
 ## KBSU historical cutoff pilot (KAN-232)
