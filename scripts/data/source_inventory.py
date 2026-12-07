@@ -26,6 +26,7 @@ from app.sources.navigation import admissions_link_score
 
 KEYWORDS=re.compile(r'абитур|поступ|при[её]м|конкурс|списк|admission|abitur|priem|postup|rating',re.I)
 LOCKS={};GUARD=threading.Lock()
+TRANSIENT_ERRORS = {'dns_unavailable', 'network_error', 'timeout', 'rate_limited', 'incomplete_response'}
 
 
 def target(site):
@@ -62,13 +63,14 @@ def discover(body,url,charset=None):
     return dict(links=ordered,formatHints=hints or ['unknown'])
 
 
-def observe(url,cache,*,retain_body=False):
+def observe(url,cache,*,retain_body=False,retry_transient=False):
     key=hashlib.sha256(url.encode()).hexdigest()
     path=cache/(key+'.json')
     if path.exists():
         data=json.loads(path.read_text(encoding='utf-8'))
         if data['requestedUrl']!=url:raise ValueError('cache mismatch')
-        return data
+        if not (retry_transient and data.get('error') in TRANSIENT_ERRORS):
+            return data
     host=urlsplit(url).hostname
     with GUARD:lock=LOCKS.setdefault(host,threading.Lock())
     result=dict(requestedUrl=url,checkedAt=datetime.now(timezone.utc).isoformat(),state='unavailable',error=None,links=[],formatHints=['unknown'],robotsState='unknown',supported=False)
@@ -107,6 +109,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit',type=int,default=0,help='0 scans all catalog entries')
     parser.add_argument('--workers',type=int,choices=range(1,9),default=6)
+    parser.add_argument('--retry-transient', action='store_true', help='Retry cached temporary network failures')
     parser.add_argument('--cache',type=Path,default=ROOT/'backend/var/research/inventory')
     parser.add_argument('--output',type=Path,default=ROOT/'docs/sources/national-inventory.json')
     args=parser.parse_args();args.cache.mkdir(parents=True,exist_ok=True)
@@ -121,7 +124,7 @@ def main():
         requests.setdefault(url,[]).append(row.registry_id)
     observations={}
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures={pool.submit(observe,url,args.cache):url for url in requests}
+        futures={pool.submit(observe,url,args.cache,retry_transient=args.retry_transient):url for url in requests}
         for i,future in enumerate(as_completed(futures)):
             url=futures[future];observations[url]=future.result()
             if (i+1)%25==0:print(f'pages {i+1}/{len(requests)}',flush=True)

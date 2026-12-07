@@ -88,8 +88,8 @@ def inspect_page(body,charset=None):
     return dict(listEvidence=evidence,pageKind='candidate-table' if evidence else 'javascript-shell' if doc.select('#app,#root,#__next,script#__NEXT_DATA__') else 'navigation-or-unknown')
 
 
-def inspect_observation(url,cache):
-    result=observe(url,cache,retain_body=True)
+def inspect_observation(url,cache,*,retry_transient=False):
+    result=observe(url,cache,retain_body=True,retry_transient=retry_transient)
     if result.get('bodyFile'):
         name=result['bodyFile']
         if not re.fullmatch(r'[a-f0-9]{64}\.body',name):raise ValueError('invalid private cache path')
@@ -105,6 +105,7 @@ def main():
     parser.add_argument('--output',type=Path,default=ROOT/'docs/sources/admissions-inventory.json')
     parser.add_argument('--cache',type=Path,default=ROOT/'backend/var/research/admissions-pages')
     parser.add_argument('--workers',type=int,choices=range(1,9),default=6)
+    parser.add_argument('--retry-transient', action='store_true', help='Retry cached temporary network failures')
     parser.add_argument('--per-institution',type=int,choices=range(1,4),default=2)
     args=parser.parse_args();args.cache.mkdir(parents=True,exist_ok=True)
     input_bytes = read_input(args.input, 'docs/sources/national-inventory.json')
@@ -114,7 +115,7 @@ def main():
     capped={r['requestedUrl'] for r in data['institutions'] if len(r.get('links',[]))==40}
     refreshed={};home_cache=args.cache/'homepages';home_cache.mkdir(exist_ok=True)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        jobs={pool.submit(observe,url,home_cache,retain_body=True):url for url in capped}
+        jobs={pool.submit(observe,url,home_cache,retain_body=True,retry_transient=args.retry_transient):url for url in capped}
         for job in as_completed(jobs):refreshed[jobs[job]]=job.result()
     print(f'capped homepages checked: {len(refreshed)}',flush=True)
     for row in data['institutions']:
@@ -130,7 +131,7 @@ def main():
         if ext in RESOURCES:pages[url]=dict(requestedUrl=url,state='resource-reference',resourceKind=RESOURCES[ext],supported=False,listEvidence=[])
         else:requests.append(url)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        jobs={pool.submit(inspect_observation,url,args.cache):url for url in requests}
+        jobs={pool.submit(inspect_observation,url,args.cache,retry_transient=args.retry_transient):url for url in requests}
         for i,job in enumerate(as_completed(jobs)):
             url=jobs[job];pages[url]=job.result()
             if (i+1)%25==0:print(f'admissions pages {i+1}/{len(requests)}',flush=True)
