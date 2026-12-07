@@ -1,0 +1,139 @@
+{
+  "universitiesWithPublishedCutoffEvidence": 4,
+  "distinctUniversityCampaigns": 15,
+  "universitiesByCampaign": {
+    "2020": 1,
+    "2021": 1,
+    "2022": 2,
+    "2023": 3,
+    "2024": 3,
+    "2025": 3,
+    "2026": 2
+  },
+  "universities": [
+    {
+      "universityId": "miccedu-1766",
+      "campaigns": [
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "universityId": "miccedu-182",
+      "campaigns": [
+        2026
+      ]
+    },
+    {
+      "universityId": "miccedu-222",
+      "campaigns": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "universityId": "miccedu-85",
+      "campaigns": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    }
+  ],
+  "verifiedTrainingGroups": 0,
+  "scope": "Committed university cutoff pilots with original evidence. University monitoring aggregates are excluded from this report.",
+  "inputs": [
+    {
+      "path": "hse-cutoffs/cutoffs.json",
+      "sha256": "4d9b6734929c8434609307a104ed614d7c1cda4d915ec71dcc8dfbad5670c9ee",
+      "universityId": "miccedu-1766",
+      "campaigns": [
+        2023,
+        2024,
+        2025
+      ],
+      "limitations": [
+        "The pages publish programme cutoffs without stable competition group IDs, quota, study form, seat counts or point-in-time publication dates.",
+        "The 2023 and 2024 pages publish budget cutoffs only.",
+        "Three 2023 economy programme rows share one score cell and are excluded."
+      ]
+    },
+    {
+      "path": "kbsu-cutoffs/passport.json",
+      "sha256": "62db323d1399e84ee4584bfbfcb4810e5410014ca9ecf988ea6793f4f0f485b7",
+      "universityId": "miccedu-85",
+      "campaigns": [
+        2021,
+        2022,
+        2023,
+        2025
+      ],
+      "limitations": [
+        "One university; only the full-time scope of the pinned tables.",
+        "The budget column does not name a quota. The 2022 «Спец. квота» abbreviation is retained as a distinct source column.",
+        "The 2021 pediatrics target cell contains two scores without disambiguating labels and is excluded.",
+        "Official competition-group IDs, places and historical rules are absent.",
+        "No verified first-publication time for point-in-time training joins."
+      ]
+    },
+    {
+      "path": "kbsu-cutoffs/seats-and-cutoffs-2020.json",
+      "sha256": "81aa8c05a55be97d50dd3b644f9ba0f2a80350fc0d094b49837a020f089322e2",
+      "universityId": "miccedu-85",
+      "campaigns": [
+        2020
+      ],
+      "limitations": [
+        "The KCP column is the published budget total including additional places.",
+        "The table does not give competition-group IDs or point-in-time release dates."
+      ]
+    },
+    {
+      "path": "kbsu-cutoffs/cutoffs-2024.json",
+      "sha256": "e6fd206f8e34e6a457a16c4998a3c983abf39bb61f028a4f51d1789155151f9a",
+      "universityId": "miccedu-85",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "Profiles use the explicit programme-code cell or the verified coordinates of an open-border continuation.",
+        "The table does not give competition-group IDs or point-in-time release dates."
+      ]
+    },
+    {
+      "path": "omgpu-cutoffs/cutoffs.json",
+      "sha256": "afd1f74436a0724044a9a744f5b09b68838b719f085c488a12174ee9e182b49b",
+      "universityId": "miccedu-182",
+      "campaigns": [
+        2026
+      ],
+      "limitations": [
+        "The source is one university and one campaign.",
+        "Competition group IDs, programme codes and point-in-time publication dates are absent."
+      ]
+    },
+    {
+      "path": "rudn-cutoffs/cutoffs.json",
+      "sha256": "402bd7e838609c6deee1c9b62df5ce219927ebf7912a391dab0775a86c75d899",
+      "universityId": "miccedu-222",
+      "campaigns": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "limitations": [
+        "The PDF does not give a stable competition group ID, seat count or dated release per campaign.",
+        "The contract table is excluded because its terminal rows contain an overlapping budget table."
+      ]
+    }
+  ]
+}

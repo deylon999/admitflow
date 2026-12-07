@@ -94,3 +94,14 @@ python scripts/data/build_omgpu_cutoffs.py --check
 ```sh
 python scripts/data/build_kbsu_2020.py --check
 ```
+
+## Сводный паспорт проходных баллов (KAN-232)
+
+[Паспорт](data/historical-cutoff-passport.json) показывает, по каким вузам и
+кампаниям собраны официальные проходные баллы. Он фиксирует SHA-256 каждого
+артефакта и ограничения источников. Агрегаты мониторинга вузов в этот паспорт
+не включены. Сейчас подтверждённых конкурсных групп для обучения нет.
+
+```sh
+python scripts/data/build_historical_cutoff_passport.py --check
+```
