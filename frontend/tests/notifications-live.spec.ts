@@ -146,6 +146,26 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     await expect(email.locator('option[value=daily]')).toHaveJSProperty('disabled', true);
     await expect(email.locator('option[value=instant]')).toHaveJSProperty('disabled', true);
     await expect(page.getByText('Почтовый сервис сейчас недоступен.')).toBeVisible();
+    // Simulate stale configuration from a prior deployment. The PUT goes to the real API.
+    let stale = true;
+    await page.route('**/api/v1/account/notification-preferences', async route => {
+        if (route.request().method() !== 'GET' || !stale) return route.continue();
+        stale = false;
+        const response = await route.fetch();
+        await route.fulfill({ response, json: { ...await response.json(), smtpConfigured: true } });
+    });
+    await page.reload();
+    await expect(email.locator('option[value=daily]')).toHaveJSProperty('disabled', false);
+    await email.selectOption('daily');
+    const save = page.getByRole('button', { name: 'Сохранить параметры уведомлений' });
+    await save.click();
+    await expect(page.getByText('Почтовый сервис для уведомлений сейчас недоступен.')).toBeVisible();
+    await expect(page.getByText('Параметры уведомлений сохранены.')).toHaveCount(0);
+    await expect(email.locator('option[value=daily]')).toHaveJSProperty('disabled', true);
+    await expect(save).toBeDisabled();
+    await email.selectOption('off');
+    await expect(save).toBeEnabled();
+    await page.unroute('**/api/v1/account/notification-preferences');
     const settings = page.getByRole('group', { name: 'В приложении' });
     for (const selection of await settings.getByRole('checkbox').all()) {
         if (await selection.isChecked()) await selection.uncheck();

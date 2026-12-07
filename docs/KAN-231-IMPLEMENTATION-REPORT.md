@@ -59,7 +59,7 @@ Browser E2E проверяет настоящий импорт двух реви
 
 ## Final Pre-Merge Review Fixes
 
-API отклоняет email-включение без SMTP с `422 smtp_unavailable` после проверок CSRF и согласия. Существующее состояние сохраняется, а выключение приводит к `off`. Клиент блокирует недоступную частоту и сохранение включённой почты, объясняет причину и после ответа 422 перечитывает доступность, сохраняя ошибку операции. При занятой строке backend возвращает `503 account_busy` и `Retry-After`. [Настройки React](../frontend/src/features/notifications/NotificationSettings.tsx) · [SMTP и проверки блокировки](KAN-230-IMPLEMENTATION-REPORT.md#final-pre-merge-review-fixes)
+API отклоняет email-включение без SMTP с `422 smtp_unavailable` после проверок CSRF и согласия. Существующее состояние сохраняется, а выключение приводит к `off`. Клиент блокирует недоступную частоту и сохранение включённой почты, объясняет причину и после ответа 422 перечитывает доступность, сохраняя ошибку операции. Браузерная регрессия воспроизводит устаревший GET и реальный 422 на PUT, проверяет отсутствие сообщения об успехе и возможность выбрать off. При занятой строке backend возвращает `503 account_busy` и `Retry-After`. [Настройки React](../frontend/src/features/notifications/NotificationSettings.tsx) · [SMTP и проверки блокировки](KAN-230-IMPLEMENTATION-REPORT.md#final-pre-merge-review-fixes)
 
 | Полировка | Статус | Изменение и проверка |
 | --- | --- | --- |
