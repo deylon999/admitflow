@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2] / 'ml/data'
 INPUTS = (
     'adyg-enrollment/order-1725-2023.json',
     'adyg-enrollment/order-1727-2023.json',
+    'adyg-enrollment/order-1737-2023.json',
     'adyg-enrollment/order-1738-2023.json',
     'adyg-enrollment/order-1851-2024.json',
     'adyg-enrollment/order-1853-2024.json',

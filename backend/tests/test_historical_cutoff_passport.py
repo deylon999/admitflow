@@ -81,3 +81,10 @@ def test_adyg_2023_extramural_orders_keep_dates_and_counts():
         assert order['studyForm'] == 'extramural'
         assert order['orderDate'] == f'2023-08-{day}'
         assert order['coverage'] == {'groups': groups, 'enrolled': enrolled, 'groupsWithTruncatedNames': 0}
+
+
+def test_adyg_2023_august_additional_order_keeps_two_complete_groups():
+    order = json.loads((passport.ROOT / 'adyg-enrollment/order-1737-2023.json').read_bytes())
+    assert order['orderDate'] == '2023-08-14'
+    assert order['coverage'] == {'groups': 2, 'enrolled': 2, 'groupsWithTruncatedNames': 1}
+    assert [row['minimumEnrolledScore'] for row in order['records']] == [154, 231]
