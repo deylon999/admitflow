@@ -179,7 +179,7 @@ def install(app, database, guest_owner, clock, config):
 
     @router.delete('/notification-preferences', response_model=PreferencesRead)
     def reset_preferences(request: Request, db: Session = Depends(database)):
-        owner = write_account(db, request, clock)
+        owner = write_account(db, request, clock, config)
         prefs = db.get(NotificationPreferences, owner.id)
         if prefs is not None:
             if prefs.cleared_at is None:
