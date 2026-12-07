@@ -61,12 +61,16 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     await publish('5');
     await page.reload();
     await expect(cards(page)).toHaveCount(2);
-    await expect(page.getByText('Непрочитанных 2', { exact: true })).toBeVisible();
+    await expect(page.getByText('Всего непрочитанных 2', { exact: true })).toBeVisible();
     const recorded = (await (await page.request.get(accountFeed)).json()).items;
     expect(recorded).toHaveLength(2);
     const utcDate = recorded[0].createdAt.slice(0, 10);
 
-    await page.getByLabel('Тип события').selectOption('snapshot_added');
+    const types = page.getByLabel('Тип события');
+    for (const type of ['rank_changed', 'score_changed', 'consent_changed']) {
+        await expect(types.locator('option[value=' + type + ']')).toHaveCount(0);
+    }
+    await types.selectOption('snapshot_added');
     await page.getByLabel('Тип объекта').selectOption('competition_group');
     const objects = page.getByRole('combobox', { name: 'Объект', exact: true });
     await expect(objects.getByRole('option', { name: 'Synthetic group' })).toBeAttached();
@@ -75,6 +79,7 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     await page.getByLabel('По дату UTC').fill('2000-01-02');
     await page.getByRole('button', { name: 'Применить фильтры' }).click();
     await expect(page.getByRole('heading', { name: 'Уведомлений пока нет' })).toBeVisible();
+    await expect(page.getByText('Всего непрочитанных 2', { exact: true })).toBeVisible();
     await page.getByLabel('По дату UTC').fill(utcDate);
     await page.getByRole('button', { name: 'Применить фильтры' }).click();
     await expect(cards(page)).toHaveCount(2);
@@ -93,7 +98,7 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     const mark = cards(page).first().getByRole('button', { name: 'Отметить прочитанным' });
     await mark.focus();
     await page.keyboard.press('Space');
-    await expect(page.getByText('Непрочитанных 1', { exact: true })).toBeVisible();
+    await expect(page.getByText('Всего непрочитанных 1', { exact: true })).toBeVisible();
     await page.reload();
     await expect(cards(page).first().getByText('Непрочитано')).toHaveCount(0);
 
@@ -102,14 +107,14 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
         const secondPage = await otherDevice.newPage();
         await login(secondPage, first);
         await secondPage.goto(center);
-        await expect(secondPage.getByText('Непрочитанных 1', { exact: true })).toBeVisible();
+        await expect(secondPage.getByText('Всего непрочитанных 1', { exact: true })).toBeVisible();
         await secondPage.getByRole('button', { name: 'Отметить все прочитанными' }).click();
-        await expect(secondPage.getByText('Непрочитанных 0', { exact: true })).toBeVisible();
+        await expect(secondPage.getByText('Всего непрочитанных 0', { exact: true })).toBeVisible();
     } finally { await otherDevice.close(); }
 
     await page.goto('/app');
     const summary = page.locator('.af-notice-summary');
-    await expect(summary.getByText('Непрочитанных 0', { exact: true })).toBeVisible();
+    await expect(summary.getByText('Всего непрочитанных 0', { exact: true })).toBeVisible();
     await expect(summary.getByRole('listitem')).toHaveCount(2);
     await page.route(/\/api\/v1\/account\/notifications\?/, route => route.abort());
     await summary.getByRole('link', { name: 'Центр уведомлений ↗' }).click();
@@ -124,6 +129,22 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     await expect(email.locator('option[value=daily]')).toHaveJSProperty('disabled', true);
     expect((await page.request.put(api + '/account/notification-preferences', { headers: await csrf(page),
         data: { emailEnabled: true, frequency: 'daily' } })).status()).toBe(422);
+    const consent = await page.request.put(api + '/account/profile', { headers: await csrf(page),
+        data: { consents: { notifications: true } } });
+    expect(consent.status()).toBe(200);
+    for (const frequency of ['daily', 'instant']) {
+        const response = await page.request.put(api + '/account/notification-preferences', { headers: await csrf(page),
+            data: { emailEnabled: true, frequency } });
+        expect(response.status()).toBe(422);
+        expect((await response.json()).error.code).toBe('smtp_unavailable');
+    }
+    const savedPreferences = await page.request.get(api + '/account/notification-preferences');
+    expect(await savedPreferences.json()).toMatchObject({
+        smtpConfigured: false, notificationConsent: true, emailEnabled: false, frequency: 'off',
+    });
+    await page.reload();
+    await expect(email.locator('option[value=daily]')).toHaveJSProperty('disabled', true);
+    await expect(email.locator('option[value=instant]')).toHaveJSProperty('disabled', true);
     await expect(page.getByText('Почтовый сервис сейчас недоступен.')).toBeVisible();
     const settings = page.getByRole('group', { name: 'В приложении' });
     for (const selection of await settings.getByRole('checkbox').all()) {
@@ -151,7 +172,7 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
     await page.getByRole('button', { name: 'Выйти из аккаунта' }).click();
     await login(page, first);
     await page.goto(center);
-    await expect(page.getByText('Непрочитанных 0', { exact: true })).toBeVisible();
+    await expect(page.getByText('Всего непрочитанных 0', { exact: true })).toBeVisible();
     await expect(cards(page)).toHaveCount(2);
     await page.getByRole('button', { name: 'Очистить историю' }).click();
     await page.getByRole('button', { name: 'Подтвердить очистку' }).click();
@@ -218,13 +239,15 @@ test('PostgreSQL guest history: exact count, bounded pages, stored read state an
     await guest(page, 'FIXTURE-000001');
     await publish('guest-history');
     const requests: URL[] = [];
+    const cardRequests: string[] = [];
     page.on('request', request => {
         const url = new URL(request.url());
         if (url.pathname === api + '/notifications/query') requests.push(url);
+        if (/^\/api\/v1\/(catalog\/programs|competitions)\/[^/]+$/.test(url.pathname)) cardRequests.push(url.pathname);
     });
     await page.goto('/app');
     const summary = page.locator('.af-notice-summary');
-    await expect(summary.getByText('Непрочитанных 75', { exact: true })).toBeVisible();
+    await expect(summary.getByText('Всего непрочитанных 75', { exact: true })).toBeVisible();
     await expect(summary.getByRole('listitem')).toHaveCount(3);
     expect(requests.length).toBeGreaterThan(0);
     expect(requests.every(url => url.search === '?limit=3')).toBe(true);
@@ -232,30 +255,34 @@ test('PostgreSQL guest history: exact count, bounded pages, stored read state an
     requests.length = 0;
     await summary.getByRole('link', { name: 'Центр уведомлений ↗' }).click();
     await expect(cards(page)).toHaveCount(20);
-    await expect(page.getByText('Непрочитанных 75', { exact: true })).toBeVisible();
+    await expect(page.getByText('Всего непрочитанных 75', { exact: true })).toBeVisible();
     expect(requests.every(url => !url.searchParams.has('before'))).toBe(true);
+    for (const type of ['rank_changed', 'score_changed', 'consent_changed']) {
+        await expect(page.getByLabel('Тип события').locator('option[value=' + type + ']')).toHaveCount(1);
+    }
+    expect(cardRequests).toEqual([]);
     await page.getByRole('button', { name: 'Следующая страница' }).click();
     await expect(cards(page).first().getByText('Число записей · 54')).toBeVisible();
     await cards(page).first().getByRole('button', { name: 'Отметить прочитанным' }).click();
-    await expect(page.getByText('Непрочитанных 74', { exact: true })).toBeVisible();
+    await expect(page.getByText('Всего непрочитанных 74', { exact: true })).toBeVisible();
 
     await page.route(/\/api\/v1\/notifications\/query/, route => route.abort());
     await page.reload();
     await expect(page.getByRole('alert').getByRole('heading', { name: 'Не удалось загрузить данные' })).toBeVisible();
-    await expect(page.getByText('Непрочитанных 0', { exact: true })).toHaveCount(0);
+    await expect(page.getByText('Всего непрочитанных 0', { exact: true })).toHaveCount(0);
     await page.unroute(/\/api\/v1\/notifications\/query/);
     await page.getByRole('alert').getByRole('button', { name: 'Повторить' }).click();
-    await expect(page.getByText('Непрочитанных 74', { exact: true })).toBeVisible();
+    await expect(page.getByText('Всего непрочитанных 74', { exact: true })).toBeVisible();
     await page.getByLabel('Только непрочитанные').check();
     await page.getByRole('button', { name: 'Применить фильтры' }).click();
     await page.getByRole('button', { name: 'Следующая страница' }).click();
     await expect(cards(page).first().getByText('Число записей · 53')).toBeVisible();
 
     await page.getByRole('button', { name: 'Отметить все прочитанными' }).click();
-    await expect(page.getByText('Непрочитанных 0', { exact: true })).toBeVisible();
+    await expect(page.getByText('Всего непрочитанных 0', { exact: true })).toBeVisible();
     await expect(cards(page)).toHaveCount(0);
     await page.goto('/app');
-    await expect(summary.getByText('Непрочитанных 0', { exact: true })).toBeVisible();
+    await expect(summary.getByText('Всего непрочитанных 0', { exact: true })).toBeVisible();
     await expect(summary.getByRole('listitem')).toHaveCount(3);
 });
 
