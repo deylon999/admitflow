@@ -260,6 +260,42 @@
       }
     },
     {
+      "programmeCode": "10.03.01",
+      "profile": "Организация и технология защиты информации",
+      "sourcePage": 3,
+      "sourceRow": null,
+      "programmeCodeSourceRow": null,
+      "sourceVerticalRange": [
+        86,
+        108
+      ],
+      "cutoffs": {
+        "general": 243,
+        "special": 189,
+        "separate": 265,
+        "target": 171,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "10.03.01",
+      "profile": "Информационно-аналитические системы финансового мониторинга",
+      "sourcePage": 3,
+      "sourceRow": 2,
+      "programmeCodeSourceRow": null,
+      "sourceVerticalRange": [
+        115,
+        154
+      ],
+      "cutoffs": {
+        "general": 216,
+        "special": 146,
+        "separate": null,
+        "target": null,
+        "contract": 167
+      }
+    },
+    {
       "programmeCode": "11.03.01",
       "profile": "Интегрированные системы безопасности",
       "sourcePage": 3,
@@ -748,25 +784,58 @@
         "target": null,
         "contract": 206
       }
+    },
+    {
+      "programmeCode": "49.03.01",
+      "profile": "Физическая культура",
+      "sourcePage": 6,
+      "sourceRow": null,
+      "programmeCodeSourceRow": 2,
+      "sourceVerticalRange": [
+        85,
+        100
+      ],
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 168
+      }
+    },
+    {
+      "programmeCode": "49.03.01",
+      "profile": "Спортивная тренировка",
+      "sourcePage": 6,
+      "sourceRow": 2,
+      "programmeCodeSourceRow": 2,
+      "sourceVerticalRange": [
+        100,
+        115
+      ],
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 168
+      }
     }
   ],
   "coverage": {
-    "profileRows": 53,
+    "profileRows": 57,
     "publishedScores": {
-      "general": 44,
-      "special": 17,
-      "separate": 12,
-      "target": 14,
-      "contract": 43
+      "general": 46,
+      "special": 19,
+      "separate": 13,
+      "target": 15,
+      "contract": 46
     },
-    "exclusions": {
-      "score_row_without_explicit_identity": 1,
-      "page_with_different_grid": 1
-    }
+    "exclusions": {}
   },
   "trainingEligibleRows": 0,
   "limitations": [
-    "A profile must be contained in a single explicit programme-code cell on the same PDF page.",
+    "Profiles use the explicit programme-code cell or the verified coordinates of an open-border continuation.",
     "The table does not give competition-group IDs or point-in-time release dates."
   ]
 }

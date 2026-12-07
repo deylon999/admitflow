@@ -34,6 +34,40 @@ def score(value):
     return int(value)
 
 
+def continued_profiles(page, grid, table):
+    """Recover the two pinned page continuations with open upper table borders."""
+    if page.page_number == 3:
+        if label(table[0][3]) != 'Информационная безопасность':
+            raise ValueError('Unexpected page 3 programme title')
+        code = label(page.crop((78, 109, 128, 129)).extract_text())
+        if code != '10.03.01':
+            raise ValueError('Unexpected page 3 programme code')
+        x_start = tuple(cell[0] for cell in grid.rows[1].cells[6:12])
+        x_end = grid.rows[1].cells[11][2]
+        spans = ((86, 108, None), (115, 154, 2))
+    else:
+        if len(table) != 2 or table[1][:4] != ['4', '49.03.01', 'Физическая культура', 'Спортивная тренировка']:
+            raise ValueError('Unexpected page 6 programme title or code')
+        code = table[1][1]
+        x_start = tuple(cell[0] for cell in grid.rows[1].cells[3:])
+        x_end = grid.rows[1].cells[-1][2]
+        spans = ((85, 100, None), (100, 115, 2))
+
+    records = []
+    for top, bottom, line in spans:
+        profile, *values = (
+            label(page.crop((left, top, right, bottom)).extract_text())
+            for left, right in zip(x_start, (*x_start[1:], x_end), strict=True)
+        )
+        if not profile or not any(values):
+            raise ValueError(f'Unexpected continuation on page {page.page_number}')
+        records.append(dict(programmeCode=code, profile=profile, sourcePage=page.page_number, sourceRow=line,
+                            programmeCodeSourceRow=2 if page.page_number == 6 else None,
+                            sourceVerticalRange=[top, bottom],
+                            cutoffs=dict(zip(COLUMNS, map(score, values), strict=True))))
+    return records
+
+
 def extract(raw):
     if hashlib.sha256(raw).hexdigest() != DIGEST:
         raise ValueError('Original SHA-256 mismatch')
@@ -50,10 +84,15 @@ def extract(raw):
             table = grid.extract()
             if page.page_number == 1 and tuple(map(label, table[1][7:12])) != tuple(COLUMNS.values()):
                 raise ValueError('Unexpected funding and quota columns')
-            if len(table[0]) != 13:
-                skipped['page_with_different_grid'] += 1
+            if page.page_number in (3, 6):
+                continuations = continued_profiles(page, grid, table)
+                records.extend(continuations)
+                seen.update((row['programmeCode'], row['profile']) for row in continuations)
+            if page.page_number == 6:
                 continue
-            data_start = 2 if page.page_number == 1 else 0
+            if len(table[0]) != 13:
+                raise ValueError(f'Unexpected grid on page {page.page_number}')
+            data_start = 2 if page.page_number in (1, 3) else 0
             code_cells = []
             for line, row in enumerate(table[data_start:], start=data_start + 1):
                 position, _, code = map(label, row[:3])
@@ -87,7 +126,7 @@ def extract(raw):
                               publishedScores={c: sum(r['cutoffs'][c] is not None for r in records) for c in COLUMNS},
                               exclusions=dict(skipped)),
                 trainingEligibleRows=0,
-                limitations=['A profile must be contained in a single explicit programme-code cell on the same PDF page.',
+                limitations=['Profiles use the explicit programme-code cell or the verified coordinates of an open-border continuation.',
                              'The table does not give competition-group IDs or point-in-time release dates.'])
 
 
