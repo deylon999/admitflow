@@ -26,7 +26,9 @@ def test_inventory_counts_domestic_heads_and_keeps_missing_profiles_unverified()
     assert len(rows) == len(domestic) == registry.denominator
     assert [row['ogrn'] for row in rows] == sorted(domestic)
     assert report['byState'] == {'reviewed_profile': 1, 'unverified': len(domestic) - 1}
+    assert sum(report['byReviewGap'].values()) == len(domestic) - 1
     matched, = (row for row in rows if row['profiles'])
+    assert matched['reviewGap'] is None
     source, = matched['profiles']
     assert matched['universityId'] == reviewed['universityId']
     assert source['sourceId'] == reviewed['sourceId']
@@ -53,6 +55,7 @@ def test_navigation_observations_require_matching_catalogue_and_institution():
     assert result['byState'] == {'unverified': 785}
     assert result['navigationSummary'] == dict(headsWithObservations=1, headsWithSelectedPages=1, headsWithListTables=1)
     evidence, = (row['navigationEvidence'] for row in result['institutions'] if row['navigationEvidence'])
+    assert result['byReviewGap']['list_table_needs_review'] == 1
     assert evidence['pages'][0]['observedTableCount'] == 1
     assert 'observedRows' not in evidence['pages'][0]
     with pytest.raises(ValueError, match='catalogue mismatch'):
@@ -60,3 +63,18 @@ def test_navigation_observations_require_matching_catalogue_and_institution():
     artifact['pages'][0]['registryIds'] = ['13']
     with pytest.raises(ValueError, match='institution mismatch'):
         audit.navigation_evidence(json.dumps(artifact).encode(), catalog)
+
+
+def test_review_gap_preserves_unread_sources_and_failed_requests():
+    site = 'https://example.org'
+    assert audit.review_gap(None, None) == 'no_official_site'
+    assert audit.review_gap(site, None) == 'navigation_not_checked'
+    assert audit.review_gap(site, dict(homepageState='unavailable', pages=[])) == 'homepage_not_discovered'
+    assert audit.review_gap(site, dict(homepageState='discovered', pages=[])) == 'no_selected_admissions_link'
+    for state, reason in (
+        ('resource-reference', 'linked_resource_needs_review'),
+        ('unavailable', 'selected_page_not_discovered'),
+        ('discovered', 'list_table_not_observed'),
+    ):
+        evidence = dict(homepageState='discovered', pages=[dict(state=state, observedTableCount=0)])
+        assert audit.review_gap(site, evidence) == reason

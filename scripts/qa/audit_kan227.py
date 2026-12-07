@@ -75,6 +75,25 @@ def navigation_evidence(body, catalog_body):
     return result
 
 
+def review_gap(site, observations):
+    if not site:
+        return 'no_official_site'
+    if observations is None:
+        return 'navigation_not_checked'
+    pages = observations['pages']
+    if any(page['observedTableCount'] for page in pages):
+        return 'list_table_needs_review'
+    if any(page['state'] == 'resource-reference' for page in pages):
+        return 'linked_resource_needs_review'
+    if observations['homepageState'] != 'discovered':
+        return 'homepage_not_discovered'
+    if not pages:
+        return 'no_selected_admissions_link'
+    if any(page['state'] != 'discovered' for page in pages):
+        return 'selected_page_not_discovered'
+    return 'list_table_not_observed'
+
+
 def head_inventory(registry, catalog, profiles, observations=None):
     """Include every domestic head, retaining unknown as an explicit state."""
     head_by_university = head_ogrn_by_university(registry, catalog)
@@ -95,18 +114,23 @@ def head_inventory(registry, catalog, profiles, observations=None):
             continue
         catalog_row = catalog_by_id.get(head.catalog_registry_id)
         reviewed = sorted(profiles_by_head[head.ogrn], key=lambda row: row['sourceId'])
+        site = (catalog_row.official_url if catalog_row else None) or head.official_url
+        evidence = observations.get(head.catalog_registry_id) if observations is not None else None
         institutions.append(dict(
             ogrn=head.ogrn, name=head.name, region=head.region, departmental=head.departmental,
             universityId=catalog_row.id if catalog_row else None,
-            officialSite=(catalog_row.official_url if catalog_row else None) or head.official_url,
+            officialSite=site,
             state='reviewed_profile' if reviewed else 'unverified',
+            reviewGap=None if reviewed else review_gap(site, evidence),
             profiles=reviewed,
         ))
         if observations is not None:
-            institutions[-1]['navigationEvidence'] = observations.get(head.catalog_registry_id)
+            institutions[-1]['navigationEvidence'] = evidence
     if len(institutions) != registry.denominator:
         raise ValueError('head inventory does not match the accreditation denominator')
     report = dict(byState=dict(sorted(Counter(row['state'] for row in institutions).items())),
+                  byReviewGap=dict(sorted(Counter(row['reviewGap'] for row in institutions
+                                                  if row['reviewGap'] is not None).items())),
                   institutions=institutions)
     if observations is not None:
         available = [row['navigationEvidence'] for row in institutions if row['navigationEvidence'] is not None]
