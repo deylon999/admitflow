@@ -114,3 +114,94 @@ def test_capture_keeps_only_the_needed_tables():
     values, _ = history.parse_edu(row['edu'])
     assert values == history.parse_edu(sample['edu'])[0]
     assert capture.record('1', 2025, lambda url: (404, b''))['edu'] is None
+
+
+def test_capture_resumes_transient_failures_with_edition_and_page_limits(tmp_path, monkeypatch):
+    import gzip
+    from scripts.data import capture_admission_history as job
+
+    catalog = tmp_path / 'catalog.json'
+    catalog.write_text(json.dumps({'institutions': [
+        {'registryId': '1', 'isBranch': False}, {'registryId': '2', 'isBranch': False},
+    ]}))
+    monkeypatch.setattr(job, 'CATALOG', catalog)
+    response_codes = iter([503, 404, 404])
+    requests = []
+
+    def fetch(url):
+        requests.append(url)
+        return next(response_codes), b''
+
+    monkeypatch.setattr(job, 'http', fetch)
+    path = tmp_path / 'history.jsonl.gz'
+    args = ['--output', str(path), '--editions', '2024', '--max-pages', '1', '--pause', '0']
+    assert job.main(args) == 1
+    assert not path.exists()
+    assert job.main(args) == 0
+    assert job.main(args) == 0
+    assert job.main(args) == 0
+    assert requests[0] == requests[1] and '/2024/' in requests[2]
+    with gzip.open(path, 'rt') as stream:
+        assert [row['registryId'] for row in map(json.loads, stream)] == ['1', '2']
+
+
+@pytest.mark.parametrize('published', ['0', '0,00', '0.00'])
+def test_reported_zero_score_is_missing_but_zero_count_is_kept(published):
+    assert history.number(published, integer=False) is None
+    assert history.number(published, integer=True) == 0
+
+
+def test_capture_optionally_stores_exact_original_and_checks_existing_hash(tmp_path):
+    raw = b'<html><body></body></html>\n'
+    fetch = lambda url: (200, raw)
+    row = capture.record('1', 2025, fetch, originals=tmp_path)
+    stored = tmp_path / (row['sha256'] + '.html')
+    assert stored.read_bytes() == raw
+    assert capture.record('1', 2025, fetch, originals=tmp_path)['sha256'] == row['sha256']
+    stored.write_bytes(b'changed')
+    with pytest.raises(ValueError, match='cached historical page hash mismatch'):
+        capture.record('1', 2025, fetch, originals=tmp_path)
+
+
+def test_originals_verify_both_bytes_and_extracted_tables(tmp_path):
+    raw = b'<html><table id="info"><tr><td>Metadata</td></tr></table></html>'
+    row = capture.record('1', 2025, lambda url: (200, raw), originals=tmp_path)
+    missing = capture.record('2', 2024, lambda url: (200, b'<html></html>'))
+    assert history.verify_originals([row, missing], tmp_path) == {'verifiedPages': 1, 'missingPages': 1}
+    with pytest.raises(history.CaptureError, match='tables differ'):
+        history.verify_originals([dict(row, info=None)], tmp_path)
+    (tmp_path / (row['sha256'] + '.html')).write_bytes(b'changed')
+    with pytest.raises(history.CaptureError, match='hash or size mismatch'):
+        history.verify_originals([row], tmp_path)
+
+
+def test_passport_exposes_campaign_denominator_and_score_coverage(tmp_path):
+    items = records()
+    path = tmp_path / 'capture.jsonl'
+    path.write_text(''.join(json.dumps(item) + '\n' for item in items), encoding='utf-8')
+    _, passport = history.write(path)
+    card = json.loads(passport)
+    editions = {row['edition']: row for row in card['capture']['byEdition']}
+    assert set(editions) == set(history.EDITIONS)
+    for edition, report in editions.items():
+        assert report['admissionYear'] == edition - 1
+        assert report['denominator'] == card['headsInCatalog']
+        assert report['recordedPages'] == sum(item['edition'] == edition for item in items)
+        assert report['notCaptured'] + report['recordedPages'] == report['denominator']
+        assert 0 <= report['universitiesWithScore'] <= report['outcomes'].get('parsed', 0)
+
+
+def test_dated_training_rejects_late_or_unproven_evidence():
+    from datetime import datetime, timezone
+
+    cutoff = datetime(2026, 12, 8, tzinfo=timezone.utc)
+    rows = [
+        {'admission_year': 2024, 'fetched_at': '2026-12-07T10:00:00+00:00'},
+        {'admission_year': 2024, 'fetched_at': '2026-12-08T03:00:00+03:00'},
+        {'admission_year': 2024, 'fetched_at': '2026-12-07T10:00:00'},
+        {'admission_year': 2024},
+        {'admission_year': 2025, 'fetched_at': '2026-12-07T10:00:00+00:00'},
+    ]
+    assert history.training_rows(rows, 2026, as_of=cutoff) == rows[:1]
+    with pytest.raises(ValueError, match='timezone-aware'):
+        history.training_rows(rows, 2026, as_of=cutoff.replace(tzinfo=None))

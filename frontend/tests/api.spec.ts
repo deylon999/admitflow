@@ -11,7 +11,7 @@ test('unsupported forecast requires explicit demo and can leave demo', async ({ 
 test('lookup save retains token and input on failed save, retries real confirmation', async ({ page }) => { let saves = 0; await page.route('**/api/v1/groups?**', r => r.fulfill({ json: { items: [{ id: 'group', title: 'Подтверждённый конкурс', universityName: 'Вуз', year: 2026, sourceId: 'source', lookupAvailable: true }], total: 1, nextCursor: null } })); await page.route('**/api/v1/sources/source/lookup', r => r.fulfill({ json: { found: true, group: { title: 'Подтверждённый конкурс', year: 2026 }, candidate: { officialRank: 7 }, confirmationToken: 'test-token', expiresAt: '2030-01-01T00:00:00Z' } })); await page.route('**/api/v1/subscriptions', r => { if (r.request().method() === 'GET') return r.fulfill({ json: [{ ...record, id: 'saved-id' }] }); saves++; expect(r.request().postDataJSON()).toEqual({ confirmationToken: 'test-token' }); return r.fulfill(saves === 1 ? { status: 503, json: {} } : { status: 201, json: { id: 'saved-id', createdAt: '2026-11-10T00:00:00Z' } }); }); await page.goto('/app/watchlist/add'); await page.getByRole('button', { name: 'Выбрать', exact: true }).click(); await page.getByLabel('Публичный код в списке').fill('123-45'); await page.getByRole('button', { name: 'Найти запись', exact: true }).click(); await expect(page.getByText(/Номер в официальном списке: 7/)).toBeVisible(); await page.getByRole('button', { name: 'Подтвердить и сохранить' }).click(); await expect(page.getByRole('alert')).toBeVisible(); await expect(page.getByLabel('Публичный код в списке')).toHaveValue('123-45'); await expect(page.getByText('Сервер подтвердил сохранение подписки.')).toHaveCount(0); await page.getByRole('button', { name: 'Подтвердить и сохранить' }).click(); await expect(page.getByText('Сервер подтвердил сохранение подписки.')).toBeVisible(); expect(saves).toBe(2); await expect(page.getByRole('link', { name: 'Открыть направление' })).toHaveAttribute('href', '/app/watchlist/saved-id'); await page.getByRole('link', { name: 'Открыть направление' }).click(); await expect(page.getByRole('heading', { name: 'Архивный конкурс' })).toBeVisible(); });
 
 test('background refresh keeps dated data on server failure and drops it on 401',async({page})=>{let status=200;await page.route('**/api/v1/subscriptions',r=>r.fulfill(status===200?{json:[record]}:{status,json:{}}));await page.goto('/app/watchlist');await expect(page.getByText('Проверенный вуз')).toBeVisible();status=503;await page.getByRole('button',{name:'Обновить',exact:true}).click();await expect(page.getByRole('alert')).toContainText('Показаны предыдущие сведения');await expect(page.getByText('Проверенный вуз')).toBeVisible();status=401;await page.getByRole('button',{name:'Повторить',exact:true}).click();await expect(page.getByRole('alert')).toContainText('гостевой');await expect(page.getByText('Проверенный вуз')).toHaveCount(0);});
-test('native guest API starts only on request and exposes actual empty history',async({page})=>{await page.goto('/app/watchlist');await page.getByRole('button',{name:'Начать гостевую сессию'}).click();await expect(page.getByRole('heading',{name:'Направлений пока нет'})).toBeVisible();await page.locator('.af-sidebar').getByRole('link',{name:'История',exact:false}).click();await expect(page.getByRole('heading',{name:'Изменений пока нет'})).toBeVisible(); const cleanup = await page.request.delete('/api/v1/session', { headers: { 'X-Requested-With': 'abiturient', Origin: new URL(page.url()).origin } }); expect(cleanup.status()).toBe(204); });
+test('native guest API starts only on request and exposes actual empty history',async({page})=>{await page.goto('/app/watchlist');await page.getByRole('button',{name:'Начать гостевую сессию'}).click();await expect(page.getByRole('heading',{name:'Направлений пока нет'})).toBeVisible();await page.locator('.af-sidebar').getByRole('link',{name:'История',exact:false}).click();await expect(page.getByRole('heading',{name:'Нет сохранённых конкурсов'})).toBeVisible(); const cleanup = await page.request.delete('/api/v1/session', { headers: { 'X-Requested-With': 'abiturient', Origin: new URL(page.url()).origin } }); expect(cleanup.status()).toBe(204); });
 
 test('unexpected success-shaped delete response is not an acknowledged deletion',async({page})=>{await page.route('**/api/v1/subscriptions',r=>r.fulfill({json:[record]}));await page.route('**/api/v1/subscriptions/subscription-real-id',r=>r.fulfill({status:200,json:{detail:'not a deletion acknowledgement'}}));await page.goto('/app/watchlist');await expect(page.getByText('Проверенный вуз')).toBeVisible();page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Удалить подписку'}).click();await expect(page.getByRole('alert')).toContainText('Не удалось проверить');await expect(page.getByText('Подписка удалена.',{exact:true})).toHaveCount(0);await expect(page.getByText('Проверенный вуз')).toBeVisible();});
 
@@ -47,6 +47,7 @@ test('competition list shows the official order, own row and honest warnings', a
   await expect.poll(() => queries.at(-1)).toContain('rankFrom=100');
   await expect.poll(() => queries.at(-1)).toContain('offset=0');
   await expect(page.locator('.af-info-row').filter({ hasText: 'показан' })).toContainText('120 строк');
+  await expect(page.getByText('строк +2 · мест 0')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Официальный список ↗' })).toHaveAttribute('href', 'https://example.org/list');
   await expect(page).toHaveURL(/rankFrom=100/);
   await page.reload();
@@ -208,4 +209,57 @@ test('public catalog 401 retries its GET without suggesting a guest session', as
   await page.getByRole('button', { name: 'Повторить', exact: true }).click();
   await expect(page.locator('.af-program-card')).toHaveCount(12);
   expect(starts).toBe(0);
+});
+
+test('notifications preserve acknowledged state and let the user retry a failed write', async ({ page }) => {
+  const event = { id: 'event-1', title: 'Проверенная программа', createdAt: '2026-11-03T10:00:00Z' };
+  let seenAt: string | null = null;
+  let writes = 0;
+  await page.route(/\/api\/v1\/changes(?:\?.*)?$/, route => {
+    const unreadOnly = new URL(route.request().url()).searchParams.get('unread') === 'true';
+    return route.fulfill({ json: {
+      items: unreadOnly && seenAt ? [] : [{ ...event, seenAt }],
+      total: 1, unreadCount: seenAt ? 0 : 1, nextCursor: null,
+    } });
+  });
+  await page.route('**/api/v1/changes/event-1/seen', route => {
+    expect(route.request().method()).toBe('POST');
+    if (++writes === 1) return route.abort('failed');
+    seenAt = '2026-11-03T11:00:00Z';
+    return route.fulfill({ json: { ...event, seenAt } });
+  });
+
+  await page.goto('/app/notifications');
+  const mark = page.getByRole('button', { name: 'Отметить прочитанным' });
+  await mark.click();
+  await expect(page.getByRole('alert')).toContainText('Не удалось отметить уведомление');
+  await mark.click();
+  await expect(page.getByText('Прочитано', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Прочитано', { exact: true })).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Только непрочитанные' }).check();
+  await expect(page.getByText('Непрочитанных изменений нет')).toBeVisible();
+  expect(writes).toBe(2);
+});
+
+test('position history compares dated positions within one saved competition', async ({ page }) => {
+  await page.route('**/api/v1/subscriptions', route => route.fulfill({ json: [{
+    id: 'my-subscription', createdAt: '2026-07-01T10:00:00Z',
+    group: { id: 'g1', title: 'Информатика', universityName: 'Вуз', year: 2026,
+      seats: 17, sourceUrl: null, dataKind: 'archive' },
+  }] }));
+  await page.route('**/api/v1/subscriptions/my-subscription/history?**', route => route.fulfill({ json: {
+    items: [{ id: 'newer', fetchedAt: '2026-07-04T10:00:00Z', officialRank: 12 },
+      { id: 'older', fetchedAt: '2026-07-03T10:00:00Z', officialRank: 16 }]
+      .map(item => ({ id: item.id, present: true, candidate: { officialRank: item.officialRank,
+          score: item.id === 'newer' ? '190.00' : '186.00', consent: null, participation: 'unknown' },
+        group: { id: 'g1', sourceId: 'source', fetchedAt: item.fetchedAt, dataKind: 'archive',
+          seats: item.id === 'newer' ? 17 : 16 },
+        modelVersion: item.id === 'newer' ? 'source-facts-v1' : 'source-confirmation-v1' })),
+    nextCursor: null,
+  } }));
+  await page.goto('/app/history');
+  await expect(page.getByText('Место 12 · выше на 4')).toBeVisible();
+  await expect(page.getByText('Место 16', { exact: true })).toBeVisible();
+  await expect(page.getByText('Число мест: 16 → 17 · Баллы: 186 → 190')).toBeVisible();
 });

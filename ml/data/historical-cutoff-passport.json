@@ -1,0 +1,315 @@
+{
+  "universitiesWithPublishedCutoffEvidence": 5,
+  "distinctUniversityCampaigns": 17,
+  "universitiesByCampaign": {
+    "2020": 1,
+    "2021": 1,
+    "2022": 2,
+    "2023": 4,
+    "2024": 4,
+    "2025": 3,
+    "2026": 2
+  },
+  "universities": [
+    {
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2023,
+        2024
+      ]
+    },
+    {
+      "universityId": "miccedu-1766",
+      "campaigns": [
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "universityId": "miccedu-182",
+      "campaigns": [
+        2026
+      ]
+    },
+    {
+      "universityId": "miccedu-222",
+      "campaigns": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
+    },
+    {
+      "universityId": "miccedu-85",
+      "campaigns": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    }
+  ],
+  "verifiedTrainingGroups": 0,
+  "scope": "Committed university cutoff pilots with original evidence. University monitoring aggregates are excluded from this report.",
+  "inputs": [
+    {
+      "path": "adyg-enrollment/order-1725-2023.json",
+      "sha256": "115287f7266cc82fdc03188656364fbc5299d79b5dc224b6ca08eb745e767bdb",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2023
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The table does not give stable group IDs or seat counts.",
+        "The original contains applicant codes and is held outside Git."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1727-2023.json",
+      "sha256": "fe94e907b1be2ea27c4b519be97e4d6e6681986ec2cce030d5f71b7e782990e5",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2023
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The table does not give stable group IDs or seat counts.",
+        "The original contains applicant codes and is held outside Git."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1737-2023.json",
+      "sha256": "53f92a9256abd30a31840fed78a791b6074531f6dbf03a31919e770836169a42",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2023
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The table does not give stable group IDs or seat counts.",
+        "The original contains applicant codes and is held outside Git."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1738-2023.json",
+      "sha256": "c80ea91f013a6a13c6e9d2d34bd4a2a1115d6de99f80fb04da138645d064b6c0",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2023
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The table does not give stable group IDs or seat counts.",
+        "The original contains applicant codes and is held outside Git."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1851-2024.json",
+      "sha256": "f5a1d2ee2581d357bcbacd464bf2ef5df1173c96dbbeb144ac14f06401142305",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1853-2024.json",
+      "sha256": "a08be8e5a2129f30e7b93ef44cb5e243bbe1918768852ff6ccf62aadfb956ca7",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1857-2024.json",
+      "sha256": "2dbbdecf96c0b2bbe7b20b67683aabf7c6219722627ad0ea5a5cec3fc17ea352",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1875-2024.json",
+      "sha256": "a24a5fa5111536006bc04fe8629e31acaed8c270a0b19393ad35361ae4d9b7ca",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1876-2024.json",
+      "sha256": "13d33eda312efe28802b4016964d897fe7068459fff7f39faeebd02eace28eed",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1877-2024.json",
+      "sha256": "327d257be1edef344b7beafb599b9baf635e9e3e116d32c2437680b12d76d43e",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1961-2024.json",
+      "sha256": "c4e63ee77ed14406eeb9eb7da6bda4478f5ea1b8cec5436acb758be9815a5d02",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1963-2024.json",
+      "sha256": "ffb911df4d96ef14814541741703020fb3810b278506503136c0038d10928b8d",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "adyg-enrollment/order-1967-2024.json",
+      "sha256": "398921f5a8ad5936bb069d63909bf089459513055019ecaf37ec3562f92db9cb",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
+    {
+      "path": "hse-cutoffs/cutoffs.json",
+      "sha256": "4d9b6734929c8434609307a104ed614d7c1cda4d915ec71dcc8dfbad5670c9ee",
+      "universityId": "miccedu-1766",
+      "campaigns": [
+        2023,
+        2024,
+        2025
+      ],
+      "limitations": [
+        "The pages publish programme cutoffs without stable competition group IDs, quota, study form, seat counts or point-in-time publication dates.",
+        "The 2023 and 2024 pages publish budget cutoffs only.",
+        "Three 2023 economy programme rows share one score cell and are excluded."
+      ]
+    },
+    {
+      "path": "kbsu-cutoffs/passport.json",
+      "sha256": "62db323d1399e84ee4584bfbfcb4810e5410014ca9ecf988ea6793f4f0f485b7",
+      "universityId": "miccedu-85",
+      "campaigns": [
+        2021,
+        2022,
+        2023,
+        2025
+      ],
+      "limitations": [
+        "One university; only the full-time scope of the pinned tables.",
+        "The budget column does not name a quota. The 2022 «Спец. квота» abbreviation is retained as a distinct source column.",
+        "The 2021 pediatrics target cell contains two scores without disambiguating labels and is excluded.",
+        "Official competition-group IDs, places and historical rules are absent.",
+        "No verified first-publication time for point-in-time training joins."
+      ]
+    },
+    {
+      "path": "kbsu-cutoffs/seats-and-cutoffs-2020.json",
+      "sha256": "81aa8c05a55be97d50dd3b644f9ba0f2a80350fc0d094b49837a020f089322e2",
+      "universityId": "miccedu-85",
+      "campaigns": [
+        2020
+      ],
+      "limitations": [
+        "The KCP column is the published budget total including additional places.",
+        "The table does not give competition-group IDs or point-in-time release dates."
+      ]
+    },
+    {
+      "path": "kbsu-cutoffs/cutoffs-2024.json",
+      "sha256": "e6fd206f8e34e6a457a16c4998a3c983abf39bb61f028a4f51d1789155151f9a",
+      "universityId": "miccedu-85",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "Profiles use the explicit programme-code cell or the verified coordinates of an open-border continuation.",
+        "The table does not give competition-group IDs or point-in-time release dates."
+      ]
+    },
+    {
+      "path": "omgpu-cutoffs/cutoffs.json",
+      "sha256": "afd1f74436a0724044a9a744f5b09b68838b719f085c488a12174ee9e182b49b",
+      "universityId": "miccedu-182",
+      "campaigns": [
+        2026
+      ],
+      "limitations": [
+        "The source is one university and one campaign.",
+        "Competition group IDs, programme codes and point-in-time publication dates are absent."
+      ]
+    },
+    {
+      "path": "rudn-cutoffs/cutoffs.json",
+      "sha256": "402bd7e838609c6deee1c9b62df5ce219927ebf7912a391dab0775a86c75d899",
+      "universityId": "miccedu-222",
+      "campaigns": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "limitations": [
+        "The PDF does not give a stable competition group ID, seat count or dated release per campaign.",
+        "The contract table is excluded because its terminal rows contain an overlapping budget table."
+      ]
+    }
+  ]
+}

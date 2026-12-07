@@ -49,7 +49,24 @@ export function CompetitionPage({ id }: { id: string }) {
       <Surface title="Источник и обновления">
         {data.snapshot.sourceUrl && <p><a href={data.snapshot.sourceUrl} target="_blank" rel="noreferrer">Официальный список ↗</a></p>}
         <p>Снимок получен <time dateTime={data.snapshot.fetchedAt}>{day(data.snapshot.fetchedAt)}</time>{data.snapshot.sourceUpdatedAt && <>, источник обновлён <time dateTime={data.snapshot.sourceUpdatedAt}>{day(data.snapshot.sourceUpdatedAt)}</time></>}.</p>
-        {data.history.map(h => <div className="af-info-row" key={h.id}><span>{day(h.fetchedAt)}{h.published ? ' · показан' : ''}</span><b>{h.rowCount} строк · мест {h.seats ?? unknown}</b></div>)}
+        {data.history.map((snapshot, index) => {
+          const previous = data.history[index + 1];
+          const comparable = previous && Date.parse(snapshot.fetchedAt) > Date.parse(previous.fetchedAt);
+          const rowChange = comparable ? snapshot.rowCount - previous.rowCount : null;
+          const seatChange = comparable && snapshot.seats !== null && previous.seats !== null
+            ? snapshot.seats - previous.seats : null;
+          const signed = (change: number) => change > 0 ? `+${change}` : String(change);
+          return <div key={snapshot.id}>
+            <div className="af-info-row">
+              <span><time dateTime={snapshot.fetchedAt}>{day(snapshot.fetchedAt)}</time>{snapshot.published ? ' · показан' : ''}</span>
+              <b>{snapshot.rowCount} строк · мест {snapshot.seats ?? unknown}</b>
+            </div>
+            {comparable && rowChange !== null && <p className="af-caption">
+              К снимку от <time dateTime={previous.fetchedAt}>{day(previous.fetchedAt)}</time>
+              {' · строк '}{signed(rowChange)}{seatChange !== null && ` · мест ${signed(seatChange)}`}
+            </p>}
+          </div>;
+        })}
       </Surface>
     </>}
   </ResourceState>;

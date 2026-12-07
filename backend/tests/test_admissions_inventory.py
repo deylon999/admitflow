@@ -36,3 +36,11 @@ def test_nested_layout_table_does_not_duplicate_real_candidate_tables():
     inner='<table><tr><th>№</th><th>Уникальный код поступающего</th><th>Конкурсные баллы</th></tr><tr><td>1</td><td>FIXTURE-1</td><td>200</td></tr></table>'
     result=inventory.inspect_page(('<table><tr><td>'+inner+'</td></tr></table>').encode())
     assert len(result['listEvidence'])==1 and result['listEvidence'][0]['observedRows']==1
+
+
+def test_loading_placeholder_does_not_count_as_a_candidate_entry():
+    body = ('<table><tr><th>Код поступающего</th><th>Сумма баллов</th></tr>'
+            '<tr><td colspan="2">Списки обновляются</td></tr></table>').encode()
+    table, = inventory.inspect_page(body)['listEvidence']
+    assert table['observedRows'] == 1
+    assert table['populatedRows'] == 0

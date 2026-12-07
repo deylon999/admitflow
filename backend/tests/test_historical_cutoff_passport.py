@@ -1,0 +1,90 @@
+from hashlib import sha256
+import importlib.util
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location('build_passport', ROOT / 'scripts/data/build_historical_cutoff_passport.py')
+passport = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(passport)
+
+
+def test_passport_counts_unique_university_campaigns_and_pins_evidence():
+    rebuilt = passport.build()
+    assert rebuilt == (passport.ROOT / 'historical-cutoff-passport.json').read_bytes()
+    report = json.loads(rebuilt)
+    assert report['universitiesWithPublishedCutoffEvidence'] == 5
+    assert report['distinctUniversityCampaigns'] == 17
+    assert report['verifiedTrainingGroups'] == 0
+    assert sum(report['universitiesByCampaign'].values()) == 17
+    for artifact in report['inputs']:
+        assert sha256((passport.ROOT / artifact['path']).read_bytes()).hexdigest() == artifact['sha256']
+
+
+def test_adyg_orders_keep_additional_competitions_separate():
+    folder = passport.ROOT / 'adyg-enrollment'
+    initial = json.loads((folder / 'order-1875-2024.json').read_bytes())
+    additional = json.loads((folder / 'order-1967-2024.json').read_bytes())
+    assert additional['orderDate'] == '2024-08-28'
+    assert additional['coverage'] == {'groups': 7, 'enrolled': 27}
+    names = {row['competitionGroup'] for row in additional['records']}
+    assert len(names) == 7 and all(name.endswith('_Доп') for name in names)
+    assert names.isdisjoint(row['competitionGroup'] for row in initial['records'])
+
+
+def test_adyg_part_time_and_extramural_orders_preserve_study_form():
+    folder = passport.ROOT / 'adyg-enrollment'
+    part_time = json.loads((folder / 'order-1876-2024.json').read_bytes())
+    extramural = json.loads((folder / 'order-1877-2024.json').read_bytes())
+    assert part_time['studyForm'] == 'part-time'
+    assert extramural['studyForm'] == 'extramural'
+    assert part_time['coverage'] == {'groups': 2, 'enrolled': 33}
+    assert extramural['coverage'] == {'groups': 9, 'enrolled': 97}
+    assert len({row['competitionGroup'] for order in (part_time, extramural) for row in order['records']}) == 11
+
+
+def test_adyg_quota_orders_keep_seats_unknown():
+    folder = passport.ROOT / 'adyg-enrollment'
+    for number, quota, groups, enrolled in (
+        ('1851', 'target', 8, 11),
+        ('1853', 'special', 20, 33),
+        ('1857', 'separate', 10, 12),
+    ):
+        order = json.loads((folder / f'order-{number}-2024.json').read_bytes())
+        assert order['quota'] == quota
+        assert order['coverage'] == {'groups': groups, 'enrolled': enrolled}
+        assert all(row['seats'] is None and row['seatsRemaining'] is None for row in order['records'])
+
+
+def test_adyg_august_quota_orders_keep_only_the_requested_order():
+    folder = passport.ROOT / 'adyg-enrollment'
+    separate = json.loads((folder / 'order-1961-2024.json').read_bytes())
+    special = json.loads((folder / 'order-1963-2024.json').read_bytes())
+    assert separate['quota'] == 'separate' and separate['coverage'] == {'groups': 1, 'enrolled': 2}
+    assert [row['sourceTable'] for row in separate['records']] == [1]
+    assert special['quota'] == 'special' and special['coverage'] == {'groups': 3, 'enrolled': 3}
+    assert all(row['seatsRemaining'] == 0 for row in special['records'] + separate['records'])
+
+
+def test_adyg_2023_does_not_fill_truncated_group_or_missing_seats():
+    order = json.loads((passport.ROOT / 'adyg-enrollment/order-1725-2023.json').read_bytes())
+    assert order['coverage'] == {'groups': 29, 'enrolled': 460, 'groupsWithTruncatedNames': 1}
+    assert order['orderDate'] == '2023-08-09'
+    assert all(row['sourceGroup'] != 17 and row['seats'] is None for row in order['records'])
+
+
+def test_adyg_2023_extramural_orders_keep_dates_and_counts():
+    folder = passport.ROOT / 'adyg-enrollment'
+    for number, day, groups, enrolled in (('1727', '09', 5, 53), ('1738', '14', 1, 2)):
+        order = json.loads((folder / f'order-{number}-2023.json').read_bytes())
+        assert order['studyForm'] == 'extramural'
+        assert order['orderDate'] == f'2023-08-{day}'
+        assert order['coverage'] == {'groups': groups, 'enrolled': enrolled, 'groupsWithTruncatedNames': 0}
+
+
+def test_adyg_2023_august_additional_order_keeps_two_complete_groups():
+    order = json.loads((passport.ROOT / 'adyg-enrollment/order-1737-2023.json').read_bytes())
+    assert order['orderDate'] == '2023-08-14'
+    assert order['coverage'] == {'groups': 2, 'enrolled': 2, 'groupsWithTruncatedNames': 1}
+    assert [row['minimumEnrolledScore'] for row in order['records']] == [154, 231]

@@ -11,7 +11,11 @@ from app.sources.publishing import publish
 from app.sources.storage import RawStore
 from test_api import HEADERS,start
 from test_source_lookup import lookup_context
-from test_sgu_adapter import BINDING
+from test_sgu_adapter import BINDING, KEY, response
+from app.sources.pilots import register_sgu
+from app.config import Settings
+from app.main import create_app
+from native_support import postgres_engine
 from test_scenario_storage import changed_consent
 from test_subscriptions import confirm
 
@@ -32,10 +36,20 @@ def test_changefeed_is_private_deduplicated_and_seen_is_idempotent(lookup_contex
     path=f"/api/v1/subscriptions/{saved['id']}/scenarios/"
     assert client.get(path+item['scenario']['id']).json()==item['scenario']
     assert client.get(path+item['scenario']['previousId']).json()['changes']==[]
+    history=f"/api/v1/subscriptions/{saved['id']}/history"
+    positions=client.get(history).json()['items']
+    assert [row['candidate']['officialRank'] for row in positions]==[20,20]
+    assert all(row['group']['dataKind']=='archive' for row in positions)
+    assert [row['modelVersion'] for row in positions]==['source-facts-v1','source-confirmation-v1']
+    assert client.get('/api/v1/changes',params={'kind':'consent'}).json()['items']==[item]
+    assert client.get('/api/v1/changes',params={'kind':'position'}).json()['items']==[]
+
+
     with TestClient(app) as other:
         start(other);assert other.get('/api/v1/changes').json()['total']==0
         assert other.post(f"/api/v1/changes/{item['id']}/seen",headers=HEADERS).status_code==404
         assert other.get(path+item['scenario']['id']).status_code==404
+        assert other.get(history).status_code==404
         assert other.get('/api/v1/changes',params={'before':item['id']}).status_code==400
     assert client.post(f"/api/v1/changes/{item['id']}/seen").status_code==403
     seen=client.post(f"/api/v1/changes/{item['id']}/seen",headers=HEADERS).json()
@@ -79,3 +93,19 @@ def test_change_insert_failure_rolls_back_snapshot_and_scenarios(lookup_context,
     finally:event.remove(ChangeEvent,'before_insert',fail)
     assert client.get(path).json()==before and client.get('/api/v1/changes').json()['items']==[]
     with Session(app.state.engine) as db:assert db.scalar(select(func.count()).select_from(SourceSnapshot))==1
+
+
+@pytest.mark.postgres
+def test_filter_changes_on_postgres(postgres_engine, tmp_path, monkeypatch):
+    monkeypatch.setenv('SOURCE_IDENTITY_KEY', KEY.hex())
+    app = create_app(Settings(database_url=postgres_engine.url.render_as_string(hide_password=False),
+                              auto_create_schema=False))
+    with TestClient(app) as client:
+        registry = app.state.source_registry
+        register_sgu(app.state.engine, enable=True, registry=registry)
+        raw = response()
+        parsed = registry.resolve(BINDING).parse(raw, BINDING)
+        publish(app.state.engine, BINDING.source_id, parsed, raw, RawStore(tmp_path/'raw'), registry=registry)
+        setup_change((client, app), tmp_path)
+        assert len(client.get('/api/v1/changes', params={'kind': 'consent'}).json()['items']) == 1
+        assert client.get('/api/v1/changes', params={'kind': 'seats'}).json()['items'] == []

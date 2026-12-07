@@ -27,6 +27,7 @@ class AccountProfile(Base):
     target_year: Mapped[int | None] = mapped_column(Integer)
     theme: Mapped[str] = mapped_column(String(16), default='system')
     notify_changes: Mapped[bool] = mapped_column(Boolean, default=False)
+    notification_refresh: Mapped[str] = mapped_column(String(16), default='manual', server_default='manual')
     personal_data_consent: Mapped[bool] = mapped_column(Boolean, default=False)
     notifications_consent: Mapped[bool] = mapped_column(Boolean, default=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

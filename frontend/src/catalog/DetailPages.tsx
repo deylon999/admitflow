@@ -74,7 +74,8 @@ export function ProgramDetail({ id }: { id: string }) {
             <div className="af-info-row"><span>Конкурс</span><b>{item.category === 'general' ? 'Общий' : unknown}</b></div>
             <div className="af-info-row"><span>Приёмная кампания</span><b>{item.year}{archive ? ' · Архив' : ''}</b></div>
             {!archive && item.competitionGroups.map(group => <div className="af-info-row" key={group.id}>
-              <span>{group.title}</span><b>{formName(group.studyForm)} · {fundingName(group.funding)} · {seatText(group.seats)}</b>
+              <span>{group.title}<br/><RouteLink className="af-small-link"
+                to={`/app/history?group=${encodeURIComponent(group.id)}`}>История моей позиции ↗</RouteLink></span><b>{formName(group.studyForm)} · {fundingName(group.funding)} · {seatText(group.seats)}</b>
             </div>)}
           </Surface>
         </div>

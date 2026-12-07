@@ -1,0 +1,247 @@
+{
+  "format": "admission-history-passport-v1",
+  "dataset": "ml/data/miccedu-admission-history.csv",
+  "sourceUrl": "https://monitoring.miccedu.ru/?m=vpo",
+  "grain": "university x admission year (head organisations of the 2025 monitoring catalog)",
+  "dataYearRule": {
+    "rule": "admission_year = edition - 1",
+    "evidence": "Edition 2025, institution page: «...заработной плате ... за 2024 год носят закрытый характер, показатель «E.5. Заработная плата ППС» не публикуется». Edition E reports year E-1."
+  },
+  "leakageRule": {
+    "rule": "for campaign T use only admission_year <= T - 2",
+    "datedRule": "For a dated prediction, require an aware capture timestamp strictly before as_of.",
+    "reason": "Edition 2025 (admission 2024) was published on 03.02.2026; data of a campaign appears in the next edition, published the year after."
+  },
+  "capture": {
+    "sha256": "99d56301a1b80c5437127ffe6375e4782727c51643dff196adb2eb1cbccd84dc",
+    "fetchedFrom": "2026-12-07T10:49:28.848077+00:00",
+    "fetchedTo": "2026-12-07T11:22:39.008680+00:00",
+    "pages": {
+      "no_indicator_table": 23,
+      "no_institution_page": 168,
+      "parsed": 2753
+    },
+    "notCaptured": 0,
+    "byEdition": [
+      {
+        "edition": 2016,
+        "admissionYear": 2015,
+        "denominator": 736,
+        "recordedPages": 0,
+        "notCaptured": 736,
+        "universitiesWithScore": 0,
+        "outcomes": {}
+      },
+      {
+        "edition": 2017,
+        "admissionYear": 2016,
+        "denominator": 736,
+        "recordedPages": 0,
+        "notCaptured": 736,
+        "universitiesWithScore": 0,
+        "outcomes": {}
+      },
+      {
+        "edition": 2018,
+        "admissionYear": 2017,
+        "denominator": 736,
+        "recordedPages": 0,
+        "notCaptured": 736,
+        "universitiesWithScore": 0,
+        "outcomes": {}
+      },
+      {
+        "edition": 2019,
+        "admissionYear": 2018,
+        "denominator": 736,
+        "recordedPages": 0,
+        "notCaptured": 736,
+        "universitiesWithScore": 0,
+        "outcomes": {}
+      },
+      {
+        "edition": 2020,
+        "admissionYear": 2019,
+        "denominator": 736,
+        "recordedPages": 0,
+        "notCaptured": 736,
+        "universitiesWithScore": 0,
+        "outcomes": {}
+      },
+      {
+        "edition": 2021,
+        "admissionYear": 2020,
+        "denominator": 736,
+        "recordedPages": 0,
+        "notCaptured": 736,
+        "universitiesWithScore": 0,
+        "outcomes": {}
+      },
+      {
+        "edition": 2022,
+        "admissionYear": 2021,
+        "denominator": 736,
+        "recordedPages": 736,
+        "notCaptured": 0,
+        "universitiesWithScore": 611,
+        "outcomes": {
+          "no_indicator_table": 14,
+          "no_institution_page": 69,
+          "parsed": 653
+        }
+      },
+      {
+        "edition": 2023,
+        "admissionYear": 2022,
+        "denominator": 736,
+        "recordedPages": 736,
+        "notCaptured": 0,
+        "universitiesWithScore": 626,
+        "outcomes": {
+          "no_indicator_table": 6,
+          "no_institution_page": 60,
+          "parsed": 670
+        }
+      },
+      {
+        "edition": 2024,
+        "admissionYear": 2023,
+        "denominator": 736,
+        "recordedPages": 736,
+        "notCaptured": 0,
+        "universitiesWithScore": 624,
+        "outcomes": {
+          "no_institution_page": 39,
+          "parsed": 697
+        }
+      },
+      {
+        "edition": 2025,
+        "admissionYear": 2024,
+        "denominator": 736,
+        "recordedPages": 736,
+        "notCaptured": 0,
+        "universitiesWithScore": 650,
+        "outcomes": {
+          "no_indicator_table": 3,
+          "parsed": 733
+        }
+      }
+    ],
+    "originals": {
+      "verifiedPages": 2944,
+      "missingPages": 0
+    }
+  },
+  "headsInCatalog": 736,
+  "rows": 2753,
+  "years": [
+    {
+      "admissionYear": 2021,
+      "edition": 2022,
+      "universities": 653,
+      "share": 0.8872,
+      "avg_ege_budget": 511,
+      "avg_ege_budget_excl_special": 506,
+      "avg_ege_paid": 584,
+      "avg_min_ege": 611
+    },
+    {
+      "admissionYear": 2022,
+      "edition": 2023,
+      "universities": 670,
+      "share": 0.9103,
+      "avg_ege_budget": 507,
+      "avg_ege_budget_excl_special": 504,
+      "avg_ege_paid": 598,
+      "avg_min_ege": 626
+    },
+    {
+      "admissionYear": 2023,
+      "edition": 2024,
+      "universities": 697,
+      "share": 0.947,
+      "avg_ege_budget": 513,
+      "avg_ege_budget_excl_special": 511,
+      "avg_ege_paid": 594,
+      "avg_min_ege": 623
+    },
+    {
+      "admissionYear": 2024,
+      "edition": 2025,
+      "universities": 733,
+      "share": 0.9959,
+      "avg_ege_budget": 530,
+      "avg_ege_budget_excl_special": 526,
+      "avg_ege_paid": 622,
+      "avg_min_ege": 649
+    }
+  ],
+  "universitiesByYearsWithMinScore": {
+    "0": 61,
+    "1": 30,
+    "2": 23,
+    "3": 55,
+    "4": 567
+  },
+  "groupLevel": {
+    "usableGroups": 0,
+    "reason": "The monitoring publishes university-level averages only. This dataset contains no competition-group admission outcomes."
+  },
+  "bias": {
+    "note": "Universities closed or merged before 2025 are absent (survivorship). Departmental, military and law-enforcement universities are excluded by the monitoring itself. Non-state universities rarely have budget places, so budget averages are missing for them.",
+    "withMinScoreAnyYear": {
+      "total": 675,
+      "state": 494,
+      "non_state": 178,
+      "unknown": 3
+    },
+    "withoutMinScore": {
+      "total": 61,
+      "state": 12,
+      "non_state": 49,
+      "unknown": 0
+    },
+    "latestYear": 2024,
+    "withMinScoreLatestYear": {
+      "total": 649,
+      "state": 487,
+      "non_state": 159,
+      "unknown": 3
+    }
+  },
+  "unknownLabels": {
+    "2022 1.10 Удельный вес численности обучающихся (приведенного контингента), по программам магистратуры, подготовки научно-педагогич": 653,
+    "2022 1.11 Удельный вес численности студентов, имеющих диплом бакалавра, специалиста или магистра других организаций, принятых на п": 653,
+    "2022 1.12 Удельный вес численности обучающихся по программам магистратуры, подготовки научно-педагогических кадров в аспирантуре (": 653,
+    "2022 1.13 Численность аспирантов (адъюнктов), ординаторов, ассистентов-стажеров образовательной организации в расчете на 100 студе": 653,
+    "2022 1.14 Удельный вес численности слушателей из сторонних организаций в общей численности слушателей, прошедших обучение в образо": 653,
+    "2022 1.15 Удельный вес численности студентов, обучающихся по направлениям подготовки бакалавриата, специалитета, и магистратуры по": 653,
+    "2022 1.8 Удельный вес численности студентов, принятых по результатам целевого приема на первый курс на очную форму обучения по пр": 653,
+    "2022 1.9 Удельный вес численности студентов (приведенного контингента), обучающихся по программам магистратуры, в общей численнос": 653,
+    "2023 1.10 Удельный вес численности обучающихся (приведенного контингента), по программам магистратуры, подготовки научно-педагогич": 670,
+    "2023 1.11 Удельный вес численности студентов, имеющих диплом бакалавра, специалиста или магистра других организаций, принятых на п": 670,
+    "2023 1.12 Удельный вес численности обучающихся по программам магистратуры, подготовки научно-педагогических кадров в аспирантуре (": 670,
+    "2023 1.13 Численность аспирантов (адъюнктов), ординаторов, ассистентов-стажеров образовательной организации в расчете на 100 студе": 670,
+    "2023 1.14 Удельный вес численности слушателей из сторонних организаций в общей численности слушателей, прошедших обучение в образо": 670,
+    "2023 1.15 Удельный вес численности студентов, обучающихся по направлениям подготовки бакалавриата, специалитета, и магистратуры по": 670,
+    "2023 1.8 Удельный вес численности студентов, принятых по результатам целевого приема на первый курс на очную форму обучения по пр": 670,
+    "2023 1.9 Удельный вес численности студентов (приведенного контингента), обучающихся по программам магистратуры, в общей численнос": 670,
+    "2024 1.10 Удельный вес численности обучающихся (приведенного контингента), по программам магистратуры, подготовки научных и научно": 697,
+    "2024 1.11 Удельный вес численности студентов, имеющих диплом бакалавра, специалиста или магистра других организаций, принятых на п": 697,
+    "2024 1.12 Удельный вес численности обучающихся по программам магистратуры, подготовки научных и научно-педагогических кадров в асп": 697,
+    "2024 1.13 Численность аспирантов (адъюнктов), ординаторов, ассистентов-стажеров образовательной организации в расчете на 100 студе": 697,
+    "2024 1.14 Удельный вес численности слушателей из сторонних организаций в общей численности слушателей, прошедших обучение в образо": 697,
+    "2024 1.15 Удельный вес численности студентов, обучающихся по программам бакалавриата, специалитета, и магистратуры по областям зна": 697,
+    "2024 1.8 Удельный вес численности студентов, принятых по результатам целевого приема на первый курс на очную форму обучения по пр": 697,
+    "2024 1.9 Удельный вес численности студентов (приведенного контингента), обучающихся по программам магистратуры, в общей численнос": 697,
+    "2025 1.10 Удельный вес численности обучающихся (приведенного контингента), по программам магистратуры, подготовки научных и научно": 733,
+    "2025 1.11 Удельный вес численности студентов, имеющих диплом бакалавра, специалиста или магистра других организаций, принятых на п": 733,
+    "2025 1.12 Удельный вес численности обучающихся по программам магистратуры, подготовки научных и научно-педагогических кадров в асп": 733,
+    "2025 1.13 Численность аспирантов (адъюнктов), ординаторов, ассистентов-стажеров образовательной организации в расчете на 100 студе": 733,
+    "2025 1.14 Удельный вес численности слушателей из сторонних организаций в общей численности слушателей, прошедших обучение в образо": 733,
+    "2025 1.15 Удельный вес численности студентов, обучающихся по программам бакалавриата, специалитета, и магистратуры по областям зна": 733,
+    "2025 1.8 Удельный вес численности студентов, принятых по результатам целевого приема на первый курс на очную форму обучения по пр": 733,
+    "2025 1.9 Удельный вес численности студентов (приведенного контингента), обучающихся по программам магистратуры, в общей численнос": 733
+  }
+}

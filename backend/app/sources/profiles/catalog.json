@@ -1,7 +1,12 @@
 {
   "format": "reviewed-profile-catalog-v1",
-  "profileCount": 15,
+  "profileCount": 32,
   "shards": [
+    {
+      "file": "shards/525bc58fd386a36cee81b022fe276aee7047ad0c71063acf438257aa380b2fac.json",
+      "sha256": "525bc58fd386a36cee81b022fe276aee7047ad0c71063acf438257aa380b2fac",
+      "count": 17
+    },
     {
       "file": "shards/d1872522f2a54ca10561f76d2647a51090ca33b4b23ed9309cd869c7c17c51a9.json",
       "sha256": "d1872522f2a54ca10561f76d2647a51090ca33b4b23ed9309cd869c7c17c51a9",

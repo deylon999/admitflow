@@ -1,0 +1,651 @@
+{
+  "universityId": "miccedu-182",
+  "year": 2026,
+  "source": {
+    "url": "https://omgpu.ru/prohodnye-bally",
+    "sha256": "67d9db343ba2ce75f412c10f2c7ba16b9ea631f62ea158c81c905dc602ed8a4b"
+  },
+  "coverage": [
+    {
+      "studyForm": "full-time",
+      "profileRows": 28,
+      "publishedCutoffs": 83
+    },
+    {
+      "studyForm": "extramural",
+      "profileRows": 11,
+      "publishedCutoffs": 30
+    }
+  ],
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The source is one university and one campaign.",
+    "Competition group IDs, programme codes and point-in-time publication dates are absent."
+  ],
+  "records": [
+    {
+      "profile": "Биоэкология",
+      "faculty": "Факультет естественнонаучного образования",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 18,
+      "cutoffScores": {
+        "general": 160,
+        "target": null,
+        "special": null,
+        "contract": 137
+      },
+      "sourceRow": 3
+    },
+    {
+      "profile": "Биология и Химия",
+      "faculty": "Факультет естественнонаучного образования",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 28,
+      "cutoffScores": {
+        "general": 155,
+        "target": 150,
+        "special": null,
+        "contract": null
+      },
+      "sourceRow": 4
+    },
+    {
+      "profile": "География и Безопасность жизнедеятельности",
+      "faculty": "Факультет естественнонаучного образования",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 25,
+      "cutoffScores": {
+        "general": 174,
+        "target": 157,
+        "special": null,
+        "contract": 173
+      },
+      "sourceRow": 5
+    },
+    {
+      "profile": "Физика и Математика",
+      "faculty": "Факультет математики, информатики, физики и технологии",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 26,
+      "cutoffScores": {
+        "general": 158,
+        "target": 133,
+        "special": null,
+        "contract": null
+      },
+      "sourceRow": 7
+    },
+    {
+      "profile": "Математика и Информатика",
+      "faculty": "Факультет математики, информатики, физики и технологии",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 28,
+      "cutoffScores": {
+        "general": 151,
+        "target": 145,
+        "special": null,
+        "contract": null
+      },
+      "sourceRow": 8
+    },
+    {
+      "profile": "Информатика и Робототехника",
+      "faculty": "Факультет математики, информатики, физики и технологии",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 18,
+      "cutoffScores": {
+        "general": 161,
+        "target": null,
+        "special": 228,
+        "contract": 144
+      },
+      "sourceRow": 9
+    },
+    {
+      "profile": "Иностранный язык (английский язык) и Иностранный язык (немецкий язык)",
+      "faculty": "Факультет иностранных языков",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 36,
+      "cutoffScores": {
+        "general": 202,
+        "target": 145,
+        "special": 131,
+        "contract": 139
+      },
+      "sourceRow": 11
+    },
+    {
+      "profile": "Иностранный язык (английский язык) и Иностранный язык (французский язык)",
+      "faculty": "Факультет иностранных языков",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 216,
+        "target": 212,
+        "special": null,
+        "contract": 146
+      },
+      "sourceRow": 12
+    },
+    {
+      "profile": "Иностранный язык (китайский язык) и Иностранный язык (английский язык)",
+      "faculty": "Факультет иностранных языков",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 243,
+        "target": null,
+        "special": 193,
+        "contract": 139
+      },
+      "sourceRow": 13
+    },
+    {
+      "profile": "Иностранный язык (английский язык) и Иностранный язык (испанский язык)",
+      "faculty": "Факультет иностранных языков",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 234,
+        "target": 151,
+        "special": null,
+        "contract": 130
+      },
+      "sourceRow": 14
+    },
+    {
+      "profile": "Изобразительное искусство и Дополнительное образование (декоративно-прикладное искусство)",
+      "faculty": "Факультет искусств",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 22,
+      "cutoffScores": {
+        "general": 212,
+        "target": 198,
+        "special": 186,
+        "contract": 142
+      },
+      "sourceRow": 16
+    },
+    {
+      "profile": "Дизайн",
+      "faculty": "Факультет искусств",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 27,
+      "cutoffScores": {
+        "general": 210,
+        "target": null,
+        "special": 180,
+        "contract": 142
+      },
+      "sourceRow": 17
+    },
+    {
+      "profile": "Музыкальное образование",
+      "faculty": "Факультет искусств",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 190,
+        "target": null,
+        "special": 175,
+        "contract": 180
+      },
+      "sourceRow": 18
+    },
+    {
+      "profile": "Организационная конфликтология",
+      "faculty": "Факультет истории, философии и права",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 203,
+        "target": null,
+        "special": null,
+        "contract": null
+      },
+      "sourceRow": 20
+    },
+    {
+      "profile": "История и Обществознание",
+      "faculty": "Факультет истории, философии и права",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 28,
+      "cutoffScores": {
+        "general": 184,
+        "target": 156,
+        "special": 159,
+        "contract": 137
+      },
+      "sourceRow": 21
+    },
+    {
+      "profile": "Право и История",
+      "faculty": "Факультет истории, философии и права",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 28,
+      "cutoffScores": {
+        "general": 186,
+        "target": 141,
+        "special": 199,
+        "contract": 136
+      },
+      "sourceRow": 22
+    },
+    {
+      "profile": "Логопедия",
+      "faculty": "Факультет начального, дошкольного и специального образования",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 30,
+      "cutoffScores": {
+        "general": 312,
+        "target": null,
+        "special": 286,
+        "contract": 239
+      },
+      "sourceRow": 24
+    },
+    {
+      "profile": "Специальная психология",
+      "faculty": "Факультет начального, дошкольного и специального образования",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 20,
+      "cutoffScores": {
+        "general": 170,
+        "target": null,
+        "special": 151,
+        "contract": null
+      },
+      "sourceRow": 25
+    },
+    {
+      "profile": "Начальное образование",
+      "faculty": "Факультет начального, дошкольного и специального образования",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 25,
+      "cutoffScores": {
+        "general": 177,
+        "target": 133,
+        "special": null,
+        "contract": 142
+      },
+      "sourceRow": 26
+    },
+    {
+      "profile": "Детская практическая психология",
+      "faculty": "Факультет начального, дошкольного и специального образования",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 25,
+      "cutoffScores": {
+        "general": 169,
+        "target": null,
+        "special": 167,
+        "contract": 140
+      },
+      "sourceRow": 27
+    },
+    {
+      "profile": "Психосоциальная работа с населением",
+      "faculty": "Факультет психологии и педагогики",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 20,
+      "cutoffScores": {
+        "general": 189,
+        "target": null,
+        "special": 129,
+        "contract": 130
+      },
+      "sourceRow": 29
+    },
+    {
+      "profile": "Психология образования",
+      "faculty": "Факультет психологии и педагогики",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 28,
+      "cutoffScores": {
+        "general": 192,
+        "target": 220,
+        "special": 140,
+        "contract": 138
+      },
+      "sourceRow": 30
+    },
+    {
+      "profile": "Психология и безопасность образовательной среды",
+      "faculty": "Факультет психологии и педагогики",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 27,
+      "cutoffScores": {
+        "general": 164,
+        "target": null,
+        "special": null,
+        "contract": 187
+      },
+      "sourceRow": 31
+    },
+    {
+      "profile": "Психология и социальная педагогика",
+      "faculty": "Факультет психологии и педагогики",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 28,
+      "cutoffScores": {
+        "general": 181,
+        "target": 149,
+        "special": 212,
+        "contract": 146
+      },
+      "sourceRow": 32
+    },
+    {
+      "profile": "Русский язык и Литература",
+      "faculty": "Филологический факультет",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 72,
+      "cutoffScores": {
+        "general": 173,
+        "target": 139,
+        "special": 156,
+        "contract": 164
+      },
+      "sourceRow": 34
+    },
+    {
+      "profile": "Экономика и Иностранный язык (английский язык)",
+      "faculty": "Факультет экономики, менеджмента, сервиса и туризма",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 30,
+      "cutoffScores": {
+        "general": 199,
+        "target": 151,
+        "special": null,
+        "contract": 136
+      },
+      "sourceRow": 36
+    },
+    {
+      "profile": "Экономика и управление",
+      "faculty": "Факультет экономики, менеджмента, сервиса и туризма",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 30,
+      "cutoffScores": {
+        "general": 220,
+        "target": null,
+        "special": 146,
+        "contract": 146
+      },
+      "sourceRow": 37
+    },
+    {
+      "profile": "Экономика и Математика",
+      "faculty": "Факультет экономики, менеджмента, сервиса и туризма",
+      "studyForm": "full-time",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 20,
+      "cutoffScores": {
+        "general": 192,
+        "target": 156,
+        "special": null,
+        "contract": 184
+      },
+      "sourceRow": 38
+    },
+    {
+      "profile": "Географическое образование",
+      "faculty": "Факультет естественнонаучного образования",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 18,
+      "cutoffScores": {
+        "general": 172,
+        "target": null,
+        "special": null,
+        "contract": 129
+      },
+      "sourceRow": 3
+    },
+    {
+      "profile": "Математическое образование",
+      "faculty": "Факультет математики, информатики, физики и технологии",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 18,
+      "cutoffScores": {
+        "general": 166,
+        "target": null,
+        "special": 165,
+        "contract": 142
+      },
+      "sourceRow": 5
+    },
+    {
+      "profile": "Образование в области иностранного языка (английский язык)",
+      "faculty": "Факультет иностранных языков",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 209,
+        "target": null,
+        "special": 201,
+        "contract": 125
+      },
+      "sourceRow": 7
+    },
+    {
+      "profile": "Образование в области изобразительного и декоративно-прикладного искусства",
+      "faculty": "Факультет искусств",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 198,
+        "target": null,
+        "special": 231,
+        "contract": 163
+      },
+      "sourceRow": 9
+    },
+    {
+      "profile": "Историческое образование",
+      "faculty": "Факультет истории, философии и права",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 18,
+      "cutoffScores": {
+        "general": 179,
+        "target": null,
+        "special": 209,
+        "contract": 143
+      },
+      "sourceRow": 11
+    },
+    {
+      "profile": "Дошкольное образование",
+      "faculty": "Факультет начального, дошкольного и специального образования",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 18,
+      "cutoffScores": {
+        "general": 187,
+        "target": null,
+        "special": 152,
+        "contract": 146
+      },
+      "sourceRow": 13
+    },
+    {
+      "profile": "Олигофренопедагогика",
+      "faculty": "Факультет начального, дошкольного и специального образования",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 17,
+      "cutoffScores": {
+        "general": 206,
+        "target": null,
+        "special": 229,
+        "contract": 134
+      },
+      "sourceRow": 14
+    },
+    {
+      "profile": "Психология образования",
+      "faculty": "Факультет психологии и педагогики",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 266,
+        "target": null,
+        "special": 166,
+        "contract": 126
+      },
+      "sourceRow": 16
+    },
+    {
+      "profile": "Психология и социальная педагогика",
+      "faculty": "Факультет психологии и педагогики",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 15,
+      "cutoffScores": {
+        "general": 267,
+        "target": null,
+        "special": 237,
+        "contract": 124
+      },
+      "sourceRow": 17
+    },
+    {
+      "profile": "Филологическое образование",
+      "faculty": "Филологический факультет",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 18,
+      "cutoffScores": {
+        "general": 197,
+        "target": null,
+        "special": null,
+        "contract": 127
+      },
+      "sourceRow": 19
+    },
+    {
+      "profile": "Экономика и управление",
+      "faculty": "Факультет экономики, менеджмента, сервиса и туризма",
+      "studyForm": "extramural",
+      "level": "bachelor",
+      "programmeCode": null,
+      "competitionGroupId": null,
+      "budgetSeats": 18,
+      "cutoffScores": {
+        "general": 232,
+        "target": null,
+        "special": null,
+        "contract": 132
+      },
+      "sourceRow": 21
+    }
+  ]
+}

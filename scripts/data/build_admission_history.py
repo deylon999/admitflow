@@ -23,6 +23,7 @@ Usage:
 """
 import argparse
 from collections import Counter, defaultdict
+from datetime import datetime
 import csv
 import gzip
 import hashlib
@@ -84,8 +85,11 @@ def number(text, *, integer):
         if parsed != int(parsed):
             raise CaptureError(f'fractional count {text!r}')
         return int(parsed)
-    if not 0 < parsed <= 100:
-        # An average EGE score is between 0 and 100; anything else is a different unit or a parsing error.
+    # Monitoring publishes 0.00 for some score aggregates. Keep it absent in
+    # the dataset because it cannot identify a valid admitted student's score.
+    if parsed == 0:
+        return None
+    if parsed > 100:
         raise CaptureError(f'score out of range {text!r}')
     return round(parsed, 2)
 
@@ -144,6 +148,7 @@ def build(records, *, capture_sha256, heads, by_catalog):
     seen, rows, problems = set(), [], Counter()
     unknown_labels, fetched = Counter(), []
     pages = Counter()
+    edition_pages = defaultdict(Counter)
     for record in records:
         match = URL.fullmatch(record.get('url', ''))
         key = (record.get('registryId'), record.get('edition'))
@@ -154,18 +159,25 @@ def build(records, *, capture_sha256, heads, by_catalog):
             raise CaptureError(f'not a head organisation of the catalog: {key[0]}')
         fetched.append(record['fetchedAt'])
         if record.get('status') != 200:
-            pages['http_' + str(record.get('status'))] += 1
+            failure = 'http_' + str(record.get('status'))
+            pages[failure] += 1
+            edition_pages[key[1]][failure] += 1
             continue
         if not re.fullmatch(r'[0-9a-f]{64}', record.get('sha256') or ''):
             raise CaptureError(f'missing page hash {key}')
         if not record.get('info'):
             pages['no_institution_page'] += 1
+            edition_pages[key[1]]['no_institution_page'] += 1
             continue
         if not record.get('edu'):
             pages['no_indicator_table'] += 1
+            edition_pages[key[1]]['no_indicator_table'] += 1
             continue
         pages['parsed'] += 1
         values, unknown = parse_edu(record['edu'])
+        edition_pages[key[1]]['parsed'] += 1
+        if any(values.get(column) is not None for column in SCORES):
+            edition_pages[key[1]]['with_score'] += 1
         unknown_labels.update(f"{key[1]} {label}" for label in unknown)
         org = by_catalog.get(key[0])
         name = parse_name(record['info']) or heads[key[0]]['name']
@@ -179,6 +191,7 @@ def build(records, *, capture_sha256, heads, by_catalog):
         problems['heads_not_captured'] = len(missing)
     rows.sort(key=lambda r: (int(r['registry_id']), r['edition']))
     return rows, dict(pages=dict(sorted(pages.items())), unknownLabels=dict(sorted(unknown_labels.items())),
+                      pagesByEdition=edition_pages,
                       captureSha256=capture_sha256, fetched=(min(fetched), max(fetched)) if fetched else None,
                       notCaptured=missing, problems=dict(problems))
 
@@ -219,15 +232,15 @@ def passport(rows, meta, *, heads):
         grain='university x admission year (head organisations of the 2025 monitoring catalog)',
         dataYearRule=dict(rule='admission_year = edition - 1', evidence=DATA_YEAR_EVIDENCE),
         leakageRule=dict(rule=f'for campaign T use only admission_year <= T - {PUBLICATION_LAG_YEARS}',
+                         datedRule='For a dated prediction, require an aware capture timestamp strictly before as_of.',
                          reason='Edition 2025 (admission 2024) was published on 03.02.2026; data of a campaign appears in the next edition, published the year after.'),
         capture=dict(sha256=meta['captureSha256'], fetchedFrom=meta['fetched'][0] if meta['fetched'] else None,
                      fetchedTo=meta['fetched'][1] if meta['fetched'] else None, pages=meta['pages'],
                      notCaptured=len(meta['notCaptured'])),
         headsInCatalog=total, rows=len(rows), years=years,
         universitiesByYearsWithMinScore={str(k): v for k, v in sorted(series.items())},
-        groupLevel=dict(usableGroups=0, reason='The monitoring publishes university-level averages only. No source in the project has confirmed '
-                                               'competition group cutoffs or last enrolled scores for past campaigns; the 2026 archive lists '
-                                               'of 15 groups are lists before enrolment, not outcomes.'),
+        groupLevel=dict(usableGroups=0, reason='The monitoring publishes university-level averages only. '
+                                               'This dataset contains no competition-group admission outcomes.'),
         bias=dict(
             note='Universities closed or merged before 2025 are absent (survivorship). Departmental, military and law-enforcement '
                  'universities are excluded by the monitoring itself. Non-state universities rarely have budget places, so '
@@ -238,27 +251,81 @@ def passport(rows, meta, *, heads):
     )
 
 
-def write(capture):
+def verify_originals(records, directory):
+    from scripts.data.capture_admission_history import MAX_PAGE_BYTES, extract
+
+    verified = missing = 0
+    for row in records:
+        if row['status'] != 200:
+            continue
+        digest = row['sha256']
+        path = directory / f'{digest}.html'
+        if path.is_symlink():
+            raise CaptureError('original page symlink')
+        try:
+            with path.open('rb') as stream:
+                body = stream.read(MAX_PAGE_BYTES + 1)
+        except FileNotFoundError:
+            missing += 1
+            continue
+        if len(body) > MAX_PAGE_BYTES or len(body) != row['bytes'] or hashlib.sha256(body).hexdigest() != digest:
+            raise CaptureError(f'original page hash or size mismatch for {row["registryId"]}/{row["edition"]}')
+        extracted = extract(body)
+        if any(extracted[key] != row[key] for key in ('info', 'edu', 'result')):
+            raise CaptureError(f'original page tables differ for {row["registryId"]}/{row["edition"]}')
+        verified += 1
+    return dict(verifiedPages=verified, missingPages=missing)
+
+
+def write(capture, *, originals=None):
     records, digest = read_capture(capture)
     heads, by_catalog = reference()
     rows, meta = build(records, capture_sha256=digest, heads=heads, by_catalog=by_catalog)
-    return to_csv(rows), (json.dumps(passport(rows, meta, heads=heads), ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    card = passport(rows, meta, heads=heads)
+    counters = meta['pagesByEdition']
+    card['capture']['byEdition'] = []
+    for edition in EDITIONS:
+        counts = counters.get(edition, {})
+        attempted = sum(value for state, value in counts.items() if state != 'with_score')
+        card['capture']['byEdition'].append(dict(
+            edition=edition, admissionYear=edition - 1, denominator=len(heads),
+            recordedPages=attempted, notCaptured=len(heads) - attempted,
+            universitiesWithScore=counts.get('with_score', 0),
+            outcomes={key: counts[key] for key in sorted(counts) if key != 'with_score'},
+        ))
+    if originals is not None:
+        card['capture']['originals'] = verify_originals(records, originals)
+    return to_csv(rows), (json.dumps(card, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
-def training_rows(rows, campaign_year):
-    """Rows a model for the campaign of `campaign_year` may see: published before that campaign."""
+def training_rows(rows, campaign_year, *, as_of=None):
+    """Apply the publication lag and, when dated, require evidence before prediction."""
     if type(campaign_year) is not int:
         raise TypeError('campaign_year must be an int')
-    return [r for r in rows if int(r['admission_year']) <= campaign_year - PUBLICATION_LAG_YEARS]
+    if as_of is not None and (not isinstance(as_of, datetime) or as_of.utcoffset() is None):
+        raise ValueError('as_of must be a timezone-aware datetime')
+    eligible = [r for r in rows if int(r['admission_year']) <= campaign_year - PUBLICATION_LAG_YEARS]
+    if as_of is None:
+        return eligible
+    result = []
+    for row in eligible:
+        try:
+            fetched = datetime.fromisoformat(row['fetched_at'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if fetched.utcoffset() is not None and fetched < as_of:
+            result.append(row)
+    return result
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('capture', help='Capture JSON lines, optionally gzip')
+    parser.add_argument('--originals', type=Path, help='Verify retained originals and report missing files')
     parser.add_argument('--check', action='store_true', help='Fail if the committed dataset differs from a fresh build')
     args = parser.parse_args(argv)
     try:
-        data, card = write(args.capture)
+        data, card = write(args.capture, originals=args.originals)
     except CaptureError as error:
         print(f'capture rejected: {error}', file=sys.stderr)
         return 1

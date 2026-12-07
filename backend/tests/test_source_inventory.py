@@ -1,5 +1,6 @@
 import importlib.util
 from pathlib import Path
+from types import SimpleNamespace
 import pytest
 
 spec=importlib.util.spec_from_file_location('source_inventory',Path(__file__).resolve().parents[2]/'scripts/data/source_inventory.py')
@@ -22,6 +23,27 @@ def test_site_observation_refuses_private_network_before_http(tmp_path,monkeypat
     assert report['supported'] is False
     monkeypatch.setattr(inventory.Fetcher,'_target',lambda *_: pytest.fail('cached repeat must not resolve or fetch'))
     assert inventory.observe('https://private.example/',tmp_path)==report
+    assert inventory.observe('https://private.example/',tmp_path,retry_transient=True)==report
+
+
+def test_retry_transient_revisits_failed_site_and_caches_new_evidence(tmp_path, monkeypatch):
+    url = 'https://admit.example/'
+    monkeypatch.setattr(inventory.time, 'sleep', lambda *_: None)
+
+    def fail(*_):
+        raise inventory.FetchError('timeout', retry_after=60)
+
+    monkeypatch.setattr(inventory.Fetcher, 'fetch', fail)
+    assert inventory.observe(url, tmp_path)['error'] == 'timeout'
+    body = b'<a href="/priem">Admission</a>'
+    response = SimpleNamespace(content_type='text/html', body=body, charset='utf-8',
+                               url=url, payload_hash=inventory.hashlib.sha256(body).hexdigest())
+    monkeypatch.setattr(inventory.Fetcher, 'fetch', lambda *_: response)
+    assert inventory.observe(url, tmp_path)['error'] == 'timeout'
+    retried = inventory.observe(url, tmp_path, retry_transient=True)
+    assert retried['state'] == 'discovered'
+    monkeypatch.setattr(inventory.Fetcher, 'fetch', fail)
+    assert inventory.observe(url, tmp_path, retry_transient=True) == retried
 
 
 def test_encoding_and_port_unknowns_do_not_imply_supported_format():

@@ -1,0 +1,44 @@
+{
+  "universityId": "miccedu-1",
+  "year": 2024,
+  "studyForm": "part-time",
+  "funding": "budget",
+  "orderNumber": "1876",
+  "orderDate": "2024-08-09",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski-zachislennih-2024/09.08.2024/ochno-zaochno.htm",
+    "sha256": "2b5dc70470616ddc46a0883e8b788971b444016c333bc810898625b57f237cc1"
+  },
+  "records": [
+    {
+      "programmeCode": "02.03.03",
+      "competitionGroup": "02.03.03_Математическое-обеспечение-и-администрирование-информационных-систем_Очно-Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 1,
+      "seats": 9,
+      "enrolledByOrder": 9,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 136
+    },
+    {
+      "programmeCode": "37.03.01",
+      "competitionGroup": "37.03.01_Психология_Очно-Заочная_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 2,
+      "seats": 24,
+      "enrolledByOrder": 24,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 159
+    }
+  ],
+  "coverage": {
+    "groups": 2,
+    "enrolled": 33
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The source publishes competition group names and omits stable group IDs.",
+    "The exact original is held outside Git because it contains applicant codes."
+  ]
+}

@@ -1,0 +1,1206 @@
+{
+  "universityId": "miccedu-85",
+  "year": 2020,
+  "studyForm": "full-time",
+  "funding": "budget",
+  "source": {
+    "url": "https://pk.kbsu.ru/wp-content/uploads/%D0%9A%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE-%D0%BC%D0%B5%D1%81%D1%82-%D0%B8-%D0%BF%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B1%D0%B0%D0%BB%D0%BB%D1%8B-2020-%D0%B3.pdf",
+    "sha256": "2377ea6be65c1f3d3a2a12d25b7de0c585a8962487deabbb9c1e76781910d12e"
+  },
+  "records": [
+    {
+      "programmeCode": "01.03.01",
+      "programme": "Математика",
+      "sourcePage": 1,
+      "sourceRow": 8,
+      "publishedRowNumber": 1,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 20,
+          "minScore": 154,
+          "maxScore": 221
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 167,
+          "maxScore": 244
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "01.03.02",
+      "programme": "Прикладная математика и информатика",
+      "sourcePage": 1,
+      "sourceRow": 10,
+      "publishedRowNumber": 2,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 30,
+          "minScore": 157,
+          "maxScore": 250
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": 199,
+          "maxScore": 199
+        },
+        "targetQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "03.03.02",
+      "programme": "Физика",
+      "sourcePage": 1,
+      "sourceRow": 12,
+      "publishedRowNumber": 3,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 28,
+          "minScore": 145,
+          "maxScore": 188
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": 173,
+          "maxScore": 173
+        },
+        "targetQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "04.03.01",
+      "programme": "Химия",
+      "sourcePage": 1,
+      "sourceRow": 15,
+      "publishedRowNumber": 4,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 29,
+          "minScore": 158,
+          "maxScore": 240
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "05.03.02",
+      "programme": "География",
+      "sourcePage": 1,
+      "sourceRow": 17,
+      "publishedRowNumber": 5,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 15,
+          "minScore": 172,
+          "maxScore": 211
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "06.03.01",
+      "programme": "Биология",
+      "sourcePage": 1,
+      "sourceRow": 19,
+      "publishedRowNumber": 6,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 36,
+          "minScore": 151,
+          "maxScore": 249
+        },
+        "specialQuota": {
+          "publishedSeats": 4,
+          "minScore": 209,
+          "maxScore": 209
+        },
+        "targetQuota": {
+          "publishedSeats": 4,
+          "minScore": 185,
+          "maxScore": 210
+        }
+      }
+    },
+    {
+      "programmeCode": "18.03.01",
+      "programme": "Химическая технология",
+      "sourcePage": 1,
+      "sourceRow": 21,
+      "publishedRowNumber": 7,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 11,
+          "minScore": 150,
+          "maxScore": 195
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 184,
+          "maxScore": 184
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "07.03.01",
+      "programme": "Архитектура",
+      "sourcePage": 1,
+      "sourceRow": 24,
+      "publishedRowNumber": 8,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "08.03.01",
+      "programme": "Строительство",
+      "sourcePage": 1,
+      "sourceRow": 26,
+      "publishedRowNumber": 9,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 32,
+          "minScore": 144,
+          "maxScore": 256
+        },
+        "specialQuota": {
+          "publishedSeats": 4,
+          "minScore": 247,
+          "maxScore": 247
+        },
+        "targetQuota": {
+          "publishedSeats": 4,
+          "minScore": 177,
+          "maxScore": 227
+        }
+      }
+    },
+    {
+      "programmeCode": "08.03.01",
+      "programme": "Строительство (с включённым английским языком)",
+      "sourcePage": 1,
+      "sourceRow": 28,
+      "publishedRowNumber": 10,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": null,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "54.03.01",
+      "programme": "Дизайн",
+      "sourcePage": 1,
+      "sourceRow": 30,
+      "publishedRowNumber": 11,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 1,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": 195,
+          "maxScore": 195
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "54.03.02",
+      "programme": "Декоративно-прикладное искусство и народные промыслы",
+      "sourcePage": 1,
+      "sourceRow": 32,
+      "publishedRowNumber": 12,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 2,
+          "minScore": 225,
+          "maxScore": 265
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "09.03.01",
+      "programme": "Информатика и вычислительная техника",
+      "sourcePage": 1,
+      "sourceRow": 35,
+      "publishedRowNumber": 14,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 30,
+          "minScore": 160,
+          "maxScore": 267
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": 154,
+          "maxScore": 154
+        },
+        "targetQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "09.03.03",
+      "programme": "Прикладная информатика",
+      "sourcePage": 1,
+      "sourceRow": 37,
+      "publishedRowNumber": 15,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 35,
+          "minScore": 142,
+          "maxScore": 206
+        },
+        "specialQuota": {
+          "publishedSeats": 4,
+          "minScore": 182,
+          "maxScore": 182
+        },
+        "targetQuota": {
+          "publishedSeats": 4,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "10.03.01",
+      "programme": "Информационная безопасность",
+      "sourcePage": 2,
+      "sourceRow": 1,
+      "publishedRowNumber": 16,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 25,
+          "minScore": 149,
+          "maxScore": 264
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 3,
+          "minScore": 178,
+          "maxScore": 201
+        }
+      }
+    },
+    {
+      "programmeCode": "11.03.01",
+      "programme": "Радиотехника",
+      "sourcePage": 2,
+      "sourceRow": 3,
+      "publishedRowNumber": 17,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 25,
+          "minScore": 131,
+          "maxScore": 204
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 8,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "11.03.03",
+      "programme": "Конструирование и технология электронных средств",
+      "sourcePage": 2,
+      "sourceRow": 5,
+      "publishedRowNumber": 18,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 20,
+          "minScore": 153,
+          "maxScore": 227
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 6,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "11.03.04",
+      "programme": "Электроника и наноэлектроника",
+      "sourcePage": 2,
+      "sourceRow": 7,
+      "publishedRowNumber": 19,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 30,
+          "minScore": 149,
+          "maxScore": 187
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "15.03.02",
+      "programme": "Технологические машины и оборудование",
+      "sourcePage": 2,
+      "sourceRow": 9,
+      "publishedRowNumber": 20,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 10,
+          "minScore": 154,
+          "maxScore": 179
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 1,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "15.03.06",
+      "programme": "Мехатроника и робототехника",
+      "sourcePage": 2,
+      "sourceRow": 11,
+      "publishedRowNumber": 21,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 18,
+          "minScore": 146,
+          "maxScore": 207
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "27.03.02",
+      "programme": "Управление качеством",
+      "sourcePage": 2,
+      "sourceRow": 13,
+      "publishedRowNumber": 22,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 15,
+          "minScore": 145,
+          "maxScore": 178
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "27.03.04",
+      "programme": "Управление в технических системах",
+      "sourcePage": 2,
+      "sourceRow": 15,
+      "publishedRowNumber": 23,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 10,
+          "minScore": 162,
+          "maxScore": 194
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 1,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "31.05.01",
+      "programme": "Лечебное дело",
+      "sourcePage": 2,
+      "sourceRow": 18,
+      "publishedRowNumber": 25,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 35,
+          "minScore": 245,
+          "maxScore": 307
+        },
+        "specialQuota": {
+          "publishedSeats": 4,
+          "minScore": 210,
+          "maxScore": 283
+        },
+        "targetQuota": {
+          "publishedSeats": 25,
+          "minScore": 248,
+          "maxScore": 280
+        }
+      }
+    },
+    {
+      "programmeCode": "31.05.01",
+      "programme": "Лечебное дело (с включённым английским языком)",
+      "sourcePage": 2,
+      "sourceRow": 20,
+      "publishedRowNumber": 26,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "31.05.02",
+      "programme": "Педиатрия",
+      "sourcePage": 2,
+      "sourceRow": 22,
+      "publishedRowNumber": 27,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 25,
+          "minScore": 241,
+          "maxScore": 270
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": 215,
+          "maxScore": 225
+        },
+        "targetQuota": {
+          "publishedSeats": 19,
+          "minScore": 227,
+          "maxScore": 259
+        }
+      }
+    },
+    {
+      "programmeCode": "33.05.01",
+      "programme": "Фармация",
+      "sourcePage": 2,
+      "sourceRow": 24,
+      "publishedRowNumber": 28,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 15,
+          "minScore": 183,
+          "maxScore": 248
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "31.05.03",
+      "programme": "Стоматология",
+      "sourcePage": 2,
+      "sourceRow": 27,
+      "publishedRowNumber": 29,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 12,
+          "minScore": 252,
+          "maxScore": 279
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 246,
+          "maxScore": 250
+        },
+        "targetQuota": {
+          "publishedSeats": 6,
+          "minScore": 143,
+          "maxScore": 192
+        }
+      }
+    },
+    {
+      "programmeCode": "31.05.03",
+      "programme": "Стоматология (с включённым английским языком)",
+      "sourcePage": 2,
+      "sourceRow": 29,
+      "publishedRowNumber": 30,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "38.03.01",
+      "programme": "Экономика",
+      "sourcePage": 2,
+      "sourceRow": 32,
+      "publishedRowNumber": 31,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 15,
+          "minScore": 161,
+          "maxScore": 259
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 220,
+          "maxScore": 228
+        },
+        "targetQuota": {
+          "publishedSeats": 3,
+          "minScore": 208,
+          "maxScore": 257
+        }
+      }
+    },
+    {
+      "programmeCode": "38.03.02",
+      "programme": "Менеджмент",
+      "sourcePage": 2,
+      "sourceRow": 34,
+      "publishedRowNumber": 32,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 10,
+          "minScore": 207,
+          "maxScore": 262
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": 185,
+          "maxScore": 185
+        },
+        "targetQuota": {
+          "publishedSeats": 1,
+          "minScore": 220,
+          "maxScore": 220
+        }
+      }
+    },
+    {
+      "programmeCode": "38.03.03",
+      "programme": "Управление персоналом",
+      "sourcePage": 2,
+      "sourceRow": 36,
+      "publishedRowNumber": 33,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 10,
+          "minScore": 211,
+          "maxScore": 244
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": 218,
+          "maxScore": 218
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": 184,
+          "maxScore": 216
+        }
+      }
+    },
+    {
+      "programmeCode": "38.03.04",
+      "programme": "Государственное и муниципальное управление",
+      "sourcePage": 2,
+      "sourceRow": 38,
+      "publishedRowNumber": 34,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 10,
+          "minScore": 202,
+          "maxScore": 251
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": 181,
+          "maxScore": 181
+        },
+        "targetQuota": {
+          "publishedSeats": 1,
+          "minScore": 217,
+          "maxScore": 217
+        }
+      }
+    },
+    {
+      "programmeCode": "40.03.01",
+      "programme": "Юриспруденция",
+      "sourcePage": 2,
+      "sourceRow": 40,
+      "publishedRowNumber": 35,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 13,
+          "minScore": 263,
+          "maxScore": 295
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 210,
+          "maxScore": 255
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": 234,
+          "maxScore": 279
+        }
+      }
+    },
+    {
+      "programmeCode": "39.03.01",
+      "programme": "Социология",
+      "sourcePage": 2,
+      "sourceRow": 43,
+      "publishedRowNumber": 36,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "39.03.02",
+      "programme": "Социальная работа",
+      "sourcePage": 3,
+      "sourceRow": 1,
+      "publishedRowNumber": 37,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 16,
+          "minScore": 209,
+          "maxScore": 284
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 170,
+          "maxScore": 170
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "39.03.03",
+      "programme": "Организация работы с молодёжью",
+      "sourcePage": 3,
+      "sourceRow": 3,
+      "publishedRowNumber": 38,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 15,
+          "minScore": 189,
+          "maxScore": 235
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 151,
+          "maxScore": 151
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": 168,
+          "maxScore": 259
+        }
+      }
+    },
+    {
+      "programmeCode": "41.03.05",
+      "programme": "Международные отношения",
+      "sourcePage": 3,
+      "sourceRow": 5,
+      "publishedRowNumber": 39,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "42.03.02",
+      "programme": "Журналистика",
+      "sourcePage": 3,
+      "sourceRow": 7,
+      "publishedRowNumber": 40,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "43.03.02",
+      "programme": "Туризм",
+      "sourcePage": 3,
+      "sourceRow": 9,
+      "publishedRowNumber": 41,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 15,
+          "minScore": 158,
+          "maxScore": 230
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": 184,
+          "maxScore": 243
+        }
+      }
+    },
+    {
+      "programmeCode": "43.03.03",
+      "programme": "Гостиничное дело",
+      "sourcePage": 3,
+      "sourceRow": 11,
+      "publishedRowNumber": 42,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 14,
+          "minScore": 155,
+          "maxScore": 214
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 196,
+          "maxScore": 196
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": 184,
+          "maxScore": 184
+        }
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "programme": "Филология (Кабардино-черкесский язык и литература; русский язык и литература)",
+      "sourcePage": 3,
+      "sourceRow": 13,
+      "publishedRowNumber": 43,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 17,
+          "minScore": 167,
+          "maxScore": 247
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 200,
+          "maxScore": 200
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "programme": "Филология (Карачаево-балкарский язык и литература; русский язык и литература)",
+      "sourcePage": 3,
+      "sourceRow": 15,
+      "publishedRowNumber": 44,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 10,
+          "minScore": 173,
+          "maxScore": 194
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 1,
+          "minScore": 222,
+          "maxScore": 222
+        }
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "programme": "Филология (Русский язык и литература)",
+      "sourcePage": 3,
+      "sourceRow": 17,
+      "publishedRowNumber": 45,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 16,
+          "minScore": 156,
+          "maxScore": 252
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": 181,
+          "maxScore": 193
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "45.03.02",
+      "programme": "Филология (Немецкий язык; английский язык)",
+      "sourcePage": 3,
+      "sourceRow": 19,
+      "publishedRowNumber": 47,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 10,
+          "minScore": 158,
+          "maxScore": 269
+        },
+        "specialQuota": {
+          "publishedSeats": 1,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 1,
+          "minScore": 250,
+          "maxScore": 250
+        }
+      }
+    },
+    {
+      "programmeCode": "45.03.02",
+      "programme": "Лингвистика",
+      "sourcePage": 3,
+      "sourceRow": 21,
+      "publishedRowNumber": 48,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 15,
+          "minScore": 208,
+          "maxScore": 277
+        },
+        "specialQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": 166,
+          "maxScore": 166
+        }
+      }
+    },
+    {
+      "programmeCode": "46.03.01",
+      "programme": "История",
+      "sourcePage": 3,
+      "sourceRow": 23,
+      "publishedRowNumber": 49,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 35,
+          "minScore": 182,
+          "maxScore": 252
+        },
+        "specialQuota": {
+          "publishedSeats": 4,
+          "minScore": 240,
+          "maxScore": 240
+        },
+        "targetQuota": {
+          "publishedSeats": 10,
+          "minScore": 197,
+          "maxScore": 227
+        }
+      }
+    },
+    {
+      "programmeCode": "37.03.01",
+      "programme": "Психология",
+      "sourcePage": 3,
+      "sourceRow": 26,
+      "publishedRowNumber": 50,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "specialQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 0,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    },
+    {
+      "programmeCode": "44.03.01",
+      "programme": "Педагогическое образовани",
+      "sourcePage": 3,
+      "sourceRow": 28,
+      "publishedRowNumber": 51,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 43,
+          "minScore": 133,
+          "maxScore": 253
+        },
+        "specialQuota": {
+          "publishedSeats": 5,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 7,
+          "minScore": 174,
+          "maxScore": 174
+        }
+      }
+    },
+    {
+      "programmeCode": "49.03.01",
+      "programme": "Физическая культура",
+      "sourcePage": 3,
+      "sourceRow": 30,
+      "publishedRowNumber": 52,
+      "metrics": {
+        "totalBudget": {
+          "publishedSeats": 23,
+          "minScore": 150,
+          "maxScore": 211
+        },
+        "specialQuota": {
+          "publishedSeats": 3,
+          "minScore": null,
+          "maxScore": null
+        },
+        "targetQuota": {
+          "publishedSeats": 2,
+          "minScore": null,
+          "maxScore": null
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "programmeRows": 49,
+    "numberingGaps": [
+      13,
+      24,
+      46
+    ],
+    "publishedRanges": {
+      "totalBudget": 40,
+      "specialQuota": 23,
+      "targetQuota": 19
+    }
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The KCP column is the published budget total including additional places.",
+    "The table does not give competition-group IDs or point-in-time release dates."
+  ]
+}

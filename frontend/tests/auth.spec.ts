@@ -442,3 +442,34 @@ for (const receipt of [
     await expect(page.getByRole('button', { name: 'Отправить письмо повторно' })).toHaveCount(0);
     await expect(page.locator('.af-inline-success')).toHaveCount(0);
 });
+
+test('settings save the notification refresh interval and the open feed applies it', async ({ context, page }) => {
+    const server = await mockAuth(context);
+    server.user = 'alice';
+    await page.clock.install({ time: new Date('2026-11-13T12:05:00Z') });
+    let profile = { ...emptyProfile(), preferences: { theme: 'system', notifications: false, notificationRefresh: 'manual' } };
+    await context.route('**/api/v1/account/profile', async route => {
+        if (route.request().method() === 'PUT') profile = { ...profile, ...route.request().postDataJSON() };
+        return route.fulfill({ json: profile });
+    });
+    let reads = 0;
+    await context.route('**/api/v1/changes', route => {
+        reads++;
+        return route.fulfill({ json: { items: [], total: 0, unreadCount: 0, nextCursor: null } });
+    });
+    await page.goto('/app/settings');
+    await page.getByLabel('Показывать изменения по выбранным программам').check();
+    await page.getByLabel('Проверять новые уведомления').selectOption('minute');
+    await page.getByRole('button', { name: 'Сохранить настройки' }).click();
+    await expect(page.getByText('Настройки сохранены на сервере.')).toBeVisible();
+    expect(profile.preferences.notificationRefresh).toBe('minute');
+    await page.reload();
+    await expect(page.getByLabel('Проверять новые уведомления')).toHaveValue('minute');
+    const preferenceLoaded = page.waitForResponse('**/api/v1/account/profile');
+    await page.goto('/app/notifications');
+    await preferenceLoaded;
+    await expect(page.getByText('Изменений пока нет')).toBeVisible();
+    const before = reads;
+    await page.clock.runFor(60_100);
+    await expect.poll(() => reads).toBeGreaterThan(before);
+});
