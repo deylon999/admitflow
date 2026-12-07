@@ -49,6 +49,6 @@ docker compose -f compose.prod.yaml exec backend python -m app.observability sta
 
 ## Копии и восстановление
 
-- [backup_production.sh](../scripts/ops/backup_production.sh) копирует PostgreSQL и raw, проверяет dump в зарезервированной БД `admitflow_restore_check` и применяет ротацию копий. Согласуйте окно без записей, включая worker, и ограничьте доступ к каталогу резервирования.
+- [backup_production.sh](../scripts/ops/backup_production.sh) копирует PostgreSQL и raw, восстанавливает dump в отдельную временную БД и сверяет SHA-256 всех raw-файлов, на которые ссылаются восстановленные записи. Ротация удаляет только просроченные копии с отметкой об успешной проверке. Согласуйте окно без записей, включая worker, и ограничьте доступ к каталогу резервирования.
 - [Репетиция PostgreSQL восстановления](../scripts/qa/rehearse_postgres_restore.py) использует временный PostgreSQL. Перед восстановлением рабочей системы проверьте на отдельном стенде ревизию схемы, связи с raw, историю и smoke-сценарии.
 - Для локальной SQLite используйте `python -m app.backup create`, `verify <папка>` и `restore <папка> --destination <новая папка>` из `backend/`. При `restore.pending` повторите восстановление в новом назначении.
