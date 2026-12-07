@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import and_, false, func, or_, select
 from sqlalchemy.orm import Session
 
-from app.auth.account_api import AuthProblem, AuthRoute, csrf_invalid, current_account, read_csrf_context
+from app.auth.account_api import account_write_lock_timeout, AuthProblem, AuthRoute, csrf_invalid, current_account, read_csrf_context
 from app.auth.accounts import AccountUser
 from app.core.time import utc
 from .models import NotificationEvent as Event, NotificationSubscription as Subscription
@@ -72,11 +72,12 @@ def page(db, visibility, *, before, limit, filters, reader=None, unread=False):
                             next_cursor=rows[limit - 1][0].id if len(rows) > limit else None)
 
 
-def write_account(db, request, clock):
+def write_account(db, request, clock, config):
     session, user = current_account(db, request, clock())
     if read_csrf_context(db, request, clock()).session_id != session.id:
         raise csrf_invalid()
-    db.execute(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
+    with account_write_lock_timeout(db, config):
+        db.execute(select(AccountUser.id).where(AccountUser.id == user.id).with_for_update())
     return current_account(db, request, clock())[1]
 
 
@@ -127,14 +128,14 @@ def install(app, database, guest_owner, clock, config):
 
     @router.post('/notifications/read-all', status_code=204)
     def read_all(request: Request, db: Session = Depends(database)):
-        owner = write_account(db, request, clock)
+        owner = write_account(db, request, clock, config)
         mark_read(db, owner.id, in_app_visibility(db, owner.id), clock())
         db.commit()
         return Response(status_code=204)
 
     @router.post('/notifications/{event_id}/read', status_code=204)
     def read_one(event_id: Identifier, request: Request, db: Session = Depends(database)):
-        owner = write_account(db, request, clock)
+        owner = write_account(db, request, clock, config)
         target = in_app_visibility(db, owner.id) & (Event.id == event_id)
         if db.scalar(select(Event.id).where(target)) is None:
             raise AuthProblem(404, 'not_found', 'Уведомление недоступно.')
@@ -144,7 +145,7 @@ def install(app, database, guest_owner, clock, config):
 
     @router.delete('/notifications', status_code=204)
     def clear_history(request: Request, db: Session = Depends(database)):
-        owner = write_account(db, request, clock)
+        owner = write_account(db, request, clock, config)
         prefs = ensure_preferences(db, owner.id)
         now = clock()
         prefs.cleared_at = max(utc(prefs.cleared_at), now) if prefs.cleared_at else now
@@ -158,9 +159,11 @@ def install(app, database, guest_owner, clock, config):
 
     @router.put('/notification-preferences', response_model=PreferencesRead)
     def put_preferences(body: PreferencesWrite, request: Request, db: Session = Depends(database)):
-        owner = write_account(db, request, clock)
+        owner = write_account(db, request, clock, config)
         if body.email_enabled and not consented(db, owner.id):
             raise AuthProblem(422, 'consent_required', 'Для доставки требуется согласие на уведомления.')
+        if body.email_enabled and not config.notification_smtp_configured:
+            raise AuthProblem(422, 'smtp_unavailable', 'Почтовый сервис для уведомлений сейчас недоступен.')
         prefs = ensure_preferences(db, owner.id)
         changed = (prefs.email_enabled, prefs.frequency, set(prefs.event_types)) != (
                    body.email_enabled, body.frequency, set(body.event_types))
@@ -203,7 +206,7 @@ def install(app, database, guest_owner, clock, config):
 
     @router.post('/notification-subscriptions', response_model=SubscriptionRead)
     def save_subscription(body: SubscriptionWrite, request: Request, db: Session = Depends(database)):
-        owner = write_account(db, request, clock)
+        owner = write_account(db, request, clock, config)
         key = (body.object_type, body.object_id)
         title = display_titles(db, {body.object_id} if body.object_type == 'program' else set(),
                                {body.object_id} if body.object_type == 'competition_group' else set()).get(key)
@@ -225,7 +228,7 @@ def install(app, database, guest_owner, clock, config):
 
     @router.delete('/notification-subscriptions', status_code=204)
     def delete_subscription(request: Request, id: Identifier, db: Session = Depends(database)):  # noqa: A002
-        owner = write_account(db, request, clock)
+        owner = write_account(db, request, clock, config)
         subscription = db.scalar(select(Subscription).where(Subscription.user_id == owner.id, Subscription.id == id))
         if subscription is None:
             raise AuthProblem(404, 'not_found', 'Подписка недоступна.')

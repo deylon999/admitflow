@@ -60,7 +60,7 @@ def ensure_preferences(db, user_id):
 def preference_dto(db, row, user_id, config):
     fields = {name: getattr(row, name) for name in PreferencesWrite.model_fields} if row else {}
     return PreferencesRead(**fields, notification_consent=consented(db, user_id),
-                           smtp_configured=bool(config.auth_enabled and config.smtp_host))
+                           smtp_configured=config.notification_smtp_configured)
 
 
 def revoke_email(db, user_id):

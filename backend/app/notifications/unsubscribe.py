@@ -12,7 +12,7 @@ from pydantic import Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.auth.account_api import AuthProblem, AuthRoute
+from app.auth.account_api import account_write_lock_timeout, AuthProblem, AuthRoute
 from app.auth.accounts import AccountUser
 from app.core.schema_base import CamelModel
 from .delivery_models import NotificationMailBatch
@@ -95,7 +95,8 @@ def install(app, database, config, clock):
         batch = db.get(NotificationMailBatch, batch_id) if batch_id else None
         if not batch:
             raise AuthProblem(404, 'not_found', 'Ссылка недоступна.')
-        user_id = db.scalar(select(AccountUser.id).where(AccountUser.id == batch.user_id).with_for_update())
+        with account_write_lock_timeout(db, config):
+            user_id = db.scalar(select(AccountUser.id).where(AccountUser.id == batch.user_id).with_for_update())
         if not user_id:
             raise AuthProblem(404, 'not_found', 'Ссылка недоступна.')
         revoke_email(db, user_id)
