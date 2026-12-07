@@ -66,10 +66,12 @@ def navigation_evidence(body, catalog_body):
             page = pages[url]
             if registry_id not in page['registryIds']:
                 raise ValueError('admissions page institution mismatch')
+            tables = page.get('listEvidence', [])
             observations.append(dict(
                 url=url, checkedAt=page.get('checkedAt'), state=page['state'],
                 error=page.get('error'), kind=page.get('pageKind') or page.get('resourceKind'),
-                observedTableCount=len(page.get('listEvidence', [])),
+                observedTableCount=len(tables),
+                emptyTableCount=sum(table.get('populatedRows') == 0 for table in tables),
             ))
         result[registry_id] = dict(homepageState=row['homepageState'], pages=observations)
     return result
@@ -81,10 +83,12 @@ def review_gap(site, observations):
     if observations is None:
         return 'navigation_not_checked'
     pages = observations['pages']
-    if any(page['observedTableCount'] for page in pages):
+    if any(page['observedTableCount'] > page.get('emptyTableCount', 0) for page in pages):
         return 'list_table_needs_review'
     if any(page['state'] == 'resource-reference' for page in pages):
         return 'linked_resource_needs_review'
+    if any(page.get('emptyTableCount') for page in pages):
+        return 'list_table_without_entries'
     if observations['homepageState'] != 'discovered':
         return 'homepage_not_discovered'
     if not pages:
