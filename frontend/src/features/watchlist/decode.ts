@@ -57,12 +57,18 @@ export function positionHistory(value: unknown) {
             const group = object(item.group);
             const candidate = nullable(item.candidate, object);
             if (bool(item.present) !== (candidate !== null)) invalid();
+            const score = candidate ? nullable(candidate.score, text) : null;
+            if (score !== null && (!/^\d+(\.\d+)?$/.test(score) || !Number.isFinite(Number(score)))) invalid();
             return {
                 id: identifier(item.id),
                 groupId: identifier(group.id),
                 sourceId: identifier(group.sourceId),
                 fetchedAt: date(group.fetchedAt),
                 rank: candidate === null ? null : positive(candidate.officialRank),
+                score: score === null ? null : Number(score),
+                seats: nullable(group.seats, count),
+                consent: candidate ? nullable(candidate.consent, bool) : null,
+                participation: candidate ? oneOf(candidate.participation, ['unknown', 'active', 'withdrawn', 'enrolled']) : null,
                 kind: oneOf(group.dataKind, ['live', 'archive']),
                 model: oneOf(item.modelVersion, ['source-confirmation-v1', 'source-facts-v1']),
             };
