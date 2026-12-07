@@ -6,7 +6,11 @@ type State<T> = {
     error?: Error;
     loading: boolean;
 };
-export function useResource<T>(path: string, decode: Decoder<T>, ownerKey?: string | null) {
+type Loader<T> = (path: string, decode: Decoder<T>, signal: AbortSignal) => Promise<T>;
+function loadResource<T>(path: string, decode: Decoder<T>, signal: AbortSignal) {
+    return request(path, decode, { signal });
+}
+export function useResource<T>(path: string, decode: Decoder<T>, ownerKey?: string | null, load: Loader<T> = loadResource) {
     const key = ownerKey ? path + '\0' + ownerKey : path;
     const [attempt, setAttempt] = useState(0);
     const [state, setState] = useState<State<T>>({ key, loading: true });
@@ -44,7 +48,7 @@ export function useResource<T>(path: string, decode: Decoder<T>, ownerKey?: stri
         window.addEventListener(sessionChanged, changed);
         window.addEventListener(sessionExpired, expired);
         setState(old => ({ key, data: old.key === key ? old.data : undefined, loading: true }));
-        request(path, decode, { signal: controller.signal }).then(data => {
+        load(path, decode, controller.signal).then(data => {
             if (active)
                 setState({ key, data, loading: false });
         }, error => {
@@ -59,6 +63,6 @@ export function useResource<T>(path: string, decode: Decoder<T>, ownerKey?: stri
             window.removeEventListener(sessionChanged, changed);
             window.removeEventListener(sessionExpired, expired);
         };
-    }, [path, key, decode, attempt, ownerKey]);
+    }, [path, key, decode, attempt, ownerKey, load]);
     return { ...(ownerKey !== null && state.key === key ? state : { key, loading: ownerKey !== null }), retry: () => setAttempt(n => n + 1) };
 }

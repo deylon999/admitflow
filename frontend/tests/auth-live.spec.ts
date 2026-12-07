@@ -149,7 +149,7 @@ test('PostgreSQL profile CRUD, EGE scores, settings, privacy consent and owner i
     await page.getByLabel('ТЕМА ИНТЕРФЕЙСА').selectOption('dark');
     await page.getByLabel('Согласен получать уведомления по email').check();
     await page.getByRole('button', { name: 'Сохранить настройки' }).click();
-    await expect(page.getByRole('status')).toContainText('Настройки сохранены на сервере');
+    await expect(page.getByRole('status').filter({ hasText: 'Настройки сохранены на сервере' })).toBeVisible();
     await page.reload();
     await expect(page.getByLabel('ТЕМА ИНТЕРФЕЙСА')).toHaveValue('dark');
     await expect(page.getByLabel('Согласен получать уведомления по email')).toBeChecked();
@@ -157,7 +157,7 @@ test('PostgreSQL profile CRUD, EGE scores, settings, privacy consent and owner i
     await page.getByRole('button', { name: 'Очистить мои данные' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.getByRole('button', { name: 'Удалить данные', exact: true }).click();
-    await expect(page.getByRole('status')).toContainText('Данные профиля, баллы и согласия удалены');
+    await expect(page.getByRole('status').filter({ hasText: 'Данные профиля, баллы и согласия удалены' })).toBeVisible();
     await page.goto('/app/profile');
     await expect(page.getByLabel('ИМЯ', { exact: true })).toHaveValue('');
     await expect(page.getByText('Баллы пока не добавлены.')).toBeVisible();

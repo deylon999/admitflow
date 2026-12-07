@@ -13,7 +13,6 @@ export function Dashboard({ tracked }: Pick<AppPageProps, 'tracked'>) {
       <div className="af-grid-metrics">
         <Metric label="Сохранено программ" value={saved.length} hint="в твоём списке" />
         <Metric label="Высокие шансы" value={saved.filter(p => p.chance >= 70).length} hint="из сохранённых направлений" tone="lime" />
-        <Metric label="Обновлений за неделю" value="12" hint="условные события" />
         <Metric label="Приёмная кампания" value="2027" hint="год сценария" />
       </div>
       <div className="af-split-grid">
