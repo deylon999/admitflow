@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2] / 'ml/data/hse-cutoffs'
 SOURCES = {
+    2023: '20f789f53110460e67b6a5234794fd2b28df063ccc4eca19d4192c8363980025',
     2024: '267815fb11211bd6e7d9dde9598861c51750e10fbf1a92316d45b27cd4bb05b6',
     2025: 'bf26868a87889e0eb021d9b2434f814e9b6ef23c7818081a88c31b4eebabdb69',
 }
@@ -34,11 +35,11 @@ def extract(year, body):
     if sha256(body).hexdigest() != SOURCES[year]:
         raise ValueError('Original SHA-256 mismatch')
     document = BeautifulSoup(body, 'html.parser')
-    heading = ('Проходные баллы на бюджетные места – 2024' if year == 2024 else
+    heading = (f'Проходные баллы на бюджетные места – {year}' if year < 2025 else
                'Проходные баллы на бюджетные и платные места – 2025')
     if [label(node) for node in document.select('h1')] != [heading]:
         raise ValueError('Unexpected campaign heading')
-    headers = ([TITLE, 'Проходной балл-2024'] if year == 2024 else
+    headers = ([TITLE, f'Проходной балл-{year}'] if year < 2025 else
                [TITLE, 'Проходной балл на бюджетные места', 'Проходной балл на платные места'])
     tables = [table for table in document.select('table')
               if [label(cell) for cell in table.select_one('tr').find_all(['td', 'th'], recursive=False)] == headers]
@@ -46,6 +47,7 @@ def extract(year, body):
     code = None
     records = []
     used = set()
+    shared_rows = 0
     for line, row in enumerate(table.select('tr')[1:], start=2):
         cells = row.find_all(['td', 'th'], recursive=False)
         title, *values = map(label, cells)
@@ -55,6 +57,14 @@ def extract(year, body):
             if any(values) or (len(cells) not in (1, len(headers))):
                 raise ValueError(f'Unexpected section layout, row {line}')
             code = programme[1] if programme else None
+            continue
+        if year == 2023 and line == 44 and code == '38.03.01' and len(cells) == 2 and cells[1].get('rowspan') == '3':
+            shared_rows = 2
+            continue
+        if shared_rows:
+            if len(cells) != 1 or not title:
+                raise ValueError(f'Unexpected shared cutoff, row {line}')
+            shared_rows -= 1
             continue
         if not code or not title or len(cells) != len(headers) or (code, title) in used:
             raise ValueError(f'Ambiguous programme, row {line}')
@@ -78,7 +88,8 @@ def build():
     dataset = dict(universityId='miccedu-1766', campaigns=campaigns, trainingEligibleRows=0,
                    limitations=['The pages publish programme cutoffs without stable competition group IDs, '
                                 'quota, study form, seat counts or point-in-time publication dates.',
-                                'The 2024 page publishes budget cutoffs only.'])
+                                'The 2023 and 2024 pages publish budget cutoffs only.',
+                                'Three 2023 economy programme rows share one score cell and are excluded.'])
     return (json.dumps(dataset, ensure_ascii=False, indent=2) + '\n').encode()
 
 

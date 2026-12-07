@@ -18,9 +18,12 @@ def test_hse_cutoffs_rebuild_with_campaign_scope():
     assert dataset['universityId'] == 'miccedu-1766'
     assert dataset['trainingEligibleRows'] == 0
     assert {c['year']: c['coverage'] for c in dataset['campaigns']} == {
+        2023: {'programmes': 46, 'budgetScores': 44, 'contractScores': 0},
         2024: {'programmes': 50, 'budgetScores': 48, 'contractScores': 0},
         2025: {'programmes': 71, 'budgetScores': 45, 'contractScores': 66},
     }
+    campaign_2023 = dataset['campaigns'][0]
+    assert {row['sourceRow'] for row in campaign_2023['records']}.isdisjoint({44, 45, 46})
     for campaign in dataset['campaigns']:
         assert all(row[field] is None for row in campaign['records']
                    for field in ('competitionGroupId', 'quota', 'studyForm', 'seats'))
