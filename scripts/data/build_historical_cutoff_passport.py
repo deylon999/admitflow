@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / 'ml/data'
 INPUTS = (
+    'adyg-enrollment/order-1725-2023.json',
     'adyg-enrollment/order-1851-2024.json',
     'adyg-enrollment/order-1853-2024.json',
     'adyg-enrollment/order-1857-2024.json',

@@ -1,11 +1,11 @@
 {
   "universitiesWithPublishedCutoffEvidence": 5,
-  "distinctUniversityCampaigns": 16,
+  "distinctUniversityCampaigns": 17,
   "universitiesByCampaign": {
     "2020": 1,
     "2021": 1,
     "2022": 2,
-    "2023": 3,
+    "2023": 4,
     "2024": 4,
     "2025": 3,
     "2026": 2
@@ -14,6 +14,7 @@
     {
       "universityId": "miccedu-1",
       "campaigns": [
+        2023,
         2024
       ]
     },
@@ -56,6 +57,19 @@
   "verifiedTrainingGroups": 0,
   "scope": "Committed university cutoff pilots with original evidence. University monitoring aggregates are excluded from this report.",
   "inputs": [
+    {
+      "path": "adyg-enrollment/order-1725-2023.json",
+      "sha256": "115287f7266cc82fdc03188656364fbc5299d79b5dc224b6ca08eb745e767bdb",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2023
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The table does not give stable group IDs or seat counts.",
+        "The original contains applicant codes and is held outside Git."
+      ]
+    },
     {
       "path": "adyg-enrollment/order-1851-2024.json",
       "sha256": "f5a1d2ee2581d357bcbacd464bf2ef5df1173c96dbbeb144ac14f06401142305",

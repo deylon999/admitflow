@@ -15,9 +15,9 @@ def test_passport_counts_unique_university_campaigns_and_pins_evidence():
     assert rebuilt == (passport.ROOT / 'historical-cutoff-passport.json').read_bytes()
     report = json.loads(rebuilt)
     assert report['universitiesWithPublishedCutoffEvidence'] == 5
-    assert report['distinctUniversityCampaigns'] == 16
+    assert report['distinctUniversityCampaigns'] == 17
     assert report['verifiedTrainingGroups'] == 0
-    assert sum(report['universitiesByCampaign'].values()) == 16
+    assert sum(report['universitiesByCampaign'].values()) == 17
     for artifact in report['inputs']:
         assert sha256((passport.ROOT / artifact['path']).read_bytes()).hexdigest() == artifact['sha256']
 
@@ -65,3 +65,10 @@ def test_adyg_august_quota_orders_keep_only_the_requested_order():
     assert [row['sourceTable'] for row in separate['records']] == [1]
     assert special['quota'] == 'special' and special['coverage'] == {'groups': 3, 'enrolled': 3}
     assert all(row['seatsRemaining'] == 0 for row in special['records'] + separate['records'])
+
+
+def test_adyg_2023_does_not_fill_truncated_group_or_missing_seats():
+    order = json.loads((passport.ROOT / 'adyg-enrollment/order-1725-2023.json').read_bytes())
+    assert order['coverage'] == {'groups': 29, 'enrolled': 460, 'groupsWithTruncatedNames': 1}
+    assert order['orderDate'] == '2023-08-09'
+    assert all(row['sourceGroup'] != 17 and row['seats'] is None for row in order['records'])
