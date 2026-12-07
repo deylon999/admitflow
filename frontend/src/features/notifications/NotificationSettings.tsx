@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useSubmission } from '../auth/useSubmission';
+import { ApiError } from '../../shared/api';
 import { useResource } from '../../shared/resource';
 import { ResourceState } from '../../shared/ResourceState';
 import { Surface } from '../../shared/UI';
@@ -16,10 +17,15 @@ function Editor({ current, reload, consent }: { current: Preferences; reload: ()
     function save(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         void submission.run(async signal => {
-            const saved = await savePreferences({ inApp: form.inApp, eventTypes: form.eventTypes,
-                emailEnabled: form.emailEnabled, frequency: form.frequency }, signal);
-            set(saved);
-            reload();
+            try {
+                const saved = await savePreferences({ inApp: form.inApp, eventTypes: form.eventTypes,
+                    emailEnabled: form.emailEnabled, frequency: form.frequency }, signal);
+                set(saved);
+                reload();
+            } catch (error) {
+                if (error instanceof ApiError && error.code === 'smtp_unavailable') reload();
+                throw error;
+            }
         }, 'Параметры уведомлений сохранены.');
     }
     function reset() {
@@ -59,7 +65,7 @@ function Editor({ current, reload, consent }: { current: Preferences; reload: ()
             <p className="af-caption">Еженедельная отправка пока не поддерживается.</p>
         </fieldset>
         <div className="af-notice-actions"><button type="submit" className="af-action af-action--primary"
-            disabled={submission.busy || form.emailEnabled && !consent}>Сохранить параметры уведомлений</button>
+            disabled={submission.busy || (form.emailEnabled && !available)}>Сохранить параметры уведомлений</button>
             <button type="button" className={button} disabled={submission.busy} onClick={reset}>Сбросить параметры уведомлений</button></div>
         {submission.notices}
     </form>;

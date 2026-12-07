@@ -28,7 +28,7 @@ function facts(value: unknown) {
 export function event(value: unknown) {
     const v = object(value), p = object(v.provenance);
     return { id: eventId(v.id), eventType: oneOf(v.eventType, eventTypes), objectType: oneOf(v.objectType, objectTypes),
-        objectId: checkId(v.objectId), createdAt: date(v.createdAt), readAt: nullable(v.readAt, date),
+        objectId: checkId(v.objectId), objectTitle: nullable(v.objectTitle ?? null, text), createdAt: date(v.createdAt), readAt: nullable(v.readAt, date),
         source: checkId(v.source), before: facts(v.before), after: facts(v.after),
         provenance: { kind: oneOf(p.kind, ['archive', 'live', 'admissions']), url: nullable(p.url, url),
             checkedAt: date(p.checkedAt), sha256: nullable(p.sha256, checksum) } };
