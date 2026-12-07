@@ -11,14 +11,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import uvicorn
 from app import account_api
-from app.catalog import exam_requirements, seed_catalog
+from app.catalog import exam_requirements, program_catalog_import, seed_catalog
 from app.catalog.program_catalog_review import load_reviews
 from app.catalog_import import import_reviewed
 from app.config import Settings
 from app.main import create_app
+from app.sources import publishing
 from app.migrations import upgrade_schema
 from discovery_group_fixtures import seed_group_discovery
 from pg_support import isolated_postgres
+from notification_browser_fixtures import start_publications
+from test_sgu_adapter import KEY as SOURCE_FIXTURE_KEY
 from reviewed_program_fixtures import publish_catalog_review_fixture, publish_reviewed_program_fixtures
 
 
@@ -33,11 +36,11 @@ def main():
     mail_mode = directory / 'mail-mode.json'
     mail_mode.write_text('available')
 
-    class TestClock:
+    class TestClock(datetime):
         @staticmethod
         def now(_zone):
             return datetime.now(timezone.utc) + timedelta(seconds=int(clock_file.read_text()))
-    account_api.datetime = TestClock
+    account_api.datetime = publishing.datetime = program_catalog_import.datetime = TestClock
 
     class FileMailer:
         available = True
@@ -65,16 +68,21 @@ def main():
         seed_group_discovery(engine, rules_path)
         exam_requirements.DEFAULT_PATH = rules_path
         exam_requirements.load.cache_clear()
+        os.environ['SOURCE_IDENTITY_KEY'] = SOURCE_FIXTURE_KEY.hex()
         app = create_app(Settings(database_url=engine.url.render_as_string(hide_password=False),
                                   auto_create_schema=False, auth_enabled=True,
                                   auth_rate_key='isolated-browser-test-key-with-32-bytes',
                                   public_origin='http://127.0.0.1:5301'), registration_mailer=FileMailer())
+        stop_publications = start_publications(app, engine, directory)
         server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=5303, log_level='warning'))
         def control():
             sys.stdin.readline()
             server.should_exit = True
         threading.Thread(target=control, daemon=True).start()
-        server.run()
+        try:
+            server.run()
+        finally:
+            stop_publications()
 
 
 if __name__ == '__main__':

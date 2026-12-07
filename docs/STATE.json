@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06",
-  "currentTask": "T346",
+  "updatedAt": "2026-12-07",
+  "currentTask": null,
   "nextTask": null,
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S250",
-  "resumeAction": "KAN-231 поверх проверенного PR #64. Проверить API, интерфейс React v3, изоляцию и браузеры.",
+  "lastSession": "S252",
+  "resumeAction": "Финальное Code Review T345/T346 по PR #62–#67. Проверки точных голов фиксируются в описаниях PR. Срок retention и подключение SMTP согласовать перед выпуском.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
@@ -17,6 +17,9 @@
     "2026-11-14 real SMTP setup: no provider host/credentials/verified sender/HTTPS staging/controlled inbox supplied; drafts21/22 and frontend stack prepared, live register/resend/recovery receipt pending."
   ],
   "lastCompleted": [
+    "S252: обновлены политика отсутствующего SMTP и ожидание записи согласия, контракт UI и отчёты. T345/T346 на ревью, T347 отложена.",
+    "S251: внесены исправления повторного ревью KAN-230 и KAN-231. Миграция 0022, измерение журнала, ограниченная гостевая лента и новые E2E. Задачи остаются на ревью.",
+    "S250: KAN-231 готова к ревью. Центр, настройки и обзор React v3 проверены через реальный FastAPI и PostgreSQL. Chromium/Firefox/WebKit — по 18.",
     "S249: backend KAN-230 реализован в трёх этапах. PostgreSQL, реальный локальный TLS SMTP и контракт KAN-231 проверены. T345 передана на ревью.",
     "S248: исправлены групповые фильтры, статус unknown, фасеты, бюджет и приватность поиска KAN-224. Обновление заполненной БД с KAN-218 сохранило 111 опубликованных ID и 268 связей.",
     "T344 на ревью. Подборка, согласие и React v3 проверены на PostgreSQL 17.11, Chromium, Firefox и WebKit, включая расширение KAN-218.",

@@ -35,6 +35,10 @@ button.addEventListener('click', async () => {
           body: JSON.stringify({token}),
         });
         if (response.status === 204) status.textContent = 'Email-уведомления отключены.';
+        else if (response.status === 503) {
+            status.textContent = 'Повторите через секунду.';
+            button.disabled = false;
+        }
         else status.textContent = 'Ссылка недоступна или срок её действия истёк.';
     } catch {
         status.textContent = 'Не удалось отключить уведомления. Повторите попытку.';
