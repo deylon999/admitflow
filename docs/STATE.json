@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-06",
-  "currentTask": null,
+  "currentTask": "T346",
   "nextTask": null,
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S249",
-  "resumeAction": "T345 на ревью. Проверить стек KAN-230 по порядку после KAN-224. Для выпуска нужны подтверждённые живые снимки и отдельно проверенный SMTP-провайдер.",
+  "lastSession": "S250",
+  "resumeAction": "KAN-231 поверх проверенного PR #64. Проверить API, интерфейс React v3, изоляцию и браузеры.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",

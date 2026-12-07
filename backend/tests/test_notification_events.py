@@ -129,6 +129,11 @@ def test_candidate_changes_belong_only_to_the_confirmed_guest(lookup_context, tm
     assert personal['rank_changed']['after'] == {'rank': 2}
     assert 'score_changed' in personal and 'consent_changed' in personal
     assert len(mine) == len(personal)
+    rank = personal['rank_changed']
+    date = rank['createdAt'][:10]
+    filters = {'eventType': 'rank_changed', 'objectId': rank['objectId'], 'createdFrom': date, 'createdThrough': date}
+    assert client.get(feed, params=filters).json()['items'] == [rank]
+    assert client.get(feed, params=filters | {'createdThrough': '2000-01-01'}).status_code == 422
     assert 'candidateKey' not in str(mine) and 'rowRef' not in str(mine)
     with TestClient(app) as other:
         assert other.get(feed).status_code == 401
