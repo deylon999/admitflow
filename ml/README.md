@@ -23,7 +23,7 @@
 | `olympiad_final_stage`, `olympiad_other`, `target_admitted` | Counts of admitted olympiad winners and target-quota students |
 | `source_url`, `page_sha256`, `fetched_at` | Provenance of each row |
 
-Empty cell means the page did not publish the value.
+An empty cell means no usable published value. A published zero in a score aggregate is treated as missing. Zero in a count remains a count.
 
 **No future leakage.** Data of the campaign of year Y appears in edition Y+1, which is published the following year (edition 2025 with 2024 data was published on 03.02.2026). A model for campaign T may use only `admission_year <= T - 2`: `build_admission_history.training_rows(rows, T)`.
 

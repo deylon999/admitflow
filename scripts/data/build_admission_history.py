@@ -84,8 +84,11 @@ def number(text, *, integer):
         if parsed != int(parsed):
             raise CaptureError(f'fractional count {text!r}')
         return int(parsed)
-    if not 0 < parsed <= 100:
-        # An average EGE score is between 0 and 100; anything else is a different unit or a parsing error.
+    # Monitoring publishes 0.00 for some score aggregates. Keep it absent in
+    # the dataset because it cannot identify a valid admitted student's score.
+    if parsed == 0:
+        return None
+    if parsed > 100:
         raise CaptureError(f'score out of range {text!r}')
     return round(parsed, 2)
 
@@ -225,9 +228,8 @@ def passport(rows, meta, *, heads):
                      notCaptured=len(meta['notCaptured'])),
         headsInCatalog=total, rows=len(rows), years=years,
         universitiesByYearsWithMinScore={str(k): v for k, v in sorted(series.items())},
-        groupLevel=dict(usableGroups=0, reason='The monitoring publishes university-level averages only. No source in the project has confirmed '
-                                               'competition group cutoffs or last enrolled scores for past campaigns; the 2026 archive lists '
-                                               'of 15 groups are lists before enrolment, not outcomes.'),
+        groupLevel=dict(usableGroups=0, reason='The monitoring publishes university-level averages only. '
+                                               'This dataset contains no competition-group admission outcomes.'),
         bias=dict(
             note='Universities closed or merged before 2025 are absent (survivorship). Departmental, military and law-enforcement '
                  'universities are excluded by the monitoring itself. Non-state universities rarely have budget places, so '

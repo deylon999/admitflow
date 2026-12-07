@@ -143,3 +143,9 @@ def test_capture_resumes_transient_failures_with_edition_and_page_limits(tmp_pat
     assert requests[0] == requests[1] and '/2024/' in requests[2]
     with gzip.open(path, 'rt') as stream:
         assert [row['registryId'] for row in map(json.loads, stream)] == ['1', '2']
+
+
+@pytest.mark.parametrize('published', ['0', '0,00', '0.00'])
+def test_reported_zero_score_is_missing_but_zero_count_is_kept(published):
+    assert history.number(published, integer=False) is None
+    assert history.number(published, integer=True) == 0
