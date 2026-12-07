@@ -248,15 +248,18 @@ test('position history compares dated positions within one saved competition', a
     group: { id: 'g1', title: 'Информатика', universityName: 'Вуз', year: 2026,
       seats: 17, sourceUrl: null, dataKind: 'archive' },
   }] }));
-  await page.route('**/api/v1/subscriptions/my-subscription/history', route => route.fulfill({ json: {
+  await page.route('**/api/v1/subscriptions/my-subscription/history?**', route => route.fulfill({ json: {
     items: [{ id: 'newer', fetchedAt: '2026-07-04T10:00:00Z', officialRank: 12 },
       { id: 'older', fetchedAt: '2026-07-03T10:00:00Z', officialRank: 16 }]
-      .map(item => ({ id: item.id, present: true, candidate: { officialRank: item.officialRank },
-        group: { id: 'g1', sourceId: 'source', fetchedAt: item.fetchedAt, dataKind: 'archive' },
+      .map(item => ({ id: item.id, present: true, candidate: { officialRank: item.officialRank,
+          score: item.id === 'newer' ? '190.00' : '186.00', consent: null, participation: 'unknown' },
+        group: { id: 'g1', sourceId: 'source', fetchedAt: item.fetchedAt, dataKind: 'archive',
+          seats: item.id === 'newer' ? 17 : 16 },
         modelVersion: item.id === 'newer' ? 'source-facts-v1' : 'source-confirmation-v1' })),
     nextCursor: null,
   } }));
   await page.goto('/app/history');
   await expect(page.getByText('Место 12 · выше на 4')).toBeVisible();
   await expect(page.getByText('Место 16', { exact: true })).toBeVisible();
+  await expect(page.getByText('Число мест: 16 → 17 · Баллы: 186 → 190')).toBeVisible();
 });
