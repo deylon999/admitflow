@@ -1,0 +1,3014 @@
+{
+  "format": "reviewed-table-profiles-v1",
+  "profiles": {
+    "mspi-370301-fulltime-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "37.03.01:full-time:paid:general:ce8e66bda24785e1"
+        ],
+        [
+          "title",
+          "Психология, профиль: Практическая психология · платные места"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "c07eda9b-a370-5c0d-9438-a3bfaf544f40",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Обществознание / Обществознание в профессиональном обучении"
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет практической психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 91,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-practical.html",
+        "fixture_sha256": "956b8709b8c1cd34e055512a00faac573ceb253fafb28fb7caec90548e69f453",
+        "kind": "archive",
+        "original_sha256": "b9fbe875ca6a5e8be9c235149146ba8c161a0952db66f5d895187545a2b78884",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 91,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_prakticheskoj_psixologii.html",
+        "verified_at": "2026-12-06T22:44:10.991768+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 27,
+      "seats": 2,
+      "section_count": 4,
+      "section_index": 0,
+      "section_metadata": "37.03.01 Практическая психология (Бакалавриат, Очная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-370301-fulltime-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_prakticheskoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-370301-parttime-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "37.03.01:part-time:paid:general:ce8e66bda24785e1"
+        ],
+        [
+          "title",
+          "Психология, профиль: Практическая психология · платные места"
+        ],
+        [
+          "study_form",
+          "part-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "ca86fe29-49de-5ffa-881d-db5152270d03",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Обществознание / Обществознание в профессиональном обучении"
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет практической психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 91,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-practical.html",
+        "fixture_sha256": "956b8709b8c1cd34e055512a00faac573ceb253fafb28fb7caec90548e69f453",
+        "kind": "archive",
+        "original_sha256": "b9fbe875ca6a5e8be9c235149146ba8c161a0952db66f5d895187545a2b78884",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 91,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_prakticheskoj_psixologii.html",
+        "verified_at": "2026-12-06T22:44:10.991768+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 39,
+      "seats": 15,
+      "section_count": 4,
+      "section_index": 1,
+      "section_metadata": "37.03.01 Практическая психология (Бакалавриат, Очно-заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-370301-parttime-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_prakticheskoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-440302-parttime-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.02:part-time:paid:general:0fbed08d7a9293d4"
+        ],
+        [
+          "title",
+          "Психолого-педагогическое образование, профиль: Практическая психология · платные места"
+        ],
+        [
+          "study_form",
+          "part-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "3c1a3f1e-2686-523d-8efc-17ff37318ee1",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Обществознание / Обществознание в профессиональном обучении"
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет практической психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 91,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-practical.html",
+        "fixture_sha256": "956b8709b8c1cd34e055512a00faac573ceb253fafb28fb7caec90548e69f453",
+        "kind": "archive",
+        "original_sha256": "b9fbe875ca6a5e8be9c235149146ba8c161a0952db66f5d895187545a2b78884",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 91,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_prakticheskoj_psixologii.html",
+        "verified_at": "2026-12-06T22:44:10.991768+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 25,
+      "seats": 10,
+      "section_count": 4,
+      "section_index": 3,
+      "section_metadata": "44.03.02 Практическая психология (Бакалавриат, Очно-заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-440302-parttime-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_prakticheskoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-01-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.02:extramural:paid:general:6604ba32612b22fe"
+        ],
+        [
+          "title",
+          "Психолого-педагогическое образование, профиль: Психолого-педагогическое сопровождение инклюзивного образования · платные места"
+        ],
+        [
+          "study_form",
+          "extramural"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "171e519e-4e20-5288-801a-49cfa10f8380",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Обществознание / Обществознание в профессиональном обучении"
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 22,
+      "seats": 15,
+      "section_count": 13,
+      "section_index": 0,
+      "section_metadata": "44.03.02 Психолого-педагогическое сопровождение инклюзивного образования (Бакалавриат, Заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-01-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-03-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.02:part-time:paid:general:6604ba32612b22fe"
+        ],
+        [
+          "title",
+          "Психолого-педагогическое образование, профиль: Психолого-педагогическое сопровождение инклюзивного образования · платные места"
+        ],
+        [
+          "study_form",
+          "part-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "270bd851-f4fb-547e-ad77-3e8f6e2c79e7",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Обществознание / Обществознание в профессиональном обучении"
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 12,
+      "seats": 15,
+      "section_count": 13,
+      "section_index": 2,
+      "section_metadata": "44.03.02 Психолого-педагогическое сопровождение инклюзивного образования (Бакалавриат, Очно-заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-03-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-04-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:extramural:paid:general:e542772178c6b104"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Дефектология · платные места"
+        ],
+        [
+          "study_form",
+          "extramural"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "4ecda7e4-2338-5e40-b6a1-cb2dca9283a1",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Обществознание / Обществознание в профессиональном обучении",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 96,
+      "seats": 25,
+      "section_count": 13,
+      "section_index": 3,
+      "section_metadata": "44.03.03 Дефектология (Бакалавриат, Заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-04-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-05-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:full-time:paid:general:e542772178c6b104"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Дефектология · платные места"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "1873af67-f80e-5fd1-952f-ceee79b33892",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Обществознание / Обществознание в профессиональном обучении",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 63,
+      "seats": 25,
+      "section_count": 13,
+      "section_index": 4,
+      "section_metadata": "44.03.03 Дефектология (Бакалавриат, Очная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-05-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-06-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:part-time:paid:general:e542772178c6b104"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Дефектология · платные места"
+        ],
+        [
+          "study_form",
+          "part-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "b9dd16d5-678e-5434-8cf7-d28429f8f767",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Обществознание / Обществознание в профессиональном обучении",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 58,
+      "seats": 30,
+      "section_count": 13,
+      "section_index": 5,
+      "section_metadata": "44.03.03 Дефектология (Бакалавриат, Очно-заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-06-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-07-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:extramural:paid:general:121f3d01d9e6cc3f"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Логопедия · платные места"
+        ],
+        [
+          "study_form",
+          "extramural"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "af959c0d-af40-5517-9979-74ae3ab9168e",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 86,
+      "seats": 25,
+      "section_count": 13,
+      "section_index": 6,
+      "section_metadata": "44.03.03 Логопедия (Бакалавриат, Заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-07-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-08-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:full-time:paid:general:121f3d01d9e6cc3f"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Логопедия · платные места"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "c352a41d-1e10-5fbf-a1e1-e6f26f46935e",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 49,
+      "seats": 25,
+      "section_count": 13,
+      "section_index": 7,
+      "section_metadata": "44.03.03 Логопедия (Бакалавриат, Очная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-08-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-09-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:part-time:paid:general:121f3d01d9e6cc3f"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Логопедия · платные места"
+        ],
+        [
+          "study_form",
+          "part-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "c25548e2-8445-5148-8f34-8b05183e2d16",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 54,
+      "seats": 30,
+      "section_count": 13,
+      "section_index": 8,
+      "section_metadata": "44.03.03 Логопедия (Бакалавриат, Очно-заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-09-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-10-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:extramural:paid:general:4913dac2c9c4551d"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Специальная дошкольная педагогика и психология · платные места"
+        ],
+        [
+          "study_form",
+          "extramural"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "f16df887-17dc-5f22-bd15-b212785d0f76",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Обществознание / Обществознание в профессиональном обучении",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 44,
+      "seats": 10,
+      "section_count": 13,
+      "section_index": 9,
+      "section_metadata": "44.03.03 Специальная дошкольная педагогика и психология (Бакалавриат, Заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-10-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-11-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:full-time:paid:general:4913dac2c9c4551d"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Специальная дошкольная педагогика и психология · платные места"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "915cceb4-5e5b-5ed6-b38f-76fc583487cb",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Обществознание / Обществознание в профессиональном обучении",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 37,
+      "seats": 10,
+      "section_count": 13,
+      "section_index": 10,
+      "section_metadata": "44.03.03 Специальная дошкольная педагогика и психология (Бакалавриат, Очная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-11-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-12-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:part-time:paid:general:4913dac2c9c4551d"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Специальная дошкольная педагогика и психология · платные места"
+        ],
+        [
+          "study_form",
+          "part-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "40d93e15-1620-58d3-89b6-9857d4a26de4",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Обществознание / Обществознание в профессиональном обучении",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 22,
+      "seats": 10,
+      "section_count": 13,
+      "section_index": 11,
+      "section_metadata": "44.03.03 Специальная дошкольная педагогика и психология (Бакалавриат, Очно-заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-12-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-correction-13-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.03:full-time:paid:general:f31cf7b75a2f6216"
+        ],
+        [
+          "title",
+          "Специальное (дефектологическое) образование, профиль: Специальная психология · платные места"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "7aa99ba8-fda7-5ceb-a7e9-d44242e7fdc5",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Профессиональное испытание \"Введение в дефектологию\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет коррекционной педагогики и специальной психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 574,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-correction.html",
+        "fixture_sha256": "3f94d74fc25bc046ee371b76a05d4992cd1d4611db42fb39b56a36f0f5a010b9",
+        "kind": "archive",
+        "original_sha256": "6b5416aa9c759277aac9e953d878f727ec82c4e6bf603aeb017a7b86ba801667",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 574,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+        "verified_at": "2026-12-07T10:35:57.674628+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 31,
+      "seats": 15,
+      "section_count": 13,
+      "section_index": 12,
+      "section_metadata": "44.03.03 Специальная психология (Бакалавриат, Очная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-correction-13-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_korrekczionnoj_pedagogiki_i_speczialnoj_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-pedagogy-02-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.01:extramural:paid:general:0386493486ccabb8"
+        ],
+        [
+          "title",
+          "Педагогическое образование, профиль: Начальное образование · платные места"
+        ],
+        [
+          "study_form",
+          "extramural"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "38130c93-4083-5cdf-9c67-0030f46562f5",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Обществознание / Обществознание в профессиональном обучении",
+        "Профессиональное испытание \"Основы педагогической деятельности\""
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет педагогики и психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 91,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-pedagogy.html",
+        "fixture_sha256": "39167f04f164b59760310084a57976a902da683cfa11e1572fbf7d6150cc9164",
+        "kind": "archive",
+        "original_sha256": "110d79ba0d1679e6870f710da69bd608eeef7aa23c71e59a2ffc9d3a135ce00d",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 91,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_pedagogiki_i_psixologii.html",
+        "verified_at": "2026-12-07T10:36:05.014918+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 59,
+      "seats": 25,
+      "section_count": 5,
+      "section_index": 1,
+      "section_metadata": "44.03.01 Начальное образование (Бакалавриат, Заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-pedagogy-02-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_pedagogiki_i_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    },
+    "mspi-pedagogy-05-2026": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1960"
+        ],
+        [
+          "university_name",
+          "Негосударственное образовательное учреждение высшего образования \"Московский социально-педагогический институт\""
+        ],
+        [
+          "university_url",
+          "https://mspi.moscow"
+        ],
+        [
+          "campaign_id",
+          "a35352ee-973b-551e-816a-7bf570a05004"
+        ],
+        [
+          "level",
+          "bachelor"
+        ],
+        [
+          "official_id",
+          "44.03.02:extramural:paid:general:5327d21c5a67ce87"
+        ],
+        [
+          "title",
+          "Психолого-педагогическое образование, профиль: Психология и социальная педагогика · платные места"
+        ],
+        [
+          "study_form",
+          "extramural"
+        ],
+        [
+          "funding",
+          "paid"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "cell_count": 16,
+      "cell_labels": [],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          2
+        ]
+      ],
+      "group_id": "75dfeb4c-f610-5aee-95a1-d1cdf93d077c",
+      "header_spans": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "headers": [
+        "№",
+        "Уникальный код",
+        "Сумма баллов",
+        "Сумма баллов ИД",
+        "Сумма баллов по предметам",
+        "Преимущества",
+        "Согласие",
+        "Дата договора",
+        "Договор",
+        "Оплачено",
+        "Зачислен",
+        "Представление приказа",
+        "Состояние",
+        "Русский язык",
+        "Биология / Основы биологии",
+        "Обществознание / Обществознание в профессиональном обучении"
+      ],
+      "identity": [
+        [
+          "main.main-content h1",
+          "Факультет педагогики и психологии"
+        ]
+      ],
+      "kind": "archive",
+      "proof": {
+        "adapter_version": "reviewed-details-table-v1",
+        "checked_rows": 91,
+        "fixture": "backend/tests/fixtures/sectioned-competition/mspi-pedagogy.html",
+        "fixture_sha256": "39167f04f164b59760310084a57976a902da683cfa11e1572fbf7d6150cc9164",
+        "kind": "archive",
+        "original_sha256": "110d79ba0d1679e6870f710da69bd608eeef7aa23c71e59a2ffc9d3a135ce00d",
+        "passport": "docs/sources/mspi-practical-competition.md",
+        "sample_rows": 91,
+        "source_url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_pedagogiki_i_psixologii.html",
+        "verified_at": "2026-12-07T10:36:05.014918+00:00",
+        "year": 2026
+      },
+      "row_selector": "tr",
+      "rows": 32,
+      "seats": 25,
+      "section_count": 5,
+      "section_index": 4,
+      "section_metadata": "44.03.02 Психология и социальная педагогика (Бакалавриат, Заочная, На общих основаниях)",
+      "section_selector": "main.main-content > details",
+      "source_id": "mspi-pedagogy-05-2026",
+      "table_selector": "div.tables-info > table",
+      "url": "https://mspi.moscow/abitur/konkursnye_spiski/postupayushhie-na-programmyi-bakalavriata/fakultet_pedagogiki_i_psixologii.html",
+      "version": "reviewed-details-table-v1",
+      "year": 2026
+    }
+  }
+}

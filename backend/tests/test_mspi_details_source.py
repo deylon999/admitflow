@@ -10,11 +10,17 @@ from app.sources.table_family import DETAILS_VERSION, make_table_adapter
 from app.sources.table_profiles import PROFILES
 
 
-def test_mspi_archive_rejects_changed_bytes_and_scopes_selected_sections():
-    profiles = [profile for profile in PROFILES.values() if profile.version == DETAILS_VERSION]
-    assert sorted((profile.section_index, profile.rows, profile.seats) for profile in profiles) == [
-        (0, 27, 2), (1, 39, 15), (3, 25, 10),
-    ]
+@pytest.mark.parametrize(('page', 'groups', 'rows', 'seats'), [
+    ('practical', 3, 91, 27),
+    ('correction', 12, 574, 235),
+    ('pedagogy', 2, 91, 50),
+])
+def test_mspi_archive_rejects_changed_bytes_and_scopes_selected_sections(page, groups, rows, seats):
+    profiles = [profile for profile in PROFILES.values() if profile.version == DETAILS_VERSION
+                and profile.proof.fixture.endswith(f'/mspi-{page}.html')]
+    assert len(profiles) == groups
+    assert sum(profile.rows for profile in profiles) == rows
+    assert sum(profile.seats for profile in profiles) == seats
     first = profiles[0]
     fixture = Path(__file__).resolve().parents[2] / first.proof.fixture
     body = fixture.read_bytes()
