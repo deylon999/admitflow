@@ -2,7 +2,7 @@
 
 ## miccedu-admission-history (KAN-232)
 
-**Status 2026-11-11:** the pipeline and tests are in the repository; the dataset files are not built yet. The capture (7360 pages) needs a Russian network and was interrupted; nothing in `data/` is committed until a full capture is built.
+**Coverage.** The committed baseline covers monitoring editions 2024 and 2025 (admission campaigns 2023 and 2024). The passport reports measured coverage for each edition. Earlier editions still need capture.
 
 `data/miccedu-admission-history.csv` holds historical admission indicators of Russian universities from the official monitoring of higher education (MICCEDU), editions 2016–2025. `data/miccedu-admission-history.passport.json` describes coverage, gaps and bias.
 
@@ -30,11 +30,11 @@ An empty cell means no usable published value. A published zero in a score aggre
 **Rebuild.**
 
 ```
-python scripts/capture_admission_history.py --output capture.jsonl.gz   # from a Russian network, ~2 h
-python scripts/build_admission_history.py capture.jsonl.gz [--check]
+python scripts/capture_admission_history.py --editions 2024-2025 --output capture.jsonl.gz --originals originals
+python scripts/build_admission_history.py capture.jsonl.gz --originals originals
 ```
 
-The capture itself is not committed; its SHA-256 is in the passport.
+For a byte-for-byte verification, use the historical capture bundle and add `--check` to the build command. The raw capture is kept outside Git. Its SHA-256 is in the passport. A fresh capture records new retrieval timestamps and can contain revised source pages. The baseline bundle is named `kan232-monitoring-editions-2024-2025-sources.tar.gz` (SHA-256 `f68653d2d4c8e60d6706c99ff35e77fab7a76407bb35b180dd301a572a914ca0`). Use its `kan232-monitoring-2025.jsonl.gz` and `kan232-monitoring-originals` as the build inputs.
 
 To verify a limited batch, run
 `python scripts/capture_admission_history.py --editions 2025 --max-pages 20 --pause 2 --output capture.jsonl.gz`.
