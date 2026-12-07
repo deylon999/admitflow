@@ -80,6 +80,44 @@ def parse_layout(layout, source):
                     raise ValueError(f'Repeated cutoff in {year}, line {number}')
                 current['scores'][index] = value
 
+    return programme_records(programmes, source, labels)
+
+
+def parse_grid_2021(raw, source):
+    import pdfplumber
+
+    with pdfplumber.open(io.BytesIO(raw)) as pdf:
+        page, = pdf.pages
+        heading = ' '.join(page.extract_text().split())
+        if ('Проходные баллы в КБГУ на бюджетные места' not in heading
+                or 'в 2021 году (очная форма обучения)' not in heading
+                or 'бакалавриата и программам специалитета' not in heading):
+            raise ValueError('Unexpected KBSU heading for 2021')
+        table, = page.extract_tables()
+
+    header, *rows = table
+    if tuple(' '.join(cell.split()) for cell in header) != (
+        'Код НП/С', 'Наименование направления подготовки (специальности)', 'Кол-во баллов (Бюджет)',
+        'Кол-во баллов (Особая квота)', 'Кол-во баллов (Целевая квота)',
+    ):
+        raise ValueError('Unexpected KBSU columns for 2021')
+    programmes = []
+    for line, (code, title, *scores) in enumerate(rows, start=2):
+        if title is None and not any(scores) and code.startswith(('Институт ', 'Медицинский ', 'Социально-гуманитарный ')):
+            continue
+        if not code or not re.fullmatch(r'\d{2}\.0[35]\.\d{2}', code) or not title or len(scores) != 3:
+            raise ValueError(f'Unexpected KBSU grid row {line}')
+        if code == '31.05.02' and scores[2] == '217 / 183':
+            scores[2] = ''
+        scores = ['' if value in {'', '-', '--'} else value for value in scores]
+        if any(value is None or value and not re.fullmatch(r'\d{2,3}', value) for value in scores):
+            raise ValueError(f'Unexpected KBSU score in grid row {line}')
+        programmes.append(dict(code=code, title=title, line=line, scores=scores))
+    return programme_records(programmes, source, ('budget', 'special', 'target'))
+
+
+def programme_records(programmes, source, labels):
+    year = source['year']
     records = []
     keys = set()
     for programme in programmes:
@@ -111,9 +149,12 @@ def build(root):
         raw = path.read_bytes()
         if sha256(raw).hexdigest() != source['sha256']:
             raise ValueError(f'Original SHA-256 mismatch for {source["year"]}')
-        layout = subprocess.run(['pdftotext', '-layout', '-nopgbrk', '-', '-'], input=raw,
-                                capture_output=True, check=True).stdout.decode('utf-8')
-        year_rows, programmes = parse_layout(layout, source)
+        if source['year'] == 2021:
+            year_rows, programmes = parse_grid_2021(raw, source)
+        else:
+            layout = subprocess.run(['pdftotext', '-layout', '-nopgbrk', '-', '-'], input=raw,
+                                    capture_output=True, check=True).stdout.decode('utf-8')
+            year_rows, programmes = parse_layout(layout, source)
         records.extend(year_rows)
         coverage.append(dict(year=source['year'], programmeRows=programmes,
                              programmesWithCutoffs=len({(r['code'], r['title']) for r in year_rows}),
@@ -129,6 +170,7 @@ def build(root):
                     trainingEligibleRows=0,
                     limitations=['One university; only the full-time scope of the pinned tables.',
                                  'The budget column does not name a quota. The 2022 «Спец. квота» abbreviation is retained as a distinct source column.',
+                                 'The 2021 pediatrics target cell contains two scores without disambiguating labels and is excluded.',
                                  'Official competition-group IDs, places and historical rules are absent.',
                                  'No verified first-publication time for point-in-time training joins.'])
     return {'cutoffs.csv': dataset,

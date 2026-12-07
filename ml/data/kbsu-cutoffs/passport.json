@@ -3,6 +3,12 @@
   "universities": 1,
   "sources": [
     {
+      "year": 2021,
+      "url": "https://pk.kbsu.ru/wp-content/uploads/%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B1%D0%B0%D0%BB%D0%BB%D1%8B-2021-%D0%91-%D0%9E%D0%9A-%D0%A6%D0%9A.pdf",
+      "sha256": "f2b28a645cf3c7e5232d08d212b7485d0edf916a403c62532996d2b5caa2e027",
+      "sourceLineKind": "table_row"
+    },
+    {
       "year": 2022,
       "url": "https://pk.kbsu.ru/wp-content/uploads/%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B1%D0%B0%D0%BB%D0%BB%D1%8B-2022-%D0%91-%D0%9E%D0%9A-%D0%A6%D0%9A.pdf",
       "sha256": "4ce0766a8902dc07e9996f4465677a6ec7205aec40ab1da6c7923a6ebcce324d"
@@ -18,8 +24,19 @@
       "sha256": "aa3ac1ad13cd7c169a82df8bf83a1e5492a83158c73726eab703377948da0eaf"
     }
   ],
-  "datasetSha256": "90ae3dc7f1bcf21600c21b9233a36a4bfc7d99e831388e9b2c00b1493c37f59c",
+  "datasetSha256": "2b70ce3b990dd574a289c791c8de4ef0bf8b4a03a8b73ac0bf51403dd5550ae0",
   "coverage": [
+    {
+      "year": 2021,
+      "programmeRows": 36,
+      "programmesWithCutoffs": 36,
+      "labels": 72,
+      "byColumn": {
+        "budget": 36,
+        "special": 20,
+        "target": 16
+      }
+    },
     {
       "year": 2022,
       "programmeRows": 41,
@@ -62,6 +79,7 @@
   "limitations": [
     "One university; only the full-time scope of the pinned tables.",
     "The budget column does not name a quota. The 2022 «Спец. квота» abbreviation is retained as a distinct source column.",
+    "The 2021 pediatrics target cell contains two scores without disambiguating labels and is excluded.",
     "Official competition-group IDs, places and historical rules are absent.",
     "No verified first-publication time for point-in-time training joins."
   ]
