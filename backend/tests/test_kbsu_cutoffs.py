@@ -20,7 +20,7 @@ def test_pilot_pins_originals_and_published_cutoff_columns():
     dataset = root / 'cutoffs.csv'
     assert sha256(dataset.read_bytes()).hexdigest() == passport['datasetSha256']
     assert passport['trainingEligibleRows'] == 0
-    assert [(item['year'], item['labels']) for item in passport['coverage']] == [(2023, 105), (2025, 155)]
+    assert [(item['year'], item['labels']) for item in passport['coverage']] == [(2022, 98), (2023, 105), (2025, 155)]
     for source in passport['sources']:
         original = root / 'originals' / (source['sha256'] + '.pdf')
         assert sha256(original.read_bytes()).hexdigest() == source['sha256']
@@ -30,6 +30,10 @@ def test_pilot_pins_originals_and_published_cutoff_columns():
     assert {column: int(row['cutoff_score']) for column, row in pediatrics.items()} == {
         'budget': 262, 'special': 228, 'separate': 250, 'target': 224, 'contract': 182,
     }
+    with dataset.open(encoding='utf-8', newline='') as stream:
+        special = [row for row in csv.DictReader(stream) if row['published_column'] == 'special_2022']
+    assert len(special) == 8
+    assert all(row['year'] == '2022' and row['quota'] == '' for row in special)
     assert pediatrics['budget']['quota'] == ''
     assert pediatrics['contract']['funding'] == 'contract'
 

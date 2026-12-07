@@ -1,4 +1,4 @@
-"""Rebuild the KAN-232 pilot from two pinned official KBSU cutoff tables."""
+"""Rebuild the KAN-232 pilot from pinned official KBSU cutoff tables."""
 import argparse
 from collections import Counter
 import csv
@@ -15,6 +15,7 @@ ROW = re.compile(r'^(\d{2}\.0[35]\.\d{2})\s+(.+)$')
 SECTION = re.compile(r'^ {12,}(?:Институт|Медицинская|Медицинский|Социально-гуманитарный)\b')
 SCORE = re.compile(r'(?<!\S)\d{2,3}(?!\S)')
 COLUMNS = {
+    2022: ((59, 72, 82, 89, None), ('budget', 'special', 'target', 'special_2022')),
     2023: ((57, 68, 78, 87, None), ('budget', 'special', 'target', 'separate')),
     2025: ((77, 91, 103, 114, 125, None), ('budget', 'special', 'separate', 'target', 'contract')),
 }
@@ -30,15 +31,20 @@ def parse_layout(layout, source):
     if (f'в {year} году (очная форма обучения)' not in heading or 'Проходные баллы в КБГУ' not in heading
             or 'бакалавриата' not in heading or 'специалитета' not in heading):
         raise ValueError(f'Unexpected KBSU heading for {year}')
-    expected = ('Бюджет', 'Особая', 'Целевая', 'Отдельная') if year == 2023 else (
-        'Бюджет', 'Особая', 'Отдельная', 'Целевая', 'Контракт')
-    for column, left, right in zip(expected, positions, positions[1:]):
-        if column not in ' '.join(line[left:right] for line in lines[3:8]):
+    expected = {
+        2022: ('Бюджет', 'Особая', 'Целевая', 'Спец.'),
+        2023: ('Бюджет', 'Особая', 'Целевая', 'Отдельная'),
+        2025: ('Бюджет', 'Особая', 'Отдельная', 'Целевая', 'Контракт'),
+    }[year]
+    header_end = 9 if year == 2022 else 8
+    header_positions = (59, 74, 84, 95, None) if year == 2022 else positions
+    for column, left, right in zip(expected, header_positions, header_positions[1:]):
+        if column not in ' '.join(line[left:right] for line in lines[3:header_end]):
             raise ValueError(f'Unexpected KBSU column {column} for {year}')
 
     programmes = []
     current = None
-    for number, line in enumerate(lines[8:], start=9):
+    for number, line in enumerate(lines[header_end:], start=header_end + 1):
         if not line.strip():
             continue
         if SECTION.search(line):
@@ -51,9 +57,18 @@ def parse_layout(layout, source):
         scores = [score_layout[left:right].strip() for left, right in zip(positions, positions[1:])]
         if any(value and not re.fullmatch(r'\d{2,3}', value) for value in scores):
             raise ValueError(f'Invalid cutoff column in {year}, line {number}')
+        if year == 2022 and name == 'Педагогическое образование (Начальное образование':
+            # This title starts on the line above its programme code in the original.
+            continue
         match = ROW.fullmatch(name)
         if match:
-            current = dict(code=match[1], title=match[2], line=number, scores=[''] * len(labels))
+            title = match[2]
+            if year == 2022 and title == 'и детская робототехника)':
+                previous = lines[number - 2].strip()
+                if previous != 'Педагогическое образование (Начальное образование':
+                    raise ValueError('Missing KBSU robotics title prefix')
+                title = previous + ' ' + title
+            current = dict(code=match[1], title=title, line=number, scores=[''] * len(labels))
             programmes.append(current)
         elif current is None:
             raise ValueError(f'Unexpected KBSU row in {year}, line {number}')
@@ -79,7 +94,7 @@ def parse_layout(layout, source):
             contract = label == 'contract'
             records.append(dict(university_id=UNIVERSITY, year=year, code=programme['code'], title=title,
                                 study_form='full-time', funding='contract' if contract else 'budget',
-                                quota=None if label in {'budget', 'contract'} else label,
+                                quota=None if label in {'budget', 'contract', 'special_2022'} else label,
                                 published_column=label, cutoff_score=int(value), source_url=source['url'],
                                 source_sha256=source['sha256'], source_line=programme['line']))
     if not records:
@@ -113,7 +128,7 @@ def build(root):
                     datasetSha256=sha256(dataset).hexdigest(), coverage=coverage,
                     trainingEligibleRows=0,
                     limitations=['One university; only the full-time scope of the pinned tables.',
-                                 'The budget column does not name a quota.',
+                                 'The budget column does not name a quota. The 2022 «Спец. квота» abbreviation is retained as a distinct source column.',
                                  'Official competition-group IDs, places and historical rules are absent.',
                                  'No verified first-publication time for point-in-time training joins.'])
     return {'cutoffs.csv': dataset,

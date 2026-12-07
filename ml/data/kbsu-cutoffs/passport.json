@@ -3,6 +3,11 @@
   "universities": 1,
   "sources": [
     {
+      "year": 2022,
+      "url": "https://pk.kbsu.ru/wp-content/uploads/%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B1%D0%B0%D0%BB%D0%BB%D1%8B-2022-%D0%91-%D0%9E%D0%9A-%D0%A6%D0%9A.pdf",
+      "sha256": "4ce0766a8902dc07e9996f4465677a6ec7205aec40ab1da6c7923a6ebcce324d"
+    },
+    {
       "year": 2023,
       "url": "https://pk.kbsu.ru/wp-content/uploads/%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D0%B1%D0%B0%D0%BB%D0%BB%D1%8B-2023-%D0%91-%D0%9E%D0%9A-%D0%A6%D0%9A.pdf",
       "sha256": "c1c2d7f9f0f29bf095945e96e7477d420a2e8c5d46ce605caed9e3c083050449"
@@ -13,8 +18,20 @@
       "sha256": "aa3ac1ad13cd7c169a82df8bf83a1e5492a83158c73726eab703377948da0eaf"
     }
   ],
-  "datasetSha256": "8a18f55c46a4d54cadfb407ca9036b4219feb0f5c0374fab322e7237159f81a9",
+  "datasetSha256": "90ae3dc7f1bcf21600c21b9233a36a4bfc7d99e831388e9b2c00b1493c37f59c",
   "coverage": [
+    {
+      "year": 2022,
+      "programmeRows": 41,
+      "programmesWithCutoffs": 41,
+      "labels": 98,
+      "byColumn": {
+        "budget": 41,
+        "special": 28,
+        "special_2022": 8,
+        "target": 21
+      }
+    },
     {
       "year": 2023,
       "programmeRows": 44,
@@ -44,7 +61,7 @@
   "trainingEligibleRows": 0,
   "limitations": [
     "One university; only the full-time scope of the pinned tables.",
-    "The budget column does not name a quota.",
+    "The budget column does not name a quota. The 2022 «Спец. квота» abbreviation is retained as a distinct source column.",
     "Official competition-group IDs, places and historical rules are absent.",
     "No verified first-publication time for point-in-time training joins."
   ]
