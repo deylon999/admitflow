@@ -17,7 +17,8 @@ from urllib.parse import parse_qs, urlsplit
 from fastapi.testclient import TestClient
 import pytest
 
-from account_support import HEADERS, KEY, auth_app, auth_client, csrf, postgres_engine  # noqa: F401
+from account_support import KEY, csrf, postgres_engine  # noqa: F401
+from notification_account_support import HEADERS, ORIGIN, smtp_app, smtp_client as auth_client  # noqa: F401
 from app.config import Settings
 from app.notifications.delivery import run_once
 from app.notifications.mail import NotificationMailer
@@ -129,7 +130,7 @@ def live(engine, store, body, size):
     return publish_synthetic(engine, store, body, at=now, data=data)
 
 
-def worker_cli(config, tmp_path):
+def worker_cli(config, tmp_path, *, smtp=True):
     env = os.environ | {
         'DATABASE_URL': config.database_url, 'AUTH_ENABLED': 'true', 'AUTH_RATE_KEY': KEY,
         'PUBLIC_ORIGIN': config.public_origin, 'SMTP_HOST': config.smtp_host, 'SMTP_PORT': str(config.smtp_port),
@@ -137,6 +138,9 @@ def worker_cli(config, tmp_path):
         'SMTP_SECURITY': config.smtp_security, 'SMTP_TIMEOUT_SECONDS': str(config.smtp_timeout_seconds),
         'RAW_STORE_PATH': str(tmp_path/'worker-raw'),
     }
+    if not smtp:
+        for name in ('SMTP_HOST', 'SMTP_USERNAME', 'SMTP_PASSWORD', 'SMTP_FROM'):
+            env.pop(name)
     result = subprocess.run([sys.executable, '-m', 'app.worker', 'once'], env=env, text=True,
                             capture_output=True, timeout=30, cwd=Path(__file__).resolve().parents[1])
     output = result.stdout + result.stderr
@@ -146,12 +150,12 @@ def worker_cli(config, tmp_path):
 
 
 def test_real_publication_account_api_worker_and_tls_unsubscribe(
-    auth_client, auth_app, postgres_engine, tmp_path, monkeypatch,
+    auth_client, smtp_app, postgres_engine, tmp_path, monkeypatch,
 ):
     seed_source(postgres_engine, snapshot_kind='live')
     store = RawStore(tmp_path/'raw')
     live(postgres_engine, store, b'initial-publication', 3)
-    sign_in(auth_client, auth_app)
+    sign_in(auth_client, smtp_app)
     assert subscribe(auth_client).status_code == 200
     permit(auth_client)
     assert auth_client.get(EVENTS).json()['items'] == []
@@ -162,11 +166,14 @@ def test_real_publication_account_api_worker_and_tls_unsubscribe(
     assert auth_client.get(EVENTS + '/unread-count').json()['unreadCount'] == 1
     assert auth_client.post(EVENTS + '/' + feed[0]['id'] + '/read', headers=csrf(auth_client)).status_code == 204
     assert auth_client.get(EVENTS + '/unread-count').json()['unreadCount'] == 0
-    with TestClient(auth_app, client=('192.0.2.58', 5000)) as other:
-        sign_in(other, auth_app, 'notification-e2e-other@example.org')
+    with TestClient(smtp_app, base_url=ORIGIN, client=('192.0.2.58', 5000)) as other:
+        sign_in(other, smtp_app, 'notification-e2e-other@example.org')
         assert other.get(EVENTS).json()['items'] == []
     with local_relay(tmp_path, monkeypatch) as relay:
         config = smtp_settings(postgres_engine, relay)
+        assert worker_cli(config, tmp_path, smtp=False) == {'state': 'idle'}
+        assert deliveries(postgres_engine) == [] and relay.messages == []
+        assert auth_client.get(EVENTS).json()['items'][0]['id'] == feed[0]['id']
         assert worker_cli(config, tmp_path) == {'state': 'idle', 'notificationDelivery': 'sent'}
         assert worker_cli(config, tmp_path) == {'state': 'idle'}
         message, = [BytesParser(policy=policy.default).parsebytes(raw_mail) for raw_mail in relay.messages]
@@ -178,7 +185,7 @@ def test_real_publication_account_api_worker_and_tls_unsubscribe(
         assert auth_client.get(link.path).status_code == 200
         assert auth_client.get(PREFERENCES).json()['emailEnabled'] is True
         token = parse_qs(link.fragment)['token'][0]
-        with TestClient(auth_app) as anonymous:
+        with TestClient(smtp_app, base_url=ORIGIN) as anonymous:
             assert anonymous.post('/api/v1/notification-unsubscribe', json={'token': token}, headers=HEADERS).status_code == 204
         assert auth_client.get(PREFERENCES).json()['emailEnabled'] is False
         live(postgres_engine, store, b'publication-after-unsubscribe', 5)
@@ -186,11 +193,11 @@ def test_real_publication_account_api_worker_and_tls_unsubscribe(
         assert len(relay.messages) == 1
 
 
-def test_daily_digest_over_tls_retries_rejection_and_provider_timeout(auth_client, auth_app, postgres_engine, tmp_path, monkeypatch):
+def test_daily_digest_over_tls_retries_rejection_and_provider_timeout(auth_client, smtp_app, postgres_engine, tmp_path, monkeypatch):
     seed_source(postgres_engine, snapshot_kind='live')
     store = RawStore(tmp_path/'raw')
     live(postgres_engine, store, b'initial-daily', 3)
-    sign_in(auth_client, auth_app)
+    sign_in(auth_client, smtp_app)
     assert subscribe(auth_client).status_code == 200
     permit(auth_client, 'daily')
     for count in (4, 5):
