@@ -136,7 +136,7 @@ test('PostgreSQL notifications: publication, filters, read state, second device,
         const response = await page.request.put(api + '/account/notification-preferences', { headers: await csrf(page),
             data: { emailEnabled: true, frequency } });
         expect(response.status()).toBe(422);
-        expect((await response.json()).error.code).toBe('smtp_unavailable');
+        expect((await response.json()).code).toBe('smtp_unavailable');
     }
     const savedPreferences = await page.request.get(api + '/account/notification-preferences');
     expect(await savedPreferences.json()).toMatchObject({
