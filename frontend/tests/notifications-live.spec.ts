@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { clock, login, register } from './auth-live-support';
@@ -11,6 +12,47 @@ const accountFeed = api + '/account/notifications';
 const headers = { 'X-Requested-With': 'abiturient', Origin: 'http://127.0.0.1:5301' };
 const cards = (page: Page) => page.locator('.af-notice-card');
 const localKey = 'admitflow-notification-read-v1';
+
+test('unsubscribe confirmation retries temporary errors under its Content Security Policy', async ({ page }) => {
+    const confirmationPath = '/api/notification-unsubscribe';
+    const submitPath = '**/api/v1/notification-unsubscribe';
+    let attempts = 0;
+    await page.route(submitPath, async route => {
+        attempts += 1;
+        if (attempts === 1) return route.abort();
+        if (attempts === 2) {
+            return route.fulfill({ status: 503, headers: { 'Retry-After': '1' }, json: { code: 'account_busy' } });
+        }
+        return route.fulfill({ status: 204 });
+    });
+
+    const confirmation = await page.goto(confirmationPath + '#token=retry-fixture');
+    const script = await page.locator('script').textContent();
+    expect(script).not.toBeNull();
+    const hash = createHash('sha256').update(script ?? '').digest('base64');
+    expect(confirmation?.headers()['content-security-policy']).toContain("script-src 'sha256-" + hash + "'");
+
+    const button = page.getByRole('button', { name: 'Отключить email-уведомления' });
+    const status = page.getByRole('status');
+    await button.click();
+    await expect(status).toHaveText('Не удалось отключить уведомления. Повторите попытку.');
+    await expect(button).toBeEnabled();
+    await button.click();
+    await expect(status).toHaveText('Повторите через секунду.');
+    await expect(button).toBeEnabled();
+    await button.click();
+    await expect(status).toHaveText('Email-уведомления отключены.');
+    await expect(button).toBeDisabled();
+
+    await page.unroute(submitPath);
+    await page.goto('about:blank');
+    await page.goto(confirmationPath + '#token=invalid');
+    const invalidResponse = page.waitForResponse(response => new URL(response.url()).pathname === api + '/notification-unsubscribe');
+    await button.click();
+    expect((await invalidResponse).status()).toBe(404);
+    await expect(status).toHaveText('Ссылка недоступна или срок её действия истёк.');
+    await expect(button).toBeDisabled();
+});
 
 async function publish(value: '4' | '5' | 'guest' | 'program-initial' | 'program-next' | 'guest-history' | 'broken-import') {
     const directory = process.env.AUTH_TEST_DIRECTORY!;
