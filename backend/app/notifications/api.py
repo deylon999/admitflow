@@ -19,9 +19,9 @@ from .types import (EventType, GuestNotificationPage, GuestReadState, Identifier
                     ObjectType, SubscriptionRead, SubscriptionWrite, UnreadCount)
 
 
-def event_dto(event, read_at=None):
+def event_dto(event, read_at=None, *, title=None):
     return NotificationRead(
-        id=event.id, event_type=event.event_type, object_type=event.object_type, object_id=event.object_id,
+        id=event.id, event_type=event.event_type, object_type=event.object_type, object_id=event.object_id, object_title=title,
         snapshot_id=event.snapshot_id, revision_id=event.revision_id, source=event.source,
         before=event.before, after=event.after, created_at=utc(event.created_at), read_at=utc(read_at) if read_at else None,
         provenance={key: event.provenance.get(key) for key in ('kind', 'url', 'checkedAt', 'sha256')},
@@ -63,7 +63,12 @@ def page(db, visibility, *, before, limit, filters, reader=None, unread=False):
         if unread:
             query = query.where(NotificationReadState.read_at.is_(None))
     rows = db.execute(query.order_by(Event.created_at.desc(), Event.id.desc()).limit(limit + 1)).all()
-    return NotificationPage(items=[event_dto(*row) for row in rows[:limit]],
+    visible = rows[:limit]
+    titles = display_titles(db, {row[0].object_id for row in visible if row[0].object_type == 'program'},
+                           {row[0].object_id for row in visible if row[0].object_type == 'competition_group'},
+                           require_snapshot=True)
+    return NotificationPage(items=[event_dto(*row, title=titles.get((row[0].object_type, row[0].object_id)))
+                                   for row in visible],
                             next_cursor=rows[limit - 1][0].id if len(rows) > limit else None)
 
 

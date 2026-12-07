@@ -45,6 +45,7 @@ class NotificationRead(CamelModel):
     event_type: EventType
     object_type: ObjectType
     object_id: str
+    object_title: str | None = None
     snapshot_id: str | None
     revision_id: str | None
     source: str

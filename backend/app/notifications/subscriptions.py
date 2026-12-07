@@ -18,7 +18,7 @@ def published_groups():
     ).where(Revision.verification_status == 'verified').subquery()
 
 
-def display_titles(db, program_ids, group_ids):
+def display_titles(db, program_ids, group_ids, *, require_snapshot=False):
     titles = {}
     if program_ids:
         keys = published_keys(db, list(program_ids))
@@ -35,15 +35,18 @@ def display_titles(db, program_ids, group_ids):
             SourceSnapshot, SourceSnapshot.id == PublishedSnapshot.snapshot_id,
         ).where(Source.group_id == CompetitionGroup.id, Source.enabled.is_(True), SourceSnapshot.complete.is_(True),
                 SourceSnapshot.normalized_hash.is_not(None)).correlate(CompetitionGroup)
-        eligible = exists(current) | exists(select(1).where(link.c.group_id == CompetitionGroup.id).correlate(CompetitionGroup))
+        eligible = exists(current)
+        if not require_snapshot:
+            eligible = eligible | exists(select(1).where(link.c.group_id == CompetitionGroup.id).correlate(CompetitionGroup))
         titles.update(
             (('competition_group', group_id), title) for group_id, title in db.execute(
                 select(CompetitionGroup.id, CompetitionGroup.title).where(CompetitionGroup.id.in_(group_ids), eligible)
             )
         )
-        for program in legacy_programs(db, with_program_links=False):
-            if program.id in group_ids:
-                titles.setdefault(('competition_group', program.id), program.title)
+        if not require_snapshot:
+            for program in legacy_programs(db, with_program_links=False):
+                if program.id in group_ids:
+                    titles.setdefault(('competition_group', program.id), program.title)
     return titles
 
 
