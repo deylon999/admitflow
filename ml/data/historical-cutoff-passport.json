@@ -1,16 +1,22 @@
 {
-  "universitiesWithPublishedCutoffEvidence": 4,
-  "distinctUniversityCampaigns": 15,
+  "universitiesWithPublishedCutoffEvidence": 5,
+  "distinctUniversityCampaigns": 16,
   "universitiesByCampaign": {
     "2020": 1,
     "2021": 1,
     "2022": 2,
     "2023": 3,
-    "2024": 3,
+    "2024": 4,
     "2025": 3,
     "2026": 2
   },
   "universities": [
+    {
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ]
+    },
     {
       "universityId": "miccedu-1766",
       "campaigns": [
@@ -50,6 +56,19 @@
   "verifiedTrainingGroups": 0,
   "scope": "Committed university cutoff pilots with original evidence. University monitoring aggregates are excluded from this report.",
   "inputs": [
+    {
+      "path": "adyg-enrollment/order-1875-2024.json",
+      "sha256": "a24a5fa5111536006bc04fe8629e31acaed8c270a0b19393ad35361ae4d9b7ca",
+      "universityId": "miccedu-1",
+      "campaigns": [
+        2024
+      ],
+      "limitations": [
+        "The minimum applies to this dated order only. Later orders can change the final results.",
+        "The source publishes competition group names and omits stable group IDs.",
+        "The exact original is held outside Git because it contains applicant codes."
+      ]
+    },
     {
       "path": "hse-cutoffs/cutoffs.json",
       "sha256": "4d9b6734929c8434609307a104ed614d7c1cda4d915ec71dcc8dfbad5670c9ee",

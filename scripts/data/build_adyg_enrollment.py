@@ -1,0 +1,83 @@
+"""Aggregate the official ASU order 1875 without retaining applicant identifiers."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+
+from bs4 import BeautifulSoup
+
+
+ROOT = Path(__file__).resolve().parents[2] / 'ml/data/adyg-enrollment'
+DIGEST = '5470bb314efa11ac761b2279942f78690769b76e30a1cc3974138ecc32c8d600'
+URL = ('https://adygnet.ru/applicants/priemnaya-kampaniya-2024/'
+       'spiski-zachislennih-2024/09.08.2024/ochno.htm')
+ORDER = '№ 1875 от 09.08.2024'
+HEADER = ['№', 'Уникальный код', 'Сумма баллов', 'Сумма баллов по предметам',
+          'Сумма баллов за инд.дост.(конкурсные)', 'Представление приказа', '', '']
+GROUP = re.compile(r'Конкурсная группа - (\d{2}\.0[35]\.\d{2})(_.+_Очно_Бюджет)')
+COUNTS = re.compile(r'Всего мест: (\d+)\. Зачислено: (\d+)\. К зачислению: (\d+)\.')
+
+
+def extract(raw):
+    if sha256(raw).hexdigest() != DIGEST:
+        raise ValueError('Original SHA-256 mismatch')
+    document = BeautifulSoup(raw, 'html.parser')
+    records = []
+    groups = set()
+    for i, table in enumerate(document.select('table'), start=1):
+        rows = [[' '.join(cell.stripped_strings) for cell in row.find_all('td', recursive=False)]
+                for row in table.select('tr')]
+        if len(rows) < 11 or any(len(row) != 3 for row in rows[:9]) or rows[9] != HEADER:
+            raise ValueError(f'Unexpected table structure: {i}')
+        title = GROUP.fullmatch(rows[4][0])
+        counts = COUNTS.fullmatch(rows[7][0])
+        if (not title or not counts or rows[5][0] != 'Основание поступления - Бюджетная основа'
+                or rows[2][0] != 'Дата формирования - 09.08.2024. Время формирования - 12:47:00.'):
+            raise ValueError(f'Unexpected group metadata: {i}')
+        published_name = title[1] + title[2]
+        if published_name in groups:
+            raise ValueError(f'Duplicate competition group: {i}')
+        groups.add(published_name)
+        seats, enrolled, remaining = map(int, counts.groups())
+        if enrolled != len(rows[10:]) or seats != enrolled + remaining:
+            raise ValueError(f'Inconsistent seat or enrollment counts: {i}')
+        scores = []
+        for position, row in enumerate(rows[10:], start=1):
+            if (len(row) != 8 or row[0] != str(position) or row[5] != ORDER
+                    or not re.fullmatch(r'[1-9][0-9]{1,2}', row[2])):
+                raise ValueError(f'Unexpected order row: table {i}, row {position}')
+            scores.append(int(row[2]))
+        records.append(dict(programmeCode=title[1], competitionGroup=published_name, competitionGroupId=None,
+                            sourceTable=i, seats=seats, enrolledByOrder=enrolled, seatsRemaining=remaining,
+                            minimumEnrolledScore=min(scores)))
+
+    if len(records) != 32:
+        raise ValueError('Unexpected group count')
+    return dict(universityId='miccedu-1', year=2024, studyForm='full-time', funding='budget',
+                orderNumber='1875', orderDate='2024-08-09',
+                source=dict(url=URL, sha256=DIGEST), records=records,
+                coverage=dict(groups=len(records), enrolled=sum(row['enrolledByOrder'] for row in records)),
+                trainingEligibleRows=0,
+                limitations=['The minimum applies to this dated order only. Later orders can change the final results.',
+                             'The source publishes competition group names and omits stable group IDs.',
+                             'The exact original is held outside Git because it contains applicant codes.'])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('original', type=Path)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    output = ROOT / 'order-1875-2024.json'
+    body = (json.dumps(extract(args.original.read_bytes()), ensure_ascii=False, indent=2) + '\n').encode()
+    if args.check:
+        if output.read_bytes() != body:
+            parser.exit(1, 'Published order aggregate is out of date\n')
+    else:
+        output.write_bytes(body)
+
+
+if __name__ == '__main__':
+    main()

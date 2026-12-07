@@ -105,3 +105,14 @@ python scripts/data/build_kbsu_2020.py --check
 ```sh
 python scripts/data/build_historical_cutoff_passport.py --check
 ```
+
+## АГУ, приказ о зачислении № 1875 от 9 августа 2024 года (KAN-232)
+
+[Агрегаты АГУ](data/adyg-enrollment/order-1875-2024.json) содержат места, число
+зачисленных и минимальный балл по конкурсной группе в рамках одного приказа.
+Более поздние приказы могут изменить итог кампании. HTML с кодами
+поступающих хранится вне Git. Проверить агрегаты можно с точным оригиналом:
+
+```sh
+python scripts/data/build_adyg_enrollment.py path/to/order-1875.html --check
+```

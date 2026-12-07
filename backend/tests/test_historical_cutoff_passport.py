@@ -14,9 +14,9 @@ def test_passport_counts_unique_university_campaigns_and_pins_evidence():
     rebuilt = passport.build()
     assert rebuilt == (passport.ROOT / 'historical-cutoff-passport.json').read_bytes()
     report = json.loads(rebuilt)
-    assert report['universitiesWithPublishedCutoffEvidence'] == 4
-    assert report['distinctUniversityCampaigns'] == 15
+    assert report['universitiesWithPublishedCutoffEvidence'] == 5
+    assert report['distinctUniversityCampaigns'] == 16
     assert report['verifiedTrainingGroups'] == 0
-    assert sum(report['universitiesByCampaign'].values()) == 15
+    assert sum(report['universitiesByCampaign'].values()) == 16
     for artifact in report['inputs']:
         assert sha256((passport.ROOT / artifact['path']).read_bytes()).hexdigest() == artifact['sha256']
