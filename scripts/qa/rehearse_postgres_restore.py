@@ -20,6 +20,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy import inspect, select, text
 
 from app.admissions import SourceSnapshot
+from app.catalog.program_catalog_import import import_document
+from app.catalog.program_catalog_models import ProgramCatalogRevision
 from app.config import Settings
 from app.core.database import make_engine
 from app.operations.jobs import enqueue
@@ -29,6 +31,9 @@ from app.sources.publishing import publish
 from app.sources.storage import RawStore, StorageError
 from source_helpers import NOW, parsed, raw, registry, seed_source
 from test_api import HEADERS, VALUES, WATCH
+from account_support import KEY as ACCOUNT_TEST_KEY, RecordingMailer, csrf
+from test_account_login import login, verified
+from test_program_catalog_import import source as reviewed_programme
 
 
 def require(value, message):
@@ -42,6 +47,22 @@ def inventory(engine):
                 for name in inspect(engine).get_table_names()}
 
 
+def rehearsal_app(database_url):
+    settings = Settings(database_url=database_url, auto_create_schema=False, public_origin='http://testserver',
+                        auth_enabled=True, auth_rate_key=ACCOUNT_TEST_KEY)
+    return create_app(settings, registration_mailer=RecordingMailer())
+
+
+def save_profile(client, app, email, interval):
+    verified(client, app, email=email)
+    require(login(client, email=email).status_code == 200, 'Test account login failed')
+    payload = {'preferences': {'notifications': True, 'notificationRefresh': interval}}
+    result = client.put('/api/v1/account/profile', json=payload, headers=csrf(client))
+    require(result.status_code == 200 and result.json()['preferences']['notificationRefresh'] == interval,
+            'Notification preference setup failed')
+    return result.json()
+
+
 def rehearse(runtime, folder, *, archive_sgu=False):
     source_url, restored_url = runtime.url(), runtime.url('admitflow_test_restored')
     source = make_engine(source_url)
@@ -53,7 +74,7 @@ def rehearse(runtime, folder, *, archive_sgu=False):
             from app.sources.pilots import register_sgu
             os.environ['SOURCE_IDENTITY_KEY']=KEY.hex()  # Synthetic fixture key; never printed.
         store = RawStore(folder / 'source-raw')
-        app = create_app(Settings(database_url=source_url, auto_create_schema=False))
+        app = rehearsal_app(source_url)
         with TestClient(app) as owner, TestClient(app) as other:
             require(owner.post('/api/v1/session', headers=HEADERS).status_code == 204, 'Owner bootstrap failed')
             require(other.post('/api/v1/session', headers=HEADERS).status_code == 204, 'Other bootstrap failed')
@@ -70,6 +91,8 @@ def rehearse(runtime, folder, *, archive_sgu=False):
             require(owner.delete('/api/v1/watches/' + removed.json()['id'], headers=HEADERS).status_code == 204, 'Delete failed')
             detail = owner.get(path).json()
             deadline = owner.get('/api/v1/session').json()
+            owner_profile = save_profile(owner, app, 'restore-owner@example.org', 'minute')
+            other_profile = save_profile(other, app, 'restore-other@example.org', 'five_minutes')
             owner_cookies, other_cookies = dict(owner.cookies), dict(other.cookies)
         if archive_sgu:
             register_sgu(source,enable=True,registry=app.state.source_registry)
@@ -109,7 +132,16 @@ def rehearse(runtime, folder, *, archive_sgu=False):
             for response in (raw(), raw(b'second synthetic raw payload', NOW + timedelta(minutes=1))):
                 publish(source, 'source-1', parsed(), response, store, registry=registry(), allow_unattested=True)
             enqueue(source, 'source-1', now=NOW)
-        store.put(b'orphan excluded from the referenced backup')
+        programme_body, programme_review = reviewed_programme('hse')
+        result = import_document(source, programme_review, programme_body, store)
+        require(result['outcome'] == 'published', 'Programme catalogue setup failed')
+        programme_query = {'universityId': programme_review['university_id'], 'year': programme_review['year']}
+        with TestClient(app) as visitor:
+            response = visitor.get('/api/v1/catalog/programs', params=programme_query)
+            require(response.status_code == 200 and response.json()['total'] == result['programs'],
+                    'Published programme is missing from the catalog')
+            programme_page = response.json()
+        orphan_hash = store.put(b'orphan excluded from the referenced backup')
         before = inventory(source)
         backup_start = time.monotonic()
         # All writers are quiesced. Keep raw publication/retention excluded throughout dump+copy.
@@ -117,7 +149,10 @@ def rehearse(runtime, folder, *, archive_sgu=False):
             dump = runtime.command('pg_dump', '-U', 'admitflow', '-d', 'admitflow_test_native', '-Fc',
                                    check=True, capture_output=True).stdout
             with source.connect() as db:
-                hashes = sorted(set(db.scalars(select(SourceSnapshot.payload_hash))))
+                hashes = sorted(set(db.scalars(select(SourceSnapshot.payload_hash))) |
+                                set(db.scalars(select(ProgramCatalogRevision.original_sha256))))
+            require(programme_review['original_sha256'] in hashes and orphan_hash not in hashes,
+                    'Backup raw scope differs')
             saved_raw = {digest: store.read(digest) for digest in hashes}
         backup_seconds = time.monotonic() - backup_start
         (folder / 'database.dump').write_bytes(dump)
@@ -138,7 +173,7 @@ def rehearse(runtime, folder, *, archive_sgu=False):
         for digest, body in saved_raw.items():
             restored_store.put(body, digest)
         require(inventory(restored) == before, 'Restored table contents differ')
-        restored_app = create_app(Settings(database_url=restored_url, auto_create_schema=False))
+        restored_app = rehearsal_app(restored_url)
         with TestClient(restored_app) as owner, TestClient(restored_app) as other:
             owner.cookies.update(owner_cookies)
             other.cookies.update(other_cookies)
@@ -146,6 +181,8 @@ def rehearse(runtime, folder, *, archive_sgu=False):
             require(owner.get('/api/v1/session').json() == deadline, 'Owner deadline/scope differs')
             require(other.get(path).status_code == 404, 'Ownership isolation failed')
             require(other.get('/api/v1/watches').json() == [], 'Foreign owner sees data')
+            require(owner.get('/api/v1/account/profile').json() == owner_profile, 'Owner preferences differ')
+            require(other.get('/api/v1/account/profile').json() == other_profile, 'Foreign account preferences differ')
             retry = owner.post('/api/v1/watches', json=WATCH, headers=create_headers)
             require(retry.status_code == 201 and retry.json() == watch, 'Create replay differs')
             retry = owner.post(path + '/snapshots', json=VALUES | {'rank': 121}, headers=update_headers)
@@ -165,6 +202,10 @@ def rehearse(runtime, folder, *, archive_sgu=False):
                 require(owner.post('/api/v1/subscriptions',json=retired_body,headers=HEADERS).status_code==410,'Restored archive tombstone resurrected')
                 found=owner.post(f'/api/v1/sources/{BINDING.source_id}/lookup',json={'publicCode':'FIXTURE-000001'},headers=HEADERS)
                 require(found.status_code==200 and found.json()['found'],'Restored identity key/source lookup differs')
+        with TestClient(restored_app) as visitor:
+            require(visitor.get('/api/v1/account/profile').status_code == 401, 'Anonymous profile access succeeded')
+            response = visitor.get('/api/v1/catalog/programs', params=programme_query)
+            require(response.status_code == 200 and response.json() == programme_page, 'Restored public catalog differs')
         for digest, body in saved_raw.items():
             require(restored_store.read(digest) == body, 'Raw bytes differ')
         restore_seconds = time.monotonic() - restore_start
@@ -181,6 +222,7 @@ def rehearse(runtime, folder, *, archive_sgu=False):
                     backupSeconds=round(backup_seconds, 3), restoreAndValidationSeconds=round(restore_seconds, 3),
                     corruptionChecks=['truncated archive rolls back all tables', 'raw SHA256 mismatch refused'],
                     ownership=True, exactHistory=True, exactTableContents=True, retryAndTombstone=True,
+                    accountPreferences=True, programmeOriginals=True,
                     archiveFacts=archive_sgu,archiveHistory=archive_sgu,identityKeyContinuity=archive_sgu,scenarioVersions=archive_sgu,changeSeenState=archive_sgu,
                     rpo='0 writes during quiesced rehearsal only; production RPO not measured')
     finally:
