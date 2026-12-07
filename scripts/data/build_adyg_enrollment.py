@@ -45,11 +45,22 @@ QUOTA_ORDERS = {
         '1857', 'otdelnaja_ochno.htm', 'separate', '(?:Бюджет_)?Спец', 'Бюджетная основа', 10,
     ),
 }
+AUGUST_QUOTA_ORDERS = {
+    'c158576586a305afee73b935c4d28df5bf1eedaf79d666ce43d80a7e9f0c52e7': (
+        '1961', 'otdelnoj', 'separate', 'Спец_Доп', 1,
+    ),
+    '49b4ae1396c9040780e30795f482e8c51b087ebcf6930427546eee0e8afe9ae9': (
+        '1963', 'osoboj', 'special', 'Бюджет_Особое-право_Доп', 3,
+    ),
+}
+AUGUST_QUOTA_HEADER = ['№', 'Уникальный код', 'Сумма баллов', 'Представление приказа',
+                       'Без вступительных испытаний', '', '']
 COUNTS = re.compile(r'Всего мест: (\d+)\. Зачислено: (\d+)\. К зачислению: (\d+)\.')
 
 
 def extract(raw):
     digest = sha256(raw).hexdigest()
+    august_quota = digest in AUGUST_QUOTA_ORDERS
     quota = None
     basis = 'Бюджетная основа'
     if digest in STANDARD_ORDERS:
@@ -62,6 +73,15 @@ def extract(raw):
         header, header_index, count_index, order_index = ADDITIONAL_HEADER, 8, 6, 4
         additional, expected_groups = True, 7
         study_form, form_labels = 'full-time', ('Очно',)
+    elif august_quota:
+        number, filename_quota, quota, suffix, expected_groups = AUGUST_QUOTA_ORDERS[digest]
+        url = (URL.split('/09.08.2024/')[0] + '/27.08.2024/'
+               'o-zachislenii-na-1-kurs-ochnoj-formy-obuchenija-na-mesta-v-predelah-'
+               f'{filename_quota}-kvoty.htm')
+        order, date = f'№ {number} от 27.08.2024', '2024-08-27'
+        study_form = 'full-time'
+        header, header_index, count_index, order_index = AUGUST_QUOTA_HEADER, 8, 6, 3
+        group_pattern = re.compile(r'Конкурсная группа - (\d{2}\.0[35]\.\d{2})_.+_Очно_' + suffix)
     elif digest in QUOTA_ORDERS:
         number, filename, quota, suffix, basis, expected_groups = QUOTA_ORDERS[digest]
         url = URL.split('/09.08.2024/')[0] + '/30.07.2024/prikaz-30.07.2024/' + filename
@@ -84,14 +104,21 @@ def extract(raw):
         title = (group_pattern if quota else GROUP).fullmatch(rows[4][0])
         if not title or rows[5][0] != f'Основание поступления - {basis}':
             raise ValueError(f'Unexpected group metadata: {i}')
-        if quota:
+        if august_quota and number == '1961' and i == 2:
+            if not all(len(row) == len(header) and row[3] == '№ 1960 от 27.08.2024' and row[4]
+                       for row in candidates):
+                raise ValueError('Unexpected separate order in the 1961 source')
+            continue
+        if quota and not august_quota:
             if rows[6][0]:
                 raise ValueError(f'Unexpected quota count row: {i}')
             seats, enrolled, remaining = None, len(candidates), None
         else:
             counts = COUNTS.fullmatch(rows[count_index][0])
-            if (not counts or bool(title[4]) != additional or title[3] not in form_labels
-                    or (not additional and rows[2][0] != 'Дата формирования - 09.08.2024. Время формирования - 12:47:00.')):
+            if (not counts or (not august_quota and (
+                bool(title[4]) != additional or title[3] not in form_labels
+                or (not additional and rows[2][0] != 'Дата формирования - 09.08.2024. Время формирования - 12:47:00.')
+            ))):
                 raise ValueError(f'Unexpected group metadata: {i}')
             seats, enrolled, remaining = map(int, counts.groups())
             if enrolled != len(candidates) or seats != enrolled + remaining:
@@ -103,7 +130,7 @@ def extract(raw):
         scores = []
         for position, row in enumerate(candidates, start=1):
             if (len(row) != len(header) or row[0] != str(position) or row[order_index] != order
-                    or not re.fullmatch(r'[1-9][0-9]{1,2}', row[2])):
+                    or (august_quota and row[4]) or not re.fullmatch(r'[1-9][0-9]{1,2}', row[2])):
                 raise ValueError(f'Unexpected order row: table {i}, row {position}')
             scores.append(int(row[2]))
         records.append(dict(programmeCode=title[1], competitionGroup=published_name, competitionGroupId=None,

@@ -55,3 +55,13 @@ def test_adyg_quota_orders_keep_seats_unknown():
         assert order['quota'] == quota
         assert order['coverage'] == {'groups': groups, 'enrolled': enrolled}
         assert all(row['seats'] is None and row['seatsRemaining'] is None for row in order['records'])
+
+
+def test_adyg_august_quota_orders_keep_only_the_requested_order():
+    folder = passport.ROOT / 'adyg-enrollment'
+    separate = json.loads((folder / 'order-1961-2024.json').read_bytes())
+    special = json.loads((folder / 'order-1963-2024.json').read_bytes())
+    assert separate['quota'] == 'separate' and separate['coverage'] == {'groups': 1, 'enrolled': 2}
+    assert [row['sourceTable'] for row in separate['records']] == [1]
+    assert special['quota'] == 'special' and special['coverage'] == {'groups': 3, 'enrolled': 3}
+    assert all(row['seatsRemaining'] == 0 for row in special['records'] + separate['records'])

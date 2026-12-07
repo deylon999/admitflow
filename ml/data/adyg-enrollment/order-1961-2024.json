@@ -1,0 +1,35 @@
+{
+  "quota": "separate",
+  "universityId": "miccedu-1",
+  "year": 2024,
+  "studyForm": "full-time",
+  "funding": "budget",
+  "orderNumber": "1961",
+  "orderDate": "2024-08-27",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski-zachislennih-2024/27.08.2024/o-zachislenii-na-1-kurs-ochnoj-formy-obuchenija-na-mesta-v-predelah-otdelnoj-kvoty.htm",
+    "sha256": "c158576586a305afee73b935c4d28df5bf1eedaf79d666ce43d80a7e9f0c52e7"
+  },
+  "records": [
+    {
+      "programmeCode": "39.03.02",
+      "competitionGroup": "39.03.02_Социальная-работа_Очно_Спец_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 1,
+      "seats": 2,
+      "enrolledByOrder": 2,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 180
+    }
+  ],
+  "coverage": {
+    "groups": 1,
+    "enrolled": 2
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The source publishes competition group names and omits stable group IDs.",
+    "The exact original is held outside Git because it contains applicant codes."
+  ]
+}

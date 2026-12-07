@@ -1,0 +1,55 @@
+{
+  "quota": "special",
+  "universityId": "miccedu-1",
+  "year": 2024,
+  "studyForm": "full-time",
+  "funding": "budget",
+  "orderNumber": "1963",
+  "orderDate": "2024-08-27",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski-zachislennih-2024/27.08.2024/o-zachislenii-na-1-kurs-ochnoj-formy-obuchenija-na-mesta-v-predelah-osoboj-kvoty.htm",
+    "sha256": "49b4ae1396c9040780e30795f482e8c51b087ebcf6930427546eee0e8afe9ae9"
+  },
+  "records": [
+    {
+      "programmeCode": "06.03.01",
+      "competitionGroup": "06.03.01_Биология_Очно_Бюджет_Особое-право_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 1,
+      "seats": 1,
+      "enrolledByOrder": 1,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 150
+    },
+    {
+      "programmeCode": "39.03.02",
+      "competitionGroup": "39.03.02_Социальная-работа_Очно_Бюджет_Особое-право_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 2,
+      "seats": 1,
+      "enrolledByOrder": 1,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 178
+    },
+    {
+      "programmeCode": "44.03.02",
+      "competitionGroup": "44.03.02_Психолого-педагогическое-образование-Психология-и-социальная-педагогика_Очно_Бюджет_Особое-право_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 3,
+      "seats": 1,
+      "enrolledByOrder": 1,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 221
+    }
+  ],
+  "coverage": {
+    "groups": 3,
+    "enrolled": 3
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The source publishes competition group names and omits stable group IDs.",
+    "The exact original is held outside Git because it contains applicant codes."
+  ]
+}
