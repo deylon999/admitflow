@@ -20,3 +20,14 @@ def test_passport_counts_unique_university_campaigns_and_pins_evidence():
     assert sum(report['universitiesByCampaign'].values()) == 16
     for artifact in report['inputs']:
         assert sha256((passport.ROOT / artifact['path']).read_bytes()).hexdigest() == artifact['sha256']
+
+
+def test_adyg_orders_keep_additional_competitions_separate():
+    folder = passport.ROOT / 'adyg-enrollment'
+    initial = json.loads((folder / 'order-1875-2024.json').read_bytes())
+    additional = json.loads((folder / 'order-1967-2024.json').read_bytes())
+    assert additional['orderDate'] == '2024-08-28'
+    assert additional['coverage'] == {'groups': 7, 'enrolled': 27}
+    names = {row['competitionGroup'] for row in additional['records']}
+    assert len(names) == 7 and all(name.endswith('_Доп') for name in names)
+    assert names.isdisjoint(row['competitionGroup'] for row in initial['records'])

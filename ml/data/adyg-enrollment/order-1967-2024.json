@@ -1,0 +1,94 @@
+{
+  "universityId": "miccedu-1",
+  "year": 2024,
+  "studyForm": "full-time",
+  "funding": "budget",
+  "orderNumber": "1967",
+  "orderDate": "2024-08-28",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski-zachislennih-2024/28.08.2024/o-zachislenii-na-1-kurs-ochnoj-formy-obuchenija--v-ramkah-kcp-po-programmam-bakalavriata.htm",
+    "sha256": "7d167095b7b7584c1f1b6309d7edc551d1b3fa67284623993f9095da31e921a5"
+  },
+  "records": [
+    {
+      "programmeCode": "01.03.01",
+      "competitionGroup": "01.03.01_Математика_Очно_Бюджет_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 1,
+      "seats": 1,
+      "enrolledByOrder": 1,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 198
+    },
+    {
+      "programmeCode": "06.03.01",
+      "competitionGroup": "06.03.01_Биология_Очно_Бюджет_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 2,
+      "seats": 2,
+      "enrolledByOrder": 2,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 171
+    },
+    {
+      "programmeCode": "09.03.01",
+      "competitionGroup": "09.03.01_Информатика-и-вычислительная-техника-Технологии-искусственного-интеллекта_Очно_Бюджет_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 3,
+      "seats": 1,
+      "enrolledByOrder": 1,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 158
+    },
+    {
+      "programmeCode": "39.03.02",
+      "competitionGroup": "39.03.02_Социальная-работа_Очно_Бюджет_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 4,
+      "seats": 10,
+      "enrolledByOrder": 10,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 175
+    },
+    {
+      "programmeCode": "44.03.02",
+      "competitionGroup": "44.03.02_Психолого-педагогическое-образование-Психология-и-социальная-педагогика_Очно_Бюджет_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 5,
+      "seats": 11,
+      "enrolledByOrder": 11,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 163
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование-Химия-и-Биология_Очно_Бюджет_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 6,
+      "seats": 1,
+      "enrolledByOrder": 1,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 158
+    },
+    {
+      "programmeCode": "45.03.01",
+      "competitionGroup": "45.03.01_Филология_Очно_Бюджет_Доп",
+      "competitionGroupId": null,
+      "sourceTable": 7,
+      "seats": 1,
+      "enrolledByOrder": 1,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 213
+    }
+  ],
+  "coverage": {
+    "groups": 7,
+    "enrolled": 27
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The source publishes competition group names and omits stable group IDs.",
+    "The exact original is held outside Git because it contains applicant codes."
+  ]
+}

@@ -1,4 +1,4 @@
-"""Aggregate the official ASU order 1875 without retaining applicant identifiers."""
+"""Aggregate the official ASU enrollment orders without retaining applicant identifiers."""
 import argparse
 from hashlib import sha256
 import json
@@ -16,12 +16,27 @@ URL = ('https://adygnet.ru/applicants/priemnaya-kampaniya-2024/'
 ORDER = '№ 1875 от 09.08.2024'
 HEADER = ['№', 'Уникальный код', 'Сумма баллов', 'Сумма баллов по предметам',
           'Сумма баллов за инд.дост.(конкурсные)', 'Представление приказа', '', '']
-GROUP = re.compile(r'Конкурсная группа - (\d{2}\.0[35]\.\d{2})(_.+_Очно_Бюджет)')
+ADDITIONAL_DIGEST = '7d167095b7b7584c1f1b6309d7edc551d1b3fa67284623993f9095da31e921a5'
+ADDITIONAL_URL = ('https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski-zachislennih-2024/'
+                  '28.08.2024/o-zachislenii-na-1-kurs-ochnoj-formy-obuchenija--v-ramkah-kcp-po-programmam-bakalavriata.htm')
+ADDITIONAL_HEADER = ['№', 'Уникальный код', 'Сумма баллов', 'Вид документа', 'Представление приказа',
+                     'Без вступительных испытаний', 'Текущий оригинал из ЕПГУ',
+                     'Дата подачи заявления', 'Номер заявления', '', '']
+GROUP = re.compile(r'Конкурсная группа - (\d{2}\.0[35]\.\d{2})(_.+_Очно_Бюджет(?:_Доп)?)')
 COUNTS = re.compile(r'Всего мест: (\d+)\. Зачислено: (\d+)\. К зачислению: (\d+)\.')
 
 
 def extract(raw):
-    if sha256(raw).hexdigest() != DIGEST:
+    digest = sha256(raw).hexdigest()
+    if digest == DIGEST:
+        url, order, date = URL, ORDER, '2024-08-09'
+        header, header_index, count_index, order_index = HEADER, 9, 7, 5
+        additional, expected_groups = False, 32
+    elif digest == ADDITIONAL_DIGEST:
+        url, order, date = ADDITIONAL_URL, '№ 1967 от 28.08.2024', '2024-08-28'
+        header, header_index, count_index, order_index = ADDITIONAL_HEADER, 8, 6, 4
+        additional, expected_groups = True, 7
+    else:
         raise ValueError('Original SHA-256 mismatch')
     document = BeautifulSoup(raw, 'html.parser')
     records = []
@@ -29,23 +44,26 @@ def extract(raw):
     for i, table in enumerate(document.select('table'), start=1):
         rows = [[' '.join(cell.stripped_strings) for cell in row.find_all('td', recursive=False)]
                 for row in table.select('tr')]
-        if len(rows) < 11 or any(len(row) != 3 for row in rows[:9]) or rows[9] != HEADER:
+        if (len(rows) <= header_index + 1 or any(len(row) != 3 for row in rows[:header_index])
+                or rows[header_index] != header):
             raise ValueError(f'Unexpected table structure: {i}')
+        candidates = rows[header_index + 1:]
         title = GROUP.fullmatch(rows[4][0])
-        counts = COUNTS.fullmatch(rows[7][0])
-        if (not title or not counts or rows[5][0] != 'Основание поступления - Бюджетная основа'
-                or rows[2][0] != 'Дата формирования - 09.08.2024. Время формирования - 12:47:00.'):
+        counts = COUNTS.fullmatch(rows[count_index][0])
+        if (not title or title[2].endswith('_Доп') != additional or not counts
+                or rows[5][0] != 'Основание поступления - Бюджетная основа'
+                or (not additional and rows[2][0] != 'Дата формирования - 09.08.2024. Время формирования - 12:47:00.')):
             raise ValueError(f'Unexpected group metadata: {i}')
         published_name = title[1] + title[2]
         if published_name in groups:
             raise ValueError(f'Duplicate competition group: {i}')
         groups.add(published_name)
         seats, enrolled, remaining = map(int, counts.groups())
-        if enrolled != len(rows[10:]) or seats != enrolled + remaining:
+        if enrolled != len(candidates) or seats != enrolled + remaining:
             raise ValueError(f'Inconsistent seat or enrollment counts: {i}')
         scores = []
-        for position, row in enumerate(rows[10:], start=1):
-            if (len(row) != 8 or row[0] != str(position) or row[5] != ORDER
+        for position, row in enumerate(candidates, start=1):
+            if (len(row) != len(header) or row[0] != str(position) or row[order_index] != order
                     or not re.fullmatch(r'[1-9][0-9]{1,2}', row[2])):
                 raise ValueError(f'Unexpected order row: table {i}, row {position}')
             scores.append(int(row[2]))
@@ -53,11 +71,11 @@ def extract(raw):
                             sourceTable=i, seats=seats, enrolledByOrder=enrolled, seatsRemaining=remaining,
                             minimumEnrolledScore=min(scores)))
 
-    if len(records) != 32:
+    if len(records) != expected_groups:
         raise ValueError('Unexpected group count')
     return dict(universityId='miccedu-1', year=2024, studyForm='full-time', funding='budget',
-                orderNumber='1875', orderDate='2024-08-09',
-                source=dict(url=URL, sha256=DIGEST), records=records,
+                orderNumber=order.split()[1], orderDate=date,
+                source=dict(url=url, sha256=digest), records=records,
                 coverage=dict(groups=len(records), enrolled=sum(row['enrolledByOrder'] for row in records)),
                 trainingEligibleRows=0,
                 limitations=['The minimum applies to this dated order only. Later orders can change the final results.',
@@ -70,8 +88,9 @@ def main():
     parser.add_argument('original', type=Path)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    output = ROOT / 'order-1875-2024.json'
-    body = (json.dumps(extract(args.original.read_bytes()), ensure_ascii=False, indent=2) + '\n').encode()
+    data = extract(args.original.read_bytes())
+    output = ROOT / f"order-{data['orderNumber']}-2024.json"
+    body = (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode()
     if args.check:
         if output.read_bytes() != body:
             parser.exit(1, 'Published order aggregate is out of date\n')

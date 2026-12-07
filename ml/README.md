@@ -116,3 +116,7 @@ python scripts/data/build_historical_cutoff_passport.py --check
 ```sh
 python scripts/data/build_adyg_enrollment.py path/to/order-1875.html --check
 ```
+
+[Приказ № 1967 от 28 августа 2024 года](data/adyg-enrollment/order-1967-2024.json)
+охватывает семь групп дополнительного конкурса. Имена групп сохранены с
+суффиксом «Доп» из публикации. Агрегаты двух приказов хранятся отдельно.
