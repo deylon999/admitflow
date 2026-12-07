@@ -41,7 +41,9 @@ To verify a limited batch, run
 Repeat with the same output to continue. Network timeouts, HTTP 408, 429 and
 5xx remain eligible for the next run. The build reports unavailable pages and
 coverage separately from rows with verified indicators. Use `--originals PATH` to
-retain exact HTML bytes under their SHA-256 for newly fetched pages.
+retain exact HTML bytes under their SHA-256 for newly fetched pages. Pass the
+same `--originals PATH` to the build command to re-extract tables from retained
+files and report how many successful captures have an exact original.
 
 
 ## KBSU historical cutoff pilot (KAN-232)

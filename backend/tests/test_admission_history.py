@@ -161,3 +161,15 @@ def test_capture_optionally_stores_exact_original_and_checks_existing_hash(tmp_p
     stored.write_bytes(b'changed')
     with pytest.raises(ValueError, match='cached historical page hash mismatch'):
         capture.record('1', 2025, fetch, originals=tmp_path)
+
+
+def test_originals_verify_both_bytes_and_extracted_tables(tmp_path):
+    raw = b'<html><table id="info"><tr><td>Metadata</td></tr></table></html>'
+    row = capture.record('1', 2025, lambda url: (200, raw), originals=tmp_path)
+    missing = capture.record('2', 2024, lambda url: (200, b'<html></html>'))
+    assert history.verify_originals([row, missing], tmp_path) == {'verifiedPages': 1, 'missingPages': 1}
+    with pytest.raises(history.CaptureError, match='tables differ'):
+        history.verify_originals([dict(row, info=None)], tmp_path)
+    (tmp_path / (row['sha256'] + '.html')).write_bytes(b'changed')
+    with pytest.raises(history.CaptureError, match='hash or size mismatch'):
+        history.verify_originals([row], tmp_path)

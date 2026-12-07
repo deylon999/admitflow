@@ -240,11 +240,40 @@ def passport(rows, meta, *, heads):
     )
 
 
-def write(capture):
+def verify_originals(records, directory):
+    from scripts.data.capture_admission_history import MAX_PAGE_BYTES, extract
+
+    verified = missing = 0
+    for row in records:
+        if row['status'] != 200:
+            continue
+        digest = row['sha256']
+        path = directory / f'{digest}.html'
+        if path.is_symlink():
+            raise CaptureError('original page symlink')
+        try:
+            with path.open('rb') as stream:
+                body = stream.read(MAX_PAGE_BYTES + 1)
+        except FileNotFoundError:
+            missing += 1
+            continue
+        if len(body) > MAX_PAGE_BYTES or len(body) != row['bytes'] or hashlib.sha256(body).hexdigest() != digest:
+            raise CaptureError(f'original page hash or size mismatch for {row["registryId"]}/{row["edition"]}')
+        extracted = extract(body)
+        if any(extracted[key] != row[key] for key in ('info', 'edu', 'result')):
+            raise CaptureError(f'original page tables differ for {row["registryId"]}/{row["edition"]}')
+        verified += 1
+    return dict(verifiedPages=verified, missingPages=missing)
+
+
+def write(capture, *, originals=None):
     records, digest = read_capture(capture)
     heads, by_catalog = reference()
     rows, meta = build(records, capture_sha256=digest, heads=heads, by_catalog=by_catalog)
-    return to_csv(rows), (json.dumps(passport(rows, meta, heads=heads), ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    card = passport(rows, meta, heads=heads)
+    if originals is not None:
+        card['capture']['originals'] = verify_originals(records, originals)
+    return to_csv(rows), (json.dumps(card, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
 def training_rows(rows, campaign_year):
@@ -257,10 +286,11 @@ def training_rows(rows, campaign_year):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('capture', help='Capture JSON lines, optionally gzip')
+    parser.add_argument('--originals', type=Path, help='Verify retained originals and report missing files')
     parser.add_argument('--check', action='store_true', help='Fail if the committed dataset differs from a fresh build')
     args = parser.parse_args(argv)
     try:
-        data, card = write(args.capture)
+        data, card = write(args.capture, originals=args.originals)
     except CaptureError as error:
         print(f'capture rejected: {error}', file=sys.stderr)
         return 1

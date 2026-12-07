@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.data.build_admission_history import CATALOG, EDITIONS
 
 PAGE = 'https://monitoring.miccedu.ru/iam/{edition}/_vpo/inst.php?id={id}'
+MAX_PAGE_BYTES = 5 * 1024 * 1024
 
 
 def extract(body):
@@ -86,8 +87,8 @@ def http(url):
     with response:
         if urlsplit(response.url).hostname != 'monitoring.miccedu.ru':
             raise ValueError('unexpected redirect')
-        body = response.read(5*1024*1024 + 1)
-    if len(body) > 5*1024*1024:
+        body = response.read(MAX_PAGE_BYTES + 1)
+    if len(body) > MAX_PAGE_BYTES:
         raise ValueError('page too large')
     return response.status, body
 
