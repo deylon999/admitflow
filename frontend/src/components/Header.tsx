@@ -1,6 +1,6 @@
 import { Icon } from './Icons';
 
-export function Header() {
+export function Header({ demo }: { demo: boolean }) {
   return (
     <header className="site-header" id="top">
       <div className="header-inner">
@@ -13,7 +13,7 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <a href="/auth/login" className="button button-outline button-small">Войти</a>
-          <a href="/app/forecast" className="button button-primary button-small">Оценить шансы</a>
+          <a href="/app/forecast" className="button button-primary button-small">{demo ? 'К проверке ЕГЭ' : 'Проверить требования ЕГЭ'}</a>
         </div>
         <a href="#features" className="mobile-menu" aria-label="Перейти к возможностям"><Icon name="menu" size={19}/></a>
       </div>

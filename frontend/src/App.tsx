@@ -23,7 +23,7 @@ export default function App() {
   const accountEnabled = accountSessionEnabled(pathname, demo);
   useEffect(() => { enableAccount(accountEnabled); }, [accountEnabled]);
 
-  if (pathname === '/') return <LandingPage />;
+  if (pathname === '/') return <LandingPage demo={demo} />;
   if (pathname === '/auth/login' || pathname === '/auth/register' || pathname === '/auth/recovery') {
     const mode = pathname === '/auth/register' ? 'register' : pathname === '/auth/recovery' ? 'recovery' : 'login';
     return demo ? <Unsupported key={pathname}><DemoAuthPage mode={mode}/></Unsupported> : <AuthPage key={pathname} mode={mode}/>;
