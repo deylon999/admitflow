@@ -7,12 +7,29 @@ container=$(docker run --detach --rm --publish '127.0.0.1::8080' \
   "$image")
 trap 'docker stop "$container" > /dev/null' EXIT
 endpoint=$(docker port "$container" 8080/tcp)
-status=$(curl --silent --show-error --retry 5 --retry-connrefused --retry-delay 1 \
-  --output /dev/null --write-out '%{http_code}' \
+ready=false
+for attempt in {1..15}; do
+  if curl --noproxy '*' --fail --silent --max-time 2 --output /dev/null "http://$endpoint/"; then
+    ready=true
+    break
+  fi
+  sleep 1
+done
+if ! $ready; then
+  echo 'Isolated reverse proxy did not start.' >&2
+  exit 1
+fi
+status=$(curl --noproxy '*' --silent --show-error --max-time 5 --output /dev/null --write-out '%{http_code}' \
   "http://$endpoint/api/v1/watches/synthetic-owner-path?probe=synthetic-query-marker")
-[[ $status == 502 ]]
+if [[ $status != 502 ]]; then
+  echo "Expected HTTP 502 from the unavailable upstream, received $status." >&2
+  exit 1
+fi
 logs=$(docker logs "$container" 2>&1)
-[[ $logs == *' GET 502 '* ]]
+if [[ $logs != *' GET 502 '* ]]; then
+  echo 'The anonymized proxy access record was missing.' >&2
+  exit 1
+fi
 if [[ $logs == *synthetic-owner-path* || $logs == *synthetic-query-marker* ]]; then
   echo 'Reverse proxy request diagnostics contain a private path or query.' >&2
   exit 1
