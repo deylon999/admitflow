@@ -34,7 +34,7 @@ export function AppHeader({ catalog = false }: { catalog?: boolean }) {
         <RouteLink to="/how-it-works">Как это работает</RouteLink>
       </div>
       <div className="af-app-header__right">
-        <span className="af-campaign">{catalog ? 'КАТАЛОГ' : 'КАМПАНИЯ 2027'}</span>
+        <span className="af-campaign">{catalog ? 'КАТАЛОГ' : 'ПРИЁМ'}</span>
         <RouteLink to="/app/notifications" aria-label="Уведомления" className="af-header-icon">♧</RouteLink>
         <RouteLink to="/app/profile" className="af-avatar">А</RouteLink>
       </div>
@@ -63,7 +63,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
           </nav>
           <div className="af-sidebar__help">
             <b>Не уверен в выборе?</b>
-            <p>Сравни направления и посмотри, что влияет на прогноз.</p>
+            <p>Сравни опубликованные требования и условия приёма.</p>
             <RouteLink to="/app/compare">Сравнить варианты ↗</RouteLink>
           </div>
         </aside>
