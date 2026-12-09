@@ -10550,6 +10550,39 @@
       ],
       "evidence": [],
       "blockedReason": null
+    },
+    {
+      "id": "T360",
+      "title": "KAN-240: безопасность и восстановление",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "review",
+      "dependsOn": [],
+      "deliverables": [
+        "docs/KAN-240-SECURITY-REPORT.md"
+      ],
+      "steps": [
+        "Проверить API, источники, секреты и зависимости на main, восстановить резервную копию в отдельной PostgreSQL."
+      ],
+      "acceptance": [
+        "Подтверждённые дефекты имеют исправления и регрессии, восстановление выполнено в отдельной БД, риски выпуска и CI указаны в отчёте."
+      ],
+      "evidence": [
+        {
+          "path": "docs/KAN-240-SECURITY-REPORT.md",
+          "note": "Защита, сканирование, восстановление и условия выпуска."
+        },
+        {
+          "path": "scripts/qa/check_production_backup.sh",
+          "note": "Ротация и изоляция проверочной БД на одноразовой PostgreSQL."
+        },
+        {
+          "path": "scripts/qa/check_proxy_logs.sh",
+          "note": "Обезличенный журнал при ошибке upstream."
+        }
+      ],
+      "blockedReason": null
     }
   ]
 }
