@@ -41,13 +41,20 @@ test('coverage shows the live values and recovers after a network failure', asyn
   ].map(String));
 });
 
-test('live landing fits mobile and desktop at the existing v3 breakpoints', async ({ page }, info) => {
-  for (const width of [390, 1440]) {
+test('key routes render at mobile, tablet and desktop breakpoints', async ({ page }, info) => {
+  for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.getByRole('region', { name: 'Подтверждённое покрытие' }).locator('.stat')).toHaveCount(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.screenshot({ path: info.outputPath(`landing-${width}.png`), fullPage: true });
+    await page.goto('/universities');
+    await expect(page.locator('.af-program-card').first()).toBeVisible();
+    await page.screenshot({ path: info.outputPath(`universities-${width}.png`), fullPage: true });
+    await page.goto('/app/forecast');
+    await expect(page.getByRole('heading', { name: 'Какие направления подходят по твоим баллам?' })).toBeVisible();
+    await expect(page.getByLabel('ПРОГРАММА')).toBeVisible();
+    await page.screenshot({ path: info.outputPath(`exam-check-${width}.png`), fullPage: true });
   }
 });
 

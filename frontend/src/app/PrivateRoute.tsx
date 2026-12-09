@@ -38,12 +38,12 @@ export function PrivateRoute({ path, tracked, onToggle }: {
     case '/app/competitions': return <CompetitionsIndex />;
     case '/app/profile': return <RequireAccount path={path}><LiveProfilePage /></RequireAccount>;
     case '/app/forecast': return new URLSearchParams(location.search).get('mode') === 'demo' ? <Unsupported><ForecastForm /></Unsupported> : <ExamMatchPage />;
-    case '/app/forecast/example': return <Unsupported><ForecastResult /></Unsupported>;
+    case '/app/forecast/example': return <Unsupported unavailable="Прогноз поступления пока недоступен. Для него нужна проверенная модель."><ForecastResult /></Unsupported>;
     case '/app/forecast/method': return new URLSearchParams(location.search).get('mode') === 'demo'
       ? <Unsupported><ForecastMethod /></Unsupported> : <HowItWorks />;
     case '/app/watchlist': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><Watchlist tracked={tracked} onToggle={onToggle} /></Unsupported> : <LiveDirections />;
     case '/app/watchlist/add': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><AddWatch tracked={tracked} onToggle={onToggle} /></Unsupported> : <LiveAdd />;
-    case '/app/compare': return <Unsupported><Compare /></Unsupported>;
+    case '/app/compare': return <Unsupported unavailable="Сравнение через API пока не подключено в интерфейсе. Изучить опубликованные программы можно в каталоге."><Compare /></Unsupported>;
     case '/app/history': return <LiveEvents />;
     case '/app/notifications': return <LiveEvents />;
     case '/app/settings': return <RequireAccount path={path}><LiveSettingsPage /></RequireAccount>;
