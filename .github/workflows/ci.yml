@@ -35,6 +35,12 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: node --test scripts/stop-child.test.mjs
+      - name: Proxy diagnostics omit the request URI
+        working-directory: .
+        shell: bash
+        run: |
+          docker build --file frontend/Dockerfile --tag admitflow-ci-frontend .
+          bash scripts/qa/check_proxy_logs.sh admitflow-ci-frontend
       - name: Frontend tests
         shell: bash
         run: |
@@ -164,6 +170,26 @@ jobs:
         run: |
           mkdir -p test-results
           python tests/check_migrations.py 2>&1 | tee test-results/migrations.log
+      - name: Production backup and restore on disposable PostgreSQL
+        shell: bash
+        run: |
+          container=$(docker run --detach --rm \
+            --env POSTGRES_USER=admitflow --env POSTGRES_PASSWORD=fixture-only --env POSTGRES_DB=admitflow \
+            --volume "$GITHUB_WORKSPACE/scripts:/checks:ro" postgres:17-alpine)
+          trap 'docker stop "$container" > /dev/null' EXIT
+          for attempt in {1..30}; do
+            if docker exec "$container" pg_isready -h 127.0.0.1 -U admitflow; then break; fi
+            sleep 1
+          done
+          docker exec "$container" pg_isready -h 127.0.0.1 -U admitflow
+          docker exec --env KAN240_DISPOSABLE_BACKUP_TEST=yes "$container" \
+            bash /checks/qa/check_production_backup.sh /checks/ops/backup_production.sh 2>&1 | tee test-results/backup.log
+      - name: Backend deployment image dependencies
+        working-directory: .
+        shell: bash
+        run: |
+          docker build --file backend/Dockerfile --tag admitflow-ci-backend .
+          docker run --rm --entrypoint python admitflow-ci-backend -m pip check
       - name: PostgreSQL diagnostics
         if: always() && job.services.postgres.id != ''
         run: |
