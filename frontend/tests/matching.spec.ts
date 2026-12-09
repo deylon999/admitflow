@@ -106,3 +106,24 @@ test('program detail offers a deep link that preselects the programme', async ({
   await expect(page.getByRole('heading', { name: pageHeading })).toBeVisible();
   await expect(page.getByLabel('ПРОГРАММА')).toHaveValue('sgu-2026-4588');
 });
+
+test('a deep link uses the programme detail API when the catalogue page omits it', async ({ page }) => {
+  await page.route('**/api/v1/catalog/programs?limit=50', async route => {
+    const url = new URL(route.request().url());
+    url.searchParams.set('q', 'fixture-no-matching-programme');
+    await route.fulfill({ response: await route.fetch({ url: url.href }) });
+  });
+  await page.goto('/app/forecast?program=sgu-2026-4588');
+  await expect(page.getByLabel('ПРОГРАММА')).toHaveValue('sgu-2026-4588');
+  await fillScores(page, '40', '46', '40');
+  const submitted = page.waitForRequest(item => new URL(item.url()).pathname === '/api/v1/catalog/match');
+  await page.getByRole('button', { name: 'Проверить допуск' }).click();
+  expect((await submitted).postDataJSON().programIds).toEqual(['sgu-2026-4588']);
+  await expect(page.locator('.af-match-card')).toHaveCount(1);
+});
+
+test('missing programme in a deep link is never silently replaced by all programmes', async ({ page }) => {
+  await page.goto('/app/forecast?program=fixture-missing-programme');
+  await expect(page.getByRole('heading', { name: 'Запись не найдена' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Проверить допуск' })).toHaveCount(0);
+});

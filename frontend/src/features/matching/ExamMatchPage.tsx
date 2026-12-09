@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { RouteLink } from '../../app/RouteLink';
-import { programResults } from '../../catalog/decode';
+import { program, programResults } from '../../catalog/decode';
 import { formName, fundingName, programPath, seatText, universityPath } from '../../catalog/parts';
 import { ApiError, request } from '../../shared/api';
 import { ResourceState } from '../../shared/ResourceState';
@@ -86,9 +86,19 @@ function MatchCard({ item }: { item: MatchItem }) {
 }
 
 export function ExamMatchPage() {
+  const id = new URLSearchParams(window.location.search).get('program');
+  return id ? <LinkedMatch key={id} id={id} /> : <ExamMatchForm />;
+}
+
+function LinkedMatch({ id }: { id: string }) {
+  const linked = useResource('catalog/programs/' + encodeURIComponent(id), program);
+  return <ResourceState {...linked}>{linked.data && <ExamMatchForm linkedProgram={linked.data} />}</ResourceState>;
+}
+
+function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof program> }) {
   const catalog = useResource('catalog/programs?limit=50', programResults);
-  const [year, setYear] = useState('');
-  const [selected, setSelected] = useState(() => new URLSearchParams(window.location.search).get('program') ?? 'all');
+  const [year, setYear] = useState(linkedProgram ? String(linkedProgram.year) : '');
+  const [selected, setSelected] = useState(linkedProgram?.id ?? 'all');
   const [rows, setRows] = useState<ScoreRow[]>(INITIAL_ROWS);
   const [result, setResult] = useState<MatchResponse | null>(null);
   const [error, setError] = useState('');
@@ -96,31 +106,26 @@ export function ExamMatchPage() {
   const nextKey = useRef(4);
   const resultsRef = useRef<HTMLDivElement>(null);
   const requestVersion = useRef(0);
-  const programParam = new URLSearchParams(window.location.search).get('program');
+  const pending = useRef<AbortController | null>(null);
 
-  const programs = catalog.data?.items;
-  const years = catalog.data?.years;
+  const items = catalog.data?.items ?? [];
+  const programs = linkedProgram && !items.some(item => item.id === linkedProgram.id) ? [...items, linkedProgram] : items;
+  const years = Array.from(new Set([...(catalog.data?.years ?? []), ...(linkedProgram ? [linkedProgram.year] : [])])).sort((a, b) => b - a);
   const selectedProgram = programs?.find(program => program.id === selected && String(program.year) === year);
-  const programsForYear = (programs ?? []).filter(program => String(program.year) === year);
+  const programsForYear = programs.filter(program => String(program.year) === year);
   const selectedValue = selectedProgram?.id ?? 'all';
   const usedSubjects = new Set(rows.map(row => row.subject));
   const filled = rows.filter(row => row.score.trim() !== '').length;
 
+  const firstYear = years[0];
   useEffect(() => {
-    if (!year && years?.length) setYear(String(years[0]));
-  }, [year, years]);
-
-  useEffect(() => {
-    if (!programParam) return;
-    const wanted = programs?.find(program => program.id === programParam);
-    if (wanted) {
-      setSelected(wanted.id);
-      setYear(String(wanted.year));
-    }
-  }, [programParam, programs]);
+    if (!year && firstYear) setYear(String(firstYear));
+  }, [year, firstYear]);
+  useEffect(() => () => pending.current?.abort(), []);
 
   function invalidate() {
     requestVersion.current++;
+    pending.current?.abort();
     setResult(null);
     setError('');
     setBusy(false);
@@ -134,7 +139,7 @@ export function ExamMatchPage() {
 
   function changeProgram(value: string) {
     setSelected(value);
-    const wanted = programs?.find(program => program.id === value);
+    const wanted = programs.find(program => program.id === value);
     if (wanted) setYear(String(wanted.year));
     invalidate();
   }
@@ -171,7 +176,9 @@ export function ExamMatchPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setError('');
+    setResult(null);
     let exams;
     try {
       exams = examsFromForm();
@@ -179,26 +186,29 @@ export function ExamMatchPage() {
       setError(failure instanceof Error ? failure.message : 'Проверьте баллы.');
       return;
     }
-    const programIds = selectedProgram ? [selectedProgram.id] : programsForYear.map(program => program.id);
+    const programIds = selectedProgram ? [selectedProgram.id] : programsForYear.slice(0, 50).map(program => program.id);
     if (!programIds.length) {
       setError('Для выбранной кампании нет подтверждённых программ.');
       return;
     }
     const version = ++requestVersion.current;
+    const controller = new AbortController();
+    pending.current = controller;
     setBusy(true);
     try {
       const data = await request('catalog/match', matchResponse, {
         method: 'POST',
+        signal: controller.signal,
         json: { year: Number(year), programIds, exams },
       });
-      if (version !== requestVersion.current) return;
+      if (controller.signal.aborted || version !== requestVersion.current) return;
       setResult(data);
       window.requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch (failure) {
-      if (version !== requestVersion.current) return;
+      if (controller.signal.aborted || version !== requestVersion.current) return;
       setError(failure instanceof ApiError ? failure.message : 'Не удалось проверить данные.');
     } finally {
-      if (version === requestVersion.current) setBusy(false);
+      if (!controller.signal.aborted && version === requestVersion.current) setBusy(false);
     }
   }
 
@@ -212,7 +222,7 @@ export function ExamMatchPage() {
       action={<RouteLink className="af-action af-action--outline" to="/programs">Каталог направлений ↗</RouteLink>} />
     <ResourceState {...catalog}>
       {catalog.data && (programs?.length === 0
-        ? <EmptyMessage title="Нет подтверждённых программ" description="Сначала импортируйте программу с проверенными требованиями ЕГЭ."
+        ? <EmptyMessage title="Нет подтверждённых программ" description="Откройте каталог, чтобы проверить доступность опубликованных программ."
           action={<RouteLink className="af-action af-action--primary" to="/programs">Открыть каталог ↗</RouteLink>} />
         : <>
           <div className="af-split-grid af-split-grid--form">
@@ -222,14 +232,14 @@ export function ExamMatchPage() {
                   <label className="af-field">
                     <span>ПРОГРАММА</span>
                     <select value={selectedValue} onChange={event => changeProgram(event.target.value)}>
-                      <option value="all">Все подтверждённые программы ({programsForYear.length})</option>
+                      <option value="all">Программы этой выборки ({Math.min(programsForYear.length, 50)})</option>
                       {programsForYear.map(program => <option key={program.id} value={program.id}>{program.universityName} — {program.title}</option>)}
                     </select>
                   </label>
                   <label className="af-field">
                     <span>ГОД ПОСТУПЛЕНИЯ</span>
                     <select value={year} onChange={event => changeYear(event.target.value)}>
-                      {(years ?? []).map(value => <option key={value} value={String(value)}>{value}</option>)}
+                      {years.map(value => <option key={value} value={String(value)}>{value}</option>)}
                     </select>
                   </label>
                   <div className="af-form-grid__label">БАЛЛЫ ЕГЭ</div>
@@ -252,6 +262,7 @@ export function ExamMatchPage() {
                       disabled={rows.length === 1} onClick={() => removeRow(row.key)}>×</button>
                   </div>)}
                 </div>
+                {catalog.data.nextOffset !== null && <p className="af-caption">Нужной программы нет в выборке? Откройте её карточку в каталоге и перейдите к проверке баллов.</p>}
                 <button type="button" className="af-action af-action--outline af-add-score" disabled={rows.length >= EXAM_SUBJECTS.length}
                   onClick={addRow}>+ Добавить предмет</button>
                 <div className="af-form-footer">

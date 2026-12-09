@@ -10550,6 +10550,35 @@
       ],
       "evidence": [],
       "blockedReason": null
+    },
+    {
+      "id": "T361",
+      "title": "KAN-222: перевести демо-страницы React v3 на реальные API",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "review",
+      "dependsOn": [],
+      "deliverables": [
+        "docs/KAN-222-INTEGRATION-REPORT.md"
+      ],
+      "steps": [
+        "Сверить маршрутную матрицу, изолировать демонстрации, подключить доступные API и проверить объединение со стеком."
+      ],
+      "acceptance": [
+        "Рабочие маршруты показывают реальные данные или честную недоступность, браузерная матрица использует FastAPI с PostgreSQL. Избранное, подборка и уведомления используют существующий стек."
+      ],
+      "evidence": [
+        {
+          "path": "docs/KAN-222-INTEGRATION-REPORT.md",
+          "note": "Матрица самостоятельной ветки и приёмки со стеком."
+        },
+        {
+          "path": "frontend/tests/integration-live.spec.ts",
+          "note": "Реальные маршруты, retry, demo isolation и визуальные проверки трёх размеров."
+        }
+      ],
+      "blockedReason": null
     }
   ]
 }

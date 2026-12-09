@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-10",
   "currentTask": "T343",
   "nextTask": null,
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S245",
-  "resumeAction": "KAN-225: выполнить API, интерфейс и браузерную проверку в трёх последовательных PR.",
+  "lastSession": "S261",
+  "resumeAction": "Code Review KAN-222 (T361). Проверить самостоятельный PR и результаты локальной приёмки со стеком #67.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
@@ -17,6 +17,7 @@
     "2026-11-14 real SMTP setup: no provider host/credentials/verified sender/HTTPS staging/controlled inbox supplied; drafts21/22 and frontend stack prepared, live register/resend/recovery receipt pending."
   ],
   "lastCompleted": [
+    "S261: KAN-222. Демосценарии изолированы, лендинг использует реальные метрики покрытия, проверены технические маршруты и сценарии отсутствия API.",
     "Backend organization PRs #38–#42 await owner review in dependency order. All verification data and initial Checks are in the final report. The next independent roadmap task is T319.",
     "T340 All five implementation stages are ready for review. Final code 8b4d481: Linux PostgreSQL 1278 passed, 387 native cases and one inherited MICCEDU skip. Frontend 387 and PostgreSQL browser auth 6/6/6. Final comparisons, Compose and CLI verified. Hosted runs and PR links are recorded in the organization report.",
     "T339 Watchlist and guest ORM implemented, with existing paths, cookie, owner lock and clock hooks. 88 focused tests pass. 26 parent comparisons match, with route and owner callable relocations recorded.",

@@ -8,12 +8,17 @@ import { Competition } from '../../components/Competition';
 import { Testimonial } from '../../components/Testimonial';
 import { FAQ } from '../../components/FAQ';
 import { FinalCTA } from '../../components/FinalCTA';
+import { LiveLanding } from './LiveLanding';
 
-export function LandingPage() {
+export function LandingPage({ demo }: { demo: boolean }) {
   return (
     <div className="landing-page">
-      <Header />
-      <main>
+      <Header demo={demo} />
+      {demo ? <main>
+        <aside className="container" aria-label="Демонстрационный режим">
+          <strong>Демонстрация интерфейса.</strong> Примеры баллов, списков и прогнозов не поступают с сервера.
+          <p><a href="/">В рабочий режим ↗</a></p>
+        </aside>
         <Hero />
         <StatsStrip />
         <Problems />
@@ -23,8 +28,7 @@ export function LandingPage() {
         <Testimonial />
         <FAQ />
         <FinalCTA />
-      </main>
-
+      </main> : <LiveLanding />}
     </div>
   );
 }

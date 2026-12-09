@@ -17,7 +17,7 @@ export function PublicRoute({ path }: { path: string }) {
   switch (path) {
     case '/universities': return <UniversityCatalog />;
     case '/programs': return <ProgramsCatalog />;
-    case '/ege-analytics': return <Unsupported><ExamAnalytics /></Unsupported>;
+    case '/ege-analytics': return <Unsupported unavailable="Для этой страницы пока нет подтверждённых распределений баллов ЕГЭ и публичного API аналитики."><ExamAnalytics /></Unsupported>;
     case '/how-it-works': return <HowItWorks />;
     case '/faq': return <FaqPage />;
     default: return <NotFound />;
