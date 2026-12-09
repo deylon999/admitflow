@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY backend/requirements.txt backend/constraints.txt ./
-RUN python -m pip install --no-cache-dir pip==26.2 \
+RUN python -m pip install --no-cache-dir pip==26.3 \
     && python -m pip install --no-cache-dir -r requirements.txt -c constraints.txt
 
 RUN useradd --create-home --user-group app \

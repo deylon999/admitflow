@@ -184,6 +184,12 @@ jobs:
           docker exec "$container" pg_isready -h 127.0.0.1 -U admitflow
           docker exec --env KAN240_DISPOSABLE_BACKUP_TEST=yes "$container" \
             bash /checks/qa/check_production_backup.sh /checks/ops/backup_production.sh 2>&1 | tee test-results/backup.log
+      - name: Backend deployment image dependencies
+        working-directory: .
+        shell: bash
+        run: |
+          docker build --file backend/Dockerfile --tag admitflow-ci-backend .
+          docker run --rm --entrypoint python admitflow-ci-backend -m pip check
       - name: PostgreSQL diagnostics
         if: always() && job.services.postgres.id != ''
         run: |
