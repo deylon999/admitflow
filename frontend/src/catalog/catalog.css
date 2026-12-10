@@ -114,3 +114,7 @@
   .af-match-card .af-match-option { flex-direction: column; gap: 2px; }
   .af-match-card .af-match-option small { text-align: left; }
 }
+@media (max-width: 400px) {
+  .af-score-row { grid-template-columns: minmax(0, 1fr) 44px; }
+  .af-score-row .af-field:first-child { grid-column: 1 / -1; }
+}
