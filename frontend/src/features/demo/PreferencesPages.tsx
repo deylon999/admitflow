@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ConfirmationDialog } from '../../shared/ConfirmationDialog';
 import { PageTitle, Surface } from '../../shared/UI';
 
 export function ProfilePage() {
@@ -42,7 +43,8 @@ export function SettingsPage() {
           <button className="af-danger-button" type="button" onClick={() => setShowConfirm(true)}>Очистить мои данные</button>
         </Surface>
       </div>
-      {showConfirm && <div className="af-modal-backdrop"><div className="af-modal" role="dialog" aria-modal="true" aria-label="Подтверждение удаления"><h2>Очистить данные?</h2><p>Подтверди действие перед удалением данных.</p><div><button onClick={() => setShowConfirm(false)} type="button">Отмена</button><button onClick={() => setShowConfirm(false)} type="button">Понятно</button></div></div></div>}
+      {showConfirm && <ConfirmationDialog title="Очистить данные?" description="Подтверди действие перед удалением данных."
+        confirmLabel="Понятно" onClose={() => setShowConfirm(false)} />}
     </>
   );
 }

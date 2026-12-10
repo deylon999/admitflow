@@ -71,3 +71,40 @@ test('mobile menus expose every navigation destination and restore focus on Esca
   await page.goForward();
   await expect(page).toHaveURL(/\/app\/competitions$/);
 });
+
+test('registration and exam validation identify and focus the affected field', async ({ page }, info) => {
+  await page.setViewportSize(viewports[0]);
+  await page.goto('/auth/register');
+  await page.getByLabel('EMAIL', { exact: true }).fill('keyboard@example.org');
+  const password = page.getByLabel('ПАРОЛЬ', { exact: true });
+  const confirmation = page.getByLabel('ПОДТВЕРЖДЕНИЕ ПАРОЛЯ', { exact: true });
+  await password.fill('a long fixture password');
+  await password.focus();
+  await page.keyboard.press('Tab');
+  await expect(confirmation).toBeFocused();
+  await confirmation.fill('a different fixture password');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Создать аккаунт ↗' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(confirmation).toBeFocused();
+  await expect(confirmation).toHaveAttribute('aria-invalid', 'true');
+  await expect(confirmation).toHaveAccessibleDescription('Пароли не совпадают.');
+  await expect(confirmation).toHaveValue('a different fixture password');
+  await page.screenshot({ path: info.outputPath('registration-validation-320.png'), fullPage: true });
+  await confirmation.fill('a long fixture password');
+  await expect(confirmation).not.toHaveAttribute('aria-invalid', 'true');
+  await page.keyboard.press('Shift+Tab');
+  await expect(password).toBeFocused();
+
+  await page.goto('/app/forecast');
+  const score = page.getByRole('textbox', { name: 'Балл: Математика (профильная)', exact: true });
+  await score.fill('101');
+  await score.press('Enter');
+  await expect(score).toBeFocused();
+  await expect(score).toHaveAccessibleDescription('Баллы должны быть целыми числами от 0 до 100.');
+  await page.screenshot({ path: info.outputPath('exam-validation-320.png'), fullPage: true });
+  await score.fill('90');
+  await score.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Персональная проверка' })).toBeFocused();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});

@@ -102,9 +102,10 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
   const [rows, setRows] = useState<ScoreRow[]>(INITIAL_ROWS);
   const [result, setResult] = useState<MatchResponse | null>(null);
   const [error, setError] = useState('');
+  const [invalidScore, setInvalidScore] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const nextKey = useRef(4);
-  const resultsRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
   const requestVersion = useRef(0);
   const pending = useRef<AbortController | null>(null);
 
@@ -121,6 +122,9 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
   useEffect(() => {
     if (!year && firstYear) setYear(String(firstYear));
   }, [year, firstYear]);
+  useEffect(() => {
+    if (result) resultsRef.current?.focus();
+  }, [result]);
   useEffect(() => () => pending.current?.abort(), []);
 
   function invalidate() {
@@ -128,6 +132,7 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
     pending.current?.abort();
     setResult(null);
     setError('');
+    setInvalidScore(null);
     setBusy(false);
   }
 
@@ -162,28 +167,24 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
     invalidate();
   }
 
-  function examsFromForm() {
-    const values = rows.filter(row => row.score.trim() !== '');
-    if (!values.length) throw new Error('Укажите хотя бы один балл.');
-    const exams = values.map(row => {
-      const value = row.score.trim();
-      if (!/^\d{1,3}$/.test(value) || Number(value) > 100) throw new Error('Баллы должны быть целыми числами от 0 до 100.');
-      return { subject: row.subject, score: Number(value) };
-    });
-    if (new Set(exams.map(exam => exam.subject)).size !== exams.length) throw new Error('Предметы не должны повторяться.');
-    return exams;
-  }
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
     setError('');
     setResult(null);
-    let exams;
-    try {
-      exams = examsFromForm();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Проверьте баллы.');
+    setInvalidScore(null);
+    const values = rows.filter(row => row.score.trim() !== '');
+    const invalid = values.find(row => !/^\d{1,3}$/.test(row.score.trim()) || Number(row.score) > 100);
+    if (!values.length || invalid) {
+      const { key } = invalid ?? rows[0];
+      setInvalidScore(key);
+      setError(invalid ? 'Баллы должны быть целыми числами от 0 до 100.' : 'Укажите хотя бы один балл.');
+      (event.currentTarget.elements.namedItem(`match-score-${key}`) as HTMLInputElement | null)?.focus();
+      return;
+    }
+    const exams = values.map(row => ({ subject: row.subject, score: Number(row.score) }));
+    if (new Set(exams.map(exam => exam.subject)).size !== exams.length) {
+      setError('Предметы не должны повторяться.');
       return;
     }
     const programIds = selectedProgram ? [selectedProgram.id] : programsForYear.slice(0, 50).map(program => program.id);
@@ -203,7 +204,6 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
       });
       if (controller.signal.aborted || version !== requestVersion.current) return;
       setResult(data);
-      window.requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch (failure) {
       if (controller.signal.aborted || version !== requestVersion.current) return;
       setError(failure instanceof ApiError ? failure.message : 'Не удалось проверить данные.');
@@ -227,7 +227,7 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
         : <>
           <div className="af-split-grid af-split-grid--form">
             <Surface title="Твои баллы" description="Укажи предметы и баллы. Незаполненный предмет остаётся неизвестным.">
-              <form className="af-match-form" onSubmit={submit} noValidate>
+              <form className="af-match-form" onSubmit={submit} noValidate aria-busy={busy}>
                 <div className="af-form-grid">
                   <label className="af-field">
                     <span>ПРОГРАММА</span>
@@ -255,11 +255,14 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
                     <label className="af-field">
                       <span>БАЛЛ</span>
                       <input aria-label={`Балл: ${subjectTitle(row.subject)}`} type="text" inputMode="numeric"
+                        name={`match-score-${row.key}`} aria-invalid={invalidScore === row.key || undefined}
+                        aria-describedby={invalidScore === row.key ? 'match-score-error' : undefined}
                         autoComplete="off" maxLength={3} placeholder="—" value={row.score}
                         onChange={event => changeRow(row.key, { score: event.target.value })} />
                     </label>
                     <button type="button" className="af-score-remove" aria-label={`Удалить ${subjectTitle(row.subject)}`}
                       disabled={rows.length === 1} onClick={() => removeRow(row.key)}>×</button>
+                    {invalidScore === row.key && <p className="af-form-error af-field--full" id="match-score-error" role="alert">{error}</p>}
                   </div>)}
                 </div>
                 {catalog.data.nextOffset !== null && <p className="af-caption">Нужной программы нет в выборке? Откройте её карточку в каталоге и перейдите к проверке баллов.</p>}
@@ -270,7 +273,7 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
                   <button className="af-action af-action--primary" type="submit" disabled={busy}>{busy ? 'Проверяем…' : 'Проверить допуск'}</button>
                 </div>
               </form>
-              {error && <p className="af-form-error" role="alert">{error}</p>}
+              {error && invalidScore === null && <p className="af-form-error" role="alert">{error}</p>}
             </Surface>
             <Surface tone="blue" className="af-match-side">
               <Pill tone="lime">ТРИ ЧЕСТНЫХ СОСТОЯНИЯ</Pill>
@@ -281,8 +284,8 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
               <p className="af-caption">Отсутствие правил не означает допуск. Процент поступления не рассчитывается.</p>
             </Surface>
           </div>
-          {result && <div className="af-match-results" ref={resultsRef}>
-            <div className="af-section-heading"><h2>Персональная проверка</h2><Pill tone="blue">{result.total} программ</Pill></div>
+          {result && <div className="af-match-results">
+            <div className="af-section-heading"><h2 tabIndex={-1} ref={resultsRef}>Персональная проверка</h2><Pill tone="blue">{result.total} программ</Pill></div>
             <div className="af-grid-metrics af-match-summary">
               <Metric label="ПОДХОДИТ" value={eligible} tone="lime" />
               <Metric label="НЕ ПОДХОДИТ" value={ineligible} />

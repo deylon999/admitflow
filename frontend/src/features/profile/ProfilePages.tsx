@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { ConfirmationDialog } from '../../shared/ConfirmationDialog';
 import { Action, EmptyMessage, PageTitle, Surface } from '../../shared/UI';
 import { logout, retryAccount } from '../../shared/account';
 import { EXAM_SUBJECTS, subjectTitle, type ExamSubject } from '../../shared/examSubjects';
@@ -206,21 +207,13 @@ function SettingsEditor({ email }: { email: string }) {
     const [form, setForm] = useState<SettingsForm>({ theme: 'system', notifications: false, notificationsConsent: false });
     const [loaded, setLoaded] = useState(false);
     const [confirm, setConfirm] = useState(false);
-    const cancel = useRef<HTMLButtonElement>(null);
+    const deleteTrigger = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         if (!resource.data || loaded) return;
         setForm(settingsForm(resource.data));
         setLoaded(true);
     }, [resource.data, loaded]);
-
-    useEffect(() => {
-        if (!confirm) return;
-        cancel.current?.focus();
-        const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setConfirm(false); };
-        window.addEventListener('keydown', escape);
-        return () => window.removeEventListener('keydown', escape);
-    }, [confirm]);
 
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -242,7 +235,6 @@ function SettingsEditor({ email }: { email: string }) {
     }
 
     function remove() {
-        setConfirm(false);
         void deletion.run(async signal => {
             await deleteAccountProfile(signal);
             signal.throwIfAborted();
@@ -277,16 +269,15 @@ function SettingsEditor({ email }: { email: string }) {
                 <Surface title="Данные и приватность" description="Профиль, баллы ЕГЭ, предпочтения и согласия хранятся отдельно для каждого аккаунта.">
                     <p className="af-caption">Согласие на обработку персональных данных: <b>{resource.data.consents.personalData ? 'выдано' : 'не выдано'}</b>.</p>
                     <p>Удаление очистит профиль и баллы, но сохранит аккаунт и возможность войти.</p>
-                    <button className="af-danger-button" type="button" onClick={() => setConfirm(true)}>Очистить мои данные</button>
+                    <button ref={deleteTrigger} className="af-danger-button" type="button" onClick={() => setConfirm(true)}>Очистить мои данные</button>
                     {deletion.notices}
                 </Surface>
             </div>
         </form>}
-        {confirm && <div className="af-modal-backdrop"><div className="af-modal" role="dialog" aria-modal="true" aria-labelledby="profile-delete-title">
-            <h2 id="profile-delete-title">Удалить данные профиля?</h2>
-            <p>Профиль, баллы ЕГЭ, предпочтения и согласия будут удалены с сервера. Аккаунт и вход останутся.</p>
-            <div><button ref={cancel} type="button" onClick={() => setConfirm(false)}>Отмена</button><button type="button" onClick={remove}>Удалить данные</button></div>
-        </div></div>}
+        {confirm && <ConfirmationDialog title="Удалить данные профиля?"
+            description="Профиль, баллы ЕГЭ, предпочтения и согласия будут удалены с сервера. Аккаунт и вход останутся."
+            confirmLabel="Удалить данные" onConfirm={remove}
+            onClose={() => { setConfirm(false); deleteTrigger.current?.focus(); }} />}
     </>;
 }
 
