@@ -136,11 +136,10 @@ test('registration and exam validation identify and focus the affected field', a
   await page.keyboard.press('Shift+Tab');
   await expect(password).toBeFocused();
 
-  await page.goto('/app/forecast');
-  const program = page.getByLabel('ПРОГРАММА', { exact: true });
+  await page.goto('/app/forecast?program=sgu-2026-4588');
+  const program = page.getByRole('combobox', { name: 'ПРОГРАММА', exact: true });
   const published = program.locator('option[value="sgu-2026-4588"]');
-  await expect(published).toHaveCount(1);
-  await program.selectOption('sgu-2026-4588');
+  await expect(program).toHaveValue('sgu-2026-4588');
   await expect(page.locator('.af-match-program__name')).toHaveText((await published.textContent())!);
   const score = page.getByRole('textbox', { name: 'Балл: Математика (профильная)', exact: true });
   await score.fill('101');
