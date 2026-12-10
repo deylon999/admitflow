@@ -56,7 +56,7 @@
 .af-header-icon { height: 39px; width: 39px; display: grid; place-items: center; border-radius: 12px; background: #f2f4fa; color: var(--af-electric); font-size: 19px; }
 .af-avatar { height: 40px; width: 40px; display: grid; place-items: center; border-radius: 13px; background: var(--af-electric); color: white; font-weight: 850; }
 .af-app-layout { display: grid; grid-template-columns: 255px minmax(0,1fr); min-height: calc(100vh - 76px); }
-.af-sidebar { background: white; padding: 33px 16px 30px; border-right: 1px solid var(--af-stroke); position: sticky; top: 76px; height: calc(100vh - 76px); display: flex; flex-direction: column; gap: 15px; }
+.af-sidebar { background: white; padding: 33px 16px 30px; border-right: 1px solid var(--af-stroke); position: sticky; top: 76px; height: calc(100vh - 76px); display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
 .af-sidebar__caption { margin-left: 19px; color: #a0a5b5; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
 .af-sidebar__nav { display: flex; flex-direction: column; gap: 2px; }
 .af-sidebar__link { display: flex; align-items: center; gap: 14px; height: 46px; border-radius: 13px; padding: 0 14px; font-weight: 670; font-size: 13.2px; color: #454b60; white-space: nowrap; }
@@ -330,6 +330,11 @@
 .af-faq-list summary { font-weight: 840; cursor: pointer; font-size: 15px; }
 .af-faq-list p { color: var(--af-muted); font-size: 13.5px; margin-top: 13px; }
 .af-mobile-nav { display: none; }
+.af-app-header .mobile-menu-panel { inset-block-start: 70px; max-height: calc(100dvh - 92px); }
+@media (min-width: 931px) {
+  .af-app-header .mobile-menu { display: none; }
+  .af-app-header .mobile-menu-panel:popover-open { display: none; }
+}
 @media (max-width: 1240px) {
   .af-app-layout { grid-template-columns: 215px minmax(0,1fr); }
   .af-sidebar__link { font-size: 12.4px; padding: 0 10px; }
@@ -344,6 +349,7 @@
 @media (max-width: 930px) {
   .af-app-header { padding: 0 19px; height: 70px; }
   .af-app-header__links { display: none; }
+  .af-app-header .mobile-menu { display: inline-flex; }
   .af-app-layout { display: block; }
   .af-sidebar { display: none; }
   .af-main { padding: 24px 20px 80px; }
@@ -361,6 +367,8 @@
   .af-auth-hero__shape { width: 160px; height: 160px; right: -70px; bottom: -60px; }
 }
 @media (max-width: 650px) {
+  .af-app-header { gap: 10px; padding-inline: 12px; }
+  .af-app-header__right { gap: 8px; }
   .af-app-header__right .af-campaign { display: none; }
   .af-page-heading { display: block; }
   .af-page-heading h1 { font-size: 30px; }
@@ -381,6 +389,7 @@
   .af-form-grid { grid-template-columns: 1fr; }
   .af-form-side { min-height: 340px; }
   .af-form-footer { align-items: stretch; flex-direction: column; }
+  .af-watchlist-group { align-items: flex-start; flex-direction: column; gap: 8px; }
   .af-table-toolbar input { max-width: none; }
   .af-profile-hero { padding: 27px; min-height: 300px; }
   .af-profile-hero__circle { position: absolute; right: -97px; top: 40px; opacity: .38; }
@@ -393,6 +402,10 @@
   .af-state-panel h2 { font-size: 28px; }
   .af-notification-list .af-surface { min-height: 120px; }
   .af-public__main { width: calc(100% - 28px); }
+}
+@media (max-width: 360px) {
+  .af-app-header .af-brand { font-size: 18px; }
+  .af-app-header__right { gap: 6px; }
 }
 /* Visual QA corrections — condensed cards and truly fluid small-screen headings. */
 .af-program-card { min-height: 176px; grid-template-rows: minmax(86px,auto) auto; }

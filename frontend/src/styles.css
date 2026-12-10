@@ -51,7 +51,13 @@ h2 {font-weight:950;font-size:28px;line-height:1.07;margin-bottom:16px;color:var
 .header-actions{display:flex;align-items:center;gap:7px}
 .header-actions .button-primary{border-radius:9px}
 .header-actions .button-outline{border-radius:9px;color:var(--blue);background:rgba(255,255,255,.6)}
-.mobile-menu{display:none;color:var(--blue)}
+.mobile-menu{display:none;color:var(--blue);background:transparent;border:0;border-radius:9px;min-width:40px;min-height:40px;justify-content:center;align-items:center;padding:0;cursor:pointer}
+.mobile-menu-panel{inset:60px 12px auto auto;margin:0;width:min(300px, calc(100% - 24px));max-height:calc(100dvh - 82px);overflow:auto;padding:8px;background:#fff;border:1px solid #e6eaf4;border-radius:14px;box-shadow:0 12px 32px #10131f20;color:var(--af-ink)}
+.mobile-menu-panel:popover-open{display:grid}
+.mobile-menu-panel a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:9px;font-size:14px}
+.mobile-menu-panel a:is(:hover,[aria-current="page"]){background:#ebefff;color:var(--af-electric)}
+.mobile-menu:focus-visible,.mobile-menu-panel a:focus-visible{outline:2px solid var(--af-electric);outline-offset:-2px}
+@media(min-width:691px){.landing-page .mobile-menu-panel:popover-open{display:none}}
 /* Hero — intentionally compact, exactly as screenshot rhythm. */
 .hero{height:330px;position:relative;display:grid;grid-template-columns: 50% 50%;overflow:visible}
 .hero-copy{position:relative;z-index:3;padding:30px 0 0 20px}
@@ -255,7 +261,7 @@ h2 {font-weight:950;font-size:28px;line-height:1.07;margin-bottom:16px;color:var
  .testimonial{grid-template-columns:70px 1fr 175px}.testimonial blockquote{font-size:15px}.quote-author{padding-left:16px}
 }
 @media(max-width:690px){
- .site-header{height:60px}.header-inner{width:calc(100% - 38px)}.main-nav{display:none}.header-actions{margin-left:auto}.header-actions .button-outline{display:none}.mobile-menu{display:inline-flex}
+ .site-header{height:60px}.header-inner{width:calc(100% - 38px);gap:8px}.main-nav{display:none}.header-actions{margin-left:auto;min-width:0}.header-actions .button-primary{height:auto;min-height:34px;text-align:center;white-space:normal}.header-actions .button-outline{display:none}.mobile-menu{display:inline-flex}
  .brand{font-size:15px}
  .container{width:calc(100% - 40px)}.full-container{width:calc(100% - 26px)}
  .hero{height:auto;display:flex;flex-direction:column;overflow:hidden;padding-bottom:24px}

@@ -1,4 +1,11 @@
-import { Icon } from './Icons';
+import { MobileMenu } from '../shared/MobileMenu';
+
+const links = [
+  ['#features', 'Возможности'],
+  ['#how-it-works', 'Как это работает'],
+  ['#examples', 'Примеры'],
+  ['#faq', 'Вопросы'],
+];
 
 export function Header({ demo }: { demo: boolean }) {
   return (
@@ -6,16 +13,16 @@ export function Header({ demo }: { demo: boolean }) {
       <div className="header-inner">
         <a className="brand" href="#top" aria-label="AdmitFlow — главная"><span className="brand-mark"/> <span>Абитуриент</span></a>
         <nav className="main-nav" aria-label="Главное меню">
-          <a href="#features">Возможности</a>
-          <a href="#how-it-works">Как это работает</a>
-          <a href="#examples">Примеры</a>
-          <a href="#faq">Вопросы</a>
+          {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="header-actions">
           <a href="/auth/login" className="button button-outline button-small">Войти</a>
           <a href="/app/forecast" className="button button-primary button-small">{demo ? 'К проверке ЕГЭ' : 'Проверить требования ЕГЭ'}</a>
         </div>
-        <a href="#features" className="mobile-menu" aria-label="Перейти к возможностям"><Icon name="menu" size={19}/></a>
+        <MobileMenu>
+          {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+          <a href="/auth/login">Войти</a>
+        </MobileMenu>
       </div>
     </header>
   );

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { RouteLink } from './RouteLink';
+import { MobileMenu } from '../shared/MobileMenu';
 
 const navigation = [
   { to: '/app', icon: '▦', label: 'Обзор' },
@@ -24,7 +25,8 @@ function Brand() {
   );
 }
 
-export function AppHeader({ catalog = false }: { catalog?: boolean }) {
+function AppHeader({ path }: { path: string }) {
+  const catalog = path.startsWith('/universities') || path.startsWith('/programs');
   return (
     <header className="af-app-header">
       <Brand />
@@ -36,7 +38,16 @@ export function AppHeader({ catalog = false }: { catalog?: boolean }) {
       <div className="af-app-header__right">
         <span className="af-campaign">{catalog ? 'КАТАЛОГ' : 'ПРИЁМ'}</span>
         <RouteLink to="/app/notifications" aria-label="Уведомления" className="af-header-icon">♧</RouteLink>
-        <RouteLink to="/app/profile" className="af-avatar">А</RouteLink>
+        <RouteLink to="/app/profile" aria-label="Профиль" className="af-avatar">А</RouteLink>
+        <MobileMenu key={path}>
+          {navigation.map(item => (
+            <RouteLink to={item.to} key={item.to} aria-current={path === item.to ? 'page' : undefined}>
+              {item.label}
+            </RouteLink>
+          ))}
+          <RouteLink to="/how-it-works">Как это работает</RouteLink>
+          <RouteLink to="/faq">Частые вопросы</RouteLink>
+        </MobileMenu>
       </div>
     </header>
   );
@@ -45,7 +56,7 @@ export function AppHeader({ catalog = false }: { catalog?: boolean }) {
 export function AppShell({ path, children }: { path: string; children: ReactNode }) {
   return (
     <div className="af-app">
-      <AppHeader catalog={path.startsWith('/universities') || path.startsWith('/programs')} />
+      <AppHeader path={path} />
       <div className="af-app-layout">
         <aside className="af-sidebar" aria-label="Меню приложения">
           <div className="af-sidebar__caption">НАВИГАЦИЯ</div>
@@ -53,6 +64,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
             {navigation.map(item => (
               <RouteLink
                 to={item.to}
+                aria-current={path === item.to ? 'page' : undefined}
                 className={`af-sidebar__link ${path === item.to || (item.to !== '/app' && path.startsWith(item.to + '/')) ? 'is-active' : ''}`}
                 key={item.to}
               >
@@ -75,7 +87,7 @@ export function AppShell({ path, children }: { path: string; children: ReactNode
       <nav className="af-mobile-nav" aria-label="Мобильная навигация">
         {navigation.slice(0, 5).map(item => (
           <RouteLink to={item.to} key={item.to} className={path === item.to ? 'is-active' : ''}>
-            <span>{item.icon}</span>
+            <span aria-hidden="true">{item.icon}</span>
             <small>{item.label.split(' ')[0]}</small>
           </RouteLink>
         ))}
