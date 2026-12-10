@@ -122,6 +122,9 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
   useEffect(() => {
     if (!year && firstYear) setYear(String(firstYear));
   }, [year, firstYear]);
+  useEffect(() => {
+    if (result) resultsRef.current?.focus();
+  }, [result]);
   useEffect(() => () => pending.current?.abort(), []);
 
   function invalidate() {
@@ -201,7 +204,6 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
       });
       if (controller.signal.aborted || version !== requestVersion.current) return;
       setResult(data);
-      window.requestAnimationFrame(() => resultsRef.current?.focus());
     } catch (failure) {
       if (controller.signal.aborted || version !== requestVersion.current) return;
       setError(failure instanceof ApiError ? failure.message : 'Не удалось проверить данные.');
