@@ -70,6 +70,7 @@
    fields, pills and metrics; no probability UI is introduced. */
 .af-match-page .af-page-heading__action .af-action { white-space: normal; }
 .af-match-form .af-form-grid { align-items: start; }
+.af-match-form .af-field { min-width: 0; }
 .af-match-program { min-width: 0; }
 .af-match-program .af-match-program__name { display: none; }
 .af-score-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 44px; gap: 10px; align-items: end; grid-column: 1 / -1; }

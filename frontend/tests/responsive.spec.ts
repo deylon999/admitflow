@@ -54,6 +54,23 @@ test('small landing and mobile navigation labels meet normal-text contrast', asy
   expect(await page.locator('.af-mobile-nav a:not(.is-active) small').first().evaluate(contrast, '.af-mobile-nav')).toBeGreaterThanOrEqual(4.5);
 });
 
+test('exam fields fit their card around the form and sidebar breakpoints', async ({ page }) => {
+  await page.goto('/app/forecast?program=sgu-2026-4588');
+  const form = page.locator('.af-match-form');
+  await expect(form.getByRole('combobox', { name: 'ПРОГРАММА', exact: true })).toHaveValue('sgu-2026-4588');
+  for (const width of [650, 651, 690, 691, 930, 931]) {
+    await page.setViewportSize({ width, height: 900 });
+    const clipped = await form.evaluate(element => {
+      const { left, right } = element.getBoundingClientRect();
+      return [...element.querySelectorAll('input, select')].filter(field => {
+        const bounds = field.getBoundingClientRect();
+        return bounds.left < left - 1 || bounds.right > right + 1;
+      }).length;
+    });
+    expect(clipped, `exam form at ${width}px`).toBe(0);
+  }
+});
+
 for (const viewport of viewports) {
   test.describe(`v3 at ${viewport.width} × ${viewport.height}`, () => {
     test.use({ viewport });
