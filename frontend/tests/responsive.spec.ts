@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { expect, test, type Locator } from '@playwright/test';
 import { runtimeRoutes, slug } from './routes';
 
 const viewports = [
@@ -7,6 +8,68 @@ const viewports = [
   { width: 768, height: 1024 },
   { width: 1440, height: 900 },
 ];
+
+const routeControls: Record<string, (main: Locator) => Locator> = {
+  '/': main => main.getByRole('region', { name: 'Подтверждённое покрытие' }).locator('.stat').first(),
+  '/universities': main => main.getByRole('navigation', { name: 'Страницы каталога' }),
+  '/universities/sgu-saratov': main => main.getByRole('heading', { name: 'Программы университета' }),
+  '/programs': main => main.getByPlaceholder('Поиск по названию или коду'),
+  '/programs/sgu-2026-4588': main => main.getByRole('link', { name: 'Проверить мои баллы ↗' }),
+  '/auth/login': main => main.getByRole('button', { name: 'Войти ↗' }),
+  '/auth/register': main => main.getByRole('button', { name: 'Создать аккаунт ↗' }),
+  '/auth/recovery': main => main.getByRole('button', { name: 'Получить инструкцию ↗' }),
+  '/auth/verify': main => main.getByRole('link', { name: 'Запросить новую ссылку' }),
+  '/auth/reset': main => main.getByRole('link', { name: 'Запросить новую ссылку' }),
+  '/app/forecast': main => main.getByRole('button', { name: 'Проверить допуск' }),
+  '/app/watchlist/add': main => main.getByRole('textbox', { name: 'Поиск конкурса' }),
+  '/app/competitions': main => main.getByRole('navigation', { name: 'Страницы конкурсов' }),
+  '/app/coverage': main => main.getByRole('region', { name: 'Таблица покрытия по регионам' }),
+  '/app/sources': main => main.getByRole('link', { name: 'Покрытие вузов России ↗' }),
+  '/not-found': main => main.getByRole('link', { name: 'Каталог ↗' }),
+};
+
+test('every static route in the router has a viewport example', () => {
+  const sources = ['src/App.tsx', 'src/app/PublicRoute.tsx', 'src/app/PrivateRoute.tsx'];
+  const declared = sources.flatMap(source => [...readFileSync(source, 'utf8').matchAll(/(?:pathname\s*===\s*|case\s+)'(\/[^']*)'/g)]
+    .map(match => match[1]));
+  expect(runtimeRoutes).toEqual(expect.arrayContaining([...new Set(declared)]));
+});
+
+test('small landing and mobile navigation labels meet normal-text contrast', async ({ page }) => {
+  await page.setViewportSize(viewports[0]);
+  function contrast(label: Element, backgroundSelector: string) {
+    function luminance(color: string) {
+      const channels = color.match(/\d+/g)!.slice(0, 3).map(value => Number(value) / 255)
+        .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+      return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    }
+    const text = luminance(getComputedStyle(label).color);
+    const background = luminance(getComputedStyle(label.closest(backgroundSelector)!).backgroundColor);
+    return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
+  }
+  await page.goto('/');
+  expect(await page.locator('.feature-red p').evaluate(contrast, '.feature-red')).toBeGreaterThanOrEqual(4.5);
+  expect(await page.locator('.final-cta p').evaluate(contrast, '.final-cta')).toBeGreaterThanOrEqual(4.5);
+  await page.goto('/programs');
+  expect(await page.locator('.af-mobile-nav a:not(.is-active) small').first().evaluate(contrast, '.af-mobile-nav')).toBeGreaterThanOrEqual(4.5);
+});
+
+test('exam fields fit their card around the form and sidebar breakpoints', async ({ page }) => {
+  await page.goto('/app/forecast?program=sgu-2026-4588');
+  const form = page.locator('.af-match-form');
+  await expect(form.getByRole('combobox', { name: 'ПРОГРАММА', exact: true })).toHaveValue('sgu-2026-4588');
+  for (const width of [650, 651, 690, 691, 930, 931]) {
+    await page.setViewportSize({ width, height: 900 });
+    const clipped = await form.evaluate(element => {
+      const { left, right } = element.getBoundingClientRect();
+      return [...element.querySelectorAll('input, select')].filter(field => {
+        const bounds = field.getBoundingClientRect();
+        return bounds.left < left - 1 || bounds.right > right + 1;
+      }).length;
+    });
+    expect(clipped, `exam form at ${width}px`).toBe(0);
+  }
+});
 
 for (const viewport of viewports) {
   test.describe(`v3 at ${viewport.width} × ${viewport.height}`, () => {
@@ -24,7 +87,15 @@ for (const viewport of viewports) {
           await expect(main.getByRole('heading').first()).toBeVisible();
           await expect(page.getByRole('link', { name: /абитуриент|admitflow/i }).first()).toBeVisible();
           await expect(page.getByText('Демонстрация интерфейса', { exact: true })).toHaveCount(0);
-          await expect(page.getByText('Получаем сведения с сервера.', { exact: true })).toHaveCount(0);
+          await expect(main.getByRole('status').filter({
+            hasText: /Получаем сведения с сервера|Подтверждаем аккаунт на сервере|Перенаправляем на страницу входа/,
+          })).toHaveCount(0);
+          const control = routeControls[route]?.(main);
+          if (control) await expect(control).toBeVisible();
+          if (['/ege-analytics', '/app/forecast/example', '/app/states/empty', '/app/states/error', '/app/states/success'].includes(route))
+            await expect(main.getByRole('heading', { name: 'Функция пока не подключена' })).toBeVisible();
+          if (route.startsWith('/app/competitions/mtuci-se'))
+            await expect(main.getByRole('heading', { name: 'Запись не найдена' })).toBeVisible();
           const geometry = await page.evaluate(async () => {
             await document.fonts.ready;
             const width = document.documentElement.clientWidth;
@@ -32,10 +103,21 @@ for (const viewport of viewports) {
               const { right } = element.getBoundingClientRect();
               return right > width + 1 && getComputedStyle(element).position !== 'absolute';
             }).slice(0, 8).map(element => `${element.tagName}.${element.getAttribute('class') ?? ''}`);
-            return { width, scrollWidth: document.documentElement.scrollWidth, offenders };
+            const clippedControls = [...document.querySelectorAll('main :is(a[href],button,input,select)')].filter(element => {
+              const { width: size, left, right } = element.getBoundingClientRect();
+              return size > 1 && (left < -1 || right > width + 1) && !element.closest('.af-table-scroll');
+            }).map(element => element.getAttribute('aria-label') ?? element.textContent?.trim() ?? element.tagName);
+            const clippedLandingTitles = [...document.querySelectorAll('.feature-card h3')].filter(heading => {
+              const range = document.createRange();
+              range.selectNodeContents(heading);
+              return [...range.getClientRects()].some(rect => rect.right > heading.getBoundingClientRect().right + 1);
+            }).map(heading => heading.textContent);
+            return { width, scrollWidth: document.documentElement.scrollWidth, offenders, clippedControls, clippedLandingTitles };
           });
           await page.screenshot({ path: info.outputPath(`${slug(route)}.png`), fullPage: true });
           expect.soft(geometry.scrollWidth, `${route} — ${geometry.offenders.join(', ')}`).toBeLessThanOrEqual(geometry.width);
+          expect.soft(geometry.clippedControls, route).toEqual([]);
+          expect.soft(geometry.clippedLandingTitles, route).toEqual([]);
         });
       }
       expect(errors).toEqual([]);
@@ -96,7 +178,11 @@ test('registration and exam validation identify and focus the affected field', a
   await page.keyboard.press('Shift+Tab');
   await expect(password).toBeFocused();
 
-  await page.goto('/app/forecast');
+  await page.goto('/app/forecast?program=sgu-2026-4588');
+  const program = page.getByRole('combobox', { name: 'ПРОГРАММА', exact: true });
+  const published = program.locator('option[value="sgu-2026-4588"]');
+  await expect(program).toHaveValue('sgu-2026-4588');
+  await expect(page.locator('.af-match-program__name')).toHaveText((await published.textContent())!);
   const score = page.getByRole('textbox', { name: 'Балл: Математика (профильная)', exact: true });
   await score.fill('101');
   await score.press('Enter');
@@ -107,4 +193,48 @@ test('registration and exam validation identify and focus the affected field', a
   await score.press('Enter');
   await expect(page.getByRole('heading', { name: 'Персональная проверка' })).toBeFocused();
   await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('catalog stays usable during a slow request, network error and keyboard retry', async ({ page }, info) => {
+  await page.setViewportSize(viewports[0]);
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const api = '**/api/v1/catalog/universities?*';
+  await page.route(api, async route => { await gate; await route.abort(); });
+  try {
+    await page.goto('/universities');
+    await expect(page.getByRole('status').filter({ hasText: 'Загрузка данных' })).toBeVisible();
+    await page.screenshot({ path: info.outputPath('catalog-loading-320.png'), fullPage: true });
+  } finally { release(); }
+  const error = page.getByRole('alert');
+  await expect(error).toContainText('Не удалось загрузить данные');
+  await page.screenshot({ path: info.outputPath('catalog-offline-320.png'), fullPage: true });
+  await page.unroute(api);
+  await error.getByRole('button', { name: 'Повторить' }).press('Enter');
+  const results = page.locator('.af-university-card');
+  await expect(results.first()).toBeVisible();
+  const search = page.getByLabel('НАЙТИ ВУЗ ИЛИ НАПРАВЛЕНИЕ');
+  await search.fill('несуществующий университет для проверки пустой выдачи');
+  await expect(page.getByRole('heading', { name: 'Ничего не нашлось' })).toBeVisible();
+  await expect(results).toHaveCount(0);
+  await page.screenshot({ path: info.outputPath('catalog-empty-320.png'), fullPage: true });
+  await search.fill('');
+  await expect(results.first()).toBeVisible();
+  await search.focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByLabel('РЕГИОН')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByLabel('СОРТИРОВКА')).toBeFocused();
+});
+
+test('opt-in demo and unavailable states fit the narrow viewport', async ({ page }, info) => {
+  await page.setViewportSize(viewports[0]);
+  const examples = ['/', '/ege-analytics', '/app/forecast/example', '/app/competitions/mtuci-se',
+    '/app/competitions/mtuci-se/competitors', '/app/states/empty', '/app/states/error', '/app/states/success'];
+  for (const route of examples) {
+    await page.goto(`${route}?mode=demo`);
+    await expect(page.getByText(/^Демонстрация интерфейса\.?$/)).toBeVisible();
+    expect.soft(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(320);
+    await page.screenshot({ path: info.outputPath(`demo-${slug(route)}.png`), fullPage: true });
+  }
 });

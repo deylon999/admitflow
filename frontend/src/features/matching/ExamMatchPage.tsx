@@ -229,13 +229,18 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
             <Surface title="Твои баллы" description="Укажи предметы и баллы. Незаполненный предмет остаётся неизвестным.">
               <form className="af-match-form" onSubmit={submit} noValidate aria-busy={busy}>
                 <div className="af-form-grid">
-                  <label className="af-field">
-                    <span>ПРОГРАММА</span>
-                    <select value={selectedValue} onChange={event => changeProgram(event.target.value)}>
-                      <option value="all">Программы этой выборки ({Math.min(programsForYear.length, 50)})</option>
-                      {programsForYear.map(program => <option key={program.id} value={program.id}>{program.universityName} — {program.title}</option>)}
-                    </select>
-                  </label>
+                  <div className="af-match-program">
+                    <label className="af-field">
+                      <span>ПРОГРАММА</span>
+                      <select value={selectedValue} onChange={event => changeProgram(event.target.value)}>
+                        <option value="all">Вся выборка ({Math.min(programsForYear.length, 50)})</option>
+                        {programsForYear.map(program => <option key={program.id} value={program.id}>{program.universityName} — {program.title}</option>)}
+                      </select>
+                    </label>
+                    {selectedProgram && <p className="af-caption af-match-program__name" aria-hidden="true">
+                      {selectedProgram.universityName} — {selectedProgram.title}
+                    </p>}
+                  </div>
                   <label className="af-field">
                     <span>ГОД ПОСТУПЛЕНИЯ</span>
                     <select value={year} onChange={event => changeYear(event.target.value)}>

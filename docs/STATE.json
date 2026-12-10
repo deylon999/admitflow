@@ -6,8 +6,8 @@
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
-  "lastSession": "S261",
-  "resumeAction": "Code Review KAN-222 (T361). Проверить самостоятельный PR и результаты локальной приёмки со стеком #67.",
+  "lastSession": "S262",
+  "resumeAction": "Code Review KAN-213 (T362) в стеке от #69. Сверить результаты браузерной приёмки со стеком #67 и артефакты Actions на финальных SHA.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
