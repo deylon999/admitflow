@@ -374,6 +374,7 @@
 @media (max-width: 650px) {
   .af-app-header { gap: 10px; padding-inline: 12px; }
   .af-app-header__right { gap: 8px; }
+  .af-app .af-surface .af-action { max-width: 100%; padding-block: 8px; white-space: normal; text-align: center; overflow-wrap: anywhere; }
   .af-app-header__right .af-campaign { display: none; }
   .af-page-heading { display: block; }
   .af-page-heading h1 { font-size: 30px; }
