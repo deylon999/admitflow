@@ -70,6 +70,8 @@
    fields, pills and metrics; no probability UI is introduced. */
 .af-match-page .af-page-heading__action .af-action { white-space: normal; }
 .af-match-form .af-form-grid { align-items: start; }
+.af-match-program { min-width: 0; }
+.af-match-program .af-match-program__name { display: none; }
 .af-score-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 44px; gap: 10px; align-items: end; grid-column: 1 / -1; }
 .af-score-row .af-field { min-width: 0; }
 .af-score-remove { width: 44px; height: 51px; border: 1px solid var(--af-stroke); border-radius: 12px; background: white; color: var(--af-muted); font-size: 22px; cursor: pointer; }
@@ -107,6 +109,7 @@
 .af-match-card .af-match-card__actions .af-small-link { min-height: 44px; display: inline-flex; align-items: center; }
 .af-match-results .af-match-assumptions { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 13px; color: var(--af-muted); }
 @media (max-width: 650px) {
+  .af-match-program .af-match-program__name { display: block; margin-top: 6px; overflow-wrap: anywhere; }
   .af-match-results { scroll-margin-top: 84px; }
   .af-match-card .af-match-card__head { flex-direction: column; }
   .af-grid-metrics.af-match-summary { grid-template-columns: 1fr; }
