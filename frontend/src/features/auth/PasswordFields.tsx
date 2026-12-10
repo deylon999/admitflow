@@ -1,10 +1,11 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 type PasswordField = 'password' | 'confirmation';
 type PasswordProblem = { field: PasswordField; message: string };
 
 export function usePasswordValidation() {
-    const [problem, setProblem] = useState<PasswordProblem | null>(null);
+    const [problem, setProblem] = useState<(PasswordProblem & { revision: number }) | null>(null);
+    const revision = useRef(0);
 
     function validate(form: HTMLFormElement, password: string, confirmation: string, loginMode: boolean) {
         const length = Array.from(password).length;
@@ -18,7 +19,7 @@ export function usePasswordValidation() {
         } else if (!loginMode && password !== confirmation) {
             next = { field: 'confirmation', message: 'Пароли не совпадают.' };
         }
-        setProblem(next);
+        setProblem(next ? { ...next, revision: ++revision.current } : null);
         if (next) (form.elements.namedItem(next.field) as HTMLInputElement | null)?.focus();
         return !next;
     }
@@ -31,7 +32,7 @@ export function PasswordFields({ password, setPassword, confirmation, setConfirm
     setPassword: (value: string) => void;
     confirmation: string;
     setConfirmation: (value: string) => void;
-    problem: PasswordProblem | null;
+    problem: (PasswordProblem & { revision: number }) | null;
     clearProblem: () => void;
     busy: boolean;
     loginMode?: boolean;
@@ -42,7 +43,7 @@ export function PasswordFields({ password, setPassword, confirmation, setConfirm
         { name: 'confirmation', label: 'ПОДТВЕРЖДЕНИЕ ПАРОЛЯ', value: confirmation, setValue: setConfirmation, placeholder: 'Повтори пароль' },
     ];
     return <>{fields.slice(0, loginMode ? 1 : fields.length).map(field => {
-        const error = problem?.field === field.name ? problem.message : undefined;
+        const error = problem?.field === field.name ? problem : undefined;
         return <div key={field.name}>
             <label className="af-field">
                 <span>{field.label}</span>
@@ -51,7 +52,7 @@ export function PasswordFields({ password, setPassword, confirmation, setConfirm
                     aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined}
                     placeholder={field.placeholder} required disabled={busy}/>
             </label>
-            {error && <p id={errorId} role="alert" className="af-form-error">{error}</p>}
+            {error && <p key={error.revision} id={errorId} role="alert" className="af-auth-notice--error af-form-error">{error.message}</p>}
         </div>;
     })}</>;
 }
