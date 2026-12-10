@@ -85,7 +85,7 @@ export function CoveragePage() {
           </Surface>
         </div>
         <Surface title="Регионы">
-          <div className="af-table-scroll"><table className="af-table af-coverage-regions"><thead><tr><th>Регион</th><th>Вузов</th><th>В каталоге</th><th>С программами</th><th>Со списками</th></tr></thead>
+          <div className="af-table-scroll" tabIndex={0} role="region" aria-label="Таблица покрытия по регионам"><table className="af-table af-coverage-regions"><thead><tr><th>Регион</th><th>Вузов</th><th>В каталоге</th><th>С программами</th><th>Со списками</th></tr></thead>
             <tbody>{(allRegions ? report.regions : report.regions.slice(0, 15)).map(row => <tr key={row.region}><td>{row.region}</td><td>{row.total}</td><td>{row.catalog}</td><td>{row.programs}</td><td>{row.lists}</td></tr>)}</tbody></table></div>
           {report.regions.length > 15 && <button type="button" className="af-action af-action--outline" onClick={() => setAllRegions(v => !v)}>{allRegions ? 'Свернуть' : `Все регионы (${report.regions.length})`}</button>}
         </Surface>

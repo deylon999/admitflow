@@ -174,9 +174,12 @@
 .af-field { display: flex; flex-direction: column; gap: 8px; min-width: 170px; }
 .af-field--grow { flex: 1; }
 .af-field--full { grid-column: 1 / -1; }
-.af-field > span { font-size: 10.5px; font-weight: 850; color: #707890; letter-spacing: .03em; }
+.af-field > span { font-size: 10.5px; font-weight: 850; color: var(--af-muted); letter-spacing: .03em; }
 .af-field input, .af-field select, .af-table-toolbar input { background: white; border: 1px solid #e3e8f2; border-radius: 12px; height: 51px; padding: 0 15px; font-size: 14px; min-width: 0; width: 100%; color: var(--af-ink); }
 .af-field input:focus, .af-field select:focus { outline: 2px solid #9badff; border-color: transparent; }
+.af-app :is(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--af-electric-dark); outline-offset: 3px; }
+.af-main :is(a, button, input, select, summary, [tabindex]) { scroll-margin-block: 85px; }
+.af-app [aria-invalid="true"], .af-auth-panel [aria-invalid="true"] { border-color: #b51a24; }
 .af-profile-hero { border-radius: 29px; background: var(--af-electric); color: white; min-height: 295px; padding: 35px 45px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; position: relative; margin-bottom: 21px; }
 .af-profile-hero > div:first-child { position: relative; z-index: 1; }
 .af-profile-hero span { font-size: 12px; font-weight: 850; letter-spacing: .08em; }
@@ -265,11 +268,11 @@
 .af-state-panel p { max-width: 610px; margin: 10px auto 26px; }
 .af-inline-success { background: var(--af-lime); color: #152000; padding: 12px 16px; margin: 19px 0; border-radius: 11px; font-size: 13px; font-weight: 760; }
 .af-danger-button { background: #ffeae7; color: #b32d26; border: none; border-radius: 11px; padding: 13px 20px; font-size: 13px; font-weight: 800; }
-.af-modal-backdrop { position: fixed; inset: 0; background: #14182699; z-index: 100; display: grid; place-items: center; padding: 20px; }
-.af-modal { width: min(480px,100%); border-radius: 25px; background: white; padding: 32px; }
+.af-modal::backdrop { background: #14182699; }
+.af-modal { width: min(480px,calc(100% - 40px)); max-height: calc(100dvh - 40px); border: 0; border-radius: 25px; background: white; color: var(--af-ink); padding: clamp(20px,5vw,32px); }
 .af-modal h2 { font-size: 25px; }
 .af-modal p { color: var(--af-muted); margin: 12px 0 25px; }
-.af-modal div { display: flex; gap: 10px; justify-content: flex-end; }
+.af-modal div { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
 .af-modal button { border: none; background: #eaf0ff; border-radius: 9px; color: var(--af-electric); padding: 11px 19px; font-weight: 800; }
 .af-modal button:last-child { background: var(--af-electric); color: white; }
 .af-auth-layout { display: grid; grid-template-columns: minmax(360px,45%) minmax(0,55%); }

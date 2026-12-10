@@ -187,8 +187,23 @@ test('PostgreSQL profile CRUD, EGE scores, settings, privacy consent and owner i
     await expect(page.getByLabel('ТЕМА ИНТЕРФЕЙСА')).toHaveValue('dark');
     await expect(page.getByLabel('Согласен получать уведомления по email')).toBeChecked();
 
-    await page.getByRole('button', { name: 'Очистить мои данные' }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.setViewportSize({ width: 320, height: 800 });
+    const deleteTrigger = page.getByRole('button', { name: 'Очистить мои данные' });
+    await deleteTrigger.press('Enter');
+    const dialog = page.getByRole('dialog', { name: 'Удалить данные профиля?' });
+    const cancel = dialog.getByRole('button', { name: 'Отмена' });
+    const confirm = dialog.getByRole('button', { name: 'Удалить данные', exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(confirm).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(cancel).toBeFocused();
+    await page.screenshot({ path: test.info().outputPath('delete-profile-dialog-320.png') });
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(deleteTrigger).toBeFocused();
+    await deleteTrigger.press('Space');
     await page.getByRole('button', { name: 'Удалить данные', exact: true }).click();
     await expect(page.getByRole('status')).toContainText('Данные профиля, баллы и согласия удалены');
     await page.goto('/app/profile');

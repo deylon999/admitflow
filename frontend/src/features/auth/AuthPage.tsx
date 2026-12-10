@@ -6,7 +6,7 @@ import { login, sendAccountEmail } from '../../shared/account';
 import { ApiError } from '../../shared/api';
 import { AuthLayout, authDescriptions } from '../../shared/AuthLayout';
 import { useAccount } from '../../shared/useAccount';
-import { PasswordFields, passwordProblem } from './PasswordFields';
+import { PasswordFields, usePasswordValidation } from './PasswordFields';
 import { useSubmission, type SubmissionNotice } from './useSubmission';
 
 const genericNotice = 'Запрос принят. Если адрес подходит для этой операции, вы получите письмо. Проверьте почту и папку «Спам».';
@@ -17,6 +17,7 @@ const cooldownLabel = 'Повторная отправка доступна че
 export function AuthPage({ mode }: { mode: 'login' | 'register' | 'recovery' }) {
     const [email, setEmail] = useState(''), [password, setPassword] = useState(''), [confirmation, setConfirmation] = useState('');
     const submission = useSubmission();
+    const passwordValidation = usePasswordValidation();
     const account = useAccount();
     const nextParam = new URLSearchParams(window.location.search).get('next');
     const target = safeReturnPath(nextParam, window.location.origin);
@@ -56,8 +57,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' | 'recovery' }) 
     return <AuthLayout title={title} description={authDescriptions[mode]}>
         <form className="af-auth-form" aria-busy={submission.busy} onSubmit={event => {
             event.preventDefault();
-            const problem = mode === 'register' ? passwordProblem(password, confirmation) : mode === 'login' && (Array.from(password).length > 128 || new TextEncoder().encode(password).length > 512) ? 'Пароль слишком длинный.' : null;
-            if (problem) { submission.fail(problem); return; }
+            submission.clearNotices();
+            if (mode !== 'recovery' && !passwordValidation.validate(event.currentTarget, password, confirmation, mode === 'login')) return;
             setMailStage(null);
             void submission.run(async signal => {
                 if (mode === 'login') { await login(email, password, signal); signal.throwIfAborted(); navigate(target, { replace: true }); }
@@ -65,7 +66,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' | 'recovery' }) 
             }, mode === 'login' ? '' : genericNotice, clear);
         }}>
             <label className="af-field"><span>EMAIL</span><input type="email" placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setMailStage(null); }} autoComplete="email" maxLength={320} required disabled={submission.busy}/></label>
-            {mode !== 'recovery' && <PasswordFields password={password} setPassword={setPassword} confirmation={confirmation} setConfirmation={setConfirmation} busy={submission.busy} loginMode={mode === 'login'}/>}
+            {mode !== 'recovery' && <PasswordFields password={password} setPassword={setPassword} confirmation={confirmation} setConfirmation={setConfirmation}
+                problem={passwordValidation.problem} clearProblem={passwordValidation.clear} busy={submission.busy} loginMode={mode === 'login'}/>}
             <button type="submit" className="af-action af-action--primary" disabled={submission.busy}>{submission.busy ? 'Отправляем…' : mode === 'login' ? 'Войти ↗' : mode === 'register' ? 'Создать аккаунт ↗' : 'Получить инструкцию ↗'}</button>
         </form>
         {submission.notices}

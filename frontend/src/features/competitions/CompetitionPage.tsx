@@ -32,7 +32,7 @@ export function CompetitionPage({ id }: { id: string }) {
         </div>
         <ResourceState {...rows} hasData={!!rows.data}>
           {rows.data && (rows.data.items.length ? <>
-            <div className="af-table-scroll"><table className="af-table af-competition-table"><thead><tr><th>№</th><th>Баллы</th><th>Согласие</th>{data.prioritiesPublished && <th>Приоритет</th>}<th>Участие</th></tr></thead>
+            <div className="af-table-scroll" tabIndex={0} role="region" aria-label="Таблица конкурсного списка"><table className="af-table af-competition-table"><thead><tr><th>№</th><th>Баллы</th><th>Согласие</th>{data.prioritiesPublished && <th>Приоритет</th>}<th>Участие</th></tr></thead>
               <tbody>{rows.data.items.map(row => <tr key={row.officialRank} className={row.mine ? 'is-me' : ''}>
                 <td>{row.officialRank}{row.mine && <Pill tone="lime">Вы</Pill>}</td><td>{row.score ?? unknown}</td><td>{consentName(row.consent)}</td>
                 {data.prioritiesPublished && <td>{row.priority ?? unknown}</td>}<td>{participationName[row.participation] ?? row.participation}</td>
