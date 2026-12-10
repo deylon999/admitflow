@@ -180,3 +180,15 @@ test('catalog stays usable during a slow request, network error and keyboard ret
   await page.keyboard.press('Tab');
   await expect(page.getByLabel('СОРТИРОВКА')).toBeFocused();
 });
+
+test('opt-in demo and unavailable states fit the narrow viewport', async ({ page }, info) => {
+  await page.setViewportSize(viewports[0]);
+  const examples = ['/', '/ege-analytics', '/app/forecast/example', '/app/competitions/mtuci-se',
+    '/app/competitions/mtuci-se/competitors', '/app/states/empty', '/app/states/error', '/app/states/success'];
+  for (const route of examples) {
+    await page.goto(`${route}?mode=demo`);
+    await expect(page.getByText(/^Демонстрация интерфейса\.?$/)).toBeVisible();
+    expect.soft(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(320);
+    await page.screenshot({ path: info.outputPath(`demo-${slug(route)}.png`), fullPage: true });
+  }
+});

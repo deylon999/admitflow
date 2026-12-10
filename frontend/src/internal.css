@@ -411,6 +411,8 @@
 @media (max-width: 360px) {
   .af-app-header .af-brand { font-size: 18px; }
   .af-app-header__right { gap: 6px; }
+  .af-app .af-page-heading h1 { font-size: 27px; hyphens: auto; }
+  .af-app .af-empty { padding-inline: 24px; }
 }
 /* Visual QA corrections — condensed cards and truly fluid small-screen headings. */
 .af-program-card { min-height: 176px; grid-template-rows: minmax(86px,auto) auto; }
