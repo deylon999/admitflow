@@ -363,7 +363,7 @@
   .af-public__footer { display: block; }
   .af-public__footer p { margin: 15px 0; }
   .af-mobile-nav { display: flex; background: #fff; border-top: 1px solid var(--af-stroke); position: fixed; bottom: 0; left: 0; right: 0; height: 70px; z-index: 40; justify-content: space-around; align-items: center; }
-  .af-mobile-nav a { display: grid; gap: 2px; place-items: center; color: #7b839b; font-size: 19px; }
+  .af-mobile-nav a { display: grid; gap: 2px; place-items: center; color: var(--af-muted); font-size: 19px; }
   .af-mobile-nav a small { font-size: 10px; font-weight: 700; }
   .af-mobile-nav a.is-active { color: var(--af-electric); }
   .af-auth-layout { grid-template-columns: 1fr; }

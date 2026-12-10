@@ -35,6 +35,25 @@ test('every static route in the router has a viewport example', () => {
   expect(runtimeRoutes).toEqual(expect.arrayContaining([...new Set(declared)]));
 });
 
+test('small landing and mobile navigation labels meet normal-text contrast', async ({ page }) => {
+  await page.setViewportSize(viewports[0]);
+  function contrast(label: Element, backgroundSelector: string) {
+    function luminance(color: string) {
+      const channels = color.match(/\d+/g)!.slice(0, 3).map(value => Number(value) / 255)
+        .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+      return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    }
+    const text = luminance(getComputedStyle(label).color);
+    const background = luminance(getComputedStyle(label.closest(backgroundSelector)!).backgroundColor);
+    return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
+  }
+  await page.goto('/');
+  expect(await page.locator('.feature-red p').evaluate(contrast, '.feature-red')).toBeGreaterThanOrEqual(4.5);
+  expect(await page.locator('.final-cta p').evaluate(contrast, '.final-cta')).toBeGreaterThanOrEqual(4.5);
+  await page.goto('/programs');
+  expect(await page.locator('.af-mobile-nav a:not(.is-active) small').first().evaluate(contrast, '.af-mobile-nav')).toBeGreaterThanOrEqual(4.5);
+});
+
 for (const viewport of viewports) {
   test.describe(`v3 at ${viewport.width} × ${viewport.height}`, () => {
     test.use({ viewport });
