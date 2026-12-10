@@ -71,11 +71,17 @@ for (const viewport of viewports) {
               const { width: size, left, right } = element.getBoundingClientRect();
               return size > 1 && (left < -1 || right > width + 1) && !element.closest('.af-table-scroll');
             }).map(element => element.getAttribute('aria-label') ?? element.textContent?.trim() ?? element.tagName);
-            return { width, scrollWidth: document.documentElement.scrollWidth, offenders, clippedControls };
+            const clippedLandingTitles = [...document.querySelectorAll('.feature-card h3')].filter(heading => {
+              const range = document.createRange();
+              range.selectNodeContents(heading);
+              return [...range.getClientRects()].some(rect => rect.right > heading.getBoundingClientRect().right + 1);
+            }).map(heading => heading.textContent);
+            return { width, scrollWidth: document.documentElement.scrollWidth, offenders, clippedControls, clippedLandingTitles };
           });
           await page.screenshot({ path: info.outputPath(`${slug(route)}.png`), fullPage: true });
           expect.soft(geometry.scrollWidth, `${route} — ${geometry.offenders.join(', ')}`).toBeLessThanOrEqual(geometry.width);
           expect.soft(geometry.clippedControls, route).toEqual([]);
+          expect.soft(geometry.clippedLandingTitles, route).toEqual([]);
         });
       }
       expect(errors).toEqual([]);
