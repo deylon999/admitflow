@@ -171,6 +171,7 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'itmo-software-engineering-2026': ('miccedu-234', 2026),
         'itmo-theoretical-physics-2026': ('miccedu-234', 2026), 'itmo-urbanistics-2026': ('miccedu-234', 2026),
         'itmo-wireless-2026': ('miccedu-234', 2026),
+        'ncfu-bachelor-full-time-budget-2026': ('miccedu-266', 2026),
         'nntu-bachelor-places-2026': ('miccedu-169', 2026),
         'nntu-specialist-places-2026': ('miccedu-169', 2026),
         'nstu-bachelor-extramural-plan-2026': ('miccedu-177', 2026),
@@ -2699,3 +2700,19 @@ def test_kalmgu_2026_main_plan_only(level, form, expected):
         record, = medicine
         assert record['admission_totals']['budget_total'] is None
         assert record['admission_totals']['paid_total'] == 35
+
+def test_ncfu_2026_uses_only_stavropol_full_time_budget_rows():
+    review, = [r for r in load_reviews() if r['key'] == 'ncfu-bachelor-full-time-budget-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-266', 2026, 'bachelor', 'partial')
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota')
+    groups = [g for row in rows for g in row['groups']]
+    assert (len(rows), len(groups), *(sum(row['admission_totals'][k] or 0 for row in rows) for k in totals)) == (
+        48, 169, 1626, 84, 172, 172)
+    assert {r['study_form'] for r in rows} == {'full-time'}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({g['id'] for g in groups}) == len(groups)
+    assert all(r['admission_totals']['paid_total'] is None for r in rows)
+    assert any(r['admission_totals']['target_quota'] is None for r in rows)
+    assert sum(g['seats'] for g in groups) == 1626

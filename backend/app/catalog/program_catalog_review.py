@@ -8788,6 +8788,72 @@ PDF_EXTRACTORS['kalmgu-head-plan-2026-v1'] = kalmgu_plan_2026
 
 
 
+def ncfu_stavropol_budget_2026(body, review):
+    """Read the Stavropol full-time bachelor section of order 868-O."""
+    import pdfplumber
+
+    if (review['university_id'], review['year'], review['level'], review['source_namespace']) != (
+            'miccedu-266', 2026, 'bachelor', 'stavropol-full-time-budget'):
+        raise ValueError('catalog_university_scope_mismatch')
+    campus = 'ФГАОУ ВО «Северо-Кавказский федеральный университет» г. Ставрополь'
+    header = [
+        ['Код направления подготовки', 'Название направления подготовки',
+         'Контрольные цифры приема по образовательным программам бакалавриата за счет бюджетных '
+         'ассигнований на 2026/27 учебный год (очная форма обучения)', '', '', '', '', ''],
+        ['', '', 'Всего', 'из них по очной форме', 'из них:', '', '', ''],
+        ['', '', '', '', 'Отдельная квота', 'Особая квота', 'Целевая квота', 'Общий конкурс'],
+        list('12345678'), ['Всего:', '', '', '', '', '', '', ''],
+        [campus, '', '', '', '', '', '', ''],
+    ]
+    rows = []
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        if len(pdf.pages) != 4 or 'от 15.04.2026 г. № 868-О' not in clean(pdf.pages[0].extract_text()):
+            raise ValueError('catalog_campaign_mismatch')
+        for page in pdf.pages[:3]:
+            tables = page.extract_tables()
+            if len(tables) != 1 or any(len(row) != 8 for row in tables[0]):
+                raise ValueError('catalog_source_structure_changed')
+            rows.extend([clean(cell or '') for cell in row] for row in tables[0])
+    if rows[:len(header)] != header:
+        raise ValueError('catalog_source_structure_changed')
+    branch_rows = [i for i, row in enumerate(rows) if row[0] == 'Пятигорский институт (филиал) СКФУ']
+    if len(branch_rows) != 1:
+        raise ValueError('catalog_university_scope_mismatch')
+
+    records = []
+    for raw_code, title, total, full_time, separate, special, target, general in rows[len(header):branch_rows[0]]:
+        if not raw_code and not any((total, full_time, separate, special, target, general)):
+            if title in ('', 'образование'):
+                continue
+        if raw_code == '44.03.05.' and title.endswith('Начальное образование и дополнительно'):
+            # This title and its continuation straddle two pages.
+            continue
+        if not re.fullmatch(r'\d{2}\.03\.(?!00)\d{2}\.', raw_code) or not title:
+            raise ValueError('catalog_source_structure_changed')
+        if not all(re.fullmatch(r'[0-9]{1,6}', value) for value in (total, full_time, separate, special, general)):
+            raise ValueError('catalog_invalid_places')
+        if target not in ('', '-') and not re.fullmatch(r'[0-9]{1,6}', target):
+            raise ValueError('catalog_invalid_places')
+        code = raw_code.removesuffix('.')
+        budget, full_time_budget, separate, special, general = map(int, (total, full_time, separate, special, general))
+        target = None if target in ('', '-') else int(target)
+        if budget != full_time_budget or budget != general + separate + special + (target or 0):
+            raise ValueError('catalog_invalid_places')
+        totals = dict(budget_total=budget, target_quota=target, special_quota=special,
+                      separate_quota=separate, paid_total=None)
+        record = _record(f'{code}:full-time:{title}', title, code, 'full-time', totals)
+        _attach_place_groups(record, review, code, 'full-time', title,
+                             general=general, target=target, special=special, separate=separate)
+        records.append(record)
+    if not records or [r['source_key'] for r in records] != [s['source_key'] for s in review['selection']]:
+        raise ValueError('catalog_program_identity_ambiguous')
+    return records
+
+
+PDF_EXTRACTORS['ncfu-stavropol-budget-2026-v1'] = ncfu_stavropol_budget_2026
+
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
