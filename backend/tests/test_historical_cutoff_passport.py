@@ -91,7 +91,11 @@ def test_adyg_2023_august_additional_order_keeps_two_complete_groups():
 
 
 def test_nstu_published_scores_reproduce_without_inventing_profile_cutoffs():
-    from scripts.data import build_nstu_cutoffs as nstu
+    spec = importlib.util.spec_from_file_location(
+        "build_nstu_cutoffs", ROOT / "scripts/data/build_nstu_cutoffs.py",
+    )
+    nstu = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(nstu)
 
     original = (nstu.ROOT / f'{nstu.DIGEST}.html').read_bytes()
     report = nstu.extract(original)
