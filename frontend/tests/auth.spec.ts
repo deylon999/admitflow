@@ -472,4 +472,18 @@ test('settings save the notification refresh interval and the open feed applies 
     const before = reads;
     await page.clock.runFor(60_100);
     await expect.poll(() => reads).toBeGreaterThan(before);
+    let dashboardReads = 0;
+    await context.route('**/api/v1/changes?limit=1', route => {
+        dashboardReads++;
+        const items = dashboardReads > 1
+            ? [{ id: 'event-dashboard', title: 'Изменение позиции', createdAt: '2026-11-13T12:05:00Z', seenAt: null }]
+            : [];
+        return route.fulfill({ json: { items, total: items.length, unreadCount: items.length, nextCursor: null } });
+    });
+    const dashboardPreferenceLoaded = page.waitForResponse('**/api/v1/account/profile');
+    await page.goto('/app');
+    await dashboardPreferenceLoaded;
+    await expect.poll(() => dashboardReads).toBe(1);
+    await page.clock.runFor(60_100);
+    await expect(page.getByRole('link', { name: /Непрочитанных уведомлений: 1/ })).toBeVisible();
 });

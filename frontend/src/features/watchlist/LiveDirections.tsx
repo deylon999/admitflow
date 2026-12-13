@@ -1,4 +1,6 @@
 import { ResourceState } from '../../shared/ResourceState';
+import { useAccount } from '../../shared/useAccount';
+import { RefreshNotifications } from './RefreshNotifications';
 import { useResource } from '../../shared/resource';
 import { Action, EmptyMessage, PageTitle, Surface } from '../../shared/UI';
 import { ProfileSummary } from '../profile/ProfileSummary';
@@ -6,9 +8,12 @@ import { events } from './decode';
 import { useSubscriptions } from './useSubscriptions';
 
 function UnreadNotifications() {
-    const { data } = useResource('changes?limit=1', events);
-    if (!data?.unreadCount) return null;
-    return <p><Action variant="outline" to="/app/notifications">Непрочитанных уведомлений: {data.unreadCount} ↗</Action></p>;
+    const account = useAccount();
+    const { data, retry } = useResource('changes?limit=1', events);
+    return <>
+        {account.status === 'authenticated' && <RefreshNotifications key={account.session.account.id} refresh={retry} />}
+        {!!data?.unreadCount && <p><Action variant="outline" to="/app/notifications">Непрочитанных уведомлений: {data.unreadCount} ↗</Action></p>}
+    </>;
 }
 
 export function LiveDirections({ id }: {
