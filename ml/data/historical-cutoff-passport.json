@@ -1,9 +1,9 @@
 {
   "universitiesWithPublishedCutoffEvidence": 5,
-  "distinctUniversityCampaigns": 18,
+  "distinctUniversityCampaigns": 19,
   "universitiesByCampaign": {
     "2020": 1,
-    "2021": 1,
+    "2021": 2,
     "2022": 3,
     "2023": 4,
     "2024": 4,
@@ -21,6 +21,7 @@
     {
       "universityId": "miccedu-1766",
       "campaigns": [
+        2021,
         2022,
         2023,
         2024,
@@ -229,9 +230,10 @@
     },
     {
       "path": "hse-cutoffs/cutoffs.json",
-      "sha256": "deb6a30ab6a6ba17ea58487a97069614bfe378986d26b6bb09a2fdd7eed46376",
+      "sha256": "c75af570f257dafd166db0f2e65aa4fb5a8ef882b06b5de55f6897ce3f55b41c",
       "universityId": "miccedu-1766",
       "campaigns": [
+        2021,
         2022,
         2023,
         2024,
@@ -239,8 +241,8 @@
       ],
       "limitations": [
         "The pages publish programme cutoffs without stable competition group IDs, quota, study form, seat counts or point-in-time publication dates.",
-        "The 2022–2024 pages publish budget cutoffs only.",
-        "Three economy programme rows each in 2022 and 2023 share a score cell and are excluded."
+        "The 2021–2024 pages publish budget cutoffs only.",
+        "Economy programme rows sharing one score cell in the 2021–2023 sources are excluded."
       ]
     },
     {
