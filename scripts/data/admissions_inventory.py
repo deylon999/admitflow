@@ -42,14 +42,35 @@ def choose_links(entry,limit=2):
 def column_kind(label):
     value=' '.join(label.casefold().split())
     if 'снилс' in value:return 'snils'
-    if re.search(r'код.{0,15}(поступ|абитур)|уникальн.{0,20}(номер|код)|идентификатор',value):return 'candidate-code'
-    if re.search(r'сумм.{0,15}балл|балл.{0,15}сумм|конкурсн.{0,15}балл|итого.*балл|total.*score',value):return 'score'
+    if value == 'id профиля епгу' or re.search(r'код.{0,15}(поступ|абитур)|уникальн.{0,20}(номер|код)|идентификатор',value):return 'candidate-code'
+    if value == 'общий балл' or re.search(r'сумм.{0,15}балл|балл.{0,15}сумм|конкурсн.{0,15}балл|итого.*балл|total.*score',value):return 'score'
     if 'согласи' in value:return 'consent'
     if 'оригинал' in value:return 'original-document'
     if 'приоритет' in value:return 'priority'
     if 'зачисл' in value:return 'enrollment'
     if value in ('№','n','п/п','№ п/п','номер','место','rank'):return 'rank'
     return 'other'
+
+
+def inspect_rating_cards(document):
+    evidence = []
+    for table in document.select('.tablelike__table'):
+        header = table.select_one(':scope > .tablelike__table-head > .tablelike__table-row')
+        if header is None:
+            continue
+        headers = [' '.join(cell.get_text(' ', strip=True).casefold().split())
+                   for cell in header.find_all(recursive=False)]
+        kinds = list(map(column_kind, headers))
+        if 'candidate-code' not in kinds or 'score' not in kinds:
+            continue
+        rows = table.select('.rating__card__content > .tablelike__table-row')
+        counts = [len(row.find_all(recursive=False)) for row in rows]
+        digest = hashlib.sha256(json.dumps(headers, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+        evidence.append(dict(headerHash=digest, primaryHeaderHash=digest, columns=kinds, primaryColumns=kinds,
+                             headerCount=len(headers), observedRows=len(rows), populatedRows=counts.count(len(headers)),
+                             hierarchicalHeader=False, cellCounts=sorted(set(counts)),
+                             paginationDetected=bool(table.select('.pagination,.pager,a[rel="next"]')), complete=False))
+    return evidence
 
 
 def inspect_page(body,charset=None):
@@ -85,6 +106,7 @@ def inspect_page(body,charset=None):
             hierarchicalHeader=all(v is not None for v in spans) and any(v>1 for v in spans),
             cellCounts=sorted({len(row.find_all('td',recursive=False)) for row in rows}),
             paginationDetected=bool(doc.select('.pagination,.pager,a[rel="next"]')),complete=False))
+    evidence.extend(inspect_rating_cards(doc))
     return dict(listEvidence=evidence,pageKind='candidate-table' if evidence else 'javascript-shell' if doc.select('#app,#root,#__next,script#__NEXT_DATA__') else 'navigation-or-unknown')
 
 
