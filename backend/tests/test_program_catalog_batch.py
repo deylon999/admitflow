@@ -79,6 +79,7 @@ def test_registry_separates_campaigns_and_rejects_unknown_keys():
         'itmo-programming-2026', 'itmo-robotics-ai-2026', 'itmo-software-engineering-2026',
         'itmo-theoretical-physics-2026', 'itmo-urbanistics-2026', 'itmo-wireless-2026',
         'ivgu-bachelor-full-time-kcp-2026', 'ivgu-bachelor-part-time-kcp-2026', 'ivgu-specialist-full-time-kcp-2026',
+        'kalmgu-bachelor-extramural-plan-2026', 'kalmgu-bachelor-full-time-plan-2026', 'kalmgu-specialist-extramural-plan-2026', 'kalmgu-specialist-full-time-plan-2026',
         'kemsu-bachelor-places-2026', 'kemsu-specialist-places-2026', 'kgasu-bachelor-extramural-kcp-2026',
         'kgasu-bachelor-full-time-kcp-2026', 'kgasu-bachelor-part-time-kcp-2026', 'kgasu-specialist-full-time-kcp-2026',
         'kgsu-bachelor-extramural-plan-2026', 'kgsu-bachelor-full-time-plan-2026', 'kgsu-bachelor-part-time-plan-2026',

@@ -206,6 +206,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'gitis-specialist-places-2026': ('miccedu-1717', 2026),
         'gstou-bachelor-places-2026': ('miccedu-61', 2026),
         'gstou-specialist-places-2026': ('miccedu-61', 2026),
+        'kalmgu-bachelor-extramural-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-bachelor-full-time-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-specialist-extramural-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-specialist-full-time-plan-2026': ('miccedu-92', 2026),
         'kemsu-bachelor-places-2026': ('miccedu-99', 2026),
         'kemsu-specialist-places-2026': ('miccedu-99', 2026),
         'kgasu-bachelor-extramural-kcp-2026': ('miccedu-86', 2026),
@@ -2671,3 +2675,27 @@ def test_tversu_2026_competition_totals(level, form, expected):
             assert sum(g['seats'] for g in row['groups'] if g['funding'] == funding) == row['admission_totals'][funding + '_total']
     with pytest.raises(ValueError, match='catalog_university_scope_mismatch'):
         EXTRACTORS[review['extractor_version']](BeautifulSoup('', 'html.parser'), {**review, 'year': 2027})
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (29, 126, 644, 113, 77, 77, 128)),
+    ('bachelor', 'extramural', (4, 16, 106, 2, 12, 12, 15)),
+    ('specialist', 'full-time', (5, 12, 28, 11, 3, 3, 109)),
+    ('specialist', 'extramural', (2, 2, 0, 0, 0, 0, 100)),
+])
+def test_kalmgu_2026_main_plan_only(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'kalmgu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-92', 2026, level, 'partial')
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota', 'paid_total')
+    groups = [g for row in rows for g in row['groups']]
+    assert (len(rows), len(groups), *(sum(row['admission_totals'][k] or 0 for row in rows) for k in totals)) == expected
+    assert {r['study_form'] for r in rows} == {form}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({g['id'] for g in groups}) == len(groups)
+    assert all(r['code'] != '35.03.07' for r in rows)
+    medicine = [r for r in rows if r['code'] == '31.05.01']
+    if medicine:
+        record, = medicine
+        assert record['admission_totals']['budget_total'] is None
+        assert record['admission_totals']['paid_total'] == 35
