@@ -35,6 +35,11 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: node --test scripts/stop-child.test.mjs
+      - name: Proxy diagnostics omit the request URI
+        working-directory: .
+        run: |
+          docker build --file frontend/Dockerfile --tag admitflow-ci-frontend .
+          bash scripts/qa/check_proxy_logs.sh admitflow-ci-frontend
       - name: Frontend tests
         shell: bash
         run: |
