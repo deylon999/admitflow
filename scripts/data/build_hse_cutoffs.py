@@ -10,6 +10,8 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2] / 'ml/data/hse-cutoffs'
 SOURCES = {
+    2019: '521d32f099d4367bdd5b3a0c34b9e72ee4fa177e714fe01d02fa91361004ce34',
+    2020: 'd4bd6fd41013c3ac784a797b81549b3cc2fea7270989c9b3e30edb2d2bc1bdd8',
     2021: '7eaed946eb55f1578998c11afc1587e85c15dbd193e6a61eee7c7090f8cdf9fe',
     2022: 'ef496eb49b81e124e996847f7b51894586316feaa4a7e18ecb61250bb8588ae6',
     2023: '20f789f53110460e67b6a5234794fd2b28df063ccc4eca19d4192c8363980025',
@@ -39,15 +41,15 @@ def extract(year, body):
     document = BeautifulSoup(body, 'html.parser')
     heading = (f'Проходные баллы на бюджетные места – {year}' if year < 2025 else
                'Проходные баллы на бюджетные и платные места – 2025')
-    if year == 2021:
+    if year <= 2021:
         heading = heading.replace('–', '-')
     if [label(node) for node in document.select('h1')] != [heading]:
         raise ValueError('Unexpected campaign heading')
     headers = ([TITLE, f'Проходной балл-{year}'] if year < 2025 else
                [TITLE, 'Проходной балл на бюджетные места', 'Проходной балл на платные места'])
-    if year == 2021:
+    if year <= 2021:
         headers = [TITLE, 'Проходной балл']
-    shared_cell = {2021: (43, 2), 2022: (44, 3), 2023: (44, 3)}.get(year)
+    shared_cell = {2019: (40, 2), 2020: (43, 2), 2021: (43, 2), 2022: (44, 3), 2023: (44, 3)}.get(year)
     tables = [table for table in document.select('table')
               if [label(cell) for cell in table.select_one('tr').find_all(['td', 'th'], recursive=False)] == headers]
     table, = tables
@@ -96,8 +98,8 @@ def build():
     dataset = dict(universityId='miccedu-1766', campaigns=campaigns, trainingEligibleRows=0,
                    limitations=['The pages publish programme cutoffs without stable competition group IDs, '
                                 'quota, study form, seat counts or point-in-time publication dates.',
-                                'The 2021–2024 pages publish budget cutoffs only.',
-                                'Economy programme rows sharing one score cell in the 2021–2023 sources are excluded.'])
+                                'The 2019–2024 pages publish budget cutoffs only.',
+                                'Economy programme rows sharing one score cell in the 2019–2023 sources are excluded.'])
     return (json.dumps(dataset, ensure_ascii=False, indent=2) + '\n').encode()
 
 

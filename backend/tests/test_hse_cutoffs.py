@@ -18,14 +18,17 @@ def test_hse_cutoffs_rebuild_with_campaign_scope():
     assert dataset['universityId'] == 'miccedu-1766'
     assert dataset['trainingEligibleRows'] == 0
     assert {c['year']: c['coverage'] for c in dataset['campaigns']} == {
+        2019: {'programmes': 43, 'budgetScores': 43, 'contractScores': 0},
+        2020: {'programmes': 44, 'budgetScores': 44, 'contractScores': 0},
         2021: {'programmes': 44, 'budgetScores': 44, 'contractScores': 0},
         2022: {'programmes': 46, 'budgetScores': 45, 'contractScores': 0},
         2023: {'programmes': 46, 'budgetScores': 44, 'contractScores': 0},
         2024: {'programmes': 50, 'budgetScores': 48, 'contractScores': 0},
         2025: {'programmes': 71, 'budgetScores': 45, 'contractScores': 66},
     }
-    for campaign, shared_rows in zip(dataset['campaigns'][:3], ({43, 44}, {44, 45, 46}, {44, 45, 46}), strict=True):
-        assert {row['sourceRow'] for row in campaign['records']}.isdisjoint(shared_rows)
+    shared_rows = {2019: {40, 41}, 2020: {43, 44}, 2021: {43, 44}, 2022: {44, 45, 46}, 2023: {44, 45, 46}}
+    for campaign in dataset['campaigns']:
+        assert {row['sourceRow'] for row in campaign['records']}.isdisjoint(shared_rows.get(campaign['year'], set()))
     for campaign in dataset['campaigns']:
         assert all(row[field] is None for row in campaign['records']
                    for field in ('competitionGroupId', 'quota', 'studyForm', 'seats'))
