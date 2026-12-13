@@ -258,6 +258,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'utmn-specialist-bvo-2026': ('miccedu-302', 2026),
         'uust-bachelor-places-2026': ('miccedu-666669204', 2026),
         'uust-specialist-places-2026': ('miccedu-666669204', 2026),
+        'tversu-bachelor-extramural-plan-2026': ('miccedu-287', 2026),
+        'tversu-bachelor-full-time-plan-2026': ('miccedu-287', 2026),
+        'tversu-bachelor-part-time-plan-2026': ('miccedu-287', 2026),
+        'tversu-specialist-full-time-plan-2026': ('miccedu-287', 2026),
         'udsu-bachelor-places-2026': ('miccedu-303', 2026),
         'udsu-specialist-places-2026': ('miccedu-303', 2026),
         'vstu-bachelor-places-2026': ('miccedu-35', 2026),
@@ -2645,3 +2649,25 @@ def test_sfedu_2026_rostov_reviews(level, form, expected):
     for field, value in (('year', 2027), ('university_id', 'miccedu-1507')):
         with pytest.raises(ValueError, match='catalog_university_scope_mismatch'):
             EXTRACTORS[review['extractor_version']](BeautifulSoup('', 'html.parser'), {**review, field: value})
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (36, 150, 834, 56, 87, 93, 539)),
+    ('bachelor', 'extramural', (8, 14, 90, 0, 0, 0, 161)),
+    ('bachelor', 'part-time', (2, 2, 0, 0, 0, 0, 77)),
+    ('specialist', 'full-time', (4, 16, 128, 1, 12, 12, 22)),
+])
+def test_tversu_2026_competition_totals(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'tversu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level']) == ('miccedu-287', 2026, level)
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota', 'paid_total')
+    groups = [g for row in rows for g in row['groups']]
+    assert (len(rows), len(groups), *(sum(row['admission_totals'][k] for row in rows) for k in totals)) == expected
+    assert {r['study_form'] for r in rows} == {form}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({g['id'] for g in groups}) == len(groups)
+    for row in rows:
+        for funding in ('budget', 'paid'):
+            assert sum(g['seats'] for g in row['groups'] if g['funding'] == funding) == row['admission_totals'][funding + '_total']
+    with pytest.raises(ValueError, match='catalog_university_scope_mismatch'):
+        EXTRACTORS[review['extractor_version']](BeautifulSoup('', 'html.parser'), {**review, 'year': 2027})
