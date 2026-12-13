@@ -185952,6 +185952,1476 @@
       ],
       "document_type": "admission-plan",
       "verification_status": "verified"
+    },
+    {
+      "key": "kubstu-bachelor-full-time-plan-2026",
+      "university_id": "miccedu-108",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "head-plan-full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Кубанский государственный технологический университет\"",
+      "university_url": "http://www.kubstu.ru",
+      "region": "Краснодарский край",
+      "url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "final_url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "fetched_at": "2026-12-13T17:20:03.309168+00:00",
+      "checked_at": "2026-12-13T17:21:45.926768+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "kubstu-head-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "19.03.01:full-time:Биотехнология"
+        },
+        {
+          "source_key": "19.03.02:full-time:Продукты питания из растительного сырья"
+        },
+        {
+          "source_key": "19.03.03:full-time:Продукты питания животного происхождения"
+        },
+        {
+          "source_key": "19.03.04:full-time:Технология продукции и организация общественного питания"
+        },
+        {
+          "source_key": "20.03.01:full-time:Техносферная безопасность"
+        },
+        {
+          "source_key": "43.03.03:full-time:Гостиничное дело"
+        },
+        {
+          "source_key": "13.03.01:full-time:Теплоэнергетика и теплотехника"
+        },
+        {
+          "source_key": "13.03.02:full-time:Электроэнергетика и электротехника"
+        },
+        {
+          "source_key": "18.03.01:full-time:Химическая технология"
+        },
+        {
+          "source_key": "21.03.01:full-time:Нефтегазовое дело"
+        },
+        {
+          "source_key": "09.03.01:full-time:Искусственный интеллект и машинное обучение направление Информатика и вычислительная техника"
+        },
+        {
+          "source_key": "09.03.03:full-time:Прикладная информатика"
+        },
+        {
+          "source_key": "09.03.04:full-time:Программная инженерия"
+        },
+        {
+          "source_key": "10.03.01:full-time:Информационная безопасность"
+        },
+        {
+          "source_key": "27.03.04:full-time:Беспилотные системы направление Управление в технических системах"
+        },
+        {
+          "source_key": "15.03.02:full-time:Проектирование технологических комплексов направление Технологические машины и оборудование"
+        },
+        {
+          "source_key": "15.03.04:full-time:Автоматизация технологических процессов и производств"
+        },
+        {
+          "source_key": "15.03.05:full-time:Конструкторско- технологическое обеспечение машиностроительных производств"
+        },
+        {
+          "source_key": "23.03.01:full-time:Цифровой транспорт и логистика направлениеТехнология транспортных процессов"
+        },
+        {
+          "source_key": "23.03.01:full-time:Транспортная логистика и системный аналитик направление Технология транспортных процессов"
+        },
+        {
+          "source_key": "23.03.03:full-time:Эксплуатация транспортно- технологических машин и комплексов"
+        },
+        {
+          "source_key": "07.03.01:full-time:Архитектура"
+        },
+        {
+          "source_key": "08.03.01:full-time:Строительство"
+        },
+        {
+          "source_key": "21.03.02:full-time:Землеустройство и кадастры"
+        },
+        {
+          "source_key": "38.03.01:full-time:Экономика"
+        },
+        {
+          "source_key": "38.03.02:full-time:Менеджмент"
+        },
+        {
+          "source_key": "38.03.04:full-time:Государственное и муниципальное управление"
+        },
+        {
+          "source_key": "39.03.01:full-time:Социология"
+        },
+        {
+          "source_key": "42.03.01:full-time:Реклама и связи с общественностью"
+        }
+      ],
+      "review_method": "Official 2026 plan linked from https://kubstu.ru/s-42. Cross-check all head rows against the published totals (1134 budget and 2201 paid). Keep the printed category totals and blanks, exclude ten paid full-time 15.03.04 places restricted to Chinese citizens and the Armavir/Novorossiysk branch rows. The target-customer appendix carries no additional counts. The plan does not name separate competitions.",
+      "programs": [
+        {
+          "source_key": "19.03.01:full-time:Биотехнология",
+          "title": "Биотехнология",
+          "code": "19.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.02:full-time:Продукты питания из растительного сырья",
+          "title": "Продукты питания из растительного сырья",
+          "code": "19.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 64,
+            "target_quota": 9,
+            "special_quota": 7,
+            "separate_quota": 7,
+            "paid_total": 21
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.03:full-time:Продукты питания животного происхождения",
+          "title": "Продукты питания животного происхождения",
+          "code": "19.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "target_quota": 7,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": null
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.04:full-time:Технология продукции и организация общественного питания",
+          "title": "Технология продукции и организация общественного питания",
+          "code": "19.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:full-time:Техносферная безопасность",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "target_quota": 3,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": null
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.03:full-time:Гостиничное дело",
+          "title": "Гостиничное дело",
+          "code": "43.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.01:full-time:Теплоэнергетика и теплотехника",
+          "title": "Теплоэнергетика и теплотехника",
+          "code": "13.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 40,
+            "target_quota": 7,
+            "special_quota": 4,
+            "separate_quota": 4,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:full-time:Электроэнергетика и электротехника",
+          "title": "Электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 55,
+            "target_quota": 9,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "18.03.01:full-time:Химическая технология",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 25,
+            "target_quota": 2,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.01:full-time:Нефтегазовое дело",
+          "title": "Нефтегазовое дело",
+          "code": "21.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 75,
+            "target_quota": 4,
+            "special_quota": 8,
+            "separate_quota": 8,
+            "paid_total": 33
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:full-time:Искусственный интеллект и машинное обучение направление Информатика и вычислительная техника",
+          "title": "Искусственный интеллект и машинное обучение направление Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 27,
+            "target_quota": 3,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 33
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:full-time:Прикладная информатика",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "target_quota": 1,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:full-time:Программная инженерия",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 40,
+            "target_quota": null,
+            "special_quota": 4,
+            "separate_quota": 4,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.03.01:full-time:Информационная безопасность",
+          "title": "Информационная безопасность",
+          "code": "10.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 60,
+            "target_quota": 15,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "27.03.04:full-time:Беспилотные системы направление Управление в технических системах",
+          "title": "Беспилотные системы направление Управление в технических системах",
+          "code": "27.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 18,
+            "target_quota": null,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.02:full-time:Проектирование технологических комплексов направление Технологические машины и оборудование",
+          "title": "Проектирование технологических комплексов направление Технологические машины и оборудование",
+          "code": "15.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 28,
+            "target_quota": 6,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:full-time:Автоматизация технологических процессов и производств",
+          "title": "Автоматизация технологических процессов и производств",
+          "code": "15.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 29,
+            "target_quota": 10,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:full-time:Конструкторско- технологическое обеспечение машиностроительных производств",
+          "title": "Конструкторско- технологическое обеспечение машиностроительных производств",
+          "code": "15.03.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 28,
+            "target_quota": 3,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 6
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:full-time:Цифровой транспорт и логистика направлениеТехнология транспортных процессов",
+          "title": "Цифровой транспорт и логистика направлениеТехнология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 53,
+            "target_quota": 1,
+            "special_quota": 6,
+            "separate_quota": 6,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:full-time:Транспортная логистика и системный аналитик направление Технология транспортных процессов",
+          "title": "Транспортная логистика и системный аналитик направление Технология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:full-time:Эксплуатация транспортно- технологических машин и комплексов",
+          "title": "Эксплуатация транспортно- технологических машин и комплексов",
+          "code": "23.03.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "target_quota": 1,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 10
+          },
+          "groups": []
+        },
+        {
+          "source_key": "07.03.01:full-time:Архитектура",
+          "title": "Архитектура",
+          "code": "07.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:full-time:Строительство",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 130,
+            "target_quota": 11,
+            "special_quota": 13,
+            "separate_quota": 13,
+            "paid_total": 63
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.02:full-time:Землеустройство и кадастры",
+          "title": "Землеустройство и кадастры",
+          "code": "21.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 25,
+            "target_quota": 1,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 13
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:full-time:Экономика",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 3,
+            "target_quota": 1,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 70
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:full-time:Менеджмент",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 8,
+            "target_quota": null,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 19
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.04:full-time:Государственное и муниципальное управление",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 2,
+            "target_quota": null,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.01:full-time:Социология",
+          "title": "Социология",
+          "code": "39.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 24,
+            "target_quota": null,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 76
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.01:full-time:Реклама и связи с общественностью",
+          "title": "Реклама и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 50
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kubstu-bachelor-extramural-plan-2026",
+      "university_id": "miccedu-108",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "head-plan-extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Кубанский государственный технологический университет\"",
+      "university_url": "http://www.kubstu.ru",
+      "region": "Краснодарский край",
+      "url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "final_url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "fetched_at": "2026-12-13T17:20:03.309168+00:00",
+      "checked_at": "2026-12-13T17:21:46.948618+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "kubstu-head-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "19.03.02:extramural:Продукты питания из растительного сырья"
+        },
+        {
+          "source_key": "19.03.04:extramural:Технология продукции и организация общественного питания"
+        },
+        {
+          "source_key": "20.03.01:extramural:Техносферная безопасность"
+        },
+        {
+          "source_key": "43.03.03:extramural:Гостиничное дело"
+        },
+        {
+          "source_key": "13.03.01:extramural:Теплоэнергетика и теплотехника"
+        },
+        {
+          "source_key": "13.03.02:extramural:Электроэнергетика и электротехника"
+        },
+        {
+          "source_key": "18.03.01:extramural:Химическая технология"
+        },
+        {
+          "source_key": "09.03.01:extramural:Искусственный интеллект и машинное обучение направление Информатика и вычислительная техника"
+        },
+        {
+          "source_key": "09.03.03:extramural:Прикладная информатика"
+        },
+        {
+          "source_key": "09.03.04:extramural:Программная инженерия"
+        },
+        {
+          "source_key": "15.03.02:extramural:Проектирование технологических комплексов направление Технологические машины и оборудование"
+        },
+        {
+          "source_key": "15.03.04:extramural:Автоматизация технологических процессов и производств"
+        },
+        {
+          "source_key": "15.03.05:extramural:Конструкторско- технологическое обеспечение машиностроительных производств"
+        },
+        {
+          "source_key": "23.03.01:extramural:Цифровой транспорт и логистика направлениеТехнология транспортных процессов"
+        },
+        {
+          "source_key": "23.03.03:extramural:Эксплуатация транспортно- технологических машин и комплексов"
+        },
+        {
+          "source_key": "21.03.02:extramural:Землеустройство и кадастры"
+        },
+        {
+          "source_key": "39.03.01:extramural:Социология"
+        },
+        {
+          "source_key": "42.03.01:extramural:Реклама и связи с общественностью"
+        }
+      ],
+      "review_method": "Official 2026 plan linked from https://kubstu.ru/s-42. Cross-check all head rows against the published totals (1134 budget and 2201 paid). Keep the printed category totals and blanks, exclude ten paid full-time 15.03.04 places restricted to Chinese citizens and the Armavir/Novorossiysk branch rows. The target-customer appendix carries no additional counts. The plan does not name separate competitions.",
+      "programs": [
+        {
+          "source_key": "19.03.02:extramural:Продукты питания из растительного сырья",
+          "title": "Продукты питания из растительного сырья",
+          "code": "19.03.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "target_quota": null,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "19.03.04:extramural:Технология продукции и организация общественного питания",
+          "title": "Технология продукции и организация общественного питания",
+          "code": "19.03.04",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "20.03.01:extramural:Техносферная безопасность",
+          "title": "Техносферная безопасность",
+          "code": "20.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "43.03.03:extramural:Гостиничное дело",
+          "title": "Гостиничное дело",
+          "code": "43.03.03",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 45
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.01:extramural:Теплоэнергетика и теплотехника",
+          "title": "Теплоэнергетика и теплотехника",
+          "code": "13.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "13.03.02:extramural:Электроэнергетика и электротехника",
+          "title": "Электроэнергетика и электротехника",
+          "code": "13.03.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 30,
+            "target_quota": 4,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "18.03.01:extramural:Химическая технология",
+          "title": "Химическая технология",
+          "code": "18.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 9,
+            "target_quota": null,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.01:extramural:Искусственный интеллект и машинное обучение направление Информатика и вычислительная техника",
+          "title": "Искусственный интеллект и машинное обучение направление Информатика и вычислительная техника",
+          "code": "09.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "target_quota": 1,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.03:extramural:Прикладная информатика",
+          "title": "Прикладная информатика",
+          "code": "09.03.03",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "target_quota": null,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "09.03.04:extramural:Программная инженерия",
+          "title": "Программная инженерия",
+          "code": "09.03.04",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 10,
+            "target_quota": null,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 60
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.02:extramural:Проектирование технологических комплексов направление Технологические машины и оборудование",
+          "title": "Проектирование технологических комплексов направление Технологические машины и оборудование",
+          "code": "15.03.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.04:extramural:Автоматизация технологических процессов и производств",
+          "title": "Автоматизация технологических процессов и производств",
+          "code": "15.03.04",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 11,
+            "target_quota": 4,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "paid_total": 50
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.03.05:extramural:Конструкторско- технологическое обеспечение машиностроительных производств",
+          "title": "Конструкторско- технологическое обеспечение машиностроительных производств",
+          "code": "15.03.05",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 20
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.01:extramural:Цифровой транспорт и логистика направлениеТехнология транспортных процессов",
+          "title": "Цифровой транспорт и логистика направлениеТехнология транспортных процессов",
+          "code": "23.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.03.03:extramural:Эксплуатация транспортно- технологических машин и комплексов",
+          "title": "Эксплуатация транспортно- технологических машин и комплексов",
+          "code": "23.03.03",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 40
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.02:extramural:Землеустройство и кадастры",
+          "title": "Землеустройство и кадастры",
+          "code": "21.03.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 15,
+            "target_quota": null,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "paid_total": 101
+          },
+          "groups": []
+        },
+        {
+          "source_key": "39.03.01:extramural:Социология",
+          "title": "Социология",
+          "code": "39.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 25,
+            "target_quota": null,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "42.03.01:extramural:Реклама и связи с общественностью",
+          "title": "Реклама и связи с общественностью",
+          "code": "42.03.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 30
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kubstu-bachelor-part-time-plan-2026",
+      "university_id": "miccedu-108",
+      "year": 2026,
+      "level": "bachelor",
+      "source_namespace": "head-plan-part-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Кубанский государственный технологический университет\"",
+      "university_url": "http://www.kubstu.ru",
+      "region": "Краснодарский край",
+      "url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "final_url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "fetched_at": "2026-12-13T17:20:03.309168+00:00",
+      "checked_at": "2026-12-13T17:21:48.350598+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "kubstu-head-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "38.03.07:part-time:Продуктология и экспертиза товаров направление Товароведение"
+        },
+        {
+          "source_key": "21.03.01:part-time:Нефтегазовое дело"
+        },
+        {
+          "source_key": "08.03.01:part-time:Строительство"
+        },
+        {
+          "source_key": "38.03.01:part-time:Экономика"
+        },
+        {
+          "source_key": "38.03.02:part-time:Менеджмент"
+        },
+        {
+          "source_key": "38.03.04:part-time:Государственное и муниципальное управление"
+        }
+      ],
+      "review_method": "Official 2026 plan linked from https://kubstu.ru/s-42. Cross-check all head rows against the published totals (1134 budget and 2201 paid). Keep the printed category totals and blanks, exclude ten paid full-time 15.03.04 places restricted to Chinese citizens and the Armavir/Novorossiysk branch rows. The target-customer appendix carries no additional counts. The plan does not name separate competitions.",
+      "programs": [
+        {
+          "source_key": "38.03.07:part-time:Продуктология и экспертиза товаров направление Товароведение",
+          "title": "Продуктология и экспертиза товаров направление Товароведение",
+          "code": "38.03.07",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.03.01:part-time:Нефтегазовое дело",
+          "title": "Нефтегазовое дело",
+          "code": "21.03.01",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 11,
+            "target_quota": null,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "paid_total": null
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.03.01:part-time:Строительство",
+          "title": "Строительство",
+          "code": "08.03.01",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 230
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.01:part-time:Экономика",
+          "title": "Экономика",
+          "code": "38.03.01",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.02:part-time:Менеджмент",
+          "title": "Менеджмент",
+          "code": "38.03.02",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.03.04:part-time:Государственное и муниципальное управление",
+          "title": "Государственное и муниципальное управление",
+          "code": "38.03.04",
+          "study_form": "part-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 30
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kubstu-specialist-full-time-plan-2026",
+      "university_id": "miccedu-108",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "head-plan-full-time",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Кубанский государственный технологический университет\"",
+      "university_url": "http://www.kubstu.ru",
+      "region": "Краснодарский край",
+      "url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "final_url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "fetched_at": "2026-12-13T17:20:03.309168+00:00",
+      "checked_at": "2026-12-13T17:21:49.345938+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "kubstu-head-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "21.05.06:full-time:Нефтегазовые техника и технологии"
+        },
+        {
+          "source_key": "10.05.01:full-time:Компьютерная безопасность"
+        },
+        {
+          "source_key": "10.05.03:full-time:Информационная безопасность автоматизированных систем"
+        },
+        {
+          "source_key": "10.05.05:full-time:Безопасность информационных технологий в правоохранительной сфере"
+        },
+        {
+          "source_key": "15.05.01:full-time:Проектирование технологических машин и комплексов"
+        },
+        {
+          "source_key": "16.05.01:full-time:Специальные системы жизнеобеспечения"
+        },
+        {
+          "source_key": "23.05.01:full-time:Наземные транспортно- технологические средства"
+        },
+        {
+          "source_key": "08.05.01:full-time:Строительство уникальных зданий и сооружений"
+        },
+        {
+          "source_key": "38.05.01:full-time:Экономическая безопасность"
+        },
+        {
+          "source_key": "38.05.02:full-time:Таможенное дело"
+        }
+      ],
+      "review_method": "Official 2026 plan linked from https://kubstu.ru/s-42. Cross-check all head rows against the published totals (1134 budget and 2201 paid). Keep the printed category totals and blanks, exclude ten paid full-time 15.03.04 places restricted to Chinese citizens and the Armavir/Novorossiysk branch rows. The target-customer appendix carries no additional counts. The plan does not name separate competitions.",
+      "programs": [
+        {
+          "source_key": "21.05.06:full-time:Нефтегазовые техника и технологии",
+          "title": "Нефтегазовые техника и технологии",
+          "code": "21.05.06",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 6,
+            "target_quota": 2,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 12
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.01:full-time:Компьютерная безопасность",
+          "title": "Компьютерная безопасность",
+          "code": "10.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 22,
+            "target_quota": 5,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.03:full-time:Информационная безопасность автоматизированных систем",
+          "title": "Информационная безопасность автоматизированных систем",
+          "code": "10.05.03",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 21,
+            "target_quota": 9,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 35
+          },
+          "groups": []
+        },
+        {
+          "source_key": "10.05.05:full-time:Безопасность информационных технологий в правоохранительной сфере",
+          "title": "Безопасность информационных технологий в правоохранительной сфере",
+          "code": "10.05.05",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 19,
+            "target_quota": null,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "15.05.01:full-time:Проектирование технологических машин и комплексов",
+          "title": "Проектирование технологических машин и комплексов",
+          "code": "15.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 5
+          },
+          "groups": []
+        },
+        {
+          "source_key": "16.05.01:full-time:Специальные системы жизнеобеспечения",
+          "title": "Специальные системы жизнеобеспечения",
+          "code": "16.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 24,
+            "target_quota": null,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 1
+          },
+          "groups": []
+        },
+        {
+          "source_key": "23.05.01:full-time:Наземные транспортно- технологические средства",
+          "title": "Наземные транспортно- технологические средства",
+          "code": "23.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 25,
+            "target_quota": null,
+            "special_quota": 3,
+            "separate_quota": 3,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "08.05.01:full-time:Строительство уникальных зданий и сооружений",
+          "title": "Строительство уникальных зданий и сооружений",
+          "code": "08.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 17,
+            "target_quota": null,
+            "special_quota": 2,
+            "separate_quota": 2,
+            "paid_total": 43
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:full-time:Экономическая безопасность",
+          "title": "Экономическая безопасность",
+          "code": "38.05.01",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:full-time:Таможенное дело",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "full-time",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 30
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
+    },
+    {
+      "key": "kubstu-specialist-extramural-plan-2026",
+      "university_id": "miccedu-108",
+      "year": 2026,
+      "level": "specialist",
+      "source_namespace": "head-plan-extramural",
+      "university_name": "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Кубанский государственный технологический университет\"",
+      "university_url": "http://www.kubstu.ru",
+      "region": "Краснодарский край",
+      "url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "final_url": "https://kubstu.ru/data/struct/0042/%D0%9F%D0%BB%D0%B0%D0%BD%20%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0%20%20%D0%91%D0%90%D0%9A%20%D0%A1%D0%9F%D0%95%D0%A6%202026.pdf?cu5uqs",
+      "original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "fetched_at": "2026-12-13T17:20:03.309168+00:00",
+      "checked_at": "2026-12-13T17:21:50.467047+00:00",
+      "publication_date": null,
+      "content_type": "application/pdf",
+      "extractor_version": "kubstu-head-plan-2026-v1",
+      "completeness": "partial",
+      "selection": [
+        {
+          "source_key": "23.05.01:extramural:Наземные транспортно- технологические средства"
+        },
+        {
+          "source_key": "21.05.01:extramural:Прикладная геодезия"
+        },
+        {
+          "source_key": "38.05.01:extramural:Экономическая безопасность"
+        },
+        {
+          "source_key": "38.05.02:extramural:Таможенное дело"
+        }
+      ],
+      "review_method": "Official 2026 plan linked from https://kubstu.ru/s-42. Cross-check all head rows against the published totals (1134 budget and 2201 paid). Keep the printed category totals and blanks, exclude ten paid full-time 15.03.04 places restricted to Chinese citizens and the Armavir/Novorossiysk branch rows. The target-customer appendix carries no additional counts. The plan does not name separate competitions.",
+      "programs": [
+        {
+          "source_key": "23.05.01:extramural:Наземные транспортно- технологические средства",
+          "title": "Наземные транспортно- технологические средства",
+          "code": "23.05.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": 5,
+            "target_quota": null,
+            "special_quota": 1,
+            "separate_quota": 1,
+            "paid_total": 15
+          },
+          "groups": []
+        },
+        {
+          "source_key": "21.05.01:extramural:Прикладная геодезия",
+          "title": "Прикладная геодезия",
+          "code": "21.05.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 25
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.01:extramural:Экономическая безопасность",
+          "title": "Экономическая безопасность",
+          "code": "38.05.01",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 30
+          },
+          "groups": []
+        },
+        {
+          "source_key": "38.05.02:extramural:Таможенное дело",
+          "title": "Таможенное дело",
+          "code": "38.05.02",
+          "study_form": "extramural",
+          "funding": null,
+          "category": null,
+          "seats": null,
+          "admission_totals": {
+            "budget_total": null,
+            "target_quota": null,
+            "special_quota": null,
+            "separate_quota": null,
+            "paid_total": 20
+          },
+          "groups": []
+        }
+      ],
+      "document_type": "admission-plan",
+      "verification_status": "verified"
     }
   ]
 }

@@ -8854,6 +8854,80 @@ PDF_EXTRACTORS['ncfu-stavropol-budget-2026-v1'] = ncfu_stavropol_budget_2026
 
 
 
+def kubstu_head_plan_2026(body, review):
+    """Read programme/form totals and verify the published head-campus totals."""
+    import pdfplumber
+
+    levels = {'bachelor': '03', 'specialist': '05'}
+    if (review['university_id'], review['year']) != ('miccedu-108', 2026) or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    form = review['source_namespace'].removeprefix('head-plan-')
+    forms = {'full-time': 0, 'part-time': 6, 'extramural': 12}
+    if form not in forms:
+        raise ValueError('catalog_university_scope_mismatch')
+    rows = []
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        if len(pdf.pages) != 3 or (
+                'ПЛАН ПРИЕМА НА ОБУЧЕНИЕ ПО ПРОГРАММАМ БАКАЛАВРИАТА И СПЕЦИАЛИТЕТА в КубГТУ в 2026 году'
+                not in clean(pdf.pages[0].extract_text())):
+            raise ValueError('catalog_campaign_mismatch')
+        for page in pdf.pages[:2]:
+            tables = page.extract_tables()
+            if len(tables) != 1 or len(tables[0]) < 6 or any(len(row) != 22 for row in tables[0]):
+                raise ValueError('catalog_source_structure_changed')
+            table = [[clean(value or '') for value in row] for row in tables[0]]
+            for offset, heading, total in ((3, 'Очная форма обучения (ОФО)', 'ИТОГО по ОФО'),
+                                           (9, 'Очно-заочная (ОЗФО)', 'ИТОГО по ОЗФО'),
+                                           (15, 'Заочная форма обучения (ЗФО)', 'ИТОГО по ЗФО')):
+                # These literals include the table engine's order for rotated column labels.
+                if (table[0][3] != 'Количество мест' or table[1][offset] != heading or
+                        table[2][offset] != 'Бюджет' or table[3][offset] != 'О ГЕ С В' or
+                        table[3][offset + 5] != total or
+                        table[4][offset + 1:offset + 4] !=
+                        ['.л ато ед то в к', 'я аб ато о со в к', '.зи я ав ато л атед ел в ец к']):
+                    raise ValueError('catalog_source_structure_changed')
+            rows.extend(table[5:])
+    cut = [i for i, row in enumerate(rows) if row[0] == 'ИТОГО ПО ГОЛОВНОМУ ВУЗУ:']
+    if len(cut) != 1 or rows[cut[0] + 1][0] != 'ФИЛИАЛЫ УНИВЕРСИТЕТА':
+        raise ValueError('catalog_university_scope_mismatch')
+
+    records = []
+    subtotals = Counter()
+    for _, code, title, *places in rows[:cut[0]]:
+        if code == 'ИТОГО:':
+            continue
+        if not re.fullmatch(r'\d{2}\.0[35]\.(?!00)\d{2}', code) or not title:
+            raise ValueError('catalog_source_structure_changed')
+        if not all(not value or re.fullmatch(r'[0-9]{1,6}', value) for value in places):
+            raise ValueError('catalog_invalid_places')
+        totals = [int(value) if value else None for value in places]
+        for offset in forms.values():
+            budget, separate, special, target, paid, total = totals[offset:offset + 6]
+            if ((budget or 0) + (paid or 0) != (total or 0) or
+                    sum(value or 0 for value in (separate, special, target)) > (budget or 0)):
+                raise ValueError('catalog_invalid_places')
+        if sum(totals[i] or 0 for i in (5, 11, 17)) != totals[-1]:
+            raise ValueError('catalog_invalid_places')
+        subtotals.update({i: value for i, value in enumerate(totals) if value is not None})
+        if code[3:5] != levels[review['level']] or title.endswith('(для граждан КНР)'):
+            continue
+        offset = forms[form]
+        budget, separate, special, target, paid, total = totals[offset:offset + 6]
+        if total is not None:
+            admissions = dict(budget_total=budget, target_quota=target, special_quota=special,
+                              separate_quota=separate, paid_total=paid)
+            records.append(_record(f'{code}:{form}:{title}', title, code, form, admissions))
+    if [subtotals[i] for i in range(19)] != [int(value or 0) for value in rows[cut[0]][3:]]:
+        raise ValueError('catalog_invalid_places')
+    if not records or [r['source_key'] for r in records] != [s['source_key'] for s in review['selection']]:
+        raise ValueError('catalog_program_identity_ambiguous')
+    return records
+
+
+PDF_EXTRACTORS['kubstu-head-plan-2026-v1'] = kubstu_head_plan_2026
+
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')

@@ -377,6 +377,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'togu-specialist-full-time-places-2026': ('miccedu-288', 2026),
         'vyatka-bachelor-full-time-kcp-2026': ('miccedu-50', 2026),
         'vyatka-specialist-full-time-kcp-2026': ('miccedu-50', 2026),
+        'kubstu-bachelor-extramural-plan-2026': ('miccedu-108', 2026),
+        'kubstu-bachelor-full-time-plan-2026': ('miccedu-108', 2026),
+        'kubstu-bachelor-part-time-plan-2026': ('miccedu-108', 2026),
+        'kubstu-specialist-extramural-plan-2026': ('miccedu-108', 2026),
+        'kubstu-specialist-full-time-plan-2026': ('miccedu-108', 2026),
         'kursk-bachelor-plan-2026': ('miccedu-114', 2026),
         'kursk-specialist-plan-2026': ('miccedu-114', 2026),
         'khakassia-bachelor-plan-2026': ('miccedu-322', 2026),
@@ -2716,3 +2721,22 @@ def test_ncfu_2026_uses_only_stavropol_full_time_budget_rows():
     assert all(r['admission_totals']['paid_total'] is None for r in rows)
     assert any(r['admission_totals']['target_quota'] is None for r in rows)
     assert sum(g['seats'] for g in groups) == 1626
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (29, 854, 94, 92, 92, 824)),
+    ('bachelor', 'extramural', (18, 130, 9, 15, 15, 716)),
+    ('bachelor', 'part-time', (6, 11, 0, 2, 2, 340)),
+    ('specialist', 'full-time', (10, 134, 16, 17, 17, 221)),
+    ('specialist', 'extramural', (4, 5, 0, 1, 1, 90)),
+])
+def test_kubstu_2026_reconciles_head_plan_by_level_and_form(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'kubstu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-108', 2026, level, 'partial')
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota', 'paid_total')
+    assert (len(rows), *(sum(row['admission_totals'][k] or 0 for row in rows) for k in totals)) == expected
+    assert {r['study_form'] for r in rows} == {form}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({r['source_key'] for r in rows}) == len(rows)
+    assert all(not r['groups'] and 'граждан КНР' not in r['title'] for r in rows)
