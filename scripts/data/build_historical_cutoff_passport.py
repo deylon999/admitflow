@@ -25,6 +25,7 @@ INPUTS = (
     'kbsu-cutoffs/passport.json',
     'kbsu-cutoffs/seats-and-cutoffs-2020.json',
     'kbsu-cutoffs/cutoffs-2024.json',
+    'nstu-cutoffs/cutoffs.json',
     'omgpu-cutoffs/cutoffs.json',
     'rudn-cutoffs/cutoffs.json',
 )

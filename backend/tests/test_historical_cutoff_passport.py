@@ -14,10 +14,10 @@ def test_passport_counts_unique_university_campaigns_and_pins_evidence():
     rebuilt = passport.build()
     assert rebuilt == (passport.ROOT / 'historical-cutoff-passport.json').read_bytes()
     report = json.loads(rebuilt)
-    assert report['universitiesWithPublishedCutoffEvidence'] == 5
-    assert report['distinctUniversityCampaigns'] == 21
+    assert report['universitiesWithPublishedCutoffEvidence'] == 6
+    assert report['distinctUniversityCampaigns'] == 22
     assert report['verifiedTrainingGroups'] == 0
-    assert sum(report['universitiesByCampaign'].values()) == 21
+    assert sum(report['universitiesByCampaign'].values()) == 22
     for artifact in report['inputs']:
         assert sha256((passport.ROOT / artifact['path']).read_bytes()).hexdigest() == artifact['sha256']
 
@@ -88,3 +88,14 @@ def test_adyg_2023_august_additional_order_keeps_two_complete_groups():
     assert order['orderDate'] == '2023-08-14'
     assert order['coverage'] == {'groups': 2, 'enrolled': 2, 'groupsWithTruncatedNames': 1}
     assert [row['minimumEnrolledScore'] for row in order['records']] == [154, 231]
+
+
+def test_nstu_published_scores_reproduce_without_inventing_profile_cutoffs():
+    from scripts.data import build_nstu_cutoffs as nstu
+
+    original = (nstu.ROOT / f'{nstu.DIGEST}.html').read_bytes()
+    report = nstu.extract(original)
+    assert report == json.loads((nstu.ROOT / 'cutoffs.json').read_bytes())
+    assert report['coverage']['publishedCutoffs'] == {'budget': 81, 'contract': 96}
+    assert len(report['records']) == 98
+    assert all('cutoffs' not in profile for row in report['records'] for profile in row['profiles'])

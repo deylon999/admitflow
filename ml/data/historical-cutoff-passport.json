@@ -1,6 +1,6 @@
 {
-  "universitiesWithPublishedCutoffEvidence": 5,
-  "distinctUniversityCampaigns": 21,
+  "universitiesWithPublishedCutoffEvidence": 6,
+  "distinctUniversityCampaigns": 22,
   "universitiesByCampaign": {
     "2019": 1,
     "2020": 2,
@@ -8,7 +8,7 @@
     "2022": 3,
     "2023": 4,
     "2024": 4,
-    "2025": 3,
+    "2025": 4,
     "2026": 2
   },
   "universities": [
@@ -28,6 +28,12 @@
         2022,
         2023,
         2024,
+        2025
+      ]
+    },
+    {
+      "universityId": "miccedu-177",
+      "campaigns": [
         2025
       ]
     },
@@ -290,6 +296,18 @@
       "limitations": [
         "Profiles use the explicit programme-code cell or the verified coordinates of an open-border continuation.",
         "The table does not give competition-group IDs or point-in-time release dates."
+      ]
+    },
+    {
+      "path": "nstu-cutoffs/cutoffs.json",
+      "sha256": "785e9f950b07c1d4ec0aa0614070b047d081b8c40bad90ea0985be3f9a1daab8",
+      "universityId": "miccedu-177",
+      "campaigns": [
+        2025
+      ],
+      "limitations": [
+        "Scores are reported for an entire source row including any listed profiles.",
+        "Group IDs, quota breakdown and point-in-time publication dates are absent."
       ]
     },
     {
