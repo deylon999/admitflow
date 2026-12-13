@@ -69,3 +69,12 @@ def test_rating_cards_report_only_shape_and_populated_rows():
     assert table['publishedBudgetSeats'] == 12
     assert table['observedCardsBySection'] == {'general': 1}
     assert 'TEST-PRIVATE' not in str(result)
+
+
+def test_data_cell_header_is_not_counted_as_an_applicant():
+    body = ('<table><tr><td>Уникальный код</td><td>Сумма баллов</td></tr>'
+            '<tr><td>TEST-PRIVATE</td><td>250</td></tr></table>').encode()
+    table, = inventory.inspect_page(body)['listEvidence']
+    assert table['observedRows'] == table['populatedRows'] == 1
+    assert table['primaryColumns'] == ['candidate-code', 'score']
+    assert 'TEST-PRIVATE' not in str(table)

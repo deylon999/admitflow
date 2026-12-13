@@ -107,17 +107,21 @@ def inspect_page(body,charset=None):
     doc=BeautifulSoup(text,'html.parser');evidence=[]
     for table in doc.select('table')[:100]:
         header_cells=[cell for cell in table.select('th') if cell.find_parent('table') is table]
+        rows = [row for row in table.select('tr') if row.find_parent('table') is table
+                and row.find_all('td', recursive=False)]
+        if not header_cells and rows:
+            header_cells = rows.pop(0).find_all('td', recursive=False)
         headers=[' '.join(cell.get_text(' ',strip=True).casefold().split()) for cell in header_cells]
         if not headers:continue
         kinds=[column_kind(label) for label in headers]
         if not {'candidate-code','snils'}.intersection(kinds) or 'score' not in kinds:continue
-        rows=[row for row in table.select('tr') if row.find_parent('table') is table and row.find_all('td',recursive=False)]
         populated_rows = sum(
             sum(bool(cell.get_text(' ', strip=True)) for cell in row.find_all('td', recursive=False)) >= 2
             for row in rows
         )
         first_header=header_cells[0].find_parent('tr')
-        primary=[' '.join(cell.get_text(' ',strip=True).casefold().split()) for cell in first_header.find_all('th',recursive=False)]
+        primary=[' '.join(cell.get_text(' ',strip=True).casefold().split())
+                 for cell in first_header.find_all(header_cells[0].name, recursive=False)]
         spans=[]
         for cell in header_cells:
             for key in ('rowspan','colspan'):
