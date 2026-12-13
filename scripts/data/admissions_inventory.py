@@ -66,10 +66,34 @@ def inspect_rating_cards(document):
         rows = table.select('.rating__card__content > .tablelike__table-row')
         counts = [len(row.find_all(recursive=False)) for row in rows]
         digest = hashlib.sha256(json.dumps(headers, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+        sections = Counter()
+        body = table.select_one(':scope > .tablelike__table-body.rating')
+        if body is not None:
+            categories = {'Целевой набор': 'target', 'Отдельная квота, БПВИ': 'separate-no-exams',
+                          'Отдельная квота': 'separate', 'Особая квота': 'special',
+                          'На общих основаниях': 'general'}
+            section = 'unlabelled'
+            for child in body.find_all(recursive=False):
+                classes = child.get('class', ())
+                if 'rating__table-subheader' in classes:
+                    section = categories.get(child.get_text(' ', strip=True), 'unknown')
+                    sections[section] += 0
+                elif 'rating__card' in classes:
+                    sections[section] += 1
+        seats = []
+        for sibling in table.find_previous_siblings('div'):
+            match = re.fullmatch(
+                r'Количество бюджетных мест в конкурсной группе по всем условиям поступления: ([0-9]+)',
+                sibling.get_text(' ', strip=True),
+            )
+            if match:
+                seats.append(int(match[1]))
         evidence.append(dict(headerHash=digest, primaryHeaderHash=digest, columns=kinds, primaryColumns=kinds,
                              headerCount=len(headers), observedRows=len(rows), populatedRows=counts.count(len(headers)),
                              hierarchicalHeader=False, cellCounts=sorted(set(counts)),
-                             paginationDetected=bool(table.select('.pagination,.pager,a[rel="next"]')), complete=False))
+                             paginationDetected=bool(table.select('.pagination,.pager,a[rel="next"]')),
+                             observedCardsBySection=dict(sections),
+                             publishedBudgetSeats=seats[0] if len(seats) == 1 else None, complete=False))
     return evidence
 
 

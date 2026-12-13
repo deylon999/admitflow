@@ -48,16 +48,24 @@ def test_loading_placeholder_does_not_count_as_a_candidate_entry():
 
 def test_rating_cards_report_only_shape_and_populated_rows():
     body = '''
+<div>Количество бюджетных мест в конкурсной группе по всем условиям поступления: 12</div>
 <div class="tablelike__table">
   <div class="tablelike__table-head"><div class="tablelike__table-row">
     <div>ID профиля ЕПГУ</div>
     <div>Общий балл</div>
   </div></div>
-  <div class="rating__card__content"><div class="tablelike__table-row"><div>TEST-PRIVATE</div><div>250</div></div></div>
+  <div class="tablelike__table-body rating">
+    <div class="rating__table-subheader">На общих основаниях</div>
+    <div class="rating__card"><div class="rating__card__content">
+      <div class="tablelike__table-row"><div>TEST-PRIVATE</div><div>250</div></div>
+    </div></div>
+  </div>
 </div>
 '''.encode()
     result = inventory.inspect_page(body)
     table, = result['listEvidence']
     assert table['columns'] == ['candidate-code', 'score']
     assert table['populatedRows'] == 1 and not table['complete']
+    assert table['publishedBudgetSeats'] == 12
+    assert table['observedCardsBySection'] == {'general': 1}
     assert 'TEST-PRIVATE' not in str(result)
