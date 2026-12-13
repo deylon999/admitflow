@@ -12060,3 +12060,160 @@ def load_reviews():
             or len({(r['university_id'], r['year'], r['level'], r['source_namespace']) for r in data['sources']}) != len(data['sources'])):
         raise ValueError('catalog_duplicate_review_scope')
     return data['sources']
+
+
+def tversu_head_plan_2026(doc, review):
+    """Preserve the official competition direction when profiles share all places."""
+    if (review['university_id'], review['year']) != ('miccedu-287', 2026):
+        raise ValueError('catalog_university_scope_mismatch')
+    if not any(clean(link.get_text(' ', strip=True)) == 'Приемная кампания на 2026/2027 учебный год'
+               for link in doc.select('a[href]')):
+        raise ValueError('catalog_campaign_mismatch')
+    heading, segment = {'bachelor': ('Бакалавриат', '03'), 'specialist': ('Специалитет', '05')}[review['level']]
+    plan = doc.select_one('#plan_priema')
+    if not plan or not any('знак "-" означает, что по данному условию поступления прием не ведется'
+                           == clean(note.get_text(' ', strip=True)) for note in plan.select('small')):
+        raise ValueError('catalog_source_structure_changed')
+
+    def cells(row):
+        return row.find_all(['td', 'th'], recursive=False)
+
+    def label(cell):
+        return clean(cell.get_text(' ', strip=True))
+
+    tables = [t for t in plan.select('table[id="priem_kol_mest_table"]')
+              if (first := t.select_one('tbody tr')) and label(first) == f'Высшее образование - {heading}']
+    if len(tables) != 1:
+        raise ValueError('catalog_source_structure_changed')
+    headers = [list(map(label, cells(tr))) for tr in tables[0].select('thead tr')]
+    if headers != [
+            ['№', 'Конкурсная группа', 'Перечень специальностей или направлений подготовки/образовательных программ',
+             'Форма обучения', 'Всего', 'Контрольные цифры приема (КЦП)', 'С оплатой обучения'],
+            ['Всего по КЦП', 'Основные места', 'Целевая квота', 'Особая квота', 'Отдельная квота']]:
+        raise ValueError('catalog_source_structure_changed')
+
+    forms = {'очная': 'full-time', 'заочная': 'extramural', 'очно-заочная': 'part-time'}
+    review_form = review['source_namespace'].removeprefix('head-plan-')
+    records = []
+    remaining = None
+    for row in tables[0].select('tbody tr')[1:]:
+        columns = cells(row)
+        spans = [(i, cell.get('rowspan'), cell.get('colspan')) for i, cell in enumerate(columns)
+                 if cell.has_attr('rowspan') or cell.has_attr('colspan')]
+        if len(columns) != 11 or spans not in ([], [(i, '2', None) for i in (0, 1, 2, 4)]):
+            raise ValueError('catalog_source_structure_changed')
+        _, direction, profiles, form_name, *_ = map(label, columns)
+        match = re.fullmatch(rf'(\d{{2}}\.{segment}\.(?!00)\d{{2}}) (.+)', direction)
+        form = forms.get(form_name)
+        if not match or not form or not profiles.startswith(match[1] + ' '):
+            raise ValueError('catalog_source_structure_changed')
+        total, budget, general, target, special, separate, paid = map(_places, columns[4:])
+        if not label(columns[4]).isdecimal() or budget != general + target + special + separate:
+            raise ValueError('catalog_invalid_places')
+        if remaining is not None:
+            if spans or (direction, profiles, total - budget - paid) != remaining:
+                raise ValueError('catalog_invalid_places')
+            remaining = None
+        elif spans:
+            remaining = (direction, profiles, budget + paid)
+        elif total != budget + paid:
+            raise ValueError('catalog_invalid_places')
+        if form != review_form:
+            continue
+        code, direction_title = match.groups()
+        # The source ties all places to the direction/form competition, even for multiple profiles.
+        key = f'{code}:{form}'
+        totals = dict(budget_total=budget, target_quota=target, special_quota=special,
+                      separate_quota=separate, paid_total=paid)
+        record = _record(key, direction_title, code, form, totals)
+        _attach_place_groups(record, review, code, form, direction_title,
+                             general=general, target=target, special=special, separate=separate, paid=paid)
+        records.append(record)
+
+    if remaining is not None or not records or (
+            [r['source_key'] for r in records] != [s['source_key'] for s in review['selection']]):
+        raise ValueError('catalog_program_identity_ambiguous')
+    return records
+
+
+def kalmgu_plan_2026(body, review):
+    """Extract the main table linked under Kalmyk State's 2026/27 rules."""
+    import pdfplumber
+
+    levels = {'bachelor': ('03', 'бакалавр'), 'specialist': ('05', 'специалитет')}
+    if (review['university_id'], review['year']) != ('miccedu-92', 2026) or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    segment, qualification = levels[review['level']]
+    forms = {'очная': 'full-time', 'заочная': 'extramural', 'очно-заочная': 'part-time'}
+    review_form = review['source_namespace'].removeprefix('head-plan-')
+    records = []
+    with pdfplumber.open(BytesIO(body)) as pdf:
+        if len(pdf.pages) != 10 or (
+                'Перечень конкурсов, условий поступления и формы обучения Бакалавриат/Специалитет'
+                not in clean(pdf.pages[0].extract_text())) or (
+                'образовательная программа, реализуемая на английском языке'
+                not in clean(pdf.pages[-1].extract_text())):
+            raise ValueError('catalog_source_structure_changed')
+        for index, page in enumerate(pdf.pages[:-1]):
+            tables = page.extract_tables()
+            if len(tables) != 1:
+                raise ValueError('catalog_source_structure_changed')
+            table = tables[0]
+            width = 14 if index == 0 else 13
+            if len(table) < 3 or any(len(row) != width for row in table):
+                raise ValueError('catalog_source_structure_changed')
+            # The first page has extra vertical edges within the direction cell.
+            if index == 0:
+                table = [row[:2] + row[4:11] + [None] + row[11:] for row in table]
+            header = [re.sub(r'\s+', '', value or '') for value in table[0]]
+            quotas = [re.sub(r'\s+', '', value or '') for value in table[1]]
+            if header != ['Коднаправления', 'Направлениеподготовки', 'Направленность,профиль', 'Квалификация',
+                          'Формаобучения', 'КЦП', 'Квота', '', '', '', 'Заказчикицелевогообучения',
+                          'Основныебюдж.места', 'Местаподоговорамобоказанииплатныхобраз.услуг'] or quotas[6:9] != [
+                              'отдельная', 'особая', 'целеваядетализированная']:
+                raise ValueError('catalog_source_structure_changed')
+            previous = None
+            for row in table[2:]:
+                code, _, title, degree, form_label, budget, separate, special, target, _, _, general, paid = (
+                    clean(value or '') for value in row)
+                if not code and not form_label:
+                    if any((budget, separate, special, target, general, paid)):
+                        raise ValueError('catalog_source_structure_changed')
+                    continue
+                if code:
+                    previous = code, title, degree.replace(' ', '')
+                if previous is None or form_label not in forms:
+                    raise ValueError('catalog_source_structure_changed')
+                code, title, degree = previous
+                if code == '35.03.07':
+                    # The profile is split across pages.
+                    continue
+                if degree != qualification or forms[form_label] != review_form:
+                    continue
+                if not re.fullmatch(rf'\d{{2}}\.{segment}\.(?!00)\d{{2}}', code) or not title:
+                    raise ValueError('catalog_source_structure_changed')
+                values = (budget, separate, special, target, general, paid)
+                if not all(re.fullmatch(r'[0-9]{1,6}|-', value) for value in values):
+                    raise ValueError('catalog_invalid_places')
+                budget, separate, special, target, general, paid = [
+                    None if value == '-' else int(value) for value in values]
+                budget_parts = (separate, special, target, general)
+                if budget is not None and (None in budget_parts or sum(budget_parts) != budget):
+                    raise ValueError('catalog_invalid_places')
+                if budget is None and any(budget_parts):
+                    raise ValueError('catalog_invalid_places')
+                totals = dict(budget_total=budget, target_quota=target, special_quota=special,
+                              separate_quota=separate, paid_total=paid)
+                record = _record(f'{code}:{review_form}:{title}', title, code, review_form, totals)
+                _attach_place_groups(record, review, code, review_form, title,
+                                     general=general, target=target, special=special, separate=separate, paid=paid)
+                records.append(record)
+    if not records or [r['source_key'] for r in records] != [s['source_key'] for s in review['selection']]:
+        raise ValueError('catalog_program_identity_ambiguous')
+    return records
+
+
+EXTRACTORS['tversu-head-plan-2026-v1'] = tversu_head_plan_2026
+
+
+PDF_EXTRACTORS['kalmgu-head-plan-2026-v1'] = kalmgu_plan_2026

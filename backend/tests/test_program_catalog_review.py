@@ -175,6 +175,14 @@ def test_friend_b_reviewed_head_campus_totals(university_id, programmes, groups,
 def test_review_package_keeps_actual_target_and_archive_years_separate():
     reviews = load_reviews()
     assert {r['key']: (r['university_id'], r['year']) for r in reviews} == {
+        'tversu-bachelor-full-time-plan-2026': ('miccedu-287', 2026),
+        'tversu-bachelor-extramural-plan-2026': ('miccedu-287', 2026),
+        'tversu-bachelor-part-time-plan-2026': ('miccedu-287', 2026),
+        'tversu-specialist-full-time-plan-2026': ('miccedu-287', 2026),
+        'kalmgu-bachelor-full-time-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-bachelor-extramural-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-specialist-full-time-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-specialist-extramural-plan-2026': ('miccedu-92', 2026),
         'asu-bachelor-extramural-2026': ('miccedu-4', 2026),
         'asu-bachelor-full-time-2026': ('miccedu-4', 2026),
         'asu-bachelor-part-time-2026': ('miccedu-4', 2026),
@@ -2955,3 +2963,51 @@ def test_mspi_paid_transcription_is_bound_to_the_exact_scan():
     review = next(r for r in load_reviews() if r['key'] == 'mspi-bachelor-full-time-paid-2026')
     with pytest.raises(ValueError, match='catalog_source_structure_changed'):
         mspi_paid_places_2026(b'%PDF-other-scan', review)
+
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (36, 150, 834, 56, 87, 93, 539)),
+    ('bachelor', 'extramural', (8, 14, 90, 0, 0, 0, 161)),
+    ('bachelor', 'part-time', (2, 2, 0, 0, 0, 0, 77)),
+    ('specialist', 'full-time', (4, 16, 128, 1, 12, 12, 22)),
+])
+def test_tversu_2026_competition_totals(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'tversu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level']) == ('miccedu-287', 2026, level)
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota', 'paid_total')
+    groups = [g for row in rows for g in row['groups']]
+    assert (len(rows), len(groups), *(sum(row['admission_totals'][k] for row in rows) for k in totals)) == expected
+    assert {r['study_form'] for r in rows} == {form}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({g['id'] for g in groups}) == len(groups)
+    for row in rows:
+        for funding in ('budget', 'paid'):
+            assert sum(g['seats'] for g in row['groups'] if g['funding'] == funding) == row['admission_totals'][funding + '_total']
+    with pytest.raises(ValueError, match='catalog_university_scope_mismatch'):
+        EXTRACTORS[review['extractor_version']](BeautifulSoup('', 'html.parser'), {**review, 'year': 2027})
+
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (29, 126, 644, 113, 77, 77, 128)),
+    ('bachelor', 'extramural', (4, 16, 106, 2, 12, 12, 15)),
+    ('specialist', 'full-time', (5, 12, 28, 11, 3, 3, 109)),
+    ('specialist', 'extramural', (2, 2, 0, 0, 0, 0, 100)),
+])
+def test_kalmgu_2026_main_plan_only(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'kalmgu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-92', 2026, level, 'partial')
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota', 'paid_total')
+    groups = [g for row in rows for g in row['groups']]
+    assert (len(rows), len(groups), *(sum(row['admission_totals'][k] or 0 for row in rows) for k in totals)) == expected
+    assert {r['study_form'] for r in rows} == {form}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({g['id'] for g in groups}) == len(groups)
+    assert all(r['code'] != '35.03.07' for r in rows)
+    medicine = [r for r in rows if r['code'] == '31.05.01']
+    if medicine:
+        record, = medicine
+        assert record['admission_totals']['budget_total'] is None
+        assert record['admission_totals']['paid_total'] == 35
