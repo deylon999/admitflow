@@ -274,6 +274,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'rosunimed-specialist-plan-2026': ('miccedu-1610', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
+        'sfedu-bachelor-extramural-plan-2026': ('miccedu-337', 2026),
+        'sfedu-bachelor-full-time-plan-2026': ('miccedu-337', 2026),
+        'sfedu-specialist-full-time-plan-2026': ('miccedu-337', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
         'sfu-specialist-guide-2026': ('miccedu-1507', 2026),
         'spbftu-bachelor-places-2026': ('miccedu-232', 2026),
@@ -2621,3 +2624,24 @@ def test_zabgu_2026_reviews_keep_only_closing_rows():
     assert [(g['category'], g['seats']) for g in specialist['groups']] == [
         ('general', 13), ('special-quota', 2), ('separate-quota', 5),
         ('general', 5)]
+
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (45, 1013, 113, 113, 35, 534)),
+    ('bachelor', 'extramural', (3, 0, 0, 0, 0, 48)),
+    ('specialist', 'full-time', (6, 77, 9, 9, 1, 65)),
+])
+def test_sfedu_2026_rostov_reviews(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'sfedu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-337', 2026, level, 'partial')
+    records = review['programs']
+    totals = ('budget_total', 'special_quota', 'separate_quota', 'target_quota', 'paid_total')
+    assert (len(records), *(sum(r['admission_totals'][key] for r in records) for key in totals)) == expected
+    assert {r['study_form'] for r in records} == {form}
+    assert [r['source_key'] for r in records] == [s['source_key'] for s in review['selection']]
+    assert len({r['source_key'] for r in records}) == len(records)
+    assert all(r['groups'] == [] for r in records)
+    for field, value in (('year', 2027), ('university_id', 'miccedu-1507')):
+        with pytest.raises(ValueError, match='catalog_university_scope_mismatch'):
+            EXTRACTORS[review['extractor_version']](BeautifulSoup('', 'html.parser'), {**review, field: value})

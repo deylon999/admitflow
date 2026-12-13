@@ -8557,6 +8557,78 @@ def zabgu_full_time_2026(body, review):
 PDF_EXTRACTORS['zabgu-full-time-2026-v1'] = zabgu_full_time_2026
 
 
+def sfedu_rostov_plan_2026(doc, review):
+    """Read standalone programme totals from the Rostov campus plan."""
+    levels = {'bachelor': ('Направления подготовки', 'бакалавриата', 'направления подготовки',
+                           '03', ' и его филиалах'),
+              'specialist': ('Специальности', 'специалитета', 'специальности', '05', '')}
+    if (review['university_id'], review['year']) != ('miccedu-337', 2026) or review['level'] not in levels:
+        raise ValueError('catalog_university_scope_mismatch')
+    intro, level, label, segment, branches = levels[review['level']]
+    heading = (
+        f'{intro}, количество мест в рамках контрольных цифр приема и количество мест '
+        'по договорам об оказании платных образовательных услуг по образовательным '
+        f'программам высшего образования - программам {level} в ФГАОУ ВО "Южный федеральный университет"'
+        f'{branches} в 2026 г.'
+    )
+    tables = [table for table in doc.select('table.sheet0')
+              if (caption := table.find_previous('h4')) and clean(caption.get_text(' ', strip=True)) == heading]
+    if len(tables) != 1:
+        raise ValueError('catalog_source_structure_changed')
+
+    rows = [tr.find_all(['td', 'th'], recursive=False) for tr in tables[0].select('tr')]
+    header = [(f'Код НП/УГНС и наименование {label}', 2, 1),
+              ('Наименование образовательной программы', 2, 1), ('Форма обучения', 2, 1),
+              ('Количество мест', 1, 5), ('Перечень вступительных испытаний и минимальные баллы ГБ/ПВЗ*', 1, 2),
+              ('Стоимость обучения в год при приеме в 2026 г. (руб.)', 2, 1),
+              ('Наименование структурного подразделения, место реализации', 2, 1)]
+    subheader = ['из средств федераль- ного бюджета', 'из них особая квота', 'из них отдельная квота',
+                 'из них целевая квота**', 'по договорам об оказании платных образовательных услуг',
+                 'на базе среднего общего образования', 'на базе профессионального образования']
+    if (len(rows) < 3 or
+            [(clean(cell.get_text(' ', strip=True)), int(cell.get('rowspan', 1)), int(cell.get('colspan', 1)))
+             for cell in rows[0]] != header or
+            [clean(cell.get_text(' ', strip=True)) for cell in rows[1]] != subheader):
+        raise ValueError('catalog_source_structure_changed')
+
+    review_form = review['source_namespace'].removeprefix('rostov-plan-')
+    records = []
+    for cells in rows[2:]:
+        spans = [(index, cell.get('rowspan'), cell.get('colspan')) for index, cell in enumerate(cells)
+                 if cell.has_attr('rowspan') or cell.has_attr('colspan')]
+        if (len(cells), spans) not in ((12, []), (11, [(8, None, '2')])):
+            raise ValueError('catalog_source_structure_changed')
+        direction, title, source_form, *places = [clean(cell.get_text(' ', strip=True)) for cell in cells[:8]]
+        match = re.fullmatch(rf'(\d{{2}}\.{segment}\.(?!00)\d{{2}}) .+', direction)
+        form = HSE_2026_FORMS.get(f'{source_form} форма обучения')
+        if not match or not title or not form:
+            raise ValueError('catalog_source_structure_changed')
+        site = clean(cells[-1].get_text(' ', strip=True))
+        if site.startswith('Филиал ЮФУ ') or site.endswith(', г. Таганрог'):
+            continue
+        if not site.endswith(', г. Ростов-на-Дону'):
+            raise ValueError('catalog_university_scope_mismatch')
+        if form != review_form:
+            continue
+        if not all(re.fullmatch(r'[0-9]{1,7}', value) for value in places):
+            raise ValueError('catalog_invalid_places')
+        budget, special, separate, target, paid = map(int, places)
+        if special + separate + target > budget:
+            raise ValueError('catalog_invalid_places')
+        code = match[1]
+        totals = dict(budget_total=budget, special_quota=special, separate_quota=separate,
+                      target_quota=target, paid_total=paid)
+        records.append(_record(f'{code}:{form}:{title}', title, code, form, totals))
+
+    if not records or [r['source_key'] for r in records] != [s['source_key'] for s in review['selection']]:
+        raise ValueError('catalog_program_identity_ambiguous')
+    return records
+
+
+EXTRACTORS['sfedu-rostov-plan-2026-v1'] = sfedu_rostov_plan_2026
+
+
+
 def extract_reviewed(body, review):
     if not review['selection'] or len({s['source_key'] for s in review['selection']}) != len(review['selection']):
         raise ValueError('catalog_incomplete_document')
