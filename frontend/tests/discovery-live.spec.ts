@@ -64,20 +64,28 @@ test('discovery identifies loading, initial error, stale results and true empty 
   const endpoint = '**/api/v1/catalog/programs?**';
   let release: () => void = () => undefined;
   const paused = new Promise<void>(resolve => { release = resolve; });
-  await page.route(endpoint, async route => { await paused; await route.abort(); });
+  let mode: 'paused' | 'live' | 'offline' = 'paused';
+  await page.route(endpoint, async route => {
+    if (mode === 'live') return route.continue();
+    if (mode === 'paused') await paused;
+    await route.abort();
+  });
   await page.goto('/programs');
   await expect(page.getByRole('heading', { name: 'Загрузка данных' })).toBeVisible();
   release();
   await expect(page.getByRole('heading', { name: 'Не удалось загрузить данные' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Ничего не нашлось' })).toHaveCount(0);
-  await page.unroute(endpoint);
+  mode = 'live';
   await page.getByRole('button', { name: 'Повторить', exact: true }).click();
   await expect(cards(page).first()).toBeVisible();
-  await page.route(endpoint, route => route.abort());
+  mode = 'offline';
+  const failedRefresh = page.waitForEvent('requestfailed', request =>
+    new URL(request.url()).pathname === '/api/v1/catalog/programs');
   await page.getByRole('button', { name: 'Обновить результаты' }).click();
+  await failedRefresh;
   await expect(page.getByText('Не удалось обновить данные. Показаны предыдущие сведения.')).toBeVisible();
   await expect(cards(page).first()).toBeVisible();
-  await page.unroute(endpoint);
+  mode = 'live';
   await search(page).fill('Непубликуемое направление проверки');
   await expect(page.getByRole('heading', { name: 'Ничего не нашлось' })).toBeVisible();
   await expect(page.getByText('Найдено программ · 0')).toBeVisible();
