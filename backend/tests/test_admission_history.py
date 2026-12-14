@@ -175,6 +175,19 @@ def test_originals_verify_both_bytes_and_extracted_tables(tmp_path):
         history.verify_originals([row], tmp_path)
 
 
+def test_strict_rebuild_rejects_missing_original_before_writing(tmp_path, monkeypatch, capsys):
+    row = capture.record('1', 2025, lambda url: (200, b'<html></html>'))
+    path = tmp_path / 'capture.jsonl'
+    path.write_text(json.dumps(row) + '\n', encoding='utf-8')
+    output = tmp_path / 'output.csv'
+    monkeypatch.setattr(history, 'OUTPUT', output)
+    monkeypatch.setattr(history, 'ROOT', tmp_path)
+
+    assert history.main([str(path), '--originals', str(tmp_path), '--require-originals']) == 1
+    assert '1 successful pages have no retained original' in capsys.readouterr().err
+    assert not output.exists()
+
+
 def test_passport_exposes_campaign_denominator_and_score_coverage(tmp_path):
     items = records()
     path = tmp_path / 'capture.jsonl'

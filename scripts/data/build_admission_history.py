@@ -322,13 +322,22 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('capture', help='Capture JSON lines, optionally gzip')
     parser.add_argument('--originals', type=Path, help='Verify retained originals and report missing files')
+    parser.add_argument('--require-originals', action='store_true',
+                        help='Reject captures missing any original for a successful page')
     parser.add_argument('--check', action='store_true', help='Fail if the committed dataset differs from a fresh build')
     args = parser.parse_args(argv)
+    if args.require_originals and args.originals is None:
+        parser.error('--require-originals requires --originals')
     try:
         data, card = write(args.capture, originals=args.originals)
     except CaptureError as error:
         print(f'capture rejected: {error}', file=sys.stderr)
         return 1
+    if args.require_originals:
+        missing = json.loads(card)['capture']['originals']['missingPages']
+        if missing:
+            print(f'capture rejected: {missing} successful pages have no retained original', file=sys.stderr)
+            return 1
     if args.check:
         same = OUTPUT.exists() and OUTPUT.read_bytes() == data and PASSPORT.read_bytes() == card
         print('dataset is up to date' if same else 'dataset differs from a fresh build')

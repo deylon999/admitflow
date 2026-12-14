@@ -34,7 +34,7 @@ python scripts/capture_admission_history.py --editions 2022-2025 --output captur
 python scripts/build_admission_history.py capture.jsonl.gz --originals originals
 ```
 
-For a byte-for-byte verification, use the historical capture bundle and add `--check` to the build command. The raw capture is kept outside Git. Its SHA-256 is in the passport. A fresh capture records new retrieval timestamps and can contain revised source pages. The baseline bundle is named `kan232-monitoring-editions-2022-2025-sources.tar.gz` (SHA-256 `9a14f24a2a3ff973b883a39763b6b871d5f8160fedcde1828c610eef0e499c20`). Use its `kan232-monitoring-editions-2022-2025.jsonl.gz` and `kan232-monitoring-originals` as the build inputs.
+For a byte-for-byte verification, use the historical capture bundle and add `--require-originals --check` to the build command. The raw capture is kept outside Git. Its SHA-256 is in the passport. A fresh capture records new retrieval timestamps and can contain revised source pages. The baseline bundle is named `kan232-monitoring-editions-2022-2025-sources.tar.gz` (SHA-256 `9a14f24a2a3ff973b883a39763b6b871d5f8160fedcde1828c610eef0e499c20`). Use its `kan232-monitoring-editions-2022-2025.jsonl.gz` and `kan232-monitoring-originals` as the build inputs.
 
 To verify a limited batch, run
 `python scripts/capture_admission_history.py --editions 2025 --max-pages 20 --pause 2 --output capture.jsonl.gz`.
