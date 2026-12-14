@@ -171,6 +171,7 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'itmo-software-engineering-2026': ('miccedu-234', 2026),
         'itmo-theoretical-physics-2026': ('miccedu-234', 2026), 'itmo-urbanistics-2026': ('miccedu-234', 2026),
         'itmo-wireless-2026': ('miccedu-234', 2026),
+        'ncfu-bachelor-full-time-budget-2026': ('miccedu-266', 2026),
         'nntu-bachelor-places-2026': ('miccedu-169', 2026),
         'nntu-specialist-places-2026': ('miccedu-169', 2026),
         'nstu-bachelor-extramural-plan-2026': ('miccedu-177', 2026),
@@ -206,6 +207,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'gitis-specialist-places-2026': ('miccedu-1717', 2026),
         'gstou-bachelor-places-2026': ('miccedu-61', 2026),
         'gstou-specialist-places-2026': ('miccedu-61', 2026),
+        'kalmgu-bachelor-extramural-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-bachelor-full-time-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-specialist-extramural-plan-2026': ('miccedu-92', 2026),
+        'kalmgu-specialist-full-time-plan-2026': ('miccedu-92', 2026),
         'kemsu-bachelor-places-2026': ('miccedu-99', 2026),
         'kemsu-specialist-places-2026': ('miccedu-99', 2026),
         'kgasu-bachelor-extramural-kcp-2026': ('miccedu-86', 2026),
@@ -258,6 +263,10 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'utmn-specialist-bvo-2026': ('miccedu-302', 2026),
         'uust-bachelor-places-2026': ('miccedu-666669204', 2026),
         'uust-specialist-places-2026': ('miccedu-666669204', 2026),
+        'tversu-bachelor-extramural-plan-2026': ('miccedu-287', 2026),
+        'tversu-bachelor-full-time-plan-2026': ('miccedu-287', 2026),
+        'tversu-bachelor-part-time-plan-2026': ('miccedu-287', 2026),
+        'tversu-specialist-full-time-plan-2026': ('miccedu-287', 2026),
         'udsu-bachelor-places-2026': ('miccedu-303', 2026),
         'udsu-specialist-places-2026': ('miccedu-303', 2026),
         'vstu-bachelor-places-2026': ('miccedu-35', 2026),
@@ -274,6 +283,9 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'rosunimed-specialist-plan-2026': ('miccedu-1610', 2026),
         'rudn-bachelor-directions-2026': ('miccedu-222', 2026),
         'rudn-specialist-directions-2026': ('miccedu-222', 2026),
+        'sfedu-bachelor-extramural-plan-2026': ('miccedu-337', 2026),
+        'sfedu-bachelor-full-time-plan-2026': ('miccedu-337', 2026),
+        'sfedu-specialist-full-time-plan-2026': ('miccedu-337', 2026),
         'sfu-bachelor-guide-2026': ('miccedu-1507', 2026),
         'sfu-specialist-guide-2026': ('miccedu-1507', 2026),
         'spbftu-bachelor-places-2026': ('miccedu-232', 2026),
@@ -365,6 +377,11 @@ def test_review_package_keeps_actual_target_and_archive_years_separate():
         'togu-specialist-full-time-places-2026': ('miccedu-288', 2026),
         'vyatka-bachelor-full-time-kcp-2026': ('miccedu-50', 2026),
         'vyatka-specialist-full-time-kcp-2026': ('miccedu-50', 2026),
+        'kubstu-bachelor-extramural-plan-2026': ('miccedu-108', 2026),
+        'kubstu-bachelor-full-time-plan-2026': ('miccedu-108', 2026),
+        'kubstu-bachelor-part-time-plan-2026': ('miccedu-108', 2026),
+        'kubstu-specialist-extramural-plan-2026': ('miccedu-108', 2026),
+        'kubstu-specialist-full-time-plan-2026': ('miccedu-108', 2026),
         'kursk-bachelor-plan-2026': ('miccedu-114', 2026),
         'kursk-specialist-plan-2026': ('miccedu-114', 2026),
         'khakassia-bachelor-plan-2026': ('miccedu-322', 2026),
@@ -2621,3 +2638,105 @@ def test_zabgu_2026_reviews_keep_only_closing_rows():
     assert [(g['category'], g['seats']) for g in specialist['groups']] == [
         ('general', 13), ('special-quota', 2), ('separate-quota', 5),
         ('general', 5)]
+
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (45, 1013, 113, 113, 35, 534)),
+    ('bachelor', 'extramural', (3, 0, 0, 0, 0, 48)),
+    ('specialist', 'full-time', (6, 77, 9, 9, 1, 65)),
+])
+def test_sfedu_2026_rostov_reviews(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'sfedu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-337', 2026, level, 'partial')
+    records = review['programs']
+    totals = ('budget_total', 'special_quota', 'separate_quota', 'target_quota', 'paid_total')
+    assert (len(records), *(sum(r['admission_totals'][key] for r in records) for key in totals)) == expected
+    assert {r['study_form'] for r in records} == {form}
+    assert [r['source_key'] for r in records] == [s['source_key'] for s in review['selection']]
+    assert len({r['source_key'] for r in records}) == len(records)
+    assert all(r['groups'] == [] for r in records)
+    for field, value in (('year', 2027), ('university_id', 'miccedu-1507')):
+        with pytest.raises(ValueError, match='catalog_university_scope_mismatch'):
+            EXTRACTORS[review['extractor_version']](BeautifulSoup('', 'html.parser'), {**review, field: value})
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (36, 150, 834, 56, 87, 93, 539)),
+    ('bachelor', 'extramural', (8, 14, 90, 0, 0, 0, 161)),
+    ('bachelor', 'part-time', (2, 2, 0, 0, 0, 0, 77)),
+    ('specialist', 'full-time', (4, 16, 128, 1, 12, 12, 22)),
+])
+def test_tversu_2026_competition_totals(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'tversu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level']) == ('miccedu-287', 2026, level)
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota', 'paid_total')
+    groups = [g for row in rows for g in row['groups']]
+    assert (len(rows), len(groups), *(sum(row['admission_totals'][k] for row in rows) for k in totals)) == expected
+    assert {r['study_form'] for r in rows} == {form}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({g['id'] for g in groups}) == len(groups)
+    for row in rows:
+        for funding in ('budget', 'paid'):
+            assert sum(g['seats'] for g in row['groups'] if g['funding'] == funding) == row['admission_totals'][funding + '_total']
+    with pytest.raises(ValueError, match='catalog_university_scope_mismatch'):
+        EXTRACTORS[review['extractor_version']](BeautifulSoup('', 'html.parser'), {**review, 'year': 2027})
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (29, 126, 644, 113, 77, 77, 128)),
+    ('bachelor', 'extramural', (4, 16, 106, 2, 12, 12, 15)),
+    ('specialist', 'full-time', (5, 12, 28, 11, 3, 3, 109)),
+    ('specialist', 'extramural', (2, 2, 0, 0, 0, 0, 100)),
+])
+def test_kalmgu_2026_main_plan_only(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'kalmgu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-92', 2026, level, 'partial')
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota', 'paid_total')
+    groups = [g for row in rows for g in row['groups']]
+    assert (len(rows), len(groups), *(sum(row['admission_totals'][k] or 0 for row in rows) for k in totals)) == expected
+    assert {r['study_form'] for r in rows} == {form}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({g['id'] for g in groups}) == len(groups)
+    assert all(r['code'] != '35.03.07' for r in rows)
+    medicine = [r for r in rows if r['code'] == '31.05.01']
+    if medicine:
+        record, = medicine
+        assert record['admission_totals']['budget_total'] is None
+        assert record['admission_totals']['paid_total'] == 35
+
+def test_ncfu_2026_uses_only_stavropol_full_time_budget_rows():
+    review, = [r for r in load_reviews() if r['key'] == 'ncfu-bachelor-full-time-budget-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-266', 2026, 'bachelor', 'partial')
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota')
+    groups = [g for row in rows for g in row['groups']]
+    assert (len(rows), len(groups), *(sum(row['admission_totals'][k] or 0 for row in rows) for k in totals)) == (
+        48, 169, 1626, 84, 172, 172)
+    assert {r['study_form'] for r in rows} == {'full-time'}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({g['id'] for g in groups}) == len(groups)
+    assert all(r['admission_totals']['paid_total'] is None for r in rows)
+    assert any(r['admission_totals']['target_quota'] is None for r in rows)
+    assert sum(g['seats'] for g in groups) == 1626
+
+@pytest.mark.parametrize('level,form,expected', [
+    ('bachelor', 'full-time', (29, 854, 94, 92, 92, 824)),
+    ('bachelor', 'extramural', (18, 130, 9, 15, 15, 716)),
+    ('bachelor', 'part-time', (6, 11, 0, 2, 2, 340)),
+    ('specialist', 'full-time', (10, 134, 16, 17, 17, 221)),
+    ('specialist', 'extramural', (4, 5, 0, 1, 1, 90)),
+])
+def test_kubstu_2026_reconciles_head_plan_by_level_and_form(level, form, expected):
+    review, = [r for r in load_reviews() if r['key'] == f'kubstu-{level}-{form}-plan-2026']
+    assert (review['university_id'], review['year'], review['level'], review['completeness']) == (
+        'miccedu-108', 2026, level, 'partial')
+    rows = review['programs']
+    totals = ('budget_total', 'target_quota', 'special_quota', 'separate_quota', 'paid_total')
+    assert (len(rows), *(sum(row['admission_totals'][k] or 0 for row in rows) for k in totals)) == expected
+    assert {r['study_form'] for r in rows} == {form}
+    assert [r['source_key'] for r in rows] == [s['source_key'] for s in review['selection']]
+    assert len({r['source_key'] for r in rows}) == len(rows)
+    assert all(not r['groups'] and 'граждан КНР' not in r['title'] for r in rows)
