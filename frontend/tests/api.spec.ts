@@ -212,33 +212,54 @@ test('public catalog 401 retries its GET without suggesting a guest session', as
 });
 
 test('notifications preserve acknowledged state and let the user retry a failed write', async ({ page }) => {
-  const event = { id: 'event-1', title: 'Проверенная программа', createdAt: '2026-11-03T10:00:00Z' };
-  let seenAt: string | null = null;
+  const createdAt = '2026-11-03T10:00:00Z';
+  const event = {
+    id: '00000000-0000-4000-8000-000000000001', objectType: 'program', objectId: 'published-program',
+    objectTitle: 'Проверенная программа', eventType: 'snapshot_added', createdAt, source: 'official',
+    before: {}, after: {}, provenance: { kind: 'admissions', url: null, checkedAt: createdAt, sha256: null },
+  };
+  let readAt: string | null = null;
   let writes = 0;
-  await page.route(/\/api\/v1\/changes(?:\?.*)?$/, route => {
-    const unreadOnly = new URL(route.request().url()).searchParams.get('unread') === 'true';
+  await page.route('**/api/v1/auth/session', route => route.fulfill({ json: {
+    account: { id: 'owner-a', email: 'owner-a@example.org', emailVerified: true },
+    accessExpiresAt: '2030-01-01T10:00:00Z', absoluteExpiresAt: '2030-01-02T10:00:00Z',
+  } }));
+  const token = 'c'.repeat(43);
+  await page.route('**/api/v1/auth/csrf', route => route.fulfill({ json: { csrfToken: token } }));
+  await page.route('**/api/v1/account/notification-subscriptions', route => route.fulfill({ json: [] }));
+  await page.route('**/api/v1/account/notifications/unread-count', route =>
+    route.fulfill({ json: { unreadCount: readAt ? 0 : 1 } }));
+  await page.route(/\/api\/v1\/account\/notifications(?:\?.*)?$/, route => {
+    const unreadOnly = new URL(route.request().url()).searchParams.get('unread') === '1';
     return route.fulfill({ json: {
-      items: unreadOnly && seenAt ? [] : [{ ...event, seenAt }],
-      total: 1, unreadCount: seenAt ? 0 : 1, nextCursor: null,
+      items: unreadOnly && readAt ? [] : [{ ...event, readAt }], nextCursor: null,
     } });
   });
-  await page.route('**/api/v1/changes/event-1/seen', route => {
+  await page.route(`**/api/v1/account/notifications/${event.id}/read`, route => {
     expect(route.request().method()).toBe('POST');
+    expect(route.request().headers()['x-csrf-token']).toBe(token);
     if (++writes === 1) return route.abort('failed');
-    seenAt = '2026-11-03T11:00:00Z';
-    return route.fulfill({ json: { ...event, seenAt } });
+    readAt = '2026-11-03T11:00:00Z';
+    return route.fulfill({ status: 204 });
   });
 
   await page.goto('/app/notifications');
   const mark = page.getByRole('button', { name: 'Отметить прочитанным' });
+  const card = page.locator('.af-notice-card');
   await mark.click();
-  await expect(page.getByRole('alert')).toContainText('Не удалось отметить уведомление');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(card.getByText('Непрочитано', { exact: true })).toBeVisible();
+  await expect(page.getByText('Всего непрочитанных 1')).toBeVisible();
   await mark.click();
-  await expect(page.getByText('Прочитано', { exact: true })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Уведомление прочитано' })).toBeVisible();
+  await expect(mark).toHaveCount(0);
+  await expect(page.getByText('Всего непрочитанных 0')).toBeVisible();
   await page.reload();
-  await expect(page.getByText('Прочитано', { exact: true })).toBeVisible();
+  await expect(card.getByText(event.objectTitle, { exact: true })).toBeVisible();
+  await expect(mark).toHaveCount(0);
   await page.getByRole('checkbox', { name: 'Только непрочитанные' }).check();
-  await expect(page.getByText('Непрочитанных изменений нет')).toBeVisible();
+  await page.getByRole('button', { name: 'Применить фильтры' }).click();
+  await expect(page.getByText('Уведомлений пока нет')).toBeVisible();
   expect(writes).toBe(2);
 });
 
