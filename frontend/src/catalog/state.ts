@@ -4,7 +4,7 @@ import { invalid, object, type Decoder } from '../shared/api';
 
 export { useUrlFilters as useCatalogFilters } from '../app/useUrlFilters';
 
-export function useCatalog<T>(path: string, decode: Decoder<T>) {
+export function useCatalog<T>(path: string, decode: Decoder<T>, ownerKey?: string) {
     const scoped = useMemo(() => (value: unknown) => {
         const data = decode(value);
         const result = object(data);
@@ -18,7 +18,7 @@ export function useCatalog<T>(path: string, decode: Decoder<T>) {
         }
         return data;
     }, [path, decode]);
-    return useResource<T>(`catalog/${path}`, scoped);
+    return useResource<T>((ownerKey ? 'account/' : 'catalog/') + path, scoped, ownerKey);
 }
 
 export function useDebounced(value: string) {

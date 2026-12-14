@@ -1,3 +1,4 @@
+import { NotificationSettings } from '../notifications/NotificationSettings';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Action, EmptyMessage, PageTitle, Surface } from '../../shared/UI';
 import { logout, retryAccount } from '../../shared/account';
@@ -202,6 +203,7 @@ function ProfileEditor({ email }: { email: string }) {
 
 function SettingsEditor({ email }: { email: string }) {
     const resource = useResource('account/profile', accountProfile);
+    const account = useAccount();
     const submission = useSubmission(), deletion = useSubmission();
     const [form, setForm] = useState<SettingsForm>({ theme: 'system', notifications: false, notificationsConsent: false });
     const [loaded, setLoaded] = useState(false);
@@ -254,23 +256,21 @@ function SettingsEditor({ email }: { email: string }) {
     return <>
         <PageTitle kicker="НАСТРОЙКИ" title="Управляй своим пространством." description="Внешний вид, уведомления и приватность аккаунта." />
         <AccountCard email={email} />
+        {account.status === 'authenticated' && resource.data && <NotificationSettings accountId={account.session.account.id} consent={resource.data.consents.notifications} />}
         {resource.loading && !resource.data && <div role="status"><EmptyMessage title="Загружаем настройки" description="Получаем сохранённые предпочтения с сервера." /></div>}
         {resource.error && !resource.data && <div role="alert"><EmptyMessage title="Не удалось загрузить настройки" description={resource.error.message} action={<button type="button" className="af-action af-action--primary" onClick={resource.retry}>Повторить</button>} /></div>}
         {resource.data && <form onSubmit={submit} aria-busy={submission.busy}>
             <div className="af-split-grid">
-                <Surface title="Внешний вид и события">
+                <Surface title="Внешний вид и согласия">
                     <label className="af-field"><span>ТЕМА ИНТЕРФЕЙСА</span>
                         <select value={form.theme} onChange={event => setForm(current => ({ ...current, theme: event.target.value as ProfileTheme }))}>
                             {THEMES.map(theme => <option key={theme.value} value={theme.value}>{theme.title}</option>)}
                         </select>
                     </label>
-                    <label className="af-check"><input type="checkbox" checked={form.notifications}
-                        onChange={event => setForm(current => ({ ...current, notifications: event.target.checked }))} />
-                        <span>Показывать изменения по выбранным программам</span></label>
                     <label className="af-check"><input type="checkbox" checked={form.notificationsConsent}
                         onChange={event => setForm(current => ({ ...current, notificationsConsent: event.target.checked }))} />
                         <span>Согласен получать уведомления по email</span></label>
-                    <p className="af-caption">Тема и уведомления сохраняются на сервере для этого аккаунта. Согласие на email можно отозвать в любой момент.</p>
+                    <p className="af-caption">Тема и согласия сохраняются на сервере для этого аккаунта. Согласие на email можно отозвать в любой момент.</p>
                     <button className="af-action af-action--primary" type="submit" disabled={submission.busy}>{submission.busy ? 'Сохраняем…' : 'Сохранить настройки'}</button>
                     {submission.notices}
                 </Surface>

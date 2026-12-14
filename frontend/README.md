@@ -36,7 +36,7 @@ frontend приёмка KAN-212 использует свежую Git-копию
 node scripts/compare-main.mjs 07526c3
 ```
 
-Все 29 экранов проверяются на 390/1440, default/demo; ответы локального API
+Все 30 экранов проверяются на 390/1440, default/demo; ответы локального API
 читаются один раз для обеих картинок, поэтому это visual replay. PNG/metrics
 сохраняются в ignored test-results/compare-main-*. Для проверки настоящего API
 нужен работающий стек `python scripts/local_smoke.py` из корня, затем:

@@ -1,9 +1,13 @@
 from app.auth import accounts  # Register independent account metadata.
+from app.auth import account_discovery_models  # Register saved filters.
+from app.auth import account_favorite_models  # Register favorites metadata.
 from app.auth import account_profile_models  # Register owner-bound profile metadata.
 from alembic import context
 
 from app import admissions  # Register the complete target schema.
 from app.catalog import program_catalog_models  # Programme evidence and publication metadata.
+from app.notifications import delivery_models  # Register preferences and delivery persistence.
+from app.notifications import models as notification_models  # Register the notification journal.
 from app.operations import source_job_models  # Register source queue and check rows.
 from app.operations import observability  # Register worker_heartbeats for standalone Alembic.
 from app.core.config import Settings

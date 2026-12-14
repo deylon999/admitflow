@@ -5,6 +5,10 @@ const emptyProfile = () => ({ displayName: null, city: null, targetYear: null, e
 async function mockAuth(context: BrowserContext) {
     const server: Server = { user: null, expired: false, refreshes: 0, posts: [] };
     const dto = () => ({ account: { id: server.user, email: `${server.user}@example.org`, emailVerified: true }, accessExpiresAt: '2026-11-13T12:15:00Z', absoluteExpiresAt: '2026-12-13T12:00:00Z' });
+    await context.route('**/api/v1/account/notification-preferences', route => route.fulfill({ json: {
+        inApp: true, eventTypes: ['snapshot_added', 'seats_changed', 'source_error'], emailEnabled: false,
+        frequency: 'off', notificationConsent: false, smtpConfigured: false, supportsWeekly: false,
+    } }));
     await context.route('**/api/v1/account/profile**', async route => {
         const method = route.request().method();
         if (method === 'GET') return route.fulfill({ json: emptyProfile() });

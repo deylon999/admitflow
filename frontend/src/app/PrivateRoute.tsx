@@ -1,19 +1,23 @@
+import { NotificationCenter } from '../features/notifications/NotificationFeed';
 import { LiveDirections, LiveEvents, LiveSources, LiveAdd, Unsupported } from '../pages/LivePages';
 import { CoveragePage } from '../pages/CoveragePage';
 import { ExamMatchPage } from '../features/matching/ExamMatchPage';
 import { CompetitionPage, CompetitionsIndex, CompetitorsPage } from '../pages/CompetitionPages';
 import { LiveProfilePage, LiveSettingsPage } from '../pages/ProfilePages';
 import {
-  AddWatch, Dashboard, Compare, CompetitionList, Competitors, ForecastForm, ForecastMethod,
+  AddWatch, Dashboard, CompetitionList, Competitors, ForecastForm, ForecastMethod,
   ForecastResult, StatusPage, Watchlist,
 } from '../pages/AppPages';
 import { Action, EmptyMessage } from '../shared/UI';
 import { decodeRouteId } from './navigation';
 import { NotFound } from './NotFound';
+import { FavoritesPage } from '../features/favorites/FavoritesPage';
+import { ComparisonPage } from '../features/favorites/ComparisonPage';
 import { RequireAccount } from './RequireAccount';
 
-export function PrivateRoute({ path, tracked, onToggle }: {
+export function PrivateRoute({ path, search, tracked, onToggle }: {
   path: string;
+  search: string;
   tracked: string[];
   onToggle: (id: string) => void;
 }) {
@@ -41,9 +45,10 @@ export function PrivateRoute({ path, tracked, onToggle }: {
     case '/app/watchlist': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><Watchlist tracked={tracked} onToggle={onToggle} /></Unsupported> : <LiveDirections />;
     case '/app/watchlist/add': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><AddWatch tracked={tracked} onToggle={onToggle} /></Unsupported> : <LiveAdd />;
     case '/app/competitions/mtuci-se/competitors': return <Unsupported><Competitors /></Unsupported>;
-    case '/app/compare': return <Unsupported><Compare /></Unsupported>;
+    case '/app/favorites': return <FavoritesPage />;
+    case '/app/compare': return <ComparisonPage search={search} />;
     case '/app/history': return <LiveEvents />;
-    case '/app/notifications': return <LiveEvents />;
+    case '/app/notifications': return <NotificationCenter search={search} />;
     case '/app/settings': return <RequireAccount path={path}><LiveSettingsPage /></RequireAccount>;
     case '/app/sources': return <LiveSources />;
     case '/app/coverage': return <CoveragePage />;

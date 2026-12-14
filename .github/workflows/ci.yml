@@ -92,7 +92,7 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Native PostgreSQL auth acceptance in three browsers
+      - name: Native PostgreSQL account and favorites acceptance in three browsers
         working-directory: frontend
         env:
           TEST_DATABASE_URL: postgresql+psycopg://admitflow:admitflow@localhost:5432/admitflow_test

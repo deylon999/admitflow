@@ -56,9 +56,10 @@ def auth_client(auth_app):
 
 
 def csrf(client):
-    response = client.get('/api/v1/auth/csrf', headers=HEADERS)
+    headers = HEADERS | {'Origin': str(client.base_url).rstrip('/')}
+    response = client.get('/api/v1/auth/csrf', headers=headers)
     assert response.status_code == 200, response.text
-    return HEADERS | {'X-CSRF-Token': response.json()['csrfToken']}
+    return headers | {'X-CSRF-Token': response.json()['csrfToken']}
 
 
 def register(client, email='person@example.org', password=PASSWORD, headers=None):
