@@ -106,8 +106,12 @@ def handoff_report(db, *, now=None, sample_size=10):
         publishedLists=_count(db, select(func.count()).select_from(PublishedSnapshot)),
     )
     if has_facts:
-        counts.update(publishedProgramFacts=_count(db, select(func.count()).select_from(Fact)),
-                      publishedGroupFacts=_count(db, select(func.count()).select_from(GroupFact)))
+        counts.update(
+            publishedProgramFacts=_count(db, select(func.count()).select_from(Fact)
+                                         .join(Publication, Publication.revision_id == Fact.revision_id)),
+            publishedGroupFacts=_count(db, select(func.count()).select_from(GroupFact)
+                                       .join(Publication, Publication.revision_id == GroupFact.revision_id)),
+        )
 
     samples = []
     for group, campaign in db.execute(select(CompetitionGroup, Campaign).join(
