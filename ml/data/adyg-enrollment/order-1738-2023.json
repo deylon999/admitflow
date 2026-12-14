@@ -1,0 +1,34 @@
+{
+  "universityId": "miccedu-1",
+  "year": 2023,
+  "studyForm": "extramural",
+  "funding": "budget",
+  "orderNumber": "1738",
+  "orderDate": "2023-08-14",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2023/spiski-zachisl/doc/2%201738.pdf",
+    "sha256": "760af25fc5bc3409533a3bf2c4ca2eafccf5a070a498a46653d24d991b5aba27"
+  },
+  "records": [
+    {
+      "programmeCode": "45.03.02",
+      "competitionGroup": "45.03.02_Лингвистика_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceGroup": 1,
+      "seats": null,
+      "enrolledByOrder": 2,
+      "minimumEnrolledScore": 180
+    }
+  ],
+  "coverage": {
+    "groups": 1,
+    "enrolled": 2,
+    "groupsWithTruncatedNames": 0
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The table does not give stable group IDs or seat counts.",
+    "The original contains applicant codes and is held outside Git."
+  ]
+}

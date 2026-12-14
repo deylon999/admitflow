@@ -1,0 +1,125 @@
+{
+  "quota": "separate",
+  "universityId": "miccedu-1",
+  "year": 2024,
+  "studyForm": "full-time",
+  "funding": "budget",
+  "orderNumber": "1857",
+  "orderDate": "2024-07-30",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski-zachislennih-2024/30.07.2024/prikaz-30.07.2024/otdelnaja_ochno.htm",
+    "sha256": "5f9518ac53089cf56691c6024d0495e5200978f6b820ccda95d087fc2b5ac65d"
+  },
+  "records": [
+    {
+      "programmeCode": "02.03.03",
+      "competitionGroup": "02.03.03_Математическое-обеспечение-и-администрирование-информационных-систем_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 1,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 163
+    },
+    {
+      "programmeCode": "09.03.01",
+      "competitionGroup": "09.03.01_Информатика-и-вычислительная-техника_АСОИУ_Очно_Бюджет_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 2,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 147
+    },
+    {
+      "programmeCode": "40.03.01",
+      "competitionGroup": "40.03.01_Юриспруденция-Государственно-правовая_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 3,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 235
+    },
+    {
+      "programmeCode": "43.03.02",
+      "competitionGroup": "43.03.02_Туризм_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 4,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 158
+    },
+    {
+      "programmeCode": "44.03.02",
+      "competitionGroup": "44.03.02_Психолого-педагогическое-образование-Психология-образования_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 5,
+      "seats": null,
+      "enrolledByOrder": 2,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 159
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование_Физическая-культура-и-Безопасность-жизнедеятельности_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 6,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 189
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование-Начальное-образование-Русский язык_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 7,
+      "seats": null,
+      "enrolledByOrder": 2,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 179
+    },
+    {
+      "programmeCode": "45.03.01",
+      "competitionGroup": "45.03.01_Филология_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 8,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 221
+    },
+    {
+      "programmeCode": "45.03.02",
+      "competitionGroup": "45.03.02_Лингвистика-Английский-немецкий-французкий-арабский_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 9,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 217
+    },
+    {
+      "programmeCode": "49.03.01",
+      "competitionGroup": "49.03.01_Физическая-культура_Очно_Спец",
+      "competitionGroupId": null,
+      "sourceTable": 10,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 147
+    }
+  ],
+  "coverage": {
+    "groups": 10,
+    "enrolled": 12
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The source publishes competition group names and omits stable group IDs.",
+    "The exact original is held outside Git because it contains applicant codes."
+  ]
+}

@@ -1,0 +1,841 @@
+{
+  "universityId": "miccedu-85",
+  "year": 2024,
+  "studyForm": "full-time",
+  "source": {
+    "url": "https://pk.kbsu.ru/wp-content/uploads/%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5_%D0%B1%D0%B0%D0%BB%D0%BB%D1%8B_2024_%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B0_%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F_%D0%B1%D0%B0%D0%BA_%D1%81%D0%BF%D0%B5%D1%86.pdf",
+    "sha256": "71eb2648a0d4f10cb2f8994cf10a49965a3f0a78e6475db067939a7459b69fe3"
+  },
+  "records": [
+    {
+      "programmeCode": "01.03.01",
+      "profile": "Алгебра, теория чисел, математическая логика",
+      "sourcePage": 1,
+      "sourceRow": 4,
+      "programmeCodeSourceRow": 4,
+      "cutoffs": {
+        "general": 168,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "01.05.01",
+      "profile": "Фундаментальная математика",
+      "sourcePage": 1,
+      "sourceRow": 5,
+      "programmeCodeSourceRow": 5,
+      "cutoffs": {
+        "general": 160,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 142
+      }
+    },
+    {
+      "programmeCode": "03.03.02",
+      "profile": "Медицинская физика",
+      "sourcePage": 1,
+      "sourceRow": 8,
+      "programmeCodeSourceRow": 8,
+      "cutoffs": {
+        "general": 149,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "04.03.01",
+      "profile": "Органическая химия",
+      "sourcePage": 1,
+      "sourceRow": 11,
+      "programmeCodeSourceRow": 11,
+      "cutoffs": {
+        "general": 157,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 146
+      }
+    },
+    {
+      "programmeCode": "04.03.01",
+      "profile": "Неорганическая химия и химия координационных соединений",
+      "sourcePage": 1,
+      "sourceRow": 12,
+      "programmeCodeSourceRow": 11,
+      "cutoffs": {
+        "general": 158,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 155
+      }
+    },
+    {
+      "programmeCode": "05.03.02",
+      "profile": "Геоэкология",
+      "sourcePage": 1,
+      "sourceRow": 13,
+      "programmeCodeSourceRow": 13,
+      "cutoffs": {
+        "general": 161,
+        "special": 237,
+        "separate": null,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "06.03.01",
+      "profile": "Биология клетки",
+      "sourcePage": 1,
+      "sourceRow": 14,
+      "programmeCodeSourceRow": 14,
+      "cutoffs": {
+        "general": 134,
+        "special": 186,
+        "separate": null,
+        "target": null,
+        "contract": 140
+      }
+    },
+    {
+      "programmeCode": "06.03.01",
+      "profile": "Биоэкология",
+      "sourcePage": 1,
+      "sourceRow": 15,
+      "programmeCodeSourceRow": 14,
+      "cutoffs": {
+        "general": 164,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 161
+      }
+    },
+    {
+      "programmeCode": "18.03.01",
+      "profile": "Технология и переработка полимеров",
+      "sourcePage": 1,
+      "sourceRow": 17,
+      "programmeCodeSourceRow": 17,
+      "cutoffs": {
+        "general": 169,
+        "special": null,
+        "separate": null,
+        "target": 150,
+        "contract": 208
+      }
+    },
+    {
+      "programmeCode": "07.03.01",
+      "profile": "Архитектурное проектирование",
+      "sourcePage": 1,
+      "sourceRow": 20,
+      "programmeCodeSourceRow": 20,
+      "cutoffs": {
+        "general": 195,
+        "special": null,
+        "separate": 199,
+        "target": 222,
+        "contract": 163
+      }
+    },
+    {
+      "programmeCode": "38.03.10",
+      "profile": "Жилищное хозяйство и коммунальная инфраструктура",
+      "sourcePage": 2,
+      "sourceRow": 2,
+      "programmeCodeSourceRow": 2,
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 201
+      }
+    },
+    {
+      "programmeCode": "01.03.02",
+      "profile": "Математическое и компьютерное моделирование",
+      "sourcePage": 2,
+      "sourceRow": 9,
+      "programmeCodeSourceRow": 9,
+      "cutoffs": {
+        "general": 179,
+        "special": null,
+        "separate": null,
+        "target": 155,
+        "contract": 145
+      }
+    },
+    {
+      "programmeCode": "02.03.02",
+      "profile": "Проектирование систем искусственного интеллекта",
+      "sourcePage": 2,
+      "sourceRow": 11,
+      "programmeCodeSourceRow": 11,
+      "cutoffs": {
+        "general": 182,
+        "special": null,
+        "separate": null,
+        "target": 228,
+        "contract": 144
+      }
+    },
+    {
+      "programmeCode": "09.03.01",
+      "profile": "Цифровые технологии обработки информации и управления",
+      "sourcePage": 2,
+      "sourceRow": 15,
+      "programmeCodeSourceRow": 15,
+      "cutoffs": {
+        "general": 199,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 149
+      }
+    },
+    {
+      "programmeCode": "09.03.01",
+      "profile": "Интеллектуальные системы обработки информации и управления",
+      "sourcePage": 2,
+      "sourceRow": 16,
+      "programmeCodeSourceRow": 15,
+      "cutoffs": {
+        "general": 198,
+        "special": 215,
+        "separate": null,
+        "target": null,
+        "contract": 151
+      }
+    },
+    {
+      "programmeCode": "09.03.01",
+      "profile": "Программирование интеллектуальных и автоматизированных систем",
+      "sourcePage": 2,
+      "sourceRow": 17,
+      "programmeCodeSourceRow": 15,
+      "cutoffs": {
+        "general": 206,
+        "special": 186,
+        "separate": null,
+        "target": null,
+        "contract": 148
+      }
+    },
+    {
+      "programmeCode": "09.03.03",
+      "profile": "Прикладная информатика в цифровой экономике",
+      "sourcePage": 2,
+      "sourceRow": 18,
+      "programmeCodeSourceRow": 18,
+      "cutoffs": {
+        "general": 170,
+        "special": null,
+        "separate": null,
+        "target": 160,
+        "contract": 157
+      }
+    },
+    {
+      "programmeCode": "09.03.03",
+      "profile": "Корпоративные информационные системы",
+      "sourcePage": 2,
+      "sourceRow": 19,
+      "programmeCodeSourceRow": 18,
+      "cutoffs": {
+        "general": 168,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "10.03.01",
+      "profile": "Организация и технология защиты информации",
+      "sourcePage": 3,
+      "sourceRow": null,
+      "programmeCodeSourceRow": null,
+      "sourceVerticalRange": [
+        86,
+        108
+      ],
+      "cutoffs": {
+        "general": 243,
+        "special": 189,
+        "separate": 265,
+        "target": 171,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "10.03.01",
+      "profile": "Информационно-аналитические системы финансового мониторинга",
+      "sourcePage": 3,
+      "sourceRow": 2,
+      "programmeCodeSourceRow": null,
+      "sourceVerticalRange": [
+        115,
+        154
+      ],
+      "cutoffs": {
+        "general": 216,
+        "special": 146,
+        "separate": null,
+        "target": null,
+        "contract": 167
+      }
+    },
+    {
+      "programmeCode": "11.03.01",
+      "profile": "Интегрированные системы безопасности",
+      "sourcePage": 3,
+      "sourceRow": 4,
+      "programmeCodeSourceRow": 4,
+      "cutoffs": {
+        "general": 159,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "11.03.04",
+      "profile": "Современные информационные технологии в электронной технике",
+      "sourcePage": 3,
+      "sourceRow": 8,
+      "programmeCodeSourceRow": 8,
+      "cutoffs": {
+        "general": 158,
+        "special": 141,
+        "separate": null,
+        "target": null,
+        "contract": 149
+      }
+    },
+    {
+      "programmeCode": "15.03.05",
+      "profile": "Технология машиностроения",
+      "sourcePage": 3,
+      "sourceRow": 13,
+      "programmeCodeSourceRow": 13,
+      "cutoffs": {
+        "general": 156,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "15.03.06",
+      "profile": "Промышленная робототехника и робототехнические системы",
+      "sourcePage": 3,
+      "sourceRow": 18,
+      "programmeCodeSourceRow": 18,
+      "cutoffs": {
+        "general": 179,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 134
+      }
+    },
+    {
+      "programmeCode": "27.03.02",
+      "profile": "Информационные технологии в управлении качеством",
+      "sourcePage": 3,
+      "sourceRow": 20,
+      "programmeCodeSourceRow": 20,
+      "cutoffs": {
+        "general": 198,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 140
+      }
+    },
+    {
+      "programmeCode": "27.03.04",
+      "profile": "Информационные технологии в управлении техническими системами",
+      "sourcePage": 3,
+      "sourceRow": 22,
+      "programmeCodeSourceRow": 22,
+      "cutoffs": {
+        "general": 187,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "31.05.01",
+      "profile": "Врачебная практика в области лечебного дела",
+      "sourcePage": 3,
+      "sourceRow": 26,
+      "programmeCodeSourceRow": 26,
+      "cutoffs": {
+        "general": 261,
+        "special": 233,
+        "separate": 280,
+        "target": 169,
+        "contract": 200
+      }
+    },
+    {
+      "programmeCode": "31.05.02",
+      "profile": "Врачебная практика в области педиатрии",
+      "sourcePage": 3,
+      "sourceRow": 27,
+      "programmeCodeSourceRow": 27,
+      "cutoffs": {
+        "general": 248,
+        "special": 187,
+        "separate": 180,
+        "target": 126,
+        "contract": 210
+      }
+    },
+    {
+      "programmeCode": "33.05.01",
+      "profile": "Организация и управление фармации",
+      "sourcePage": 4,
+      "sourceRow": 4,
+      "programmeCodeSourceRow": 4,
+      "cutoffs": {
+        "general": 163,
+        "special": 172,
+        "separate": null,
+        "target": 146,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "31.05.03",
+      "profile": "Стоматология",
+      "sourcePage": 4,
+      "sourceRow": 6,
+      "programmeCodeSourceRow": 6,
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 195
+      }
+    },
+    {
+      "programmeCode": "38.03.01",
+      "profile": "Бизнес-аналитика и экономическая безопасность",
+      "sourcePage": 4,
+      "sourceRow": 8,
+      "programmeCodeSourceRow": 8,
+      "cutoffs": {
+        "general": 253,
+        "special": 219,
+        "separate": null,
+        "target": null,
+        "contract": 158
+      }
+    },
+    {
+      "programmeCode": "38.03.01",
+      "profile": "Бухгалтерский учёт, анализ и аудит",
+      "sourcePage": 4,
+      "sourceRow": 9,
+      "programmeCodeSourceRow": 8,
+      "cutoffs": {
+        "general": 250,
+        "special": null,
+        "separate": null,
+        "target": 222,
+        "contract": 152
+      }
+    },
+    {
+      "programmeCode": "38.03.01",
+      "profile": "Налоги и налогообложение",
+      "sourcePage": 4,
+      "sourceRow": 10,
+      "programmeCodeSourceRow": 8,
+      "cutoffs": {
+        "general": 230,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 179
+      }
+    },
+    {
+      "programmeCode": "38.03.01",
+      "profile": "Финансы и кредит",
+      "sourcePage": 4,
+      "sourceRow": 11,
+      "programmeCodeSourceRow": 8,
+      "cutoffs": {
+        "general": 239,
+        "special": null,
+        "separate": null,
+        "target": 250,
+        "contract": 165
+      }
+    },
+    {
+      "programmeCode": "38.05.01",
+      "profile": "Экономико-правовое обеспечение экономической безопасности",
+      "sourcePage": 4,
+      "sourceRow": 12,
+      "programmeCodeSourceRow": 12,
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 185
+      }
+    },
+    {
+      "programmeCode": "40.03.01",
+      "profile": "Государственно-правовой",
+      "sourcePage": 4,
+      "sourceRow": 13,
+      "programmeCodeSourceRow": 13,
+      "cutoffs": {
+        "general": null,
+        "special": 205,
+        "separate": null,
+        "target": 261,
+        "contract": 207
+      }
+    },
+    {
+      "programmeCode": "40.03.01",
+      "profile": "Гражданско-правовой",
+      "sourcePage": 4,
+      "sourceRow": 14,
+      "programmeCodeSourceRow": 13,
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 200
+      }
+    },
+    {
+      "programmeCode": "40.03.01",
+      "profile": "Уголовно-правовой",
+      "sourcePage": 4,
+      "sourceRow": 15,
+      "programmeCodeSourceRow": 13,
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 202
+      }
+    },
+    {
+      "programmeCode": "38.03.02",
+      "profile": "Маркетинг",
+      "sourcePage": 4,
+      "sourceRow": 17,
+      "programmeCodeSourceRow": 17,
+      "cutoffs": {
+        "general": 222,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 182
+      }
+    },
+    {
+      "programmeCode": "38.03.04",
+      "profile": "Государственная и муниципальная служба",
+      "sourcePage": 4,
+      "sourceRow": 18,
+      "programmeCodeSourceRow": 18,
+      "cutoffs": {
+        "general": 222,
+        "special": 169,
+        "separate": null,
+        "target": 176,
+        "contract": 139
+      }
+    },
+    {
+      "programmeCode": "43.03.02",
+      "profile": "Технология и организация туроператорских и турагентских услуг",
+      "sourcePage": 4,
+      "sourceRow": 21,
+      "programmeCodeSourceRow": 21,
+      "cutoffs": {
+        "general": 209,
+        "special": null,
+        "separate": 259,
+        "target": null,
+        "contract": 187
+      }
+    },
+    {
+      "programmeCode": "43.03.03",
+      "profile": "Санаторно-курортная деятельность",
+      "sourcePage": 4,
+      "sourceRow": 22,
+      "programmeCodeSourceRow": 22,
+      "cutoffs": {
+        "general": 186,
+        "special": 238,
+        "separate": 203,
+        "target": null,
+        "contract": 170
+      }
+    },
+    {
+      "programmeCode": "39.03.01",
+      "profile": "Экспертно-аналитическая деятельность в управленческих структурах",
+      "sourcePage": 4,
+      "sourceRow": 24,
+      "programmeCodeSourceRow": 24,
+      "cutoffs": {
+        "general": 183,
+        "special": 171,
+        "separate": 194,
+        "target": null,
+        "contract": 147
+      }
+    },
+    {
+      "programmeCode": "39.03.03",
+      "profile": "Технологии конфликт менеджмента в молодежной сфере",
+      "sourcePage": 5,
+      "sourceRow": 2,
+      "programmeCodeSourceRow": 2,
+      "cutoffs": {
+        "general": 196,
+        "special": null,
+        "separate": null,
+        "target": 161,
+        "contract": 152
+      }
+    },
+    {
+      "programmeCode": "42.03.02",
+      "profile": "Телевидение",
+      "sourcePage": 5,
+      "sourceRow": 5,
+      "programmeCodeSourceRow": 5,
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 193
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "profile": "Отечественная филология (кабардино-черкесский язык и литература, русский язык и литература)",
+      "sourcePage": 5,
+      "sourceRow": 6,
+      "programmeCodeSourceRow": 6,
+      "cutoffs": {
+        "general": 166,
+        "special": null,
+        "separate": 244,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "profile": "Отечественная филология (карачаево-балкарский язык и литература, русский язык и литература",
+      "sourcePage": 5,
+      "sourceRow": 7,
+      "programmeCodeSourceRow": 6,
+      "cutoffs": {
+        "general": 185,
+        "special": 240,
+        "separate": null,
+        "target": null,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "profile": "Отечественная филология (русский язык и литература)",
+      "sourcePage": 5,
+      "sourceRow": 8,
+      "programmeCodeSourceRow": 6,
+      "cutoffs": {
+        "general": 229,
+        "special": 231,
+        "separate": 233,
+        "target": null,
+        "contract": 172
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "profile": "Зарубежная филология (немецкий язык, английский язык)",
+      "sourcePage": 5,
+      "sourceRow": 9,
+      "programmeCodeSourceRow": 6,
+      "cutoffs": {
+        "general": 193,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 146
+      }
+    },
+    {
+      "programmeCode": "45.03.02",
+      "profile": "Теория и практика межкультурной коммуникации",
+      "sourcePage": 5,
+      "sourceRow": 10,
+      "programmeCodeSourceRow": 10,
+      "cutoffs": {
+        "general": 261,
+        "special": 170,
+        "separate": 254,
+        "target": null,
+        "contract": 162
+      }
+    },
+    {
+      "programmeCode": "46.03.01",
+      "profile": "Изучение и преподавание всеобщей, отечественной и региональной истории",
+      "sourcePage": 5,
+      "sourceRow": 11,
+      "programmeCodeSourceRow": 11,
+      "cutoffs": {
+        "general": 204,
+        "special": 235,
+        "separate": 213,
+        "target": 183,
+        "contract": 143
+      }
+    },
+    {
+      "programmeCode": "37.03.01",
+      "profile": "Психология консультирования и психодиагностика",
+      "sourcePage": 5,
+      "sourceRow": 13,
+      "programmeCodeSourceRow": 13,
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 165
+      }
+    },
+    {
+      "programmeCode": "37.05.01",
+      "profile": "Патопсихологическая диагностика и психотерапия",
+      "sourcePage": 5,
+      "sourceRow": 14,
+      "programmeCodeSourceRow": 14,
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 165
+      }
+    },
+    {
+      "programmeCode": "44.03.01",
+      "profile": "Начальное образование",
+      "sourcePage": 5,
+      "sourceRow": 15,
+      "programmeCodeSourceRow": 15,
+      "cutoffs": {
+        "general": 187,
+        "special": null,
+        "separate": 179,
+        "target": null,
+        "contract": 177
+      }
+    },
+    {
+      "programmeCode": "44.03.01",
+      "profile": "Начальное образование и детская робототехника",
+      "sourcePage": 5,
+      "sourceRow": 16,
+      "programmeCodeSourceRow": 15,
+      "cutoffs": {
+        "general": 173,
+        "special": null,
+        "separate": 184,
+        "target": null,
+        "contract": 206
+      }
+    },
+    {
+      "programmeCode": "49.03.01",
+      "profile": "Физическая культура",
+      "sourcePage": 6,
+      "sourceRow": null,
+      "programmeCodeSourceRow": 2,
+      "sourceVerticalRange": [
+        85,
+        100
+      ],
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 168
+      }
+    },
+    {
+      "programmeCode": "49.03.01",
+      "profile": "Спортивная тренировка",
+      "sourcePage": 6,
+      "sourceRow": 2,
+      "programmeCodeSourceRow": 2,
+      "sourceVerticalRange": [
+        100,
+        115
+      ],
+      "cutoffs": {
+        "general": null,
+        "special": null,
+        "separate": null,
+        "target": null,
+        "contract": 168
+      }
+    }
+  ],
+  "coverage": {
+    "profileRows": 57,
+    "publishedScores": {
+      "general": 46,
+      "special": 19,
+      "separate": 13,
+      "target": 15,
+      "contract": 46
+    },
+    "exclusions": {}
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "Profiles use the explicit programme-code cell or the verified coordinates of an open-border continuation.",
+    "The table does not give competition-group IDs or point-in-time release dates."
+  ]
+}
