@@ -1,5 +1,22 @@
 # ML data
 
+The cutoff reports and enrollment aggregates are versioned here. Before
+running their rebuilds, stage the exact cutoff originals from reviewed
+PR #61 into ignored paths. The helper validates each file against the SHA-256
+in its name. Poppler is required for the PDF builders.
+
+```sh
+git fetch --no-tags origin 76c7d4c5e47a14d8857a65614106edd171cfacb6
+python scripts/data/stage_kan232_originals.py
+for check in hse_cutoffs kbsu_2020 kbsu_2024 kbsu_cutoffs nstu_cutoffs omgpu_cutoffs rudn_cutoffs historical_cutoff_passport; do
+    python "scripts/data/build_$check.py" --check
+done
+```
+
+The historical MICCEDU capture bundle and Adyghe State enrollment originals
+are separate inputs. Keep them outside Git and verify their hashes against
+the corresponding passports before rebuilding.
+
 ## miccedu-admission-history (KAN-232)
 
 **Coverage.** The committed baseline covers monitoring editions 2022–2025 (admission campaigns 2021–2024). The passport reports measured coverage for each edition. Earlier editions still need capture.

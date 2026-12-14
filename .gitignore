@@ -13,6 +13,11 @@ playwright-report/
 test-results/
 *.log
 backend/var/
+ml/data/hse-cutoffs/*.html
+ml/data/nstu-cutoffs/*.html
+ml/data/omgpu-cutoffs/*.html
+ml/data/rudn-cutoffs/*.pdf
+ml/data/kbsu-cutoffs/originals/*.pdf
 !.env.production.example
 
 # Local tooling used for exact frontend verification

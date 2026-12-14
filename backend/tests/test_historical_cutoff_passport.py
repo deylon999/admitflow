@@ -3,6 +3,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+from app.catalog.program_catalog_import import load_catalog
+
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('build_passport', ROOT / 'scripts/data/build_historical_cutoff_passport.py')
@@ -20,6 +22,29 @@ def test_passport_counts_unique_university_campaigns_and_pins_evidence():
     assert sum(report['universitiesByCampaign'].values()) == 22
     for artifact in report['inputs']:
         assert sha256((passport.ROOT / artifact['path']).read_bytes()).hexdigest() == artifact['sha256']
+
+
+def competition_ids(value):
+    if isinstance(value, dict):
+        if value.get('competitionGroupId') is not None:
+            yield value['competitionGroupId']
+        for field in value.values():
+            yield from competition_ids(field)
+    elif isinstance(value, list):
+        for row in value:
+            yield from competition_ids(row)
+
+
+def test_cutoff_sources_confirm_universities_without_claiming_group_targets():
+    catalog = load_catalog()
+    report = json.loads(passport.build())
+    linked_ids = {
+        group_id
+        for source in report['inputs']
+        for group_id in competition_ids(json.loads((passport.ROOT / source['path']).read_bytes()))
+    }
+    assert {source['universityId'] for source in report['inputs']} <= catalog.by_id.keys()
+    assert len(linked_ids) == report['verifiedTrainingGroups'] == 0
 
 
 def test_adyg_orders_keep_additional_competitions_separate():

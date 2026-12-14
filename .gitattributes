@@ -5,6 +5,9 @@ backend/app/data/*.json text eol=lf
 backend/app/sources/profiles/**/*.json text eol=lf
 backend/app/sources/profiles/*.json text eol=lf
 docs/sources/*inventory*.json text eol=lf
+# KAN-232 passports pin the bytes of generated tables and reports.
+ml/data/**/*.json text eol=lf
+ml/data/**/*.csv text eol=lf
 scripts/install_playwright_ci.sh text eol=lf
 scripts/**/backup_production.sh text eol=lf
 # Keep the frontend formatter stable after a Windows checkout.
