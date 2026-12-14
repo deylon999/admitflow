@@ -180,12 +180,19 @@ test('PostgreSQL profile CRUD, EGE scores, settings, privacy consent and owner i
 
     await page.goto('/app/settings');
     await page.getByLabel('ТЕМА ИНТЕРФЕЙСА').selectOption('dark');
+    await page.getByLabel('Показывать изменения по выбранным программам').check();
+    await page.getByLabel('Проверять новые уведомления').selectOption('minute');
     await page.getByLabel('Согласен получать уведомления по email').check();
     await page.getByRole('button', { name: 'Сохранить настройки' }).click();
     await expect(page.getByRole('status')).toContainText('Настройки сохранены на сервере');
     await page.reload();
     await expect(page.getByLabel('ТЕМА ИНТЕРФЕЙСА')).toHaveValue('dark');
+    await expect(page.getByLabel('Проверять новые уведомления')).toHaveValue('minute');
     await expect(page.getByLabel('Согласен получать уведомления по email')).toBeChecked();
+    await other.goto('/app/settings');
+    await expect(other.getByLabel('Показывать изменения по выбранным программам')).not.toBeChecked();
+    await expect(other.getByLabel('Проверять новые уведомления')).toBeDisabled();
+    await expect(other.getByLabel('Проверять новые уведомления')).toHaveValue('manual');
 
     await page.getByRole('button', { name: 'Очистить мои данные' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
