@@ -83,16 +83,20 @@ fi
 mv -T -- "$stage" "$target"
 stage=''
 
-for candidate in "$output"/admitflow-*; do
-  [[ ${candidate##*/} =~ ^admitflow-[0-9]{8}T[0-9]{6}Z-[A-Za-z0-9]{10}$ ]] || continue
-  [[ $candidate != "$target" && -d $candidate && ! -L $candidate ]] || continue
-  marker="$candidate/.admitflow-verified"
-  [[ -f $marker && ! -L $marker && -f $candidate/SHA256SUMS && ! -L $candidate/SHA256SUMS ]] || continue
-  [[ $(< "$marker") == admitflow-postgres-raw-v1 ]] || continue
-  if [[ -n $(find "$candidate" -maxdepth 0 -mtime "+$keep_days" -print) ]]; then
-    rm -rf -- "$candidate"
-  fi
-done
+# Lock only retention; dump and restore can run concurrently.
+(
+  flock --exclusive 9
+  for candidate in "$output"/admitflow-*; do
+    [[ ${candidate##*/} =~ ^admitflow-[0-9]{8}T[0-9]{6}Z-[A-Za-z0-9]{10}$ ]] || continue
+    [[ $candidate != "$target" && -d $candidate && ! -L $candidate ]] || continue
+    marker="$candidate/.admitflow-verified"
+    [[ -f $marker && ! -L $marker && -f $candidate/SHA256SUMS && ! -L $candidate/SHA256SUMS ]] || continue
+    [[ $(< "$marker") == admitflow-postgres-raw-v1 ]] || continue
+    if [[ -n $(find "$candidate" -maxdepth 0 -mtime "+$keep_days" -print) ]]; then
+      rm -rf -- "$candidate"
+    fi
+  done
+) 9< "$output"
 json_target=${target//\\/\\\\}
 json_target=${json_target//\"/\\\"}
 printf '{"backup":"%s","verified":true,"tables":%d}\n' "$json_target" "$(wc -l < "$target/source-counts.txt")"
