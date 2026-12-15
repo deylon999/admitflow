@@ -60,7 +60,7 @@ export function CompetitionPage({ id }: { id: string }) {
           const signed = (change: number) => change > 0 ? `+${change}` : String(change);
           return <div key={snapshot.id}>
             <div className="af-info-row">
-              <span><time dateTime={snapshot.fetchedAt}>{day(snapshot.fetchedAt)}</time>{snapshot.published ? ' · показан' : ''}</span>
+              <span>Получен <time dateTime={snapshot.fetchedAt}>{day(snapshot.fetchedAt)}</time>{snapshot.sourceUpdatedAt && <> · источник обновлён <time dateTime={snapshot.sourceUpdatedAt}>{day(snapshot.sourceUpdatedAt)}</time></>}{snapshot.published ? ' · показан' : ''}</span>
               <b>{snapshot.rowCount} строк · мест {snapshot.seats ?? unknown}</b>
             </div>
             {comparable && rowChange !== null && <p className="af-caption">

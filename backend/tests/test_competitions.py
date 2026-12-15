@@ -19,6 +19,7 @@ def test_list_metadata_marks_archive_and_unpublished_priorities(lookup_context):
     assert value['snapshot']['rowCount'] == 573 and value['snapshot']['sourceUrl'].startswith('https://www.sgu.ru/')
     assert 'archive' in value['warnings'] and value['myRank'] is None
     assert value['history'][0]['published'] is True
+    assert value['history'][0]['sourceUpdatedAt'] == value['snapshot']['sourceUpdatedAt']
     with Session(app.state.engine) as db:
         known = db.scalar(select(func.count()).select_from(CandidateEntry).where(CandidateEntry.priority.is_not(None)))
     assert value['prioritiesPublished'] == (known > 0)

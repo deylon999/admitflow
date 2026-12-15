@@ -38,6 +38,7 @@ class SnapshotMeta(CamelModel):
 class SnapshotHistoryItem(CamelModel):
     id: str
     fetched_at: str
+    source_updated_at: str | None
     row_count: int
     seats: int | None
     published: bool
@@ -190,7 +191,13 @@ def install(app, database, owner, *, registry=PRODUCTION_REGISTRY):
                                   source_url=status['sourceUrl'] if status else None),
             warnings=warnings_for(group, snapshot, status, rows_known), priorities_published=rows_known['priority'] > 0,
             consent_published=rows_known['consent'] > 0, my_rank=my_rank(db, owner_hash, group, snapshot),
-            history=[SnapshotHistoryItem(id=s.id, fetched_at=iso(s.fetched_at), row_count=s.row_count, seats=s.seats, published=s.id == snapshot.id) for s in history])
+            history=[
+                SnapshotHistoryItem(
+                    id=s.id, fetched_at=iso(s.fetched_at), source_updated_at=iso(s.source_updated_at),
+                    row_count=s.row_count, seats=s.seats, published=s.id == snapshot.id,
+                )
+                for s in history
+            ])
 
     @app.get('/api/v1/competitions/{group_id}/rows', response_model=CompetitionRows)
     def competition_rows(group_id: str = group_path,
