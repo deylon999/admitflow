@@ -10934,6 +10934,32 @@
         }
       ],
       "blockedReason": null
+    },
+    {
+      "id": "T362",
+      "title": "KAN-227 и KAN-229: официальные архивы и датированная история",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "review",
+      "dependsOn": [],
+      "deliverables": [
+        "docs/KAN-227-229-ARCHIVE-REHEARSAL.md",
+        "scripts/qa/replay_kan227_captures.py"
+      ],
+      "steps": [
+        "Проверить оригиналы, повторить публикацию архивов и подготовить зависимый Draft PR."
+      ],
+      "acceptance": [
+        "Подтверждена датированная пара одной конкурсной группы или записаны точные условия её получения. Публикация пригодных архивов, API и история проверены в изолированной PostgreSQL."
+      ],
+      "evidence": [
+        {
+          "path": "docs/KAN-227-229-ARCHIVE-REHEARSAL.md",
+          "note": "Реестр кандидатов, оригиналы по SHA-256, публикация и проверка KAN-229."
+        }
+      ],
+      "blockedReason": null
     }
   ]
 }
