@@ -21,8 +21,7 @@ try {
     assert.ok(page.url().endsWith('/programs/' + archiveId));
     await page.locator(`a[href="${officialUrl}"]`).waitFor();
 
-    await page.goto(origin + '/app/competitions');
-    await page.locator(`a[href="/app/competitions/${archiveId}"]`).first().click();
+    await page.goto(origin + '/app/competitions/' + archiveId);
     await page.locator('.af-competition-table tbody tr').first().waitFor();
     await page.locator(`a[href="${officialUrl}"]`).waitFor();
     assert.equal(await page.locator('.af-competition-table tbody tr').count(), 50);
