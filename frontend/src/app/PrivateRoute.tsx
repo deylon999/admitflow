@@ -15,6 +15,7 @@ import { NotFound } from './NotFound';
 import { FavoritesPage } from '../features/favorites/FavoritesPage';
 import { ComparisonPage } from '../features/favorites/ComparisonPage';
 import { RequireAccount } from './RequireAccount';
+import { HowItWorks } from '../features/public/HowItWorks';
 
 export function PrivateRoute({ path, search, tracked, onToggle }: {
   path: string;
@@ -31,21 +32,22 @@ export function PrivateRoute({ path, search, tracked, onToggle }: {
     const id = decodeRouteId(path.split('/').at(-1)!);
     return id ? <LiveDirections key={path} id={id} /> : <NotFound />;
   }
-  // The design inventory keeps one illustrative competitors screen; real groups use the snapshot API.
-  if (/^\/app\/competitions\/[^/]+\/competitors$/.test(path) && path !== '/app/competitions/mtuci-se/competitors') {
+  if (/^\/app\/competitions\/[^/]+\/competitors$/.test(path)) {
     const id = decodeRouteId(path.split('/').at(-2)!);
-    return id ? <CompetitorsPage key={path} id={id} /> : <NotFound />;
+    if (!id) return <NotFound />;
+    const demo = id === 'mtuci-se' && new URLSearchParams(location.search).get('mode') === 'demo';
+    return demo ? <Unsupported><Competitors /></Unsupported> : <CompetitorsPage key={path} id={id} />;
   }
   switch (path) {
     case '/app': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><Dashboard tracked={tracked}/></Unsupported> : <LiveDirections />;
     case '/app/competitions': return <CompetitionsIndex />;
     case '/app/profile': return <RequireAccount path={path}><LiveProfilePage /></RequireAccount>;
     case '/app/forecast': return new URLSearchParams(location.search).get('mode') === 'demo' ? <Unsupported><ForecastForm /></Unsupported> : <ExamMatchPage />;
-    case '/app/forecast/example': return <Unsupported><ForecastResult /></Unsupported>;
-    case '/app/forecast/method': return <Unsupported><ForecastMethod /></Unsupported>;
+    case '/app/forecast/example': return <Unsupported unavailable="Прогноз поступления пока недоступен. Для него нужна проверенная модель."><ForecastResult /></Unsupported>;
+    case '/app/forecast/method': return new URLSearchParams(location.search).get('mode') === 'demo'
+      ? <Unsupported><ForecastMethod /></Unsupported> : <HowItWorks />;
     case '/app/watchlist': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><Watchlist tracked={tracked} onToggle={onToggle} /></Unsupported> : <LiveDirections />;
     case '/app/watchlist/add': return new URLSearchParams(location.search).get('mode')==='demo' ? <Unsupported><AddWatch tracked={tracked} onToggle={onToggle} /></Unsupported> : <LiveAdd />;
-    case '/app/competitions/mtuci-se/competitors': return <Unsupported><Competitors /></Unsupported>;
     case '/app/favorites': return <FavoritesPage />;
     case '/app/compare': return <ComparisonPage search={search} />;
     case '/app/history': return <PositionHistory />;

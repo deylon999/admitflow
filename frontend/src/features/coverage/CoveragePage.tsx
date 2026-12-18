@@ -157,7 +157,8 @@ export function CoveragePage() {
         <div className="af-split-grid">
           <Surface title="Источники списков">
             <div className="af-info-row"><span>Конкурсов с импортированным списком</span><b>{report.lists.groups}</b></div>
-            <div className="af-info-row"><span>Из них свежих</span><b>{report.lists.freshGroups}</b></div>
+            <div className="af-info-row"><span>С текущим списком</span><b>{report.lists.liveGroups}</b></div>
+            <div className="af-info-row"><span>Со свежим текущим списком</span><b>{report.lists.freshGroups}</b></div>
             <div className="af-info-row"><span>Из них архивных</span><b>{report.lists.archiveGroups}</b></div>
             {Object.entries(report.sources.byState).map(([state, n]) => <div className="af-info-row" key={state}><span>{stateName[state] ?? state}</span><b>{n}</b></div>)}
             {report.sources.problems.length > 0 && <div className="af-coverage-problems" role="alert">
@@ -173,7 +174,7 @@ export function CoveragePage() {
           </Surface>
         </div>
         <Surface title="Регионы">
-          <div className="af-table-scroll"><table className="af-table af-coverage-regions"><thead><tr><th>Регион</th><th>Вузов</th><th>В каталоге</th><th>С программами</th><th>Со списками</th></tr></thead>
+          <div className="af-table-scroll" tabIndex={0} role="region" aria-label="Таблица покрытия по регионам"><table className="af-table af-coverage-regions"><thead><tr><th>Регион</th><th>Вузов</th><th>В каталоге</th><th>С программами</th><th>Со списками</th></tr></thead>
             <tbody>{(allRegions ? report.regions : report.regions.slice(0, 15)).map(row => <tr key={row.region}><td>{row.region}</td><td>{row.total}</td><td>{row.catalog}</td><td>{row.programs}</td><td>{row.lists}</td></tr>)}</tbody></table></div>
           {report.regions.length > 15 && <button type="button" className="af-action af-action--outline" onClick={() => setAllRegions(v => !v)}>{allRegions ? 'Свернуть' : `Все регионы (${report.regions.length})`}</button>}
         </Surface>

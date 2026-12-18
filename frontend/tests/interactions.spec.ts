@@ -1,7 +1,18 @@
 import { test, expect } from '@playwright/test';
 
-test('landing keeps exact heading, forecast values, calculator, tabs and FAQ',async({page})=>{
+test('live landing navigates to the real admissions requirements checker',async({page})=>{
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Найдите направление.*по своим баллам/ })).toBeVisible();
+  await expect(page.getByText('Пока недоступен', { exact: true })).toBeVisible();
+  await expect(page.getByText('74%', { exact: true })).toHaveCount(0);
+  await expect(page.locator('.calc-form, .competitors-card tbody')).toHaveCount(0);
+  await page.locator('.hero-actions').getByRole('link', { name: 'Перейти к подбору' }).click();
+  await expect(page.getByRole('heading', { name: 'Какие направления подходят по твоим баллам?' })).toBeVisible();
+});
+
+test('explicit landing demo retains the original calculator, tabs and FAQ',async({page})=>{
+  await page.goto('/?mode=demo');
+  await expect(page.getByText('Демонстрация интерфейса.', { exact: true })).toBeVisible();
   await expect(page.locator('.hero h1')).toHaveText('Оцени шансына поступлениес точнымпрогнозом');
   await expect(page.locator('.chance-metric strong')).toHaveText('74%');
   await page.getByRole('button',{name:'Рассчитать прогноз',exact:false}).click();
