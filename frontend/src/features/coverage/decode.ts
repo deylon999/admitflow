@@ -2,7 +2,7 @@ import { array, bool, checksum, count, date, identifier, invalid, nullable, obje
 
 export function coverage(value: unknown) {
     const p = object(value);
-    return { ...p, catalogUniversities: count(p.catalogUniversities), registeredSources: count(p.registeredSources), freshGroups: count(p.freshGroups), archiveGroups: count(p.archiveGroups), generatedAt: date(p.generatedAt) };
+    return { ...p, catalogUniversities: count(p.catalogUniversities), registeredSources: count(p.registeredSources), freshGroups: count(p.freshGroups), archiveImportedGroups: count(p.archiveImportedGroups), generatedAt: date(p.generatedAt) };
 }
 
 function share(value: unknown) {
@@ -79,7 +79,7 @@ export function nationalCoverage(value: unknown) {
         ...p, generatedAt: date(p.generatedAt), target, denominator, layers,
         byYear: array(p.byYear, v => { const x = object(v); return { ...x, year: year(x.year), programs: count(x.programs), examRequirements: count(x.examRequirements) }; }),
         gaps: { ...gaps, unmatchedCatalogHeads: count(gaps.unmatchedCatalogHeads), ambiguousCatalogHeads: count(gaps.ambiguousCatalogHeads), registryOnly: count(gaps.registryOnly), branchProgramsNotCounted: count(gaps.branchProgramsNotCounted), headsWithoutPrograms: count(gaps.headsWithoutPrograms) },
-        lists: { ...lists, groups: count(lists.groups), freshGroups: count(lists.freshGroups), archiveGroups: count(lists.archiveGroups) },
+        lists: { ...lists, groups: count(lists.groups), liveGroups: count(lists.liveGroups), freshGroups: count(lists.freshGroups), archiveGroups: count(lists.archiveGroups) },
         regions: array(p.regions, v => { const x = object(v); return { ...x, region: text(x.region), total: count(x.total), catalog: count(x.catalog), programs: count(x.programs), lists: count(x.lists) }; }),
         sources: { ...s, total: count(s.total), byState: counts(s.byState), problems: array(s.problems, v => { const x = object(v); return { ...x, sourceId: identifier(x.sourceId), university: text(x.university), group: text(x.group), state: text(x.state), domain: text(x.domain) }; }) },
         operations: { ...o, status: text(o.status), worker: { ...worker, state: text(worker.state), lastSeenAt: nullable(worker.lastSeenAt, date) }, jobs: { ...jobs, byState: counts(jobs.byState), overdue: count(jobs.overdue) } },

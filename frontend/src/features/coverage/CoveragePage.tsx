@@ -157,7 +157,8 @@ export function CoveragePage() {
         <div className="af-split-grid">
           <Surface title="Источники списков">
             <div className="af-info-row"><span>Конкурсов с импортированным списком</span><b>{report.lists.groups}</b></div>
-            <div className="af-info-row"><span>Из них свежих</span><b>{report.lists.freshGroups}</b></div>
+            <div className="af-info-row"><span>С текущим списком</span><b>{report.lists.liveGroups}</b></div>
+            <div className="af-info-row"><span>Со свежим текущим списком</span><b>{report.lists.freshGroups}</b></div>
             <div className="af-info-row"><span>Из них архивных</span><b>{report.lists.archiveGroups}</b></div>
             {Object.entries(report.sources.byState).map(([state, n]) => <div className="af-info-row" key={state}><span>{stateName[state] ?? state}</span><b>{n}</b></div>)}
             {report.sources.problems.length > 0 && <div className="af-coverage-problems" role="alert">

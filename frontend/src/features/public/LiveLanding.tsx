@@ -19,7 +19,7 @@ function CoverageStrip() {
         ['Вузов в справочнике', data.catalogUniversities],
         ['Источников зарегистрировано', data.registeredSources],
         ['Свежих групп', data.freshGroups],
-        ['Архивных групп', data.archiveGroups],
+        ['Групп с архивным списком', data.archiveImportedGroups],
       ].map(([label, total]) => <div className="stat" key={label}><strong>{total}</strong><span>{label}</span></div>)}
     </div>}</ResourceState>
   </section>;
