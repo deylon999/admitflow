@@ -107,7 +107,7 @@ test('profile DTO keeps only bounded owner data and explicit empty defaults', ()
     expect(profileDto.accountProfile(value)).toEqual({
         displayName: 'Анна', city: 'Москва', targetYear: 2027,
         exams: [{ subject: 'math', score: 90 }, { subject: 'russian', score: 88 }],
-        preferences: { theme: 'dark', notifications: true },
+        preferences: { theme: 'dark', notifications: true, notificationRefresh: 'manual' },
         consents: { personalData: true, notifications: true },
         updatedAt: '2026-11-13T12:00:00Z',
     });
@@ -124,6 +124,7 @@ test('profile DTO keeps only bounded owner data and explicit empty defaults', ()
         { ...value, exams: [{ subject: 'math', score: 101 }] },
         { ...value, exams: [{ subject: 'math', score: 90 }, { subject: 'math', score: 80 }] },
         { ...value, preferences: { theme: 'neon', notifications: true } },
+        { ...value, preferences: { theme: 'dark', notifications: true, notificationRefresh: 'hourly' } },
         { ...value, consents: { personalData: 'yes', notifications: true } },
         { ...value, updatedAt: '2026-02-30T00:00:00Z' },
     ]) expect(() => profileDto.accountProfile(bad)).toThrow();

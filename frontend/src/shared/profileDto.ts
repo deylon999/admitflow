@@ -65,7 +65,7 @@ export function emptyAccountProfile(): AccountProfile {
         city: null,
         targetYear: null,
         exams: [],
-        preferences: { theme: 'system', notifications: false },
+        preferences: { theme: 'system', notifications: false, notificationRefresh: 'manual' },
         consents: { personalData: false, notifications: false },
         updatedAt: null,
     };
