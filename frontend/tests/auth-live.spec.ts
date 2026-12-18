@@ -185,7 +185,8 @@ test('PostgreSQL profile CRUD, EGE scores, settings, privacy consent and owner i
     await expect(dialog).toBeHidden();
     await expect(deleteTrigger).toBeFocused();
     await deleteTrigger.press('Space');
-    await page.getByRole('button', { name: 'Удалить данные', exact: true }).click();
+    await expect(dialog).toBeVisible();
+    await confirm.click();
     await expect(page.getByRole('status').filter({ hasText: 'Данные профиля, баллы и согласия удалены' })).toBeVisible();
     await page.goto('/app/profile');
     await expect(page.getByLabel('ИМЯ', { exact: true })).toHaveValue('');

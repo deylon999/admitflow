@@ -13,12 +13,19 @@ export function ConfirmationDialog({ title, description, confirmLabel, onClose, 
 
   useEffect(() => { dialog.current?.showModal(); }, []);
 
-  return <dialog ref={dialog} className="af-modal" aria-labelledby={titleId} aria-describedby={descriptionId} onClose={onClose}>
+  function dismiss() {
+    dialog.current?.close();
+    // Update the owner in this event, before the next trigger interaction.
+    onClose();
+  }
+
+  return <dialog ref={dialog} className="af-modal" aria-labelledby={titleId} aria-describedby={descriptionId}
+    onCancel={event => { event.preventDefault(); dismiss(); }}>
     <h2 id={titleId}>{title}</h2>
     <p id={descriptionId}>{description}</p>
     <div>
-      <button type="button" onClick={() => dialog.current?.close()}>Отмена</button>
-      <button type="button" onClick={() => { dialog.current?.close(); onConfirm?.(); }}>{confirmLabel}</button>
+      <button type="button" onClick={dismiss}>Отмена</button>
+      <button type="button" onClick={() => { dismiss(); onConfirm?.(); }}>{confirmLabel}</button>
     </div>
   </dialog>;
 }
