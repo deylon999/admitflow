@@ -89,7 +89,7 @@ def test_import_is_repeatable_without_activating_sources(catalog, application):
 
 
 def test_year_subject_unknown_id_and_empty_search_do_not_invent_data(catalog):
-    for params in ({'year': 2027}, {'subject': 'Информатика'}, {'universityId': 'unknown'}, {'q': 'missing'}):
+    for params in ({'year': 2027}, {'subject': 'chemistry'}, {'universityId': 'unknown'}, {'q': 'missing'}):
         result = catalog.get(BASE + '/programs', params=params).json()
         assert result['items'] == [] and result['total'] == 0
     for path in ('/programs/unknown', '/universities/unknown'):

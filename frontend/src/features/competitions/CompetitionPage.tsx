@@ -1,3 +1,4 @@
+import { SubscriptionAction } from '../notifications/NotificationSettings';
 import { ResourceState } from '../../shared/ResourceState';
 import { Action, EmptyMessage, Metric, PageTitle, Pill, Surface } from '../../shared/UI';
 import { consentName, day, participationName, unknown } from './format';
@@ -13,6 +14,7 @@ export function CompetitionPage({ id }: { id: string }) {
     {data && <>
       <PageTitle kicker={`КОНКУРСНЫЙ СПИСОК · ${data.year}`} title={data.title} description={`${data.universityName} · ${data.funding === 'budget' ? 'Бюджет' : data.funding === 'contract' ? 'Платное' : data.funding}`}
         action={<Action to={`/app/competitions/${encodeURIComponent(id)}/competitors`} variant="outline">Анализ конкуренции ↗</Action>} />
+      <SubscriptionAction objectType="competition_group" objectId={id} />
       <div className="af-grid-metrics">
         <Metric label="Ваша позиция" value={data.myRank ?? '—'} hint={data.myRank ? 'по официальному порядку' : 'подтвердите запись в «Мои направления»'} tone="lime" />
         <Metric label="Мест" value={data.snapshot.seats ?? unknown} hint="по данным источника" />
@@ -32,7 +34,7 @@ export function CompetitionPage({ id }: { id: string }) {
         </div>
         <ResourceState {...rows} hasData={!!rows.data}>
           {rows.data && (rows.data.items.length ? <>
-            <div className="af-table-scroll"><table className="af-table af-competition-table"><thead><tr><th>№</th><th>Баллы</th><th>Согласие</th>{data.prioritiesPublished && <th>Приоритет</th>}<th>Участие</th></tr></thead>
+            <div className="af-table-scroll" tabIndex={0} role="region" aria-label="Таблица конкурсного списка"><table className="af-table af-competition-table"><thead><tr><th>№</th><th>Баллы</th><th>Согласие</th>{data.prioritiesPublished && <th>Приоритет</th>}<th>Участие</th></tr></thead>
               <tbody>{rows.data.items.map(row => <tr key={row.officialRank} className={row.mine ? 'is-me' : ''}>
                 <td>{row.officialRank}{row.mine && <Pill tone="lime">Вы</Pill>}</td><td>{row.score ?? unknown}</td><td>{consentName(row.consent)}</td>
                 {data.prioritiesPublished && <td>{row.priority ?? unknown}</td>}<td>{participationName[row.participation] ?? row.participation}</td>
@@ -49,7 +51,24 @@ export function CompetitionPage({ id }: { id: string }) {
       <Surface title="Источник и обновления">
         {data.snapshot.sourceUrl && <p><a href={data.snapshot.sourceUrl} target="_blank" rel="noreferrer">Официальный список ↗</a></p>}
         <p>Снимок получен <time dateTime={data.snapshot.fetchedAt}>{day(data.snapshot.fetchedAt)}</time>{data.snapshot.sourceUpdatedAt && <>, источник обновлён <time dateTime={data.snapshot.sourceUpdatedAt}>{day(data.snapshot.sourceUpdatedAt)}</time></>}.</p>
-        {data.history.map(h => <div className="af-info-row" key={h.id}><span>{day(h.fetchedAt)}{h.published ? ' · показан' : ''}</span><b>{h.rowCount} строк · мест {h.seats ?? unknown}</b></div>)}
+        {data.history.map((snapshot, index) => {
+          const previous = data.history[index + 1];
+          const comparable = previous && Date.parse(snapshot.fetchedAt) > Date.parse(previous.fetchedAt);
+          const rowChange = comparable ? snapshot.rowCount - previous.rowCount : null;
+          const seatChange = comparable && snapshot.seats !== null && previous.seats !== null
+            ? snapshot.seats - previous.seats : null;
+          const signed = (change: number) => change > 0 ? `+${change}` : String(change);
+          return <div key={snapshot.id}>
+            <div className="af-info-row">
+              <span><time dateTime={snapshot.fetchedAt}>{day(snapshot.fetchedAt)}</time>{snapshot.published ? ' · показан' : ''}</span>
+              <b>{snapshot.rowCount} строк · мест {snapshot.seats ?? unknown}</b>
+            </div>
+            {comparable && rowChange !== null && <p className="af-caption">
+              К снимку от <time dateTime={previous.fetchedAt}>{day(previous.fetchedAt)}</time>
+              {' · строк '}{signed(rowChange)}{seatChange !== null && ` · мест ${signed(seatChange)}`}
+            </p>}
+          </div>;
+        })}
       </Surface>
     </>}
   </ResourceState>;

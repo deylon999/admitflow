@@ -5,8 +5,10 @@ import pytest
 from alembic import command
 from sqlalchemy import delete, func, insert, select, text, update
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
 from app.admissions import Campaign, CampaignProgram, CompetitionGroup, CompetitionGroupProgram, Program, Subscription, University
+from app.catalog.kan227_handoff import handoff_report
 from app.database import BrowserSession
 from app.program_catalog_models import (ProgramCatalogDocument as Document, ProgramCatalogRevision as Revision,
     ProgramCatalogFact as Fact, ProgramCatalogGroupFact as GroupFact, ProgramCatalogPublication as Publication,
@@ -95,6 +97,10 @@ def test_new_complete_revision_publishes_atomically_and_seals_old_history(publis
     with published.connect() as db:
         assert db.scalar(select(Publication.revision_id)) == 'r2'
         assert db.scalar(select(func.count()).select_from(Fact)) == 2
+    with Session(published) as db:
+        counts = handoff_report(db)['counts']
+        assert counts['publishedProgramFacts'] == 1
+        assert counts['publishedGroupFacts'] == 1
     # Even after the pointer moves, historical revisions cannot be extended.
     with pytest.raises(IntegrityError, match='revision_sealed'), published.begin() as db:
         db.execute(insert(Fact).values(**fact('r1','P2')))
@@ -130,5 +136,5 @@ def test_upgrade_populated0013_keeps_program_and_group_identity(postgres_engine)
         command.check(alembic_config(connection))
     assert identities() == before
     with engine.connect() as db:
-        assert db.scalar(text('SELECT version_num FROM alembic_version')) == '0018'
+        assert db.scalar(text('SELECT version_num FROM alembic_version')) == '0022'
         assert db.scalar(select(func.count()).select_from(Publication)) == 0

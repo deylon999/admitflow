@@ -1,0 +1,1745 @@
+{
+  "universityId": "miccedu-177",
+  "year": 2025,
+  "source": {
+    "url": "https://www.nstu.ru/entrance/enrollment_campaign/passing_score_bachelor",
+    "sha256": "72d7f92d040a24efa0dce190b2a5a4cc77696b314f3d95ef983a910ed70fff8d"
+  },
+  "coverage": {
+    "programmeRows": 98,
+    "byForm": {
+      "extramural": 13,
+      "full-time": 81,
+      "part-time": 4
+    },
+    "publishedCutoffs": {
+      "budget": 81,
+      "contract": 96
+    }
+  },
+  "records": [
+    {
+      "programmeCode": "09.03.01",
+      "programme": "Информатика и вычислительная техника",
+      "profiles": [
+        {
+          "name": "\"Программное обеспечение компьютерных систем и сетей\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2995&id_training_form=1&id_spec=6610"
+        },
+        {
+          "name": "\"Сетевые информационные технологии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2995&id_training_form=1&id_spec=6611"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 1,
+      "cutoffs": {
+        "budget": 237,
+        "contract": 143
+      }
+    },
+    {
+      "programmeCode": "09.03.02",
+      "programme": "Информационные системы и технологии",
+      "profiles": [
+        {
+          "name": "\"Информационные системы в промышленности и бизнесе (на английском языке)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info_en?id_facultet_okso=3001&id_training_form=1&id_spec=9945"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 2,
+      "cutoffs": {
+        "budget": null,
+        "contract": 168
+      }
+    },
+    {
+      "programmeCode": "09.03.02",
+      "programme": "Информационные системы и технологии",
+      "profiles": [
+        {
+          "name": "\"Информационные системы в промышленности и бизнесе\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3001&id_training_form=1&id_spec=6741"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 3,
+      "cutoffs": {
+        "budget": 246,
+        "contract": 147
+      }
+    },
+    {
+      "programmeCode": "09.03.03",
+      "programme": "Прикладная информатика",
+      "profiles": [
+        {
+          "name": "\"Информационные технологии в цифровой экономике\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=5771&id_training_form=1&id_spec=7661"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 4,
+      "cutoffs": {
+        "budget": 246,
+        "contract": 158
+      }
+    },
+    {
+      "programmeCode": "09.03.04",
+      "programme": "Программная инженерия",
+      "profiles": [
+        {
+          "name": "\"Технологии разработки программного обеспечения\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3075&id_training_form=1&id_spec=6609"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 5,
+      "cutoffs": {
+        "budget": 266,
+        "contract": 155
+      }
+    },
+    {
+      "programmeCode": "10.03.01",
+      "programme": "Информационная безопасность",
+      "profiles": [
+        {
+          "name": "\"Техническая защита информации\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2999&id_training_form=1&id_spec=8502"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 6,
+      "cutoffs": {
+        "budget": 236,
+        "contract": 137
+      }
+    },
+    {
+      "programmeCode": "10.05.03",
+      "programme": "Информационная безопасность автоматизированных систем",
+      "profiles": [
+        {
+          "name": "\"Безопасность значимых объектов критической информационной инфраструктуры\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3468&id_training_form=1&id_spec=8503"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 7,
+      "cutoffs": {
+        "budget": 205,
+        "contract": 134
+      }
+    },
+    {
+      "programmeCode": "12.03.01",
+      "programme": "Приборостроение",
+      "profiles": [
+        {
+          "name": "\"Информационно-измерительные технологии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3061&id_training_form=1&id_spec=6701"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 8,
+      "cutoffs": {
+        "budget": 199,
+        "contract": 173
+      }
+    },
+    {
+      "programmeCode": "12.03.04",
+      "programme": "Биотехнические системы и технологии",
+      "profiles": [
+        {
+          "name": "\"Биотехнические и робототехнические системы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2973&id_training_form=1&id_spec=6612"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 9,
+      "cutoffs": {
+        "budget": 206,
+        "contract": 164
+      }
+    },
+    {
+      "programmeCode": "12.03.04",
+      "programme": "Биотехнические системы и технологии",
+      "profiles": [
+        {
+          "name": "\"Биотехнические и робототехнические системы (совместная образовательная программа с УФТУИТ)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2973&id_training_form=1&id_spec=10567"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 10,
+      "cutoffs": {
+        "budget": null,
+        "contract": 215
+      }
+    },
+    {
+      "programmeCode": "27.03.04",
+      "programme": "Управление в технических системах",
+      "profiles": [
+        {
+          "name": "\"Автоматика и управление\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3163&id_training_form=1&id_spec=1061"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 11,
+      "cutoffs": {
+        "budget": 218,
+        "contract": 129
+      }
+    },
+    {
+      "programmeCode": "05.03.06",
+      "programme": "Экология и природопользование",
+      "profiles": [
+        {
+          "name": "\"Экологическая безопасность\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3181&id_training_form=1&id_spec=1624"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 12,
+      "cutoffs": {
+        "budget": 189,
+        "contract": 148
+      }
+    },
+    {
+      "programmeCode": "15.03.03",
+      "programme": "Прикладная механика",
+      "profiles": [
+        {
+          "name": "\"Динамика и прочность\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3073&id_training_form=1&id_spec=6621"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 13,
+      "cutoffs": {
+        "budget": 183,
+        "contract": 163
+      }
+    },
+    {
+      "programmeCode": "16.03.01",
+      "programme": "Техническая физика",
+      "profiles": [
+        {
+          "name": "\"Климатическая и холодильная техника\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3121&id_training_form=1&id_spec=3562"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 14,
+      "cutoffs": {
+        "budget": 170,
+        "contract": 170
+      }
+    },
+    {
+      "programmeCode": "17.05.01",
+      "programme": "Боеприпасы и взрыватели",
+      "profiles": [
+        {
+          "name": "\"Автономные системы управления действием средств поражения\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2977&id_training_form=1&id_spec=1062"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 15,
+      "cutoffs": {
+        "budget": 173,
+        "contract": 154
+      }
+    },
+    {
+      "programmeCode": "17.05.01",
+      "programme": "Боеприпасы и взрыватели",
+      "profiles": [
+        {
+          "name": "\"Боеприпасы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2977&id_training_form=1&id_spec=1042"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 16,
+      "cutoffs": {
+        "budget": 175,
+        "contract": 140
+      }
+    },
+    {
+      "programmeCode": "20.03.01",
+      "programme": "Техносферная безопасность",
+      "profiles": [
+        {
+          "name": "\"Защита окружающей среды\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3143&id_training_form=1&id_spec=10442"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 17,
+      "cutoffs": {
+        "budget": 157,
+        "contract": 145
+      }
+    },
+    {
+      "programmeCode": "20.03.01",
+      "programme": "Техносферная безопасность",
+      "profiles": [
+        {
+          "name": "\"Безопасность технологических процессов и производств\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3143&id_training_form=1&id_spec=1044"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 18,
+      "cutoffs": {
+        "budget": 175,
+        "contract": 159
+      }
+    },
+    {
+      "programmeCode": "24.03.03",
+      "programme": "Баллистика и гидроаэродинамика",
+      "profiles": [
+        {
+          "name": "\"Гидроаэродинамика\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2969&id_training_form=1&id_spec=6622"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 19,
+      "cutoffs": {
+        "budget": 182,
+        "contract": 154
+      }
+    },
+    {
+      "programmeCode": "24.03.04",
+      "programme": "Авиастроение",
+      "profiles": [
+        {
+          "name": "\"Самолето и вертолетостроение\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2957&id_training_form=1&id_spec=7822"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 20,
+      "cutoffs": {
+        "budget": 221,
+        "contract": 149
+      }
+    },
+    {
+      "programmeCode": "24.05.07",
+      "programme": "Самолето- и вертолетостроение",
+      "profiles": [
+        {
+          "name": "\"Системы жизнеобеспечения и оборудование летательных аппаратов\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=4068&id_training_form=1&id_spec=1761"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 21,
+      "cutoffs": {
+        "budget": 215,
+        "contract": 137
+      }
+    },
+    {
+      "programmeCode": "25.03.01",
+      "programme": "Техническая эксплуатация летательных аппаратов и двигателей",
+      "profiles": [
+        {
+          "name": "\"Техническое обслуживание летательных аппаратов и авиационных двигателей\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3123&id_training_form=1&id_spec=6623"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 22,
+      "cutoffs": {
+        "budget": 210,
+        "contract": 144
+      }
+    },
+    {
+      "programmeCode": "25.03.01",
+      "programme": "Техническая эксплуатация летательных аппаратов и двигателей",
+      "profiles": [
+        {
+          "name": "\"Техническая эксплуатация летательных аппаратов и двигателей (совместная образовательная программа с КАИ)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info_en?id_facultet_okso=3123&id_training_form=1&id_spec=10561"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 23,
+      "cutoffs": {
+        "budget": null,
+        "contract": 132
+      }
+    },
+    {
+      "programmeCode": "27.03.04",
+      "programme": "Управление в технических системах",
+      "profiles": [
+        {
+          "name": "\"Автономные информационные и управляющие системы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3308&id_training_form=1&id_spec=1063"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 24,
+      "cutoffs": {
+        "budget": 198,
+        "contract": 166
+      }
+    },
+    {
+      "programmeCode": "15.03.02",
+      "programme": "Технологические машины и оборудование",
+      "profiles": [
+        {
+          "name": "\"Цифровое проектирование технологических машин и комплексов\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3127&id_training_form=1&id_spec=9361"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 25,
+      "cutoffs": {
+        "budget": 204,
+        "contract": 178
+      }
+    },
+    {
+      "programmeCode": "15.03.04",
+      "programme": "Автоматизация технологических процессов и производств",
+      "profiles": [
+        {
+          "name": "\"Автоматизация технологических процессов и производств в машиностроении\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2961&id_training_form=1&id_spec=1842"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 26,
+      "cutoffs": {
+        "budget": 239,
+        "contract": 198
+      }
+    },
+    {
+      "programmeCode": "15.03.05",
+      "programme": "Конструкторско-технологическое  обеспечение  машиностроительных производств",
+      "profiles": [
+        {
+          "name": "\"Технология машиностроения\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3019&id_training_form=1&id_spec=8322"
+        },
+        {
+          "name": "\"Проектирование технологических машин\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3019&id_training_form=1&id_spec=8403"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 27,
+      "cutoffs": {
+        "budget": 217,
+        "contract": 167
+      }
+    },
+    {
+      "programmeCode": "15.03.05",
+      "programme": "Конструкторско-технологическое  обеспечение  машиностроительных производств",
+      "profiles": [
+        {
+          "name": "\"Технология машиностроения (совместная образовательная программа НГТУ-ШТИ)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3019&id_training_form=1&id_spec=10582"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 28,
+      "cutoffs": {
+        "budget": null,
+        "contract": 144
+      }
+    },
+    {
+      "programmeCode": "15.03.06",
+      "programme": "Мехатроника и робототехника",
+      "profiles": [
+        {
+          "name": "\"Робототехнические системы и комплексы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=5828&id_training_form=1&id_spec=6761"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 29,
+      "cutoffs": {
+        "budget": 232,
+        "contract": 164
+      }
+    },
+    {
+      "programmeCode": "18.03.01",
+      "programme": "Химическая технология",
+      "profiles": [
+        {
+          "name": "\"Химические технологии функциональных материалов\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=4468&id_training_form=1&id_spec=6605"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 30,
+      "cutoffs": {
+        "budget": 249,
+        "contract": 126
+      }
+    },
+    {
+      "programmeCode": "18.03.02",
+      "programme": "Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии",
+      "profiles": [
+        {
+          "name": "\"Основные процессы химических производств\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3215&id_training_form=1&id_spec=9841"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 31,
+      "cutoffs": {
+        "budget": 248,
+        "contract": 121
+      }
+    },
+    {
+      "programmeCode": "22.03.01",
+      "programme": "Материаловедение и технологии материалов",
+      "profiles": [
+        {
+          "name": "\"Прикладной и цифровой дизайн новых материалов\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3031&id_training_form=1&id_spec=9842"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 32,
+      "cutoffs": {
+        "budget": 188,
+        "contract": 129
+      }
+    },
+    {
+      "programmeCode": "23.03.03",
+      "programme": "Эксплуатация транспортно-технологических машин и комплексов",
+      "profiles": [
+        {
+          "name": "\"Автомобильный сервис и фирменное обслуживание\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3193&id_training_form=1&id_spec=6608"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 33,
+      "cutoffs": {
+        "budget": 192,
+        "contract": 123
+      }
+    },
+    {
+      "programmeCode": "28.03.02",
+      "programme": "Наноинженерия",
+      "profiles": [
+        {
+          "name": "\"Нанотехнологии и наноматериалы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=4109&id_training_form=1&id_spec=9843"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 34,
+      "cutoffs": {
+        "budget": 214,
+        "contract": 170
+      }
+    },
+    {
+      "programmeCode": "29.03.04",
+      "programme": "Технология художественной обработки материалов",
+      "profiles": [
+        {
+          "name": "\"Технология художественной обработки металлических материалов\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3137&id_training_form=1&id_spec=6604"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 35,
+      "cutoffs": {
+        "budget": 183,
+        "contract": 177
+      }
+    },
+    {
+      "programmeCode": "13.03.02",
+      "programme": "Электроэнергетика и электротехника",
+      "profiles": [
+        {
+          "name": "\"Электротранспортные комплексы и системы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3207&id_training_form=1&id_spec=10321"
+        },
+        {
+          "name": "\"Инжиниринг электромеханических устройств и систем\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3207&id_training_form=1&id_spec=10322"
+        },
+        {
+          "name": "\"Электропривод и промышленная автоматизация\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3207&id_training_form=1&id_spec=10323"
+        },
+        {
+          "name": "\"Автоматизированные электротехнологические комплексы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3207&id_training_form=1&id_spec=1628"
+        },
+        {
+          "name": "\"Мехатронные модули робототехнических комплексов\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3207&id_training_form=1&id_spec=7381"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 36,
+      "cutoffs": {
+        "budget": 179,
+        "contract": 135
+      }
+    },
+    {
+      "programmeCode": "13.03.02",
+      "programme": "Электроэнергетика и электротехника",
+      "profiles": [
+        {
+          "name": "\"Мехатронные модули робототехнических комплексов (на английском языке)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info_en?id_facultet_okso=3207&id_training_form=1&id_spec=9947"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 37,
+      "cutoffs": {
+        "budget": null,
+        "contract": 168
+      }
+    },
+    {
+      "programmeCode": "13.03.02",
+      "programme": "Электроэнергетика и электротехника",
+      "profiles": [
+        {
+          "name": "\"Электротехника и автоматизация  (совместная образовательная программа с Университетом Цзиньганьшань)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3207&id_training_form=1&id_spec=10565"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 38,
+      "cutoffs": {
+        "budget": null,
+        "contract": 156
+      }
+    },
+    {
+      "programmeCode": "15.03.04",
+      "programme": "Автоматизация технологических процессов и производств",
+      "profiles": [
+        {
+          "name": "\"Автоматизация технологических процессов и производств в нефтегазовом комплексе (на английском языке)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2959&id_training_form=1&id_spec=10462"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 39,
+      "cutoffs": {
+        "budget": null,
+        "contract": 204
+      }
+    },
+    {
+      "programmeCode": "15.03.04",
+      "programme": "Автоматизация технологических процессов и производств",
+      "profiles": [
+        {
+          "name": "\"Автоматизация технологических процессов и производств в нефтегазовом комплексе\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2959&id_training_form=1&id_spec=7007"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 40,
+      "cutoffs": {
+        "budget": 224,
+        "contract": 140
+      }
+    },
+    {
+      "programmeCode": "01.03.02",
+      "programme": "Прикладная математика и информатика",
+      "profiles": [
+        {
+          "name": "\"Компьютерное моделирование и информационные технологии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3071&id_training_form=1&id_spec=6744"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 41,
+      "cutoffs": {
+        "budget": 228,
+        "contract": 181
+      }
+    },
+    {
+      "programmeCode": "02.03.03",
+      "programme": "Математическое обеспечение и администрирование информационных систем",
+      "profiles": [
+        {
+          "name": "\"Системы искусственного интеллекта\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3029&id_training_form=1&id_spec=8642"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 42,
+      "cutoffs": {
+        "budget": 245,
+        "contract": 160
+      }
+    },
+    {
+      "programmeCode": "11.03.01",
+      "programme": "Радиотехника",
+      "profiles": [
+        {
+          "name": "\"Радиотехнические средства передачи, приема и обработки сигналов\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3087&id_training_form=1&id_spec=6620"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 43,
+      "cutoffs": {
+        "budget": 182,
+        "contract": 150
+      }
+    },
+    {
+      "programmeCode": "11.03.02",
+      "programme": "Инфокоммуникационные технологии и системы связи",
+      "profiles": [
+        {
+          "name": "\"Цифровые телекоммуникации\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2989&id_training_form=1&id_spec=10241"
+        },
+        {
+          "name": "\"Системы мобильной связи\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2989&id_training_form=1&id_spec=1053"
+        },
+        {
+          "name": "\"Многоканальные телекоммуникационные системы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2989&id_training_form=1&id_spec=1054"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 44,
+      "cutoffs": {
+        "budget": 178,
+        "contract": 172
+      }
+    },
+    {
+      "programmeCode": "11.03.03",
+      "programme": "Конструирование и технология электронных средств",
+      "profiles": [
+        {
+          "name": "\"Проектирование и технология радиоэлектронных средств\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3013&id_training_form=1&id_spec=1631"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 45,
+      "cutoffs": {
+        "budget": 187,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "11.03.04",
+      "programme": "Электроника и наноэлектроника",
+      "profiles": [
+        {
+          "name": "\"Микроэлектроника и наноэлектроника\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3199&id_training_form=1&id_spec=1633"
+        },
+        {
+          "name": "\"Промышленная электроника\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3199&id_training_form=1&id_spec=1862"
+        },
+        {
+          "name": "\"Электронные приборы и устройства\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3199&id_training_form=1&id_spec=2061"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 46,
+      "cutoffs": {
+        "budget": 176,
+        "contract": 170
+      }
+    },
+    {
+      "programmeCode": "28.03.01",
+      "programme": "Нанотехнологии и микросистемная техника",
+      "profiles": [
+        {
+          "name": "\"Полупроводниковые микро- и наносистемы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3053&id_training_form=1&id_spec=9281"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 47,
+      "cutoffs": {
+        "budget": 173,
+        "contract": 140
+      }
+    },
+    {
+      "programmeCode": "03.03.02",
+      "programme": "Физика",
+      "profiles": [
+        {
+          "name": "\"Биофизика и биотехнологии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3171&id_training_form=1&id_spec=9401"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 48,
+      "cutoffs": {
+        "budget": 199,
+        "contract": 142
+      }
+    },
+    {
+      "programmeCode": "03.03.02",
+      "programme": "Физика",
+      "profiles": [
+        {
+          "name": "\"Ядерная физика и ядерные технологии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3171&id_training_form=1&id_spec=6661"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 49,
+      "cutoffs": {
+        "budget": 221,
+        "contract": 146
+      }
+    },
+    {
+      "programmeCode": "12.03.03",
+      "programme": "Фотоника и оптоинформатика",
+      "profiles": [
+        {
+          "name": "\"Оптические и квантовые информационные технологии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3175&id_training_form=1&id_spec=8404"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 50,
+      "cutoffs": {
+        "budget": 190,
+        "contract": null
+      }
+    },
+    {
+      "programmeCode": "12.03.05",
+      "programme": "Лазерная техника и лазерные технологии",
+      "profiles": [
+        {
+          "name": "\"Лазерные системы и квантовые технологии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3023&id_training_form=1&id_spec=6664"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 51,
+      "cutoffs": {
+        "budget": 186,
+        "contract": 161
+      }
+    },
+    {
+      "programmeCode": "16.03.01",
+      "programme": "Техническая физика",
+      "profiles": [
+        {
+          "name": "\"Интеллектуальные геофизические системы в нефтегазовой индустрии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3117&id_training_form=1&id_spec=8041"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 52,
+      "cutoffs": {
+        "budget": 197,
+        "contract": 148
+      }
+    },
+    {
+      "programmeCode": "55.05.03",
+      "programme": "Кинооператорство",
+      "profiles": [
+        {
+          "name": "\"Телеоператор\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3003&id_training_form=1&id_spec=1881"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 53,
+      "cutoffs": {
+        "budget": null,
+        "contract": 156
+      }
+    },
+    {
+      "programmeCode": "13.03.01",
+      "programme": "Теплоэнергетика и теплотехника",
+      "profiles": [
+        {
+          "name": "\"Производство тепловой и электрической  энергии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3113&id_training_form=1&id_spec=8181"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 54,
+      "cutoffs": {
+        "budget": 197,
+        "contract": 172
+      }
+    },
+    {
+      "programmeCode": "13.03.02",
+      "programme": "Электроэнергетика и электротехника",
+      "profiles": [
+        {
+          "name": "\"Цифровые технологии в электроэнергетике (на английском языке)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info_en?id_facultet_okso=3205&id_training_form=1&id_spec=9955"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 55,
+      "cutoffs": {
+        "budget": null,
+        "contract": 192
+      }
+    },
+    {
+      "programmeCode": "13.03.02",
+      "programme": "Электроэнергетика и электротехника",
+      "profiles": [
+        {
+          "name": "\"Электроэнергетика: экономика и управление на предприятиях энергетики\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3205&id_training_form=1&id_spec=7363"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 56,
+      "cutoffs": {
+        "budget": 233,
+        "contract": 176
+      }
+    },
+    {
+      "programmeCode": "13.03.02",
+      "programme": "Электроэнергетика и электротехника",
+      "profiles": [
+        {
+          "name": "\"Электроэнергетика\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3205&id_training_form=1&id_spec=1057"
+        },
+        {
+          "name": "\"Цифровые технологии в электроэнергетике\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3205&id_training_form=1&id_spec=7841"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 57,
+      "cutoffs": {
+        "budget": 181,
+        "contract": 171
+      }
+    },
+    {
+      "programmeCode": "20.03.01",
+      "programme": "Техносферная безопасность",
+      "profiles": [
+        {
+          "name": "\"Безопасность жизнедеятельности в техносфере\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3139&id_training_form=1&id_spec=1056"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 58,
+      "cutoffs": {
+        "budget": 178,
+        "contract": 129
+      }
+    },
+    {
+      "programmeCode": "19.03.04",
+      "programme": "Технология продукции и организация общественного питания",
+      "profiles": [
+        {
+          "name": "\"Технологии здорового питания, безопасность продукции и организация пищевых производств\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=5728&id_training_form=1&id_spec=10341"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 59,
+      "cutoffs": {
+        "budget": 201,
+        "contract": 143
+      }
+    },
+    {
+      "programmeCode": "38.03.01",
+      "programme": "Экономика",
+      "profiles": [
+        {
+          "name": "\"Экономика предприятий и инвестиции\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3185&id_training_form=1&id_spec=8281"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 60,
+      "cutoffs": {
+        "budget": 276,
+        "contract": 153
+      }
+    },
+    {
+      "programmeCode": "38.03.01",
+      "programme": "Экономика",
+      "profiles": [
+        {
+          "name": "\"Финансы и аналитика бизнеса\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3185&id_training_form=1&id_spec=10383"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 61,
+      "cutoffs": {
+        "budget": 280,
+        "contract": 162
+      }
+    },
+    {
+      "programmeCode": "38.03.02",
+      "programme": "Менеджмент",
+      "profiles": [
+        {
+          "name": "\"Управление бизнесом в сфере туризма, гостиничного дела и организации международных коммуникаций\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3049&id_training_form=1&id_spec=10221"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 62,
+      "cutoffs": {
+        "budget": 269,
+        "contract": 153
+      }
+    },
+    {
+      "programmeCode": "38.03.02",
+      "programme": "Менеджмент",
+      "profiles": [
+        {
+          "name": "\"Индустриальный менеджмент и технологическое предпринимательство\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3049&id_training_form=1&id_spec=9181"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 63,
+      "cutoffs": {
+        "budget": 272,
+        "contract": 151
+      }
+    },
+    {
+      "programmeCode": "38.03.02",
+      "programme": "Менеджмент",
+      "profiles": [
+        {
+          "name": "\"Маркетинг\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3049&id_training_form=1&id_spec=1637"
+        },
+        {
+          "name": "\"Логистика\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3049&id_training_form=1&id_spec=4161"
+        },
+        {
+          "name": "\"Управление бизнесом\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3049&id_training_form=1&id_spec=8081"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 64,
+      "cutoffs": {
+        "budget": 277,
+        "contract": 171
+      }
+    },
+    {
+      "programmeCode": "38.03.02",
+      "programme": "Менеджмент",
+      "profiles": [
+        {
+          "name": "\"Бизнес-управление производственными системами (совместная образовательная программа с ВКТУ им. Д. Серикбаева)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3049&id_training_form=1&id_spec=10575"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 65,
+      "cutoffs": {
+        "budget": null,
+        "contract": 166
+      }
+    },
+    {
+      "programmeCode": "38.03.02",
+      "programme": "Менеджмент",
+      "profiles": [
+        {
+          "name": "\"Управление туристским бизнесом (на английском языке)\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3049&id_training_form=1&id_spec=9952"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 66,
+      "cutoffs": {
+        "budget": null,
+        "contract": 171
+      }
+    },
+    {
+      "programmeCode": "38.03.05",
+      "programme": "Бизнес-информатика",
+      "profiles": [
+        {
+          "name": "\"Автоматизация бизнес-процессов и технологии анализа данных\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2971&id_training_form=1&id_spec=10384"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 67,
+      "cutoffs": {
+        "budget": 269,
+        "contract": 170
+      }
+    },
+    {
+      "programmeCode": "38.05.01",
+      "programme": "Экономическая безопасность",
+      "profiles": [
+        {
+          "name": "\"Экономико-правовое обеспечение экономической безопасности\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=4169&id_training_form=1&id_spec=2141"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 68,
+      "cutoffs": {
+        "budget": null,
+        "contract": 151
+      }
+    },
+    {
+      "programmeCode": "37.03.01",
+      "programme": "Психология",
+      "profiles": [
+        {
+          "name": "\"Психология личности и психологическое консультирование\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3083&id_training_form=1&id_spec=7663"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 69,
+      "cutoffs": {
+        "budget": 280,
+        "contract": 154
+      }
+    },
+    {
+      "programmeCode": "39.03.01",
+      "programme": "Социология",
+      "profiles": [
+        {
+          "name": "\"Социология рекламы и связей с общественностью\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3111&id_training_form=1&id_spec=7301"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 70,
+      "cutoffs": {
+        "budget": 277,
+        "contract": 173
+      }
+    },
+    {
+      "programmeCode": "39.03.01",
+      "programme": "Социология",
+      "profiles": [
+        {
+          "name": "\"Социология управления и маркетинга\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3111&id_training_form=1&id_spec=7621"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 71,
+      "cutoffs": {
+        "budget": 265,
+        "contract": 153
+      }
+    },
+    {
+      "programmeCode": "41.03.01",
+      "programme": "Зарубежное регионоведение",
+      "profiles": [
+        {
+          "name": "\"Европейские исследования\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2981&id_training_form=1&id_spec=2362"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 72,
+      "cutoffs": {
+        "budget": 260,
+        "contract": 162
+      }
+    },
+    {
+      "programmeCode": "41.03.01",
+      "programme": "Зарубежное регионоведение",
+      "profiles": [
+        {
+          "name": "\"Азиатские исследования\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2981&id_training_form=1&id_spec=2361"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 73,
+      "cutoffs": {
+        "budget": 268,
+        "contract": 156
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "programme": "Филология",
+      "profiles": [
+        {
+          "name": "\"Прикладная филология\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3173&id_training_form=1&id_spec=1636"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 74,
+      "cutoffs": {
+        "budget": 245,
+        "contract": 166
+      }
+    },
+    {
+      "programmeCode": "45.03.01",
+      "programme": "Филология",
+      "profiles": [
+        {
+          "name": "\"Филологическое обеспечение журналистики\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3173&id_training_form=1&id_spec=7283"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 75,
+      "cutoffs": {
+        "budget": 288,
+        "contract": 157
+      }
+    },
+    {
+      "programmeCode": "45.03.02",
+      "programme": "Лингвистика",
+      "profiles": [
+        {
+          "name": "\"Переводчик английского языка и русского жестового языка\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3027&id_training_form=1&id_spec=2381"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 76,
+      "cutoffs": {
+        "budget": 256,
+        "contract": 197
+      }
+    },
+    {
+      "programmeCode": "45.03.02",
+      "programme": "Лингвистика",
+      "profiles": [
+        {
+          "name": "\"Теория и методика преподавания иностранных языков и культур\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3027&id_training_form=1&id_spec=1561"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 77,
+      "cutoffs": {
+        "budget": 257,
+        "contract": 175
+      }
+    },
+    {
+      "programmeCode": "45.03.02",
+      "programme": "Лингвистика",
+      "profiles": [
+        {
+          "name": "\"Перевод и переводоведение\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3027&id_training_form=1&id_spec=1563"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 78,
+      "cutoffs": {
+        "budget": 274,
+        "contract": 162
+      }
+    },
+    {
+      "programmeCode": "37.03.02",
+      "programme": "Конфликтология",
+      "profiles": [
+        {
+          "name": "\"Конфликтменеджмент\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=5028&id_training_form=1&id_spec=8301"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 79,
+      "cutoffs": {
+        "budget": 254,
+        "contract": 140
+      }
+    },
+    {
+      "programmeCode": "39.03.02",
+      "programme": "Социальная работа",
+      "profiles": [
+        {
+          "name": "\"Организация и управление в сфере социальной работы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3389&id_training_form=1&id_spec=4121"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 80,
+      "cutoffs": {
+        "budget": 209,
+        "contract": 142
+      }
+    },
+    {
+      "programmeCode": "40.03.01",
+      "programme": "Юриспруденция",
+      "profiles": [
+        {
+          "name": "\"Правовое обеспечение социальной сферы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=6108&id_training_form=1&id_spec=7561"
+        }
+      ],
+      "studyForm": "full-time",
+      "competitionGroupId": null,
+      "sourceRow": 81,
+      "cutoffs": {
+        "budget": null,
+        "contract": 165
+      }
+    },
+    {
+      "programmeCode": "09.03.01",
+      "programme": "Информатика и вычислительная техника",
+      "profiles": [
+        {
+          "name": "\"Программное обеспечение компьютерных систем и сетей\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2993&id_training_form=2&id_spec=6754"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 82,
+      "cutoffs": {
+        "budget": 236,
+        "contract": 151
+      }
+    },
+    {
+      "programmeCode": "09.03.03",
+      "programme": "Прикладная информатика",
+      "profiles": [
+        {
+          "name": "\"Информационные технологии в цифровой экономике\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3067&id_training_form=2&id_spec=8121"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 83,
+      "cutoffs": {
+        "budget": null,
+        "contract": 138
+      }
+    },
+    {
+      "programmeCode": "11.03.01",
+      "programme": "Радиотехника",
+      "profiles": [
+        {
+          "name": "\"Радиотехнические средства передачи, приема и обработки сигналов\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3089&id_training_form=2&id_spec=7029"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 84,
+      "cutoffs": {
+        "budget": 183,
+        "contract": 171
+      }
+    },
+    {
+      "programmeCode": "13.03.01",
+      "programme": "Теплоэнергетика и теплотехника",
+      "profiles": [
+        {
+          "name": "\"Производство тепловой и электрической энергии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3928&id_training_form=2&id_spec=7096"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 85,
+      "cutoffs": {
+        "budget": 256,
+        "contract": 133
+      }
+    },
+    {
+      "programmeCode": "13.03.02",
+      "programme": "Электроэнергетика и электротехника",
+      "profiles": [
+        {
+          "name": "\"Электроэнергетика\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3211&id_training_form=2&id_spec=1073"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 86,
+      "cutoffs": {
+        "budget": 207,
+        "contract": 140
+      }
+    },
+    {
+      "programmeCode": "13.03.02",
+      "programme": "Электроэнергетика и электротехника",
+      "profiles": [
+        {
+          "name": "\"Электротехника, электромеханика и электротехнологии\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3211&id_training_form=2&id_spec=6682"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 87,
+      "cutoffs": {
+        "budget": 174,
+        "contract": 161
+      }
+    },
+    {
+      "programmeCode": "15.03.04",
+      "programme": "Автоматизация технологических процессов и производств",
+      "profiles": [
+        {
+          "name": "\"Автоматизация технологических процессов и производств в нефтегазовом комплексе\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=2967&id_training_form=2&id_spec=7006"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 88,
+      "cutoffs": {
+        "budget": 223,
+        "contract": 126
+      }
+    },
+    {
+      "programmeCode": "15.03.05",
+      "programme": "Конструкторско-технологическое  обеспечение  машиностроительных производств",
+      "profiles": [
+        {
+          "name": "\"Технология машиностроения\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=4868&id_training_form=2&id_spec=8409"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 89,
+      "cutoffs": {
+        "budget": 226,
+        "contract": 136
+      }
+    },
+    {
+      "programmeCode": "19.03.04",
+      "programme": "Технология продукции и организация общественного питания",
+      "profiles": [
+        {
+          "name": "\"Технология продукции и организация предприятий в индустрии питания\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3135&id_training_form=2&id_spec=8122"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 90,
+      "cutoffs": {
+        "budget": 187,
+        "contract": 157
+      }
+    },
+    {
+      "programmeCode": "20.03.01",
+      "programme": "Техносферная безопасность",
+      "profiles": [
+        {
+          "name": "\"Безопасность технологических процессов и производств\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3145&id_training_form=2&id_spec=1070"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 91,
+      "cutoffs": {
+        "budget": 221,
+        "contract": 197
+      }
+    },
+    {
+      "programmeCode": "39.03.01",
+      "programme": "Социология",
+      "profiles": [
+        {
+          "name": "\"Социология управления и маркетинга\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=6028&id_training_form=2&id_spec=8382"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 92,
+      "cutoffs": {
+        "budget": 278,
+        "contract": 136
+      }
+    },
+    {
+      "programmeCode": "39.03.01",
+      "programme": "Социология",
+      "profiles": [
+        {
+          "name": "\"Социология рекламы и связей с общественностью\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=6028&id_training_form=2&id_spec=7325"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 93,
+      "cutoffs": {
+        "budget": 274,
+        "contract": 156
+      }
+    },
+    {
+      "programmeCode": "39.03.02",
+      "programme": "Социальная работа",
+      "profiles": [
+        {
+          "name": "\"Организация и управление в сфере социальной работы\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3105&id_training_form=2&id_spec=2983"
+        }
+      ],
+      "studyForm": "extramural",
+      "competitionGroupId": null,
+      "sourceRow": 94,
+      "cutoffs": {
+        "budget": 246,
+        "contract": 137
+      }
+    },
+    {
+      "programmeCode": "24.05.07",
+      "programme": "Самолето- и вертолетостроение",
+      "profiles": [
+        {
+          "name": "\"Самолётостроение\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=4869&id_training_form=10&id_spec=7117"
+        }
+      ],
+      "studyForm": "part-time",
+      "competitionGroupId": null,
+      "sourceRow": 95,
+      "cutoffs": {
+        "budget": null,
+        "contract": 123
+      }
+    },
+    {
+      "programmeCode": "37.03.01",
+      "programme": "Психология",
+      "profiles": [
+        {
+          "name": "\"Психология личности и психологическое консультирование\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=4870&id_training_form=10&id_spec=7666"
+        }
+      ],
+      "studyForm": "part-time",
+      "competitionGroupId": null,
+      "sourceRow": 96,
+      "cutoffs": {
+        "budget": 252,
+        "contract": 173
+      }
+    },
+    {
+      "programmeCode": "38.03.01",
+      "programme": "Экономика",
+      "profiles": [
+        {
+          "name": "\"Экономика предприятий и инвестиции\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3189&id_training_form=10&id_spec=8407"
+        }
+      ],
+      "studyForm": "part-time",
+      "competitionGroupId": null,
+      "sourceRow": 97,
+      "cutoffs": {
+        "budget": null,
+        "contract": 134
+      }
+    },
+    {
+      "programmeCode": "38.03.02",
+      "programme": "Менеджмент",
+      "profiles": [
+        {
+          "name": "\"Управление бизнесом\"",
+          "url": "https://www.nstu.ru/entrance/admission_campaign/search_direction/direction_info?id_facultet_okso=3047&id_training_form=10&id_spec=8101"
+        }
+      ],
+      "studyForm": "part-time",
+      "competitionGroupId": null,
+      "sourceRow": 98,
+      "cutoffs": {
+        "budget": null,
+        "contract": 145
+      }
+    }
+  ],
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "Scores are reported for an entire source row including any listed profiles.",
+    "Group IDs, quota breakdown and point-in-time publication dates are absent."
+  ]
+}

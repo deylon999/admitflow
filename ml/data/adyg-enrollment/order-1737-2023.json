@@ -1,0 +1,43 @@
+{
+  "universityId": "miccedu-1",
+  "year": 2023,
+  "studyForm": "full-time",
+  "funding": "budget",
+  "orderNumber": "1737",
+  "orderDate": "2023-08-14",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2023/spiski-zachisl/doc/1%201737.pdf",
+    "sha256": "55326bffdce19e3e0b2b01017342f63647e4cc08cc4ed4a6ec484e55d4f9e2a6"
+  },
+  "records": [
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование-География-и-Биология_Очно_Бюджет",
+      "competitionGroupId": null,
+      "sourceGroup": 2,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "minimumEnrolledScore": 154
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование-Начальное-образование_Очно_Бюджет",
+      "competitionGroupId": null,
+      "sourceGroup": 3,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "minimumEnrolledScore": 231
+    }
+  ],
+  "coverage": {
+    "groups": 2,
+    "enrolled": 2,
+    "groupsWithTruncatedNames": 1
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The table does not give stable group IDs or seat counts.",
+    "The original contains applicant codes and is held outside Git."
+  ]
+}

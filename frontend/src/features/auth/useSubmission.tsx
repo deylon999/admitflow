@@ -10,10 +10,11 @@ export function useSubmission() {
         setFailure({ id: ++noticeId.current, text });
     }
     const controller = useRef<AbortController | null>(null), active = useRef(false), pending = useRef(false);
+    function clearNotices() { setMessage(null); setFailure(null); }
     useEffect(() => { active.current = true; return () => { active.current = false; controller.current?.abort(); }; }, []);
     async function run(operation: (signal: AbortSignal) => Promise<void | SubmissionNotice>, success: string, clear?: () => void) {
         if (pending.current) return;
-        pending.current = true; setBusy(true); setMessage(null); setFailure(null);
+        pending.current = true; setBusy(true); clearNotices();
         const abort = new AbortController(); controller.current = abort;
         try {
             const result = await operation(abort.signal);
@@ -25,5 +26,5 @@ export function useSubmission() {
             if (active.current) { setBusy(false); clear?.(); }
         }
     }
-    return { busy, run, fail, notices: <>{failure && <p key={failure.id} role="alert" className="af-auth-notice--error">{failure.text}</p>}{message && <p role="status" className={message.kind === 'success' ? 'af-inline-success' : 'af-auth-notice--neutral'}>{message.text}</p>}</> };
+    return { busy, run, fail, clearNotices, notices: <>{failure && <p key={failure.id} role="alert" className="af-auth-notice--error">{failure.text}</p>}{message && <p role="status" className={message.kind === 'success' ? 'af-inline-success' : 'af-auth-notice--neutral'}>{message.text}</p>}</> };
 }

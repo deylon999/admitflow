@@ -35,6 +35,12 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: node --test scripts/stop-child.test.mjs
+      - name: Proxy diagnostics omit the request URI
+        working-directory: .
+        shell: bash
+        run: |
+          docker build --file frontend/Dockerfile --tag admitflow-ci-frontend .
+          bash scripts/qa/check_proxy_logs.sh admitflow-ci-frontend
       - name: Frontend tests
         shell: bash
         run: |
@@ -51,7 +57,8 @@ jobs:
       # with npm run test:visual; OS-dependent font baselines are not used in CI.
   backend:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    # The PostgreSQL suite and all three browser engines run in sequence.
+    timeout-minutes: 35
     services:
       postgres:
         image: postgres:17-alpine
@@ -80,6 +87,16 @@ jobs:
             backend/constraints.txt
       - run: python -m pip install -r requirements-dev.txt -c constraints.txt
       - run: python -m pip check
+      - name: Verify KAN-232 cutoff builds from exact originals
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          git cat-file -e 76c7d4c5e47a14d8857a65614106edd171cfacb6^{commit} || git fetch --no-tags origin 76c7d4c5e47a14d8857a65614106edd171cfacb6
+          python scripts/data/stage_kan232_originals.py
+          for check in hse_cutoffs kbsu_2020 kbsu_2024 kbsu_cutoffs nstu_cutoffs omgpu_cutoffs rudn_cutoffs historical_cutoff_passport; do
+            python "scripts/data/build_$check.py" --check
+          done
       - name: Backend tests (PostgreSQL required)
         shell: bash
         run: |
@@ -92,7 +109,7 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Native PostgreSQL auth acceptance in three browsers
+      - name: Native PostgreSQL account and favorites acceptance in three browsers
         working-directory: frontend
         env:
           TEST_DATABASE_URL: postgresql+psycopg://admitflow:admitflow@localhost:5432/admitflow_test
@@ -101,13 +118,21 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium firefox webkit
           npm run test:auth
+      - name: Release demo at mobile and desktop widths
+        working-directory: frontend
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://admitflow:admitflow@localhost:5432/admitflow_test
+          AUTH_BROWSER_E2E: '1'
+          AUTH_RELEASE_DEMO: '1'
+          AUTH_TEST_RESULTS_DIR: ../backend/test-results/release-demo
+        run: node scripts/test.mjs
       - name: Verify executed auth controls and browser evidence
         working-directory: .
         run: python scripts/check_auth_acceptance.py --backend-junit backend/test-results/backend.xml --browser-results backend/test-results/auth-browser --output backend/test-results/auth-acceptance.json
       # Repository tools: roadmap consistency and the weekly report generator (PDF included).
       - run: python -m pip install -r scripts/requirements-dev.txt
         working-directory: .
-      - run: python -m unittest scripts.tests.test_roadmap scripts.tests.test_weekly_report scripts.tests.test_auth_acceptance scripts.tests.test_cli_compatibility
+      - run: python -m unittest scripts.tests.test_roadmap scripts.tests.test_weekly_report scripts.tests.test_auth_acceptance scripts.tests.test_cli_compatibility scripts.tests.test_kan227_inventory
         working-directory: .
       - name: Documentation links and roadmap
         run: |
@@ -164,6 +189,26 @@ jobs:
         run: |
           mkdir -p test-results
           python tests/check_migrations.py 2>&1 | tee test-results/migrations.log
+      - name: Production backup and restore on disposable PostgreSQL
+        shell: bash
+        run: |
+          container=$(docker run --detach --rm \
+            --env POSTGRES_USER=admitflow --env POSTGRES_PASSWORD=fixture-only --env POSTGRES_DB=admitflow \
+            --volume "$GITHUB_WORKSPACE/scripts:/checks:ro" postgres:17-alpine)
+          trap 'docker stop "$container" > /dev/null' EXIT
+          for attempt in {1..30}; do
+            if docker exec "$container" pg_isready -h 127.0.0.1 -U admitflow; then break; fi
+            sleep 1
+          done
+          docker exec "$container" pg_isready -h 127.0.0.1 -U admitflow
+          docker exec --env KAN240_DISPOSABLE_BACKUP_TEST=yes "$container" \
+            bash /checks/qa/check_production_backup.sh /checks/ops/backup_production.sh 2>&1 | tee test-results/backup.log
+      - name: Backend deployment image dependencies
+        working-directory: .
+        shell: bash
+        run: |
+          docker build --file backend/Dockerfile --tag admitflow-ci-backend .
+          docker run --rm --entrypoint python admitflow-ci-backend -m pip check
       - name: PostgreSQL diagnostics
         if: always() && job.services.postgres.id != ''
         run: |

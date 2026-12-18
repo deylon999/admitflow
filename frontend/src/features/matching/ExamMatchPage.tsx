@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { RouteLink } from '../../app/RouteLink';
-import { programResults } from '../../catalog/decode';
+import { program, programResults } from '../../catalog/decode';
 import { formName, fundingName, programPath, seatText, universityPath } from '../../catalog/parts';
 import { ApiError, request } from '../../shared/api';
 import { ResourceState } from '../../shared/ResourceState';
@@ -86,43 +86,53 @@ function MatchCard({ item }: { item: MatchItem }) {
 }
 
 export function ExamMatchPage() {
+  const id = new URLSearchParams(window.location.search).get('program');
+  return id ? <LinkedMatch key={id} id={id} /> : <ExamMatchForm />;
+}
+
+function LinkedMatch({ id }: { id: string }) {
+  const linked = useResource('catalog/programs/' + encodeURIComponent(id), program);
+  return <ResourceState {...linked}>{linked.data && <ExamMatchForm linkedProgram={linked.data} />}</ResourceState>;
+}
+
+function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof program> }) {
   const catalog = useResource('catalog/programs?limit=50', programResults);
-  const [year, setYear] = useState('');
-  const [selected, setSelected] = useState(() => new URLSearchParams(window.location.search).get('program') ?? 'all');
+  const [year, setYear] = useState(linkedProgram ? String(linkedProgram.year) : '');
+  const [selected, setSelected] = useState(linkedProgram?.id ?? 'all');
   const [rows, setRows] = useState<ScoreRow[]>(INITIAL_ROWS);
   const [result, setResult] = useState<MatchResponse | null>(null);
   const [error, setError] = useState('');
+  const [invalidScore, setInvalidScore] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const nextKey = useRef(4);
-  const resultsRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
   const requestVersion = useRef(0);
-  const programParam = new URLSearchParams(window.location.search).get('program');
+  const pending = useRef<AbortController | null>(null);
 
-  const programs = catalog.data?.items;
-  const years = catalog.data?.years;
+  const items = catalog.data?.items ?? [];
+  const programs = linkedProgram && !items.some(item => item.id === linkedProgram.id) ? [...items, linkedProgram] : items;
+  const years = Array.from(new Set([...(catalog.data?.years ?? []), ...(linkedProgram ? [linkedProgram.year] : [])])).sort((a, b) => b - a);
   const selectedProgram = programs?.find(program => program.id === selected && String(program.year) === year);
-  const programsForYear = (programs ?? []).filter(program => String(program.year) === year);
+  const programsForYear = programs.filter(program => String(program.year) === year);
   const selectedValue = selectedProgram?.id ?? 'all';
   const usedSubjects = new Set(rows.map(row => row.subject));
   const filled = rows.filter(row => row.score.trim() !== '').length;
 
+  const firstYear = years[0];
   useEffect(() => {
-    if (!year && years?.length) setYear(String(years[0]));
-  }, [year, years]);
-
+    if (!year && firstYear) setYear(String(firstYear));
+  }, [year, firstYear]);
   useEffect(() => {
-    if (!programParam) return;
-    const wanted = programs?.find(program => program.id === programParam);
-    if (wanted) {
-      setSelected(wanted.id);
-      setYear(String(wanted.year));
-    }
-  }, [programParam, programs]);
+    if (result) resultsRef.current?.focus();
+  }, [result]);
+  useEffect(() => () => pending.current?.abort(), []);
 
   function invalidate() {
     requestVersion.current++;
+    pending.current?.abort();
     setResult(null);
     setError('');
+    setInvalidScore(null);
     setBusy(false);
   }
 
@@ -134,7 +144,7 @@ export function ExamMatchPage() {
 
   function changeProgram(value: string) {
     setSelected(value);
-    const wanted = programs?.find(program => program.id === value);
+    const wanted = programs.find(program => program.id === value);
     if (wanted) setYear(String(wanted.year));
     invalidate();
   }
@@ -157,48 +167,48 @@ export function ExamMatchPage() {
     invalidate();
   }
 
-  function examsFromForm() {
-    const values = rows.filter(row => row.score.trim() !== '');
-    if (!values.length) throw new Error('Укажите хотя бы один балл.');
-    const exams = values.map(row => {
-      const value = row.score.trim();
-      if (!/^\d{1,3}$/.test(value) || Number(value) > 100) throw new Error('Баллы должны быть целыми числами от 0 до 100.');
-      return { subject: row.subject, score: Number(value) };
-    });
-    if (new Set(exams.map(exam => exam.subject)).size !== exams.length) throw new Error('Предметы не должны повторяться.');
-    return exams;
-  }
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setError('');
-    let exams;
-    try {
-      exams = examsFromForm();
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : 'Проверьте баллы.');
+    setResult(null);
+    setInvalidScore(null);
+    const values = rows.filter(row => row.score.trim() !== '');
+    const invalid = values.find(row => !/^\d{1,3}$/.test(row.score.trim()) || Number(row.score) > 100);
+    if (!values.length || invalid) {
+      const { key } = invalid ?? rows[0];
+      setInvalidScore(key);
+      setError(invalid ? 'Баллы должны быть целыми числами от 0 до 100.' : 'Укажите хотя бы один балл.');
+      (event.currentTarget.elements.namedItem(`match-score-${key}`) as HTMLInputElement | null)?.focus();
       return;
     }
-    const programIds = selectedProgram ? [selectedProgram.id] : programsForYear.map(program => program.id);
+    const exams = values.map(row => ({ subject: row.subject, score: Number(row.score) }));
+    if (new Set(exams.map(exam => exam.subject)).size !== exams.length) {
+      setError('Предметы не должны повторяться.');
+      return;
+    }
+    const programIds = selectedProgram ? [selectedProgram.id] : programsForYear.slice(0, 50).map(program => program.id);
     if (!programIds.length) {
       setError('Для выбранной кампании нет подтверждённых программ.');
       return;
     }
     const version = ++requestVersion.current;
+    const controller = new AbortController();
+    pending.current = controller;
     setBusy(true);
     try {
       const data = await request('catalog/match', matchResponse, {
         method: 'POST',
+        signal: controller.signal,
         json: { year: Number(year), programIds, exams },
       });
-      if (version !== requestVersion.current) return;
+      if (controller.signal.aborted || version !== requestVersion.current) return;
       setResult(data);
-      window.requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch (failure) {
-      if (version !== requestVersion.current) return;
+      if (controller.signal.aborted || version !== requestVersion.current) return;
       setError(failure instanceof ApiError ? failure.message : 'Не удалось проверить данные.');
     } finally {
-      if (version === requestVersion.current) setBusy(false);
+      if (!controller.signal.aborted && version === requestVersion.current) setBusy(false);
     }
   }
 
@@ -212,24 +222,29 @@ export function ExamMatchPage() {
       action={<RouteLink className="af-action af-action--outline" to="/programs">Каталог направлений ↗</RouteLink>} />
     <ResourceState {...catalog}>
       {catalog.data && (programs?.length === 0
-        ? <EmptyMessage title="Нет подтверждённых программ" description="Сначала импортируйте программу с проверенными требованиями ЕГЭ."
+        ? <EmptyMessage title="Нет подтверждённых программ" description="Откройте каталог, чтобы проверить доступность опубликованных программ."
           action={<RouteLink className="af-action af-action--primary" to="/programs">Открыть каталог ↗</RouteLink>} />
         : <>
           <div className="af-split-grid af-split-grid--form">
             <Surface title="Твои баллы" description="Укажи предметы и баллы. Незаполненный предмет остаётся неизвестным.">
-              <form className="af-match-form" onSubmit={submit} noValidate>
+              <form className="af-match-form" onSubmit={submit} noValidate aria-busy={busy}>
                 <div className="af-form-grid">
-                  <label className="af-field">
-                    <span>ПРОГРАММА</span>
-                    <select value={selectedValue} onChange={event => changeProgram(event.target.value)}>
-                      <option value="all">Все подтверждённые программы ({programsForYear.length})</option>
-                      {programsForYear.map(program => <option key={program.id} value={program.id}>{program.universityName} — {program.title}</option>)}
-                    </select>
-                  </label>
+                  <div className="af-match-program">
+                    <label className="af-field">
+                      <span>ПРОГРАММА</span>
+                      <select value={selectedValue} onChange={event => changeProgram(event.target.value)}>
+                        <option value="all">Вся выборка ({Math.min(programsForYear.length, 50)})</option>
+                        {programsForYear.map(program => <option key={program.id} value={program.id}>{program.universityName} — {program.title}</option>)}
+                      </select>
+                    </label>
+                    {selectedProgram && <p className="af-caption af-match-program__name" aria-hidden="true">
+                      {selectedProgram.universityName} — {selectedProgram.title}
+                    </p>}
+                  </div>
                   <label className="af-field">
                     <span>ГОД ПОСТУПЛЕНИЯ</span>
                     <select value={year} onChange={event => changeYear(event.target.value)}>
-                      {(years ?? []).map(value => <option key={value} value={String(value)}>{value}</option>)}
+                      {years.map(value => <option key={value} value={String(value)}>{value}</option>)}
                     </select>
                   </label>
                   <div className="af-form-grid__label">БАЛЛЫ ЕГЭ</div>
@@ -245,13 +260,17 @@ export function ExamMatchPage() {
                     <label className="af-field">
                       <span>БАЛЛ</span>
                       <input aria-label={`Балл: ${subjectTitle(row.subject)}`} type="text" inputMode="numeric"
+                        name={`match-score-${row.key}`} aria-invalid={invalidScore === row.key || undefined}
+                        aria-describedby={invalidScore === row.key ? 'match-score-error' : undefined}
                         autoComplete="off" maxLength={3} placeholder="—" value={row.score}
                         onChange={event => changeRow(row.key, { score: event.target.value })} />
                     </label>
                     <button type="button" className="af-score-remove" aria-label={`Удалить ${subjectTitle(row.subject)}`}
                       disabled={rows.length === 1} onClick={() => removeRow(row.key)}>×</button>
+                    {invalidScore === row.key && <p className="af-form-error af-field--full" id="match-score-error" role="alert">{error}</p>}
                   </div>)}
                 </div>
+                {catalog.data.nextOffset !== null && <p className="af-caption">Нужной программы нет в выборке? Откройте её карточку в каталоге и перейдите к проверке баллов.</p>}
                 <button type="button" className="af-action af-action--outline af-add-score" disabled={rows.length >= EXAM_SUBJECTS.length}
                   onClick={addRow}>+ Добавить предмет</button>
                 <div className="af-form-footer">
@@ -259,7 +278,7 @@ export function ExamMatchPage() {
                   <button className="af-action af-action--primary" type="submit" disabled={busy}>{busy ? 'Проверяем…' : 'Проверить допуск'}</button>
                 </div>
               </form>
-              {error && <p className="af-form-error" role="alert">{error}</p>}
+              {error && invalidScore === null && <p className="af-form-error" role="alert">{error}</p>}
             </Surface>
             <Surface tone="blue" className="af-match-side">
               <Pill tone="lime">ТРИ ЧЕСТНЫХ СОСТОЯНИЯ</Pill>
@@ -270,8 +289,8 @@ export function ExamMatchPage() {
               <p className="af-caption">Отсутствие правил не означает допуск. Процент поступления не рассчитывается.</p>
             </Surface>
           </div>
-          {result && <div className="af-match-results" ref={resultsRef}>
-            <div className="af-section-heading"><h2>Персональная проверка</h2><Pill tone="blue">{result.total} программ</Pill></div>
+          {result && <div className="af-match-results">
+            <div className="af-section-heading"><h2 tabIndex={-1} ref={resultsRef}>Персональная проверка</h2><Pill tone="blue">{result.total} программ</Pill></div>
             <div className="af-grid-metrics af-match-summary">
               <Metric label="ПОДХОДИТ" value={eligible} tone="lime" />
               <Metric label="НЕ ПОДХОДИТ" value={ineligible} />

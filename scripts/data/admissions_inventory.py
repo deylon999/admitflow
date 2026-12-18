@@ -62,13 +62,24 @@ def inspect_page(body,charset=None):
     doc=BeautifulSoup(text,'html.parser');evidence=[]
     for table in doc.select('table')[:100]:
         header_cells=[cell for cell in table.select('th') if cell.find_parent('table') is table]
+        header_row=None
+        if not header_cells:
+            first_row=next((row for row in table.select('tr') if row.find_parent('table') is table and row.find_all('td',recursive=False)),None)
+            if first_row is not None:
+                cells=first_row.find_all('td',recursive=False)
+                labels=[' '.join(cell.get_text(' ',strip=True).casefold().split()) for cell in cells]
+                kinds=[column_kind(label) for label in labels]
+                if 'score' in kinds and {'candidate-code','snils'}.intersection(kinds):
+                    header_cells=cells;header_row=first_row
+        if not header_cells:continue
         headers=[' '.join(cell.get_text(' ',strip=True).casefold().split()) for cell in header_cells]
         if not headers:continue
         kinds=[column_kind(label) for label in headers]
         if not {'candidate-code','snils'}.intersection(kinds) or 'score' not in kinds:continue
-        rows=[row for row in table.select('tr') if row.find_parent('table') is table and row.find_all('td',recursive=False)]
+        rows=[row for row in table.select('tr') if row.find_parent('table') is table and row is not header_row and row.find_all('td',recursive=False)]
         first_header=header_cells[0].find_parent('tr')
-        primary=[' '.join(cell.get_text(' ',strip=True).casefold().split()) for cell in first_header.find_all('th',recursive=False)]
+        primary=[' '.join(cell.get_text(' ',strip=True).casefold().split()) for cell in first_header.find_all('th',recursive=False)] if first_header else []
+        if not primary:primary=headers
         spans=[]
         for cell in header_cells:
             for key in ('rowspan','colspan'):

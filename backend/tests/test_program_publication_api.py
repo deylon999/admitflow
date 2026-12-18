@@ -68,6 +68,8 @@ def test_published_programmes_keep_legacy_ids_and_null_unknowns(client, postgres
     sgu = client.get(BASE+'/universities/sgu-saratov').json()
     assert (sgu['knownProgramCount'], sgu['years']) == (4, [2026])
     assert client.get(BASE+'/programs?year=2026&universityId=miccedu-1766').json()['total'] == 0
+    target = client.get('/api/v1/coverage/national').json()['programCoverage']['targetCampaign']
+    assert (target['year'], target['coveredHeads'], target['programs'], target['competitionGroups']) == (2026, 1, 4, 2)
 
 
 def test_sql_search_sort_total_and_pagination(client, postgres_engine, store):
@@ -89,7 +91,9 @@ def test_sql_search_sort_total_and_pagination(client, postgres_engine, store):
     for term in ('%', '_', "' OR 1=1", 'missing'):
         assert client.get(BASE+'/programs', params={'q':term}).json()['total'] == 0
     assert client.get(BASE+'/programs?offset=100000').json()['items'] == []
-    assert client.get(BASE+'/programs?subject=math').json()['total'] == 0
+    subject_page = client.get(BASE+'/programs?subject=math').json()
+    assert subject_page['total'] == 2
+    assert {item['id'] for item in subject_page['items']} == {'sgu-2026-4576', 'sgu-2026-4588'}
 
 
 @pytest.mark.parametrize('status', ['verified','unverified','conflict'])
@@ -134,6 +138,14 @@ def test_replacement_and_rejected_source_keep_history_and_public_ids(client, pos
     assert import_document(postgres_engine, review, body, store)['outcome'] == 'rejected'
     assert import_document(postgres_engine, changed, b'broken', store)['outcome'] == 'rejected'
     assert client.get(BASE+'/programs/'+before['id']).json() == after
+    coverage = client.get('/api/v1/coverage/national?targetYear=2027').json()['programCoverage']
+    assert coverage['targetCampaign']['sourceErrors'] == 1
+    assert coverage['targetCampaign']['programs'] == 2
+    document, = coverage['sources']['documents']
+    assert document['originalSha256'] == changed['original_sha256']
+    assert document['extractorVersion'] == changed['extractor_version']
+    assert import_document(postgres_engine, changed, new_body, store)['outcome'] == 'unchanged'
+    assert client.get('/api/v1/coverage/national?targetYear=2027').json()['programCoverage']['targetCampaign']['sourceErrors'] == 0
 
 
 @pytest.mark.parametrize('query', ['', '?q=Example'])
@@ -161,6 +173,28 @@ def test_one_response_uses_one_postgresql_publication_snapshot(client, postgres_
     assert client.get(BASE+'/programs?q=Reviewed').json()['total'] == 1
 
 
+def test_national_report_uses_one_publication_snapshot(client, postgres_engine, store, monkeypatch):
+    from app.catalog import program_coverage
+
+    body, review, _ = publish(postgres_engine, store)
+    url = '/api/v1/coverage/national'
+    before = client.get(url).json()['programCoverage']
+    original = program_coverage._source_status
+    new_body, changed = changed_source(body, review)
+
+    def concurrent_publish(db, *args):
+        assert db.connection().get_isolation_level() == 'REPEATABLE READ'
+        assert import_document(postgres_engine, changed, new_body, store)['outcome'] == 'published'
+        return original(db, *args)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(program_coverage, '_source_status', concurrent_publish)
+        assert client.get(url).json()['programCoverage'] == before
+    after = client.get(url).json()['programCoverage']
+    assert after['targetCampaign'] == before['targetCampaign']
+    assert after['sources']['documents'][0]['originalSha256'] == changed['original_sha256']
+
+
 def test_shared_confirmed_contest_is_explicit_and_never_summed(client, postgres_engine, store, monkeypatch):
     body, review = source()
     group = dict(id='synthetic-shared',official_id='source-group-1',title='Synthetic combined competition',study_form='full-time',funding='budget',category='separate-quota',seats=0)
@@ -186,6 +220,8 @@ def test_shared_confirmed_contest_is_explicit_and_never_summed(client, postgres_
         g, = p['competitionGroups']
         assert (g['id'],g['campaignId'],g['category'],g['seats']) == ('synthetic-shared',cid,'separate-quota',0)
         assert g['provenance'] == p['provenance']
+    target = client.get('/api/v1/coverage/national?targetYear=2027').json()['programCoverage']['targetCampaign']
+    assert (target['coveredHeads'], target['programs'], target['competitionGroups']) == (1, 2, 1)
 
 
 def test_conflicting_current_identity_is_quarantined(client, postgres_engine, store):
@@ -204,18 +240,22 @@ def test_conflicting_current_identity_is_quarantined(client, postgres_engine, st
     assert page['total'] == 2 and {p['id'] for p in page['items']} == {'sgu-2026-4588','sgu-2026-4576'}
     for f in facts:
         assert client.get(BASE+'/programs/'+f['public_id']).status_code == 404
+    coverage = client.get('/api/v1/coverage/national?targetYear=2027').json()['programCoverage']
+    assert (coverage['targetCampaign']['programs'], coverage['targetCampaign']['conflictingRecords']) == (0, 4)
+    assert coverage['historicalTotal']['programs'] == 2
 
 
 def test_facets_survive_empty_filtered_and_deep_pages(client, postgres_engine, store):
     import_reviewed(postgres_engine)
     publish(postgres_engine,store)
-    for params,total in [({'q':'missing'},0),({'subject':'math'},0),
+    for params,total in [({'q':'missing'},0),({'subject':'chemistry'},0),
                          ({'year':2025},0),({'offset':100000},4)]:
         response=client.get(BASE+'/programs',params=params)
         assert response.status_code==200
         page=response.json()
         assert page['items']==[] and page['total']==total and page['nextOffset'] is None
-        assert page['years']==[2027,2026] and page['subjects']==[]
+        assert page['years']==[2027,2026]
+        assert page['subjects'] == (['informatics', 'math', 'physics', 'russian'] if 'subject' in params else [])
     page=client.get(BASE+'/programs',params={'universityId':'miccedu-1766','year':2026}).json()
     assert page['years']==[2027] and page['total']==0
 
@@ -227,14 +267,15 @@ def test_programme_response_json_matches_independent_source_dto(client, postgres
     publish(postgres_engine, store)
     for params in ({}, {'year': 2026}, {'year': 2027, 'university_id': 'miccedu-1766'},
                    {'q': '09.03.04'}, {'q': 'Example', 'sort': 'name-desc'},
-                   {'year': 2027, 'subject': 'unknown'}, {'offset': 100000}):
+                   {'offset': 100000}):
         with Session(postgres_engine) as db:
             expected = source_program_page(db, **params).model_dump(mode='json', by_alias=True)
         wire = {('universityId' if key == 'university_id' else key): value for key,value in params.items()}
         response = client.get(BASE+'/programs', params=wire)
         assert response.status_code == 200
         assert response.headers['content-type'] == 'application/json'
-        assert response.json() == expected, params
+        assert response.json() == expected
+    assert client.get(BASE+'/programs', params={'subject': 'unknown'}).status_code == 422, params
 
 
 def test_casefold_literal_search_and_university_token_aggregation(client,postgres_engine,store):

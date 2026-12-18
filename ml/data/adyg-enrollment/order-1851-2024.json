@@ -1,0 +1,105 @@
+{
+  "quota": "target",
+  "universityId": "miccedu-1",
+  "year": 2024,
+  "studyForm": "full-time",
+  "funding": "budget",
+  "orderNumber": "1851",
+  "orderDate": "2024-07-30",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski-zachislennih-2024/30.07.2024/prikaz-30.07.2024/celevoj_ochno.htm",
+    "sha256": "6020ab758fee4c5fc2a2e75645750038c289d7bf578f2e22a6e6b3b0ea55f3f6"
+  },
+  "records": [
+    {
+      "programmeCode": "42.03.02",
+      "competitionGroup": "42.03.02_Журналистика_Очно_Бюджет_Целевой",
+      "competitionGroupId": null,
+      "sourceTable": 1,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 172
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование_Физическая-культура-и-Безопасность-жизнедеятельности_Очно_Бюджет_Целевой",
+      "competitionGroupId": null,
+      "sourceTable": 2,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 197
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование-География-и-Биология_Очно_Бюджет_Целевой",
+      "competitionGroupId": null,
+      "sourceTable": 3,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 171
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование-Музыка-и-Доп-обр_Очно_Бюджет_Целевой",
+      "competitionGroupId": null,
+      "sourceTable": 4,
+      "seats": null,
+      "enrolledByOrder": 2,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 233
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование-Начальное-образование-Русский язык_Очно_Бюджет_Целевой",
+      "competitionGroupId": null,
+      "sourceTable": 5,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 197
+    },
+    {
+      "programmeCode": "45.03.01",
+      "competitionGroup": "45.03.01_Филология_Очно_Бюджет_Целевой",
+      "competitionGroupId": null,
+      "sourceTable": 6,
+      "seats": null,
+      "enrolledByOrder": 1,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 201
+    },
+    {
+      "programmeCode": "45.03.02",
+      "competitionGroup": "45.03.02_Лингвистика-Английский-немецкий-французкий-арабский_Очно_Бюджет_Целевой",
+      "competitionGroupId": null,
+      "sourceTable": 7,
+      "seats": null,
+      "enrolledByOrder": 2,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 210
+    },
+    {
+      "programmeCode": "49.03.01",
+      "competitionGroup": "49.03.01_Физическая-культура_Очно_Бюджет_Целевой",
+      "competitionGroupId": null,
+      "sourceTable": 8,
+      "seats": null,
+      "enrolledByOrder": 2,
+      "seatsRemaining": null,
+      "minimumEnrolledScore": 152
+    }
+  ],
+  "coverage": {
+    "groups": 8,
+    "enrolled": 11
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The source publishes competition group names and omits stable group IDs.",
+    "The exact original is held outside Git because it contains applicant codes."
+  ]
+}

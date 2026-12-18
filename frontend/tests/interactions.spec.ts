@@ -1,7 +1,18 @@
 import { test, expect } from '@playwright/test';
 
-test('landing keeps exact heading, forecast values, calculator, tabs and FAQ',async({page})=>{
+test('live landing navigates to the real admissions requirements checker',async({page})=>{
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Найдите направление.*по своим баллам/ })).toBeVisible();
+  await expect(page.getByText('Пока недоступен', { exact: true })).toBeVisible();
+  await expect(page.getByText('74%', { exact: true })).toHaveCount(0);
+  await expect(page.locator('.calc-form, .competitors-card tbody')).toHaveCount(0);
+  await page.locator('.hero-actions').getByRole('link', { name: 'Перейти к подбору' }).click();
+  await expect(page.getByRole('heading', { name: 'Какие направления подходят по твоим баллам?' })).toBeVisible();
+});
+
+test('explicit landing demo retains the original calculator, tabs and FAQ',async({page})=>{
+  await page.goto('/?mode=demo');
+  await expect(page.getByText('Демонстрация интерфейса.', { exact: true })).toBeVisible();
   await expect(page.locator('.hero h1')).toHaveText('Оцени шансына поступлениес точнымпрогнозом');
   await expect(page.locator('.chance-metric strong')).toHaveText('74%');
   await page.getByRole('button',{name:'Рассчитать прогноз',exact:false}).click();
@@ -29,10 +40,11 @@ test('competition table search and original tabs filter participants',async({pag
   await page.getByRole('button',{name:'Все',exact:true}).click();await page.getByLabel('Поиск кода абитуриента').fill('no-match');await expect(page.locator('tbody tr')).toHaveCount(0);
 });
 
-test('comparison permits four choices and exposes the original empty state',async({page})=>{
-  await page.goto('/app/compare?mode=demo');const choices=page.locator('.af-choice-row input');
-  await choices.nth(3).check();await choices.nth(4).click();await expect(page.locator('.af-compare-col')).toHaveCount(4);await expect(choices.nth(4)).not.toBeChecked();
-  for(const input of await choices.all())if(await input.isChecked())await input.uncheck();await expect(page.locator('.af-empty')).toContainText('Выбери направления');
+test('comparison starts empty and never fills the choice with demo programs', async ({ page }) => {
+  await page.goto('/app/compare?mode=demo');
+  await expect(page.getByRole('heading', { name: 'Выбери минимум 2 программы' })).toBeVisible();
+  await expect(page.getByRole('checkbox')).toHaveCount(0);
+  await expect(page.getByRole('table', { name: 'Сравнение программ' })).toHaveCount(0);
 });
 
 test('exam analytics switches subject without inventing new behavior',async({page})=>{

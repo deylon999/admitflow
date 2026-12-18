@@ -1,0 +1,114 @@
+{
+  "universityId": "miccedu-1",
+  "year": 2024,
+  "studyForm": "extramural",
+  "funding": "budget",
+  "orderNumber": "1877",
+  "orderDate": "2024-08-09",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2024/spiski-zachislennih-2024/09.08.2024/zaochno.htm",
+    "sha256": "034b335f0890694ff4fce2c2c7829d1cd8556c7714d60a55530573cc04a69a43"
+  },
+  "records": [
+    {
+      "programmeCode": "39.03.02",
+      "competitionGroup": "39.03.02_Социальная-работа_Заочная_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 1,
+      "seats": 13,
+      "enrolledByOrder": 7,
+      "seatsRemaining": 6,
+      "minimumEnrolledScore": 174
+    },
+    {
+      "programmeCode": "42.03.02",
+      "competitionGroup": "42.03.02_Журналистика_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 2,
+      "seats": 15,
+      "enrolledByOrder": 15,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 164
+    },
+    {
+      "programmeCode": "44.03.01",
+      "competitionGroup": "44.03.01_Педагогическое-образование-Музыка_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 3,
+      "seats": 8,
+      "enrolledByOrder": 8,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 215
+    },
+    {
+      "programmeCode": "44.03.01",
+      "competitionGroup": "44.03.01_Педагогическое-образование-Начальное-образование_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 4,
+      "seats": 12,
+      "enrolledByOrder": 12,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 155
+    },
+    {
+      "programmeCode": "44.03.02",
+      "competitionGroup": "44.03.02_Психолого-педагогическое-образование-Психология-и-социальная-педагогика_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 5,
+      "seats": 15,
+      "enrolledByOrder": 11,
+      "seatsRemaining": 4,
+      "minimumEnrolledScore": 152
+    },
+    {
+      "programmeCode": "44.03.02",
+      "competitionGroup": "44.03.02_Психолого-педагогическое-образование-Психология-образования_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 6,
+      "seats": 10,
+      "enrolledByOrder": 10,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 184
+    },
+    {
+      "programmeCode": "45.03.01",
+      "competitionGroup": "45.03.01_Филология_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 7,
+      "seats": 10,
+      "enrolledByOrder": 9,
+      "seatsRemaining": 1,
+      "minimumEnrolledScore": 163
+    },
+    {
+      "programmeCode": "45.03.02",
+      "competitionGroup": "45.03.02_Лингвистика-Английский-немецкий_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 8,
+      "seats": 11,
+      "enrolledByOrder": 11,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 157
+    },
+    {
+      "programmeCode": "46.03.01",
+      "competitionGroup": "46.03.01_История_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceTable": 9,
+      "seats": 14,
+      "enrolledByOrder": 14,
+      "seatsRemaining": 0,
+      "minimumEnrolledScore": 167
+    }
+  ],
+  "coverage": {
+    "groups": 9,
+    "enrolled": 97
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The source publishes competition group names and omits stable group IDs.",
+    "The exact original is held outside Git because it contains applicant codes."
+  ]
+}

@@ -1,4 +1,5 @@
 """Account-only API. Guest owner/session lifecycle is deliberately independent."""
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import logging
 import secrets
@@ -7,10 +8,10 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.auth.account_dto import AccountRead, AccountSessionRead, CsrfRead, EmailActionRead, EmailActionRequest, EmptyAuthRequest, LoginRequest, PasswordResetRequest, RegistrationRead, RegistrationRequest, TokenConfirmation
@@ -32,8 +33,9 @@ ANONYMOUS_CSRF_SECONDS = 1800
 
 
 class AuthProblem(Exception):
-    def __init__(self, status, code, detail):
+    def __init__(self, status, code, detail, *, retry_after=None):
         self.status, self.code, self.detail = status, code, detail
+        self.retry_after = retry_after
 
 
 def unavailable():
@@ -55,7 +57,8 @@ class AuthRoute(APIRoute):
             try:
                 return await original(request)
             except AuthProblem as exc:
-                return JSONResponse({'code': exc.code, 'detail': exc.detail}, status_code=exc.status)
+                return JSONResponse({'code': exc.code, 'detail': exc.detail}, status_code=exc.status,
+                                    headers={'Retry-After': str(exc.retry_after)} if exc.retry_after else None)
             except AuthRateExceeded as exc:
                 return JSONResponse({'code': 'rate_limited', 'detail': 'Слишком много запросов. Повторите позже.'},
                                     status_code=429, headers={'Retry-After': str(exc.retry_after)})
@@ -67,6 +70,24 @@ class AuthRoute(APIRoute):
                 return JSONResponse({'code': 'auth_unavailable', 'detail': 'Авторизация временно недоступна.'},
                                     status_code=503, headers={'Retry-After': '5'})
         return handle
+
+
+@contextmanager
+def account_write_lock_timeout(db, config):
+    if db.get_bind().dialect.name != 'postgresql':
+        yield
+        return
+    previous = db.scalar(select(func.current_setting('lock_timeout')))
+    db.execute(select(func.set_config('lock_timeout', f'{config.notification_lock_timeout_ms}ms', True)))
+    try:
+        yield
+    except DBAPIError as error:
+        if (getattr(error.orig, 'sqlstate', None) or getattr(error.orig, 'pgcode', None)) != '55P03':
+            raise
+        db.rollback()
+        raise AuthProblem(503, 'account_busy', 'Аккаунт временно занят. Повторите действие.', retry_after=1) from None
+    else:
+        db.execute(select(func.set_config('lock_timeout', previous, True)))
 
 
 def utc(value):
@@ -271,7 +292,8 @@ def install(app, database, config, engine, *, mailer=None, clock=None):
             session = refreshed[0] if refreshed else None
             session_id = session.id if session else None
         if session_id:
-            session, user = lock_family(db, (session.user_id, session_id))
+            with account_write_lock_timeout(db, config):
+                session, user = lock_family(db, (session.user_id, session_id))
             now = clock()
             access_valid = (session.access_hash == digest_or_none('access', request.cookies.get(ACCESS_COOKIE))
                             and utc(session.access_expires_at) > now)

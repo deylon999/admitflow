@@ -1,0 +1,11 @@
+.af-notice-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; align-items: end; }
+.af-notice-filters .af-field { min-width: 0; }
+.af-notice-filters select, .af-notice-filters input[type=date], .af-notice-settings select { max-width: 100%; }
+.af-notice-filters .af-notice-actions { grid-column: 1 / -1; }
+.af-notice-list, .af-notice-settings { display: grid; gap: 1rem; }
+.af-notice-card { overflow-wrap: anywhere; }
+.af-notice-meta, .af-notice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.af-notice-card details { margin-bottom: .75rem; }
+.af-notice-card summary { cursor: pointer; }
+.af-notice-settings fieldset { min-width: 0; border: 1px solid var(--af-line, #e1e5ed); border-radius: .75rem; padding: 1rem; }
+.af-notice-summary li { margin-bottom: .5rem; }

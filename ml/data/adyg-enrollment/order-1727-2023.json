@@ -1,0 +1,70 @@
+{
+  "universityId": "miccedu-1",
+  "year": 2023,
+  "studyForm": "extramural",
+  "funding": "budget",
+  "orderNumber": "1727",
+  "orderDate": "2023-08-09",
+  "source": {
+    "url": "https://adygnet.ru/applicants/priemnaya-kampaniya-2023/spiski-zachisl/doc/2%201727.pdf",
+    "sha256": "7db84e6ffe88e69f1303b2e2f478db719940b045d7c092d20744c879f5a9ab54"
+  },
+  "records": [
+    {
+      "programmeCode": "44.03.01",
+      "competitionGroup": "44.03.01_Педагогическое-образование-Хореографическое-образование_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceGroup": 1,
+      "seats": null,
+      "enrolledByOrder": 9,
+      "minimumEnrolledScore": 218
+    },
+    {
+      "programmeCode": "44.03.05",
+      "competitionGroup": "44.03.05_Педагогическое-образование-Начальное-образование_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceGroup": 2,
+      "seats": null,
+      "enrolledByOrder": 14,
+      "minimumEnrolledScore": 163
+    },
+    {
+      "programmeCode": "45.03.01",
+      "competitionGroup": "45.03.01_Филология_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceGroup": 3,
+      "seats": null,
+      "enrolledByOrder": 6,
+      "minimumEnrolledScore": 185
+    },
+    {
+      "programmeCode": "45.03.02",
+      "competitionGroup": "45.03.02_Лингвистика_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceGroup": 4,
+      "seats": null,
+      "enrolledByOrder": 8,
+      "minimumEnrolledScore": 185
+    },
+    {
+      "programmeCode": "46.03.01",
+      "competitionGroup": "46.03.01_История_Заочно_Бюджет",
+      "competitionGroupId": null,
+      "sourceGroup": 5,
+      "seats": null,
+      "enrolledByOrder": 16,
+      "minimumEnrolledScore": 191
+    }
+  ],
+  "coverage": {
+    "groups": 5,
+    "enrolled": 53,
+    "groupsWithTruncatedNames": 0
+  },
+  "trainingEligibleRows": 0,
+  "limitations": [
+    "The minimum applies to this dated order only. Later orders can change the final results.",
+    "The table does not give stable group IDs or seat counts.",
+    "The original contains applicant codes and is held outside Git."
+  ]
+}

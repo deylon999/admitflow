@@ -2,7 +2,7 @@
 
 `[x]` — сделано и проверено. `[ ]` — ещё не завершено.
 
-**Закрыто 297 из 339 задач.** Это счёт задач, не процент готовности продукта.
+**Закрыто 297 из 347 задач.** Это счёт задач, не процент готовности продукта.
 
 Частично реализованные пункты остаются без галочки. Последний раздел относится к развитию после MVP.
 
@@ -329,8 +329,8 @@
 - [x] T317 KAN-218 PR2: verified official program import and stable API publication
 - [x] T318 KAN-218 PR3: resumable bounded batch acquisition and publication
 - [ ] T319 KAN-218 PR4: measured PostgreSQL catalog search and pagination — **нужна проверка / завершение**
-- [ ] T320 KAN-218 PR5: target-year national coverage and independent source audit
-- [ ] T321 KAN-218 PR6: full acceptance and KAN-227 handoff
+- [ ] T320 KAN-218 PR5: target-year national coverage and independent source audit — **заблокировано**
+- [ ] T321 KAN-218 PR6: full acceptance and KAN-227 handoff — **заблокировано**
 - [x] T322 KAN-218 PR2: select official documents and capture bounded source evidence
 - [x] T323 KAN-218 PR2: independently review programme facts and public response proposal
 - [x] T324 KAN-218 PR2: persist source revisions and publication provenance
@@ -369,4 +369,12 @@
 - [ ] T065 Подготовить следующий сезон приёма — отложено
 - [ ] T341 Account profile: EGE scores, settings, privacy and owner isolation — **нужна проверка / завершение**
 - [ ] T342 Unified account access, login return and expired-session handling across routes — **нужна проверка / завершение**
-- [ ] T343 KAN-225: избранные программы и сравнение — **в работе**
+- [ ] T343 KAN-225: избранные программы и сравнение — **нужна проверка / завершение**
+- [ ] T344 KAN-224: персональная подборка программ — **нужна проверка / завершение**
+- [ ] T345 KAN-230: настоящие уведомления о конкурсах — **нужна проверка / завершение**
+- [ ] T346 KAN-231: центр уведомлений React v3 — **нужна проверка / завершение**
+- [ ] T347 KAN-231: согласовать контракт AccountProfile.notify_changes — отложено
+- [ ] T360 KAN-240: безопасность и восстановление — **нужна проверка / завершение**
+- [ ] T361 Интеграционная приёмка backend AdmitFlow от 14 декабря — **нужна проверка / завершение**
+- [ ] T363 KAN-222: перевести демо-страницы React v3 на реальные API — **нужна проверка / завершение**
+- [ ] T362 KAN-213: адаптивность и UX существующих экранов React v3 — **нужна проверка / завершение**
