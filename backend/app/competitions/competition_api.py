@@ -181,7 +181,7 @@ def install(app, database, owner, *, registry=PRODUCTION_REGISTRY):
         university = db.get(University, campaign.university_id)
         status = source_status(db, source.id, registry=registry)
         rows_known = known(db, snapshot)
-        history = db.scalars(select(SourceSnapshot).where(SourceSnapshot.source_id == source.id).order_by(SourceSnapshot.fetched_at.desc()).limit(20)).all()
+        history = db.scalars(select(SourceSnapshot).where(SourceSnapshot.group_id == group.id).order_by(SourceSnapshot.fetched_at.desc()).limit(20)).all()
         return CompetitionRead(
             group_id=group.id, title=group.title, university_id=university.id, university_name=university.name, year=campaign.year,
             level=campaign.level, study_form=group.study_form, funding=group.funding, category=group.category,

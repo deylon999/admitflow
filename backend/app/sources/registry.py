@@ -126,9 +126,12 @@ def runtime_registry():
     if key is None:return PRODUCTION_REGISTRY
     from .adapters.sgu2026 import make_adapter
     from .table_family import make_table_adapter
+    from .pdf_family import VERSION as PDF_VERSION, make_pdf_adapter
     from .table_profiles import PROFILES
     from .structured_family import PROFILES as STRUCTURED, make_structured_adapter
-    versions=sorted({p.version for p in PROFILES.values()})
+    versions=sorted({p.version for p in PROFILES.values() if p.version!=PDF_VERSION})
+    pdf_versions=sorted({p.version for p in PROFILES.values() if p.version==PDF_VERSION})
     structured=sorted({p.version for p in STRUCTURED})
     return Registry((make_adapter(key),*(make_table_adapter(key,[p for p in PROFILES.values() if p.version==version],version=version) for version in versions),
+                     *(make_pdf_adapter(key,[p for p in PROFILES.values() if p.version==version],version=version) for version in pdf_versions),
                      *(make_structured_adapter(key,[p for p in STRUCTURED if p.version==version],version=version) for version in structured)))

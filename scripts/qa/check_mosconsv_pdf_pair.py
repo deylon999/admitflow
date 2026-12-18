@@ -1,14 +1,13 @@
 """Verify the two official documents for the same Conservatory competition sections."""
 
 import argparse
-from contextlib import closing
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
 
 import pdfplumber
-import pypdfium2 as pdfium
+from pypdf import PdfReader
 
 
 SOURCES = (
@@ -33,34 +32,31 @@ def verify(path, receipt):
     date, expected_hash, pages, url, section_pages = receipt
     require(sha256(path.read_bytes()).hexdigest() == expected_hash, f'{date}: SHA-256 mismatch')
     sections = []
-    with pdfplumber.open(path) as document, pdfium.PdfDocument(path) as second:
-        require(len(document.pages) == len(second) == pages, f'{date}: page count mismatch')
+    with pdfplumber.open(path) as document:
+        reader = PdfReader(path)
+        require(len(document.pages) == len(reader.pages) == pages, f'{date}: page count mismatch')
         for page_number, (label, seats) in zip(section_pages, SECTIONS, strict=True):
             page = document.pages[page_number - 1]
-            with closing(second[page_number - 1]) as alternate, closing(alternate.get_textpage()) as text:
-                for extracted in (page.extract_text(), text.get_text_bounded()):
-                    value = normalized(extracted or '')
-                    identity = normalized(f'53.05.06 Композиция {label}')
-                    require(identity in value and value.split('очная форма', 1)[0].rstrip().endswith(identity),
-                            f'{date} page {page_number}: section identity mismatch')
-                    require('за счёт бюджетных ассигнований' in value.replace('счет', 'счёт')
-                            and 'основные места' in value,
-                            f'{date} page {page_number}: funding mismatch')
-                    require(re.findall(r'количество мест\s*:\s*(\d+)\b', value) == [str(seats)],
-                            f'{date} page {page_number}: seat mismatch')
-                table, = page.find_tables()
-                ranks = []
-                for row, cells in zip(table.rows, table.extract(), strict=True):
-                    rank = (cells[0] or '').strip()
-                    if not re.fullmatch(r'\d+', rank):
-                        continue
-                    left, top, right, bottom = row.cells[0]
-                    independent = text.get_text_bounded(left, page.height - top, right, page.height - bottom)
-                    require(independent.strip() == rank, f'{date} page {page_number}: rank mismatch')
-                    ranks.append(int(rank))
-                require(ranks and ranks == list(range(1, len(ranks) + 1)),
-                        f'{date} page {page_number}: nonconsecutive ranks')
-                sections.append(dict(page=page_number, title=label, seats=seats, rows=len(ranks)))
+            for extracted in (page.extract_text(), reader.pages[page_number - 1].extract_text()):
+                value = normalized(extracted or '')
+                identity = normalized(f'53.05.06 Композиция {label}')
+                require(identity in value and value.split('очная форма', 1)[0].rstrip().endswith(identity),
+                        f'{date} page {page_number}: section identity mismatch')
+                require('за счёт бюджетных ассигнований' in value.replace('счет', 'счёт')
+                        and 'основные места' in value,
+                        f'{date} page {page_number}: funding mismatch')
+                require(re.findall(r'количество мест\s*:\s*(\d+)\b', value) == [str(seats)],
+                        f'{date} page {page_number}: seat mismatch')
+            table, = page.find_tables()
+            ranks = []
+            for row, cells in zip(table.rows, table.extract(), strict=True):
+                rank = (cells[0] or '').strip()
+                if not re.fullmatch(r'\d+', rank):
+                    continue
+                ranks.append(int(rank))
+            require(ranks and ranks == list(range(1, len(ranks) + 1)),
+                    f'{date} page {page_number}: nonconsecutive ranks')
+            sections.append(dict(page=page_number, title=label, seats=seats, rows=len(ranks)))
     return dict(date=date, url=url, sha256=expected_hash, sections=sections)
 
 

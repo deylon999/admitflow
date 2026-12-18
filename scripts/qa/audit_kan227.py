@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / 'backend'))
 
 from app.catalog.accreditation_registry import load_registry
 from app.catalog.national_catalog import load_catalog
+from app.sources.pdf_family import VERSION as PDF_VERSION
 from app.sources.profile_catalog import active_catalog, read_profile_data
 from app.sources.structured_family import PROFILES as STRUCTURED_PROFILES
 from app.sources.table_profiles import PROFILES as TABLE_PROFILES
@@ -57,7 +58,10 @@ def main():
     catalog = load_catalog()
     registry = load_registry()
     by_catalog_id = {row.id: row for row in catalog.institutions}
-    profiles = [profile_row(profile, 'html-table') for profile in TABLE_PROFILES.values()]
+    html_profiles = [profile for profile in TABLE_PROFILES.values() if profile.version != PDF_VERSION]
+    pdf_profiles = [profile for profile in TABLE_PROFILES.values() if profile.version == PDF_VERSION]
+    profiles = [profile_row(profile, 'html-table') for profile in html_profiles]
+    profiles += [profile_row(profile, 'pdf-list') for profile in pdf_profiles]
     profiles += [profile_row(profile, 'json-csv') for profile in STRUCTURED_PROFILES]
     profiles.sort(key=lambda row: row['sourceId'])
 
@@ -86,7 +90,8 @@ def main():
         'catalogEntries': len(catalog.institutions),
         'catalogEdition': catalog.edition,
         'reviewedProfiles': len(profiles),
-        'reviewedTableProfiles': len(TABLE_PROFILES),
+        'reviewedTableProfiles': len(html_profiles),
+        'reviewedPdfProfiles': len(pdf_profiles),
         'reviewedStructuredProfiles': len(STRUCTURED_PROFILES),
         'reviewedProfileCatalogEntries': len(profile_catalog['profiles']),
         'attestedProfiles': sum(row['attested'] for row in profiles),

@@ -1399,7 +1399,7 @@ def test_mosconsv_and_smtu_2026_reviews_reconcile_published_totals():
                   sum((p['admission_totals'] or {}).get('paid_total') or 0
                       for p in r['programs']))
             for key, r in reviews.items()} == {
-        'mosconsv-specialist-places-2026': (5, 22, 224, 72),
+        'mosconsv-specialist-places-2026': (5, 23, 224, 72),
         'smtu-bachelor-places-2026': (22, 80, 1072, 604),
         'smtu-specialist-places-2026': (4, 18, 300, 68),
     }
@@ -1419,6 +1419,15 @@ def test_mosconsv_and_smtu_2026_reviews_reconcile_published_totals():
         'budget_total': 155, 'paid_total': 52, 'special_quota': 18,
         'separate_quota': 18, 'target_quota': 6}
     assert conduct['seats'] == 155
+    composition = next(p for p in mosconsv if p['code'] == '53.05.06')
+    assert composition['admission_totals']['budget_total'] == 8
+    groups = {g['id']: g for g in composition['groups']}
+    assert groups['119f4acb-5288-5c8f-9e85-f2a51e0aea65']['category'] == 'general'
+    assert groups['119f4acb-5288-5c8f-9e85-f2a51e0aea65']['seats'] == 5
+    assert groups['4d48ace2-805b-5783-9708-767c2907ff12']['category'] == 'second-higher'
+    assert groups['4d48ace2-805b-5783-9708-767c2907ff12']['seats'] == 1
+    assert groups['4d48ace2-805b-5783-9708-767c2907ff12']['title'] == 'Композиция · второе высшее'
+    assert sum(g['seats'] for g in composition['groups'] if g['funding'] == 'budget') == 8
 
     smtu = [p for key in ('smtu-bachelor-places-2026', 'smtu-specialist-places-2026')
             for p in reviews[key]['programs']]
@@ -1441,6 +1450,31 @@ def test_mosconsv_and_smtu_2026_reviews_reconcile_published_totals():
     ship = next(p for p in smtu if p['code'] == '26.05.01')
     assert ship['admission_totals']['budget_total'] == 106
     assert ship['admission_totals']['paid_total'] == 20
+
+
+def test_mosconsv_extractor_splits_second_higher_from_general_group(monkeypatch):
+    import app.catalog.program_catalog_review as review_module
+    monkeypatch.setattr(review_module, 'MOSCONSV_EXPECTED', {'specialist': (1, 8, 5)})
+    header = ('<tr><th></th><th></th><th></th><th></th><th></th>'
+              '<th>Контрольные цифры приема (КЦП)</th><th></th><th>С оплатой обучения</th></tr>')
+    row = ('<tr><td>1</td><td>2</td><td>53.05.06 Композиция</td><td>очная</td>'
+           '<td>13</td><td>8</td><td>6</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>5</td></tr>')
+    empty = '<tr><td></td></tr>'
+    tables = ['<table>' + header + row + empty * 6 + '</table>']
+    tables += ['<table><tr><td></td></tr></table>'] * 7
+    html = ('<p>Количество мест для приёма. Высшее образование - Специалитет</p>' + ''.join(tables))
+    review = dict(university_id='miccedu-1647', year=2026, level='specialist',
+                  source_namespace='mosconsv-specialist-places-2026')
+    records = review_module.mosconsv_places_2026(BeautifulSoup(html, 'html.parser'), review)
+    assert len(records) == 1 and records[0]['admission_totals']['budget_total'] == 8
+    groups = records[0]['groups']
+    assert [(g['id'], g['category'], g['seats']) for g in groups] == [
+        ('119f4acb-5288-5c8f-9e85-f2a51e0aea65', 'general', 5),
+        ('6cff7865-d708-595b-993c-e1e10e0bded3', 'special-quota', 1),
+        ('a63f7655-5c5b-5c7c-bbee-cee2fd1377db', 'separate-quota', 1),
+        ('4d48ace2-805b-5783-9708-767c2907ff12', 'second-higher', 1),
+        ('5a956cf6-1a13-5eb6-bc5a-79d0789447ff', 'general', 5),
+    ]
 
 
 def test_spbguga_and_spbftu_2026_reviews_reconcile_published_totals():

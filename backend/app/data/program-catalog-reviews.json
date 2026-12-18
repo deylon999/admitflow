@@ -73144,7 +73144,7 @@
               "study_form": "full-time",
               "funding": "budget",
               "category": "general",
-              "seats": 6
+              "seats": 5
             },
             {
               "id": "6cff7865-d708-595b-993c-e1e10e0bded3",
@@ -73162,6 +73162,15 @@
               "study_form": "full-time",
               "funding": "budget",
               "category": "separate-quota",
+              "seats": 1
+            },
+            {
+              "id": "4d48ace2-805b-5783-9708-767c2907ff12",
+              "official_id": "53.05.06:full-time:budget:second-higher:10ae868f34a0450c",
+              "title": "Композиция · второе высшее",
+              "study_form": "full-time",
+              "funding": "budget",
+              "category": "second-higher",
               "seats": 1
             },
             {
