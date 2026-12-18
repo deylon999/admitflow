@@ -127,6 +127,13 @@ test('PostgreSQL profile CRUD, EGE scores, settings, privacy consent and owner i
     await expect(page.getByLabel('Балл: Русский язык')).toHaveValue('88');
     await expect(page.getByLabel('Балл: Математика (профильная)')).toHaveValue('90');
 
+    for (const [width, height] of [[320, 800], [390, 844], [768, 1024], [1440, 900]]) {
+        await page.setViewportSize({ width, height });
+        await expect(page.getByLabel('ИМЯ', { exact: true })).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+        await page.screenshot({ path: test.info().outputPath(`account-profile-${width}.png`), fullPage: true });
+    }
+
     await page.goto('/app');
     await expect(page.getByRole('heading', { name: 'Мой профиль', exact: true })).toBeVisible();
     await expect(page.locator('#root')).toContainText('Анна Тестова');
@@ -154,8 +161,30 @@ test('PostgreSQL profile CRUD, EGE scores, settings, privacy consent and owner i
     await expect(page.getByLabel('ТЕМА ИНТЕРФЕЙСА')).toHaveValue('dark');
     await expect(page.getByLabel('Согласен получать уведомления по email')).toBeChecked();
 
-    await page.getByRole('button', { name: 'Очистить мои данные' }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    for (const [width, height] of [[320, 800], [390, 844], [768, 1024], [1440, 900]]) {
+        await page.setViewportSize({ width, height });
+        await expect(page.getByRole('button', { name: 'Сохранить настройки' })).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+        await page.screenshot({ path: test.info().outputPath(`account-settings-${width}.png`), fullPage: true });
+    }
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    const deleteTrigger = page.getByRole('button', { name: 'Очистить мои данные' });
+    await deleteTrigger.press('Enter');
+    const dialog = page.getByRole('dialog', { name: 'Удалить данные профиля?' });
+    const cancel = dialog.getByRole('button', { name: 'Отмена' });
+    const confirm = dialog.getByRole('button', { name: 'Удалить данные', exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(confirm).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(cancel).toBeFocused();
+    await page.screenshot({ path: test.info().outputPath('delete-profile-dialog-320.png') });
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(deleteTrigger).toBeFocused();
+    await deleteTrigger.press('Space');
     await page.getByRole('button', { name: 'Удалить данные', exact: true }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Данные профиля, баллы и согласия удалены' })).toBeVisible();
     await page.goto('/app/profile');

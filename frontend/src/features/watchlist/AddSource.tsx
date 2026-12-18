@@ -11,7 +11,7 @@ export function AddSource() {
         setGroup(null);
         setResult(undefined);
         setSuccess('');
-    }} maxLength={120}/></label></Surface><ResourceState {...r} hasData={!!r.data}>{r.data && <><Surface>{r.data.items.length ? r.data.items.map(g => <div className="af-info-row" key={g.id}><span>{g.universityName} · {g.title} · {g.year}</span><button className="af-action af-action--outline" disabled={busy || !g.lookupAvailable || !g.sourceId} onClick={() => {
+    }} maxLength={120}/></label></Surface><ResourceState {...r} hasData={!!r.data}>{r.data && <><Surface>{r.data.items.length ? r.data.items.map(g => <div className="af-info-row af-watchlist-group" key={g.id}><span>{g.universityName} · {g.title} · {g.year}</span><button className="af-action af-action--outline" disabled={busy || !g.lookupAvailable || !g.sourceId} onClick={() => {
         setGroup(g);
         setCode('');
         setResult(undefined);
