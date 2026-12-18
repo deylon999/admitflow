@@ -38,6 +38,7 @@ class SnapshotMeta(CamelModel):
 class SnapshotHistoryItem(CamelModel):
     id: str
     fetched_at: str
+    source_updated_at: str | None
     row_count: int
     seats: int | None
     published: bool
@@ -180,7 +181,7 @@ def install(app, database, owner, *, registry=PRODUCTION_REGISTRY):
         university = db.get(University, campaign.university_id)
         status = source_status(db, source.id, registry=registry)
         rows_known = known(db, snapshot)
-        history = db.scalars(select(SourceSnapshot).where(SourceSnapshot.source_id == source.id).order_by(SourceSnapshot.fetched_at.desc()).limit(20)).all()
+        history = db.scalars(select(SourceSnapshot).where(SourceSnapshot.group_id == group.id).order_by(SourceSnapshot.fetched_at.desc()).limit(20)).all()
         return CompetitionRead(
             group_id=group.id, title=group.title, university_id=university.id, university_name=university.name, year=campaign.year,
             level=campaign.level, study_form=group.study_form, funding=group.funding, category=group.category,
@@ -190,7 +191,13 @@ def install(app, database, owner, *, registry=PRODUCTION_REGISTRY):
                                   source_url=status['sourceUrl'] if status else None),
             warnings=warnings_for(group, snapshot, status, rows_known), priorities_published=rows_known['priority'] > 0,
             consent_published=rows_known['consent'] > 0, my_rank=my_rank(db, owner_hash, group, snapshot),
-            history=[SnapshotHistoryItem(id=s.id, fetched_at=iso(s.fetched_at), row_count=s.row_count, seats=s.seats, published=s.id == snapshot.id) for s in history])
+            history=[
+                SnapshotHistoryItem(
+                    id=s.id, fetched_at=iso(s.fetched_at), source_updated_at=iso(s.source_updated_at),
+                    row_count=s.row_count, seats=s.seats, published=s.id == snapshot.id,
+                )
+                for s in history
+            ])
 
     @app.get('/api/v1/competitions/{group_id}/rows', response_model=CompetitionRows)
     def competition_rows(group_id: str = group_path,

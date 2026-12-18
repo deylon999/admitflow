@@ -1,0 +1,377 @@
+{
+  "format": "reviewed-table-profiles-v1",
+  "profiles": {
+    "mosconsv-2707-530506-main": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1647"
+        ],
+        [
+          "university_name",
+          "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московская государственная консерватория имени П.И. Чайковского\""
+        ],
+        [
+          "university_url",
+          "http://mosconsv.ru"
+        ],
+        [
+          "campaign_id",
+          "1385e928-15aa-5689-92c3-643d867d5689"
+        ],
+        [
+          "level",
+          "specialist"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "budget"
+        ],
+        [
+          "official_id",
+          "53.05.06:full-time:budget:general:10ae868f34a0450c"
+        ],
+        [
+          "title",
+          "Композиция · основные бюджетные места"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          4
+        ],
+        [
+          "consent",
+          19
+        ],
+        [
+          "priority",
+          20
+        ]
+      ],
+      "extra_priority": false,
+      "funding_line": "За счет бюджетных ассигнований. Основные места в рамках контрольных цифр приема",
+      "group_id": "119f4acb-5288-5c8f-9e85-f2a51e0aea65",
+      "kind": "archive",
+      "page_number": 27,
+      "proof": {
+        "adapter_version": "reviewed-pdf-list-v1",
+        "checked_rows": 9,
+        "fixture": "backend/tests/fixtures/mosconsv-pdf/synthetic-2707.pdf",
+        "fixture_sha256": "5467ecd561fb06daa20a25f32e1f777e4067302d8b762ef9aa8e984c058c09e5",
+        "kind": "archive",
+        "original_sha256": "8a36e24c5ad4547e7b94261b81235b54b0dc7bbf6f83e653a46686e08b384967",
+        "passport": "docs/sources/mosconsv-pdf.md",
+        "sample_rows": 9,
+        "source_url": "https://www.mosconsv.ru/upload/images/Documents/Priem/2026/spiski_2707.pdf",
+        "verified_at": "2026-12-18T15:00:00+00:00",
+        "year": 2026
+      },
+      "rows": 8,
+      "seats": 5,
+      "section_title": "53.05.06 Композиция Композиция",
+      "source_id": "mosconsv-2707-530506-main",
+      "source_updated_at": "2026-07-27T00:00:00+00:00",
+      "study_form": "Очная форма",
+      "url": "https://www.mosconsv.ru/upload/images/Documents/Priem/2026/spiski_2707.pdf",
+      "version": "reviewed-pdf-list-v1",
+      "year": 2026
+    },
+    "mosconsv-2707-530506-second": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1647"
+        ],
+        [
+          "university_name",
+          "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московская государственная консерватория имени П.И. Чайковского\""
+        ],
+        [
+          "university_url",
+          "http://mosconsv.ru"
+        ],
+        [
+          "campaign_id",
+          "1385e928-15aa-5689-92c3-643d867d5689"
+        ],
+        [
+          "level",
+          "specialist"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "budget"
+        ],
+        [
+          "official_id",
+          "53.05.06:full-time:budget:second-higher:10ae868f34a0450c"
+        ],
+        [
+          "title",
+          "Композиция · второе высшее"
+        ],
+        [
+          "category",
+          "second-higher"
+        ]
+      ],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          4
+        ],
+        [
+          "consent",
+          15
+        ],
+        [
+          "priority",
+          16
+        ]
+      ],
+      "extra_priority": false,
+      "funding_line": "За счет бюджетных ассигнований. Основные места в рамках контрольных цифр приема",
+      "group_id": "4d48ace2-805b-5783-9708-767c2907ff12",
+      "kind": "archive",
+      "page_number": 28,
+      "proof": {
+        "adapter_version": "reviewed-pdf-list-v1",
+        "checked_rows": 9,
+        "fixture": "backend/tests/fixtures/mosconsv-pdf/synthetic-2707.pdf",
+        "fixture_sha256": "5467ecd561fb06daa20a25f32e1f777e4067302d8b762ef9aa8e984c058c09e5",
+        "kind": "archive",
+        "original_sha256": "8a36e24c5ad4547e7b94261b81235b54b0dc7bbf6f83e653a46686e08b384967",
+        "passport": "docs/sources/mosconsv-pdf.md",
+        "sample_rows": 9,
+        "source_url": "https://www.mosconsv.ru/upload/images/Documents/Priem/2026/spiski_2707.pdf",
+        "verified_at": "2026-12-18T15:00:00+00:00",
+        "year": 2026
+      },
+      "rows": 1,
+      "seats": 1,
+      "section_title": "53.05.06 Композиция Композиция (2 высшее бюджет)",
+      "source_id": "mosconsv-2707-530506-second",
+      "source_updated_at": "2026-07-27T00:00:00+00:00",
+      "study_form": "Очная форма",
+      "url": "https://www.mosconsv.ru/upload/images/Documents/Priem/2026/spiski_2707.pdf",
+      "version": "reviewed-pdf-list-v1",
+      "year": 2026
+    },
+    "mosconsv-2807-530506-main": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1647"
+        ],
+        [
+          "university_name",
+          "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московская государственная консерватория имени П.И. Чайковского\""
+        ],
+        [
+          "university_url",
+          "http://mosconsv.ru"
+        ],
+        [
+          "campaign_id",
+          "1385e928-15aa-5689-92c3-643d867d5689"
+        ],
+        [
+          "level",
+          "specialist"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "budget"
+        ],
+        [
+          "official_id",
+          "53.05.06:full-time:budget:general:10ae868f34a0450c"
+        ],
+        [
+          "title",
+          "Композиция · основные бюджетные места"
+        ],
+        [
+          "category",
+          "general"
+        ]
+      ],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          4
+        ],
+        [
+          "consent",
+          19
+        ],
+        [
+          "priority",
+          20
+        ]
+      ],
+      "extra_priority": true,
+      "funding_line": "За счет бюджетных ассигнований. Основные места в рамках контрольных цифр приема",
+      "group_id": "119f4acb-5288-5c8f-9e85-f2a51e0aea65",
+      "kind": "archive",
+      "page_number": 26,
+      "proof": {
+        "adapter_version": "reviewed-pdf-list-v1",
+        "checked_rows": 9,
+        "fixture": "backend/tests/fixtures/mosconsv-pdf/synthetic-2807.pdf",
+        "fixture_sha256": "80f781395116c8cff40a5c8c178b9a621455984ce94653462ab9b6884144c878",
+        "kind": "archive",
+        "original_sha256": "0f822f7b8a0afeeea0d0b0f045d962407c18984d48d052fbbd1e6a0e771a5715",
+        "passport": "docs/sources/mosconsv-pdf.md",
+        "sample_rows": 9,
+        "source_url": "https://www.mosconsv.ru/upload/images/Documents/Priem/2026/Spiski_2807.pdf",
+        "verified_at": "2026-12-18T15:00:00+00:00",
+        "year": 2026
+      },
+      "rows": 8,
+      "seats": 5,
+      "section_title": "53.05.06 Композиция Композиция",
+      "source_id": "mosconsv-2807-530506-main",
+      "source_updated_at": "2026-07-28T00:00:00+00:00",
+      "study_form": "Очная форма",
+      "url": "https://www.mosconsv.ru/upload/images/Documents/Priem/2026/Spiski_2807.pdf",
+      "version": "reviewed-pdf-list-v1",
+      "year": 2026
+    },
+    "mosconsv-2807-530506-second": {
+      "catalog": [
+        [
+          "university_id",
+          "miccedu-1647"
+        ],
+        [
+          "university_name",
+          "Федеральное государственное бюджетное образовательное учреждение высшего образования \"Московская государственная консерватория имени П.И. Чайковского\""
+        ],
+        [
+          "university_url",
+          "http://mosconsv.ru"
+        ],
+        [
+          "campaign_id",
+          "1385e928-15aa-5689-92c3-643d867d5689"
+        ],
+        [
+          "level",
+          "specialist"
+        ],
+        [
+          "study_form",
+          "full-time"
+        ],
+        [
+          "funding",
+          "budget"
+        ],
+        [
+          "official_id",
+          "53.05.06:full-time:budget:second-higher:10ae868f34a0450c"
+        ],
+        [
+          "title",
+          "Композиция · второе высшее"
+        ],
+        [
+          "category",
+          "second-higher"
+        ]
+      ],
+      "columns": [
+        [
+          "rank",
+          0
+        ],
+        [
+          "code",
+          1
+        ],
+        [
+          "score",
+          4
+        ],
+        [
+          "consent",
+          15
+        ],
+        [
+          "priority",
+          16
+        ]
+      ],
+      "extra_priority": true,
+      "funding_line": "За счет бюджетных ассигнований. Основные места в рамках контрольных цифр приема",
+      "group_id": "4d48ace2-805b-5783-9708-767c2907ff12",
+      "kind": "archive",
+      "page_number": 27,
+      "proof": {
+        "adapter_version": "reviewed-pdf-list-v1",
+        "checked_rows": 9,
+        "fixture": "backend/tests/fixtures/mosconsv-pdf/synthetic-2807.pdf",
+        "fixture_sha256": "80f781395116c8cff40a5c8c178b9a621455984ce94653462ab9b6884144c878",
+        "kind": "archive",
+        "original_sha256": "0f822f7b8a0afeeea0d0b0f045d962407c18984d48d052fbbd1e6a0e771a5715",
+        "passport": "docs/sources/mosconsv-pdf.md",
+        "sample_rows": 9,
+        "source_url": "https://www.mosconsv.ru/upload/images/Documents/Priem/2026/Spiski_2807.pdf",
+        "verified_at": "2026-12-18T15:00:00+00:00",
+        "year": 2026
+      },
+      "rows": 1,
+      "seats": 1,
+      "section_title": "53.05.06 Композиция Композиция (2 высшее бюджет)",
+      "source_id": "mosconsv-2807-530506-second",
+      "source_updated_at": "2026-07-28T00:00:00+00:00",
+      "study_form": "Очная форма",
+      "url": "https://www.mosconsv.ru/upload/images/Documents/Priem/2026/Spiski_2807.pdf",
+      "version": "reviewed-pdf-list-v1",
+      "year": 2026
+    }
+  }
+}

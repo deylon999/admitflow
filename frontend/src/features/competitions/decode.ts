@@ -5,7 +5,7 @@ export function competition(value: unknown) {
     return { ...p, groupId: identifier(p.groupId), title: text(p.title), universityId: identifier(p.universityId), universityName: text(p.universityName), year: year(p.year), level: text(p.level), studyForm: text(p.studyForm), funding: text(p.funding), category: text(p.category), sourceState: text(p.sourceState),
         snapshot: { ...s, id: identifier(s.id), fetchedAt: date(s.fetchedAt), sourceUpdatedAt: nullable(s.sourceUpdatedAt, date), kind: oneOf(s.kind, ['live', 'archive']), rowCount: count(s.rowCount), complete: bool(s.complete), seats: nullable(s.seats, count), sourceUrl: nullable(s.sourceUrl, url) },
         warnings: array(p.warnings, text), prioritiesPublished: bool(p.prioritiesPublished), consentPublished: bool(p.consentPublished), myRank: nullable(p.myRank, positive),
-        history: array(p.history, v => { const h = object(v); return { ...h, id: identifier(h.id), fetchedAt: date(h.fetchedAt), rowCount: count(h.rowCount), seats: nullable(h.seats, count), published: bool(h.published) }; }),
+        history: array(p.history, v => { const h = object(v); return { ...h, id: identifier(h.id), fetchedAt: date(h.fetchedAt), sourceUpdatedAt: nullable(h.sourceUpdatedAt ?? null, date), rowCount: count(h.rowCount), seats: nullable(h.seats, count), published: bool(h.published) }; }),
     };
 }
 export type CompetitionInfo = ReturnType<typeof competition>;

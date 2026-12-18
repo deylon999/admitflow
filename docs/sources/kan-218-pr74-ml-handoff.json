@@ -1,0 +1,101 @@
+{
+  "pr74_sha": "7279984ad45cc35e18284d554dfb6aee999d48c8",
+  "pr61_comparison_sha": "76c7d4c5e47a14d8857a65614106edd171cfacb6",
+  "catalog_manifest": "backend/app/data/program-catalog-reviews.json",
+  "matching_rules": [
+    "Join by source_key against sources[].key at the pinned revision.",
+    "Verify university_id, year, level and all program group study_form values.",
+    "Verify SHA-256 over unmodified original bytes before reuse.",
+    "Catalog review and list observations are not training labels."
+  ],
+  "reference_import": {
+    "published": 353,
+    "unchanged_on_repeat": 353
+  },
+  "kan232_eligible_targets": 0,
+  "reviews": [
+    {
+      "source_key": "kubstu-bachelor-extramural-plan-2026",
+      "university_id": "miccedu-108",
+      "campaign": 2026,
+      "level": "bachelor",
+      "study_forms": [],
+      "expected_original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "verification_status": "verified"
+    },
+    {
+      "source_key": "kubstu-bachelor-full-time-plan-2026",
+      "university_id": "miccedu-108",
+      "campaign": 2026,
+      "level": "bachelor",
+      "study_forms": [],
+      "expected_original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "verification_status": "verified"
+    },
+    {
+      "source_key": "kubstu-bachelor-part-time-plan-2026",
+      "university_id": "miccedu-108",
+      "campaign": 2026,
+      "level": "bachelor",
+      "study_forms": [],
+      "expected_original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "verification_status": "verified"
+    },
+    {
+      "source_key": "kubstu-specialist-extramural-plan-2026",
+      "university_id": "miccedu-108",
+      "campaign": 2026,
+      "level": "specialist",
+      "study_forms": [],
+      "expected_original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "verification_status": "verified"
+    },
+    {
+      "source_key": "kubstu-specialist-full-time-plan-2026",
+      "university_id": "miccedu-108",
+      "campaign": 2026,
+      "level": "specialist",
+      "study_forms": [],
+      "expected_original_sha256": "40e4a622d44a23e827ca0548a6c0f98be7e16e2ef081990bf132f62e521bcc65",
+      "verification_status": "verified"
+    },
+    {
+      "source_key": "ncfu-bachelor-full-time-budget-2026",
+      "university_id": "miccedu-266",
+      "campaign": 2026,
+      "level": "bachelor",
+      "study_forms": [
+        "full-time"
+      ],
+      "expected_original_sha256": "0e7f3b34184e48e1c2b778b36631ee6db2e71ff77dd20151280a3b4618bdc27e",
+      "verification_status": "verified"
+    },
+    {
+      "source_key": "sfedu-bachelor-extramural-plan-2026",
+      "university_id": "miccedu-337",
+      "campaign": 2026,
+      "level": "bachelor",
+      "study_forms": [],
+      "expected_original_sha256": "d7c8695bc2e3e31d241aa50d860257a69fb323149959a317b66951f9aed57e8d",
+      "verification_status": "verified"
+    },
+    {
+      "source_key": "sfedu-bachelor-full-time-plan-2026",
+      "university_id": "miccedu-337",
+      "campaign": 2026,
+      "level": "bachelor",
+      "study_forms": [],
+      "expected_original_sha256": "d7c8695bc2e3e31d241aa50d860257a69fb323149959a317b66951f9aed57e8d",
+      "verification_status": "verified"
+    },
+    {
+      "source_key": "sfedu-specialist-full-time-plan-2026",
+      "university_id": "miccedu-337",
+      "campaign": 2026,
+      "level": "specialist",
+      "study_forms": [],
+      "expected_original_sha256": "d7c8695bc2e3e31d241aa50d860257a69fb323149959a317b66951f9aed57e8d",
+      "verification_status": "verified"
+    }
+  ]
+}

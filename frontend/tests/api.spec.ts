@@ -18,7 +18,7 @@ test('unexpected success-shaped delete response is not an acknowledged deletion'
 const competitionInfo = { groupId: 'g1', title: '09.03.04 Программная инженерия', universityId: 'u1', universityName: 'Проверенный вуз', year: 2026, level: 'bachelor', studyForm: 'full-time', funding: 'budget', category: 'general', sourceState: 'archived',
   snapshot: { id: 's2', fetchedAt: '2026-11-03T10:00:00+00:00', sourceUpdatedAt: null, kind: 'archive', rowCount: 120, complete: true, seats: 16, sourceUrl: 'https://example.org/list' },
   warnings: ['archive', 'priorities_not_published'], prioritiesPublished: false, consentPublished: true, myRank: 3,
-  history: [{ id: 's2', fetchedAt: '2026-11-03T10:00:00+00:00', rowCount: 120, seats: 16, published: true }, { id: 's1', fetchedAt: '2026-11-01T10:00:00+00:00', rowCount: 118, seats: 16, published: false }] };
+  history: [{ id: 's2', fetchedAt: '2026-11-03T10:00:00+00:00', rowCount: 120, seats: 16, published: true }, { id: 's1', fetchedAt: '2026-11-01T10:00:00+00:00', sourceUpdatedAt: '2026-10-30T09:00:00+00:00', rowCount: 118, seats: 16, published: false }] };
 const competitionRow = (rank: number) => ({ officialRank: rank, score: String(300 - rank), consent: rank % 2 === 0, priority: null, participation: rank === 2 ? 'withdrawn' : 'active', mine: rank === 3 });
 
 test('competition list shows the official order, own row and honest warnings', async ({ page }) => {
@@ -47,6 +47,8 @@ test('competition list shows the official order, own row and honest warnings', a
   await expect.poll(() => queries.at(-1)).toContain('rankFrom=100');
   await expect.poll(() => queries.at(-1)).toContain('offset=0');
   await expect(page.locator('.af-info-row').filter({ hasText: 'показан' })).toContainText('120 строк');
+  await expect(page.locator('.af-info-row').filter({ hasText: 'источник обновлён' }).locator('time').last()).toHaveAttribute('datetime', '2026-10-30T09:00:00+00:00');
+  await expect(page.locator('.af-info-row').filter({ hasText: 'показан' })).not.toContainText('источник обновлён');
   await expect(page.getByText('строк +2 · мест 0')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Официальный список ↗' })).toHaveAttribute('href', 'https://example.org/list');
   await expect(page).toHaveURL(/rankFrom=100/);

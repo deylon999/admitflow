@@ -1,10 +1,22 @@
 """KAN-228: a published list is readable in official order without any candidate identifiers."""
+from datetime import timedelta
+from dataclasses import replace
+from hashlib import sha256
+
+import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.admissions import CandidateEntry
+from app.core.config import Settings
+from app.main import create_app
+from app.sources.pilots import register_sgu
+from app.sources.publishing import publish
+from app.sources.storage import RawStore
+from native_support import postgres_engine  # noqa: F401
 from test_api import HEADERS, start
-from test_sgu_adapter import BINDING
+from test_sgu_adapter import BINDING, KEY, response
 from test_source_lookup import lookup_context  # noqa: F401
 from test_subscriptions import confirm
 
@@ -19,6 +31,7 @@ def test_list_metadata_marks_archive_and_unpublished_priorities(lookup_context):
     assert value['snapshot']['rowCount'] == 573 and value['snapshot']['sourceUrl'].startswith('https://www.sgu.ru/')
     assert 'archive' in value['warnings'] and value['myRank'] is None
     assert value['history'][0]['published'] is True
+    assert value['history'][0]['sourceUpdatedAt'] == value['snapshot']['sourceUpdatedAt']
     with Session(app.state.engine) as db:
         known = db.scalar(select(func.count()).select_from(CandidateEntry).where(CandidateEntry.priority.is_not(None)))
     assert value['prioritiesPublished'] == (known > 0)
@@ -80,3 +93,43 @@ def test_only_the_guest_sees_their_own_row(lookup_context):
     # An expired or forged cookie reads the public list without failing.
     client.cookies.set('abiturient_session', 'forged', path='/api')
     assert client.get(f'/api/v1/competitions/{GROUP}/rows', params={'limit': 1}).status_code == 200
+
+
+@pytest.mark.postgres
+def test_history_preserves_each_source_date_on_postgres(postgres_engine, tmp_path, monkeypatch):
+    # Synthetic variants exercise history without making official date claims.
+    monkeypatch.setenv('SOURCE_IDENTITY_KEY', KEY.hex())
+    app = create_app(Settings(database_url=postgres_engine.url.render_as_string(hide_password=False),
+                              auto_create_schema=False))
+    store = RawStore(tmp_path / 'lists')
+    endpoint = f'/api/v1/competitions/{GROUP}'
+
+    with TestClient(app) as client:
+        registry = app.state.source_registry
+        register_sgu(app.state.engine, enable=True, registry=registry)
+        adapter = registry.resolve(BINDING)
+        original = response()
+        previous_date = original.fetched_at - timedelta(days=2)
+        parsed = adapter.parse(original, BINDING).model_copy(update=dict(source_updated_at=previous_date, warnings=()))
+        first = publish(app.state.engine, BINDING.source_id, parsed, original, store, registry=registry)
+        initial = client.get(endpoint).raise_for_status().json()
+        assert initial['snapshot']['id'] == first
+        assert len(initial['history']) == 1
+
+        body = b'<!-- synthetic second capture -->' + original.body
+        next_capture = replace(original, body=body, payload_hash=sha256(body).hexdigest(),
+                               fetched_at=original.fetched_at + timedelta(minutes=10))
+        second_date = previous_date + timedelta(days=1)
+        parsed = adapter.parse(next_capture, BINDING).model_copy(update=dict(source_updated_at=second_date, warnings=()))
+        second = publish(app.state.engine, BINDING.source_id, parsed, next_capture, store, registry=registry)
+        assert publish(app.state.engine, BINDING.source_id, parsed, next_capture, store, registry=registry) == second
+
+        result = client.get(endpoint).raise_for_status().json()
+        assert result['groupId'] == initial['groupId'] == GROUP
+        assert result['snapshot']['id'] == second
+        assert [(item['id'], item['sourceUpdatedAt'], item['published']) for item in result['history']] == [
+            (second, second_date.isoformat(), True), (first, previous_date.isoformat(), False),
+        ]
+        assert [item['fetchedAt'] for item in result['history']] == [
+            next_capture.fetched_at.isoformat(), original.fetched_at.isoformat(),
+        ]

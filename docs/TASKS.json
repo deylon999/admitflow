@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-18",
   "owner": "maintainer",
   "statusLegend": {
     "todo": "Запланировано",
@@ -10965,6 +10965,45 @@
       "blockedReason": null
     },
     {
+      "id": "T364",
+      "title": "KAN-227 и KAN-229: официальные архивы и датированная история",
+      "phase": "E7",
+      "priority": "P1",
+      "size": "L",
+      "status": "review",
+      "dependsOn": [],
+      "deliverables": [
+        "docs/KAN-227-229-ARCHIVE-REHEARSAL.md",
+        "scripts/qa/replay_kan227_captures.py"
+      ],
+      "steps": [
+        "Проверить оригиналы, повторить публикацию архивов и подготовить зависимый Draft PR.",
+        "Разобрать датированную пару PDF Московской консерватории профилями reviewed-pdf-list-v1, разделить 53.05.06 на основные места и второе высшее и собрать историю всех источников группы."
+      ],
+      "acceptance": [
+        "Подтверждена датированная пара одной конкурсной группы или записаны точные условия её получения. Публикация пригодных архивов, API и история проверены в изолированной PostgreSQL."
+      ],
+      "evidence": [
+        {
+          "path": "docs/KAN-227-229-ARCHIVE-REHEARSAL.md",
+          "note": "Реестр кандидатов, оригиналы по SHA-256, публикация и проверка KAN-229."
+        },
+        {
+          "path": "backend/app/sources/pdf_family.py",
+          "note": "PDF-декодер reviewed-pdf-list-v1, общая аттестация секций даты и дата источника из профиля."
+        },
+        {
+          "path": "backend/tests/test_pdf_family.py",
+          "note": "Синтетические PDF обеих дат и вариантов колонок, отказы при повреждении, история двух источников одной группы на SQLite."
+        },
+        {
+          "path": "docs/sources/mosconsv-pdf.md",
+          "note": "Паспорт оригиналов, секций, колонок и синтетических фикстур."
+        }
+      ],
+      "blockedReason": null
+    },
+    {
       "id": "T362",
       "title": "KAN-213: адаптивность и UX существующих экранов React v3",
       "phase": "E7",
@@ -10972,7 +11011,9 @@
       "size": "L",
       "status": "review",
       "dependsOn": [],
-      "deliverables": ["docs/KAN-213-UX-REPORT.md"],
+      "deliverables": [
+        "docs/KAN-213-UX-REPORT.md"
+      ],
       "steps": [
         "Проверить живую маршрутную матрицу на ветке KAN-222 (#69), исправить переполнение, навигацию и формы, документировать локальные проверки со стеком уведомлений и Actions."
       ],
@@ -10981,8 +11022,14 @@
         "Проверены самостоятельные PR и локальная интеграция с KAN-222 и KAN-231 без изменений API или модели данных."
       ],
       "evidence": [
-        {"path": "docs/KAN-213-UX-REPORT.md", "note": "Маршрутная матрица, визуальный эталон, порядок проверки и зависимости PR."},
-        {"path": "frontend/tests/responsive.spec.ts", "note": "Роутер, четыре viewport, снимки, клавиатура и реальный сетевой retry."}
+        {
+          "path": "docs/KAN-213-UX-REPORT.md",
+          "note": "Маршрутная матрица, визуальный эталон, порядок проверки и зависимости PR."
+        },
+        {
+          "path": "frontend/tests/responsive.spec.ts",
+          "note": "Роутер, четыре viewport, снимки, клавиатура и реальный сетевой retry."
+        }
       ],
       "blockedReason": null
     }

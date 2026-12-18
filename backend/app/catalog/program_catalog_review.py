@@ -3449,6 +3449,7 @@ PDF_EXTRACTORS['vgik-places-2026-v1'] = vgik_places_2026
 
 MOSCONSV_LEVELS = {'specialist': '05'}
 MOSCONSV_EXPECTED = {'specialist': (5, 224, 72)}
+MOSCONSV_SECOND_HIGHER = {'53.05.06': 1}
 
 
 def mosconsv_places_2026(doc, review):
@@ -3519,6 +3520,10 @@ def mosconsv_places_2026(doc, review):
                       separate_quota=separate, target_quota=target)
         record = _record(key, title, code, 'full-time', totals)
         record['funding'], record['seats'] = 'budget', kcp
+        second = MOSCONSV_SECOND_HIGHER.get(code, 0)
+        if second >= main:
+            raise ValueError('catalog_source_structure_changed')
+        main -= second
         campaign = campaign_id(review['university_id'], review['year'], review['level'])
         token = hashlib.sha256(key.encode('utf-8')).hexdigest()[:16]
         for category, label_text, funding, seats in (
@@ -3526,6 +3531,7 @@ def mosconsv_places_2026(doc, review):
                 ('target-quota', 'целевая квота', 'budget', target),
                 ('special-quota', 'особая квота', 'budget', special),
                 ('separate-quota', 'отдельная квота', 'budget', separate),
+                ('second-higher', 'второе высшее', 'budget', second),
                 ('general', 'платные места', 'paid', paid)):
             if seats == 0:
                 continue
