@@ -15,8 +15,13 @@ from app.sources.fetcher import FetchResult
 from app.sources.pdf_family import VERSION, make_pdf_adapter, parse_pdf
 from app.sources.profile_registration import register_profile
 from app.sources.publishing import publish
+from app.sources.registry import Registry
+from app.sources.status import source_status
 from app.sources.storage import RawStore
 from app.sources.table_profiles import PROFILES
+from app.jobs import enqueue
+from app.worker import run_once
+from sqlalchemy.orm import Session
 
 ROOT = Path(__file__).resolve().parents[2]
 SCOPES = tuple(p for p in PROFILES.values() if p.version == VERSION)
@@ -128,6 +133,32 @@ def test_changed_pdf_or_profile_fails_closed(damage):
         current_binding = binding(profile, kind='live')
     with pytest.raises(AdapterError):
         parse_pdf(raw, current_binding, KEY, current_profile)
+
+
+def test_live_pdf_profiles_run_live_worker_and_report_fresh(tmp_path, monkeypatch):
+    monkeypatch.setenv('SOURCE_IDENTITY_KEY', KEY.hex())
+    app = create_app(Settings(database_url=f'sqlite:///{tmp_path}/pdf-live.db'))
+    url = next(p.url for p in SCOPES)
+    sections = [p for p in SCOPES if p.url == url]
+    live = [replace(p, kind='live', proof=replace(p.proof, kind='live')) for p in sections]
+    registry = Registry((make_pdf_adapter(KEY, live, version=VERSION),))
+    store = RawStore(tmp_path / 'raw')
+    by_id = {p.source_id: p for p in live}
+    with TestClient(app) as client:
+        for profile in live:
+            register_profile(app.state.engine, profile, enable=True, registry=registry)
+            assert enqueue(app.state.engine, profile.source_id, now=NOW)
+        for _ in live:
+            result = run_once(app.state.engine, store, registry=registry, now=lambda: NOW,
+                              fetch=lambda binding, domains, **options: response(by_id[binding.source_id]))
+            assert result['state'] == 'success'
+        with Session(app.state.engine) as db:
+            for profile in live:
+                status = source_status(db, profile.source_id, now=NOW, registry=registry)
+                assert status['state'] == 'fresh' and status['dataKind'] == 'live'
+                assert status['workerState'] == 'idle'
+        rows = client.get(f'/api/v1/competitions/{live[0].group_id}/rows').raise_for_status().json()
+        assert rows['total'] == 8 and rows['items'][0]['officialRank'] == 1
 
 
 def test_two_dated_sources_feed_one_group_history_on_sqlite(tmp_path, monkeypatch):

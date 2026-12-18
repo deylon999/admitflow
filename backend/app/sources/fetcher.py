@@ -71,7 +71,7 @@ class FetchPolicy:
     max_bytes: int = DEFAULT_SOURCE_BYTES
     timeout: float = 10
     max_redirects: int = 3
-    content_types: frozenset[str] = frozenset({'text/html', 'application/json', 'text/csv', 'text/plain'})
+    content_types: frozenset[str] = frozenset({'text/html', 'application/json', 'text/csv', 'text/plain', 'application/pdf'})
 
     def __post_init__(self):
         supported = frozenset({'text/html','application/json','text/csv','text/plain','application/pdf'})

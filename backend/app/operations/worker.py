@@ -36,7 +36,7 @@ class FetchMetadata(BaseModel):
     model_config=ConfigDict(extra='forbid')
     state: Literal['ok']
     url: str = Field(max_length=4096)
-    content_type: Literal['text/html','application/json','text/csv','text/plain']
+    content_type: Literal['text/html','application/json','text/csv','text/plain','application/pdf']
     payload_hash: str = Field(pattern='^[a-f0-9]{64}$')
     fetched_at: AwareDatetime
     charset: str | None = Field(max_length=100)
