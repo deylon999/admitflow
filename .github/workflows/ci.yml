@@ -91,7 +91,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y poppler-utils
-          git cat-file -e 76c7d4c5e47a14d8857a65614106edd171cfacb6^{commit} +            || git fetch --no-tags origin 76c7d4c5e47a14d8857a65614106edd171cfacb6
+          git cat-file -e 76c7d4c5e47a14d8857a65614106edd171cfacb6^{commit} || git fetch --no-tags origin 76c7d4c5e47a14d8857a65614106edd171cfacb6
           python scripts/data/stage_kan232_originals.py
           for check in hse_cutoffs kbsu_2020 kbsu_2024 kbsu_cutoffs nstu_cutoffs omgpu_cutoffs rudn_cutoffs historical_cutoff_passport; do
             python "scripts/data/build_$check.py" --check

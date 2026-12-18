@@ -37,7 +37,7 @@ test('coverage shows the live values and recovers after a network failure', asyn
   await page.unroute('**/api/v1/coverage');
   await coverage.getByRole('button', { name: 'Повторить' }).click();
   await expect(coverage.locator('.stat strong')).toHaveText([
-    expected.catalogUniversities, expected.registeredSources, expected.freshGroups, expected.archiveGroups,
+    expected.catalogUniversities, expected.registeredSources, expected.freshGroups, expected.archiveImportedGroups,
   ].map(String));
 });
 
