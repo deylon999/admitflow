@@ -2,13 +2,15 @@ import { array, bool, count, date, invalid, nullable, object, oneOf, text } from
 import { EXAM_SUBJECTS, type ExamSubject } from './examSubjects';
 
 export type ProfileTheme = 'system' | 'light' | 'dark';
+const refreshOptions = ['manual', 'minute', 'five_minutes'] as const;
+export type NotificationRefresh = typeof refreshOptions[number];
 export type ProfileExam = { subject: ExamSubject; score: number };
 export type AccountProfile = {
     displayName: string | null;
     city: string | null;
     targetYear: number | null;
     exams: ProfileExam[];
-    preferences: { theme: ProfileTheme; notifications: boolean };
+    preferences: { theme: ProfileTheme; notifications: boolean; notificationRefresh?: NotificationRefresh };
     consents: { personalData: boolean; notifications: boolean };
     updatedAt: string | null;
 };
@@ -48,7 +50,10 @@ export function accountProfile(value: unknown): AccountProfile {
         city: optionalText(v.city, 120),
         targetYear: year(v.targetYear),
         exams,
-        preferences: { theme: oneOf(preferences.theme, themes), notifications: bool(preferences.notifications) },
+        preferences: { theme: oneOf(preferences.theme, themes), notifications: bool(preferences.notifications),
+            notificationRefresh: preferences.notificationRefresh === undefined
+                ? 'manual' : oneOf(preferences.notificationRefresh, refreshOptions),
+        },
         consents: { personalData: bool(consents.personalData), notifications: bool(consents.notifications) },
         updatedAt,
     };

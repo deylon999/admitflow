@@ -18,7 +18,7 @@ DEFAULT = {
     'city': None,
     'targetYear': None,
     'exams': [],
-    'preferences': {'theme': 'system', 'notifications': False},
+    'preferences': {'theme': 'system', 'notifications': False, 'notificationRefresh': 'manual'},
     'consents': {'personalData': False, 'notifications': False},
     'updatedAt': None,
 }
@@ -66,7 +66,7 @@ def test_profile_round_trip_is_visible_after_another_login(auth_client, auth_app
     assert saved['city'] == 'Москва'
     assert saved['targetYear'] == 2027
     assert saved['exams'] == [{'subject': 'math', 'score': 90}, {'subject': 'russian', 'score': 88}]
-    assert saved['preferences'] == {'theme': 'dark', 'notifications': True}
+    assert saved['preferences'] == {'theme': 'dark', 'notifications': True, 'notificationRefresh': 'manual'}
     assert saved['consents'] == {'personalData': True, 'notifications': True}
     assert datetime.fromisoformat(saved['updatedAt'].replace('Z', '+00:00')).tzinfo is not None
     assert user_id not in response.text and 'profile@example.org' not in response.text
@@ -79,6 +79,17 @@ def test_profile_round_trip_is_visible_after_another_login(auth_client, auth_app
         assert profile is not None and profile.user_id == user_id
         assert db.scalar(select(func.count()).select_from(AccountExamScore)
                          .where(AccountExamScore.user_id == user_id)) == 2
+
+
+def test_notification_refresh_is_owner_scoped_and_legacy_writes_preserve_it(auth_client, auth_app):
+    authenticated(auth_client, auth_app, 'refresh-first@example.org')
+    chosen = full_profile(preferences={'theme': 'dark', 'notifications': False, 'notificationRefresh': 'minute'})
+    assert put(auth_client, chosen).json()['preferences']['notificationRefresh'] == 'minute'
+    assert put(auth_client, full_profile()).json()['preferences']['notificationRefresh'] == 'minute'
+    with TestClient(auth_app, client=('192.0.2.31', 5000)) as other:
+        authenticated(other, auth_app, 'refresh-second@example.org')
+        assert other.get('/api/v1/account/profile').json()['preferences']['notificationRefresh'] == 'manual'
+    assert auth_client.get('/api/v1/account/profile').json()['preferences']['notificationRefresh'] == 'minute'
 
 
 def test_exam_edit_and_delete_are_owner_scoped(auth_client, auth_app):
@@ -158,7 +169,7 @@ def test_consent_revocation_clears_personal_fields_but_keeps_private_preferences
     assert revoked.status_code == 200
     assert revoked.json()['displayName'] is None
     assert revoked.json()['exams'] == []
-    assert revoked.json()['preferences'] == {'theme': 'dark', 'notifications': True}
+    assert revoked.json()['preferences'] == {'theme': 'dark', 'notifications': True, 'notificationRefresh': 'manual'}
     assert revoked.json()['consents'] == {'personalData': False, 'notifications': True}
     with Session(auth_app.state.engine) as db:
         assert db.get(AccountProfile, user_id).personal_data_consent is False
