@@ -44,9 +44,13 @@ class ExamScoreWrite(CamelModel):
     score: Annotated[int, Field(strict=True, ge=0, le=100)]
 
 
+NotificationRefresh = Literal['manual', 'minute', 'five_minutes']
+
+
 class AccountPreferencesWrite(CamelModel):
     theme: Literal['system', 'light', 'dark'] = 'system'
     notifications: Annotated[bool, Field(strict=True)] = False
+    notification_refresh: NotificationRefresh | None = None
 
 
 class AccountConsentsWrite(CamelModel):
@@ -71,6 +75,7 @@ class ExamScoreRead(CamelModel):
 class AccountPreferencesRead(CamelModel):
     theme: Literal['system', 'light', 'dark']
     notifications: bool
+    notification_refresh: NotificationRefresh = 'manual'
 
 
 class AccountConsentsRead(CamelModel):

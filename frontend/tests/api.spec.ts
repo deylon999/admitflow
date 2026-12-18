@@ -226,6 +226,11 @@ test('notifications preserve acknowledged state and let the user retry a failed 
     account: { id: 'owner-a', email: 'owner-a@example.org', emailVerified: true },
     accessExpiresAt: '2030-01-01T10:00:00Z', absoluteExpiresAt: '2030-01-02T10:00:00Z',
   } }));
+  await page.route('**/api/v1/account/profile', route => route.fulfill({ json: {
+    displayName: null, city: null, targetYear: null, exams: [],
+    preferences: { theme: 'system', notifications: false, notificationRefresh: 'manual' },
+    consents: { personalData: false, notifications: false }, updatedAt: null,
+  } }));
   const token = 'c'.repeat(43);
   await page.route('**/api/v1/auth/csrf', route => route.fulfill({ json: { csrfToken: token } }));
   await page.route('**/api/v1/account/notification-subscriptions', route => route.fulfill({ json: [] }));
