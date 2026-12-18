@@ -57,7 +57,8 @@ jobs:
       # with npm run test:visual; OS-dependent font baselines are not used in CI.
   backend:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    # The PostgreSQL suite and all three browser engines run in sequence.
+    timeout-minutes: 35
     services:
       postgres:
         image: postgres:17-alpine
