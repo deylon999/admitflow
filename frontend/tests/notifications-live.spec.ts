@@ -6,6 +6,7 @@ import { clock, login, register } from './auth-live-support';
 import favoritePrograms from '../../shared/favorites-reviewed.json' with { type: 'json' };
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
+test.afterEach(() => { clock(0); });
 const center = '/app/notifications';
 const api = '/api/v1';
 const accountFeed = api + '/account/notifications';
@@ -354,7 +355,8 @@ test('PostgreSQL publication fixture surfaces the actual rejection and traceback
 
 
 test('account dashboard refreshes unread counts using the saved in-app interval', async ({ page }) => {
-    clock(0);
+    // Use a fresh hourly registration bucket; earlier live tests exhaust the baseline window.
+    clock(7 * 86400);
     const email = 'notification-refresh@example.org';
     await register(page, email);
     await login(page, email);
