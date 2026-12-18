@@ -25,7 +25,7 @@ def profile_read(db: Session, user_id: str) -> AccountProfileRead:
         city=profile.city,
         target_year=profile.target_year,
         exams=[ExamScoreRead(subject=exam.subject, score=exam.score) for exam in exams],
-        preferences=AccountPreferencesRead(theme=profile.theme, notifications=profile.notify_changes),
+        preferences=AccountPreferencesRead(theme=profile.theme, notifications=profile.notify_changes, notification_refresh=profile.notification_refresh),
         consents=AccountConsentsRead(personal_data=profile.personal_data_consent,
                                      notifications=profile.notifications_consent),
         updated_at=utc(profile.updated_at),
@@ -63,6 +63,8 @@ def install(app, database, clock, config):
         profile.target_year = body.target_year if body.consents.personal_data else None
         profile.theme = body.preferences.theme
         profile.notify_changes = body.preferences.notifications
+        if body.preferences.notification_refresh is not None:
+            profile.notification_refresh = body.preferences.notification_refresh
         profile.personal_data_consent = body.consents.personal_data
         if profile.notifications_consent and not body.consents.notifications:
             revoke_email(db, user.id)

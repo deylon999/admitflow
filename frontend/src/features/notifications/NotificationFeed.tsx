@@ -7,6 +7,7 @@ import { subscriptions as guestSubscriptions } from '../watchlist/decode';
 import { retryAccount } from '../../shared/account';
 import { ApiError } from '../../shared/api';
 import { useResource } from '../../shared/resource';
+import { accountProfile } from '../../shared/profileDto';
 import { ResourceState } from '../../shared/ResourceState';
 import { Action, EmptyMessage, PageTitle, Pill, Surface } from '../../shared/UI';
 import { useAccount } from '../../shared/useAccount';
@@ -17,6 +18,21 @@ import { clearHistory, eventLabels, eventTypes, feedPath, GUEST_QUERY_LIMIT, gue
 type Owner = { kind: 'guest' | 'account'; key: string };
 const guestReadKey = 'admitflow-notification-read-v1';
 const button = 'af-action af-action--outline';
+
+function useNotificationRefresh(owner: Owner, reloadList: () => void, reloadCount: () => void) {
+    const { data } = useResource('account/profile', accountProfile, owner.kind === 'account' ? owner.key : null);
+    const preference = data?.preferences.notificationRefresh;
+    useEffect(() => {
+        if (preference !== 'minute' && preference !== 'five_minutes') return;
+        const timer = window.setInterval(() => {
+            if (document.visibilityState === 'visible') {
+                reloadList();
+                reloadCount();
+            }
+        }, preference === 'minute' ? 60_000 : 300_000);
+        return () => window.clearInterval(timer);
+    }, [preference, reloadList, reloadCount]);
+}
 
 function GuestScope({ children, summary }: { children: (owner: Owner) => ReactNode; summary: boolean }) {
     const resource = useResource('session', guestSession);
@@ -181,6 +197,7 @@ function Feed({ owner, filters }: { owner: Owner; filters: Filters }) {
     const guestList = useResource(guestFeedPath + '?' + params, guestPage, account ? null : owner.key, state.load);
     const resource = account ? accountList : guestList;
     const counter = useResource(feedPath + '/unread-count', unreadCount, account ? owner.key : null);
+    useNotificationRefresh(owner, accountList.retry, counter.retry);
     const guestMarks = new Set(guestList.data?.readIds);
     const shown = resource.data?.items.filter(item => account || !filters.unread || !state.ids.has(item.id));
     const unread = account ? counter.loading ? undefined : counter.data : state.complete ? guestList.data?.unreadCount : undefined;
@@ -251,6 +268,7 @@ function Summary({ owner }: { owner: Owner }) {
     const guestList = useResource(guestFeedPath + '?limit=3', guestPage, account ? null : owner.key, state.load);
     const list = account ? accountList : guestList;
     const count = useResource(feedPath + '/unread-count', unreadCount, account ? owner.key : null);
+    useNotificationRefresh(owner, accountList.retry, count.retry);
     const error = list.error ?? count.error;
     const unread = account ? count.data : state.complete ? guestList.data?.unreadCount : undefined;
     return <ResourceState error={error} loading={list.loading || count.loading} retry={() => { list.retry(); count.retry(); }}>

@@ -6,6 +6,7 @@ import { clock, login, register } from './auth-live-support';
 import favoritePrograms from '../../shared/favorites-reviewed.json' with { type: 'json' };
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
+test.afterEach(() => { clock(0); });
 const center = '/app/notifications';
 const api = '/api/v1';
 const accountFeed = api + '/account/notifications';
@@ -350,4 +351,31 @@ test('PostgreSQL guest history: exact count, bounded pages, stored read state an
 
 test('PostgreSQL publication fixture surfaces the actual rejection and traceback', async () => {
     await expect(publish('broken-import')).rejects.toThrow(/Traceback[\s\S]*Program publication rejected: validation\/(?:catalog_)?original_hash_mismatch/);
+});
+
+
+test('account dashboard refreshes unread counts using the saved in-app interval', async ({ page }) => {
+    // Use a fresh hourly registration bucket; earlier live tests exhaust the baseline window.
+    clock(7 * 86400);
+    const email = 'notification-refresh@example.org';
+    await register(page, email);
+    await login(page, email);
+    await page.goto('/app/settings');
+    const refresh = page.getByLabel('ОБНОВЛЕНИЕ ЦЕНТРА УВЕДОМЛЕНИЙ');
+    await refresh.selectOption('minute');
+    await page.getByRole('button', { name: 'Сохранить настройки' }).click();
+    await expect(page.getByRole('status')).toContainText('Настройки сохранены на сервере.');
+    await page.reload();
+    await expect(refresh).toHaveValue('minute');
+
+    await page.clock.install();
+    const [profile] = await Promise.all([
+        page.waitForResponse(response => response.url().endsWith('/api/v1/account/profile') && response.ok()),
+        page.goto('/app'),
+    ]);
+    expect((await profile.json()).preferences.notificationRefresh).toBe('minute');
+    await expect(page.locator('.af-notice-summary').getByText(/Всего непрочитанных/)).toBeVisible();
+    const refreshed = page.waitForResponse(response => response.url().endsWith('/api/v1/account/notifications/unread-count') && response.ok());
+    await page.clock.fastForward(61_000);
+    await refreshed;
 });
