@@ -7,8 +7,11 @@ from urllib.parse import urlsplit
 
 from fastapi.testclient import TestClient
 import pytest
+from sqlalchemy.orm import Session
 
+from app.admissions import Source
 from app.config import Settings
+from app.jobs import enqueue
 from app.main import create_app
 from app.sources.contracts import AdapterError, SourceBinding
 from app.sources.fetcher import FetchResult
@@ -19,9 +22,8 @@ from app.sources.registry import Registry
 from app.sources.status import source_status
 from app.sources.storage import RawStore
 from app.sources.table_profiles import PROFILES
-from app.jobs import enqueue
 from app.worker import run_once
-from sqlalchemy.orm import Session
+from source_helpers import stub_worker_response
 
 ROOT = Path(__file__).resolve().parents[2]
 SCOPES = tuple(p for p in PROFILES.values() if p.version == VERSION)
@@ -135,30 +137,63 @@ def test_changed_pdf_or_profile_fails_closed(damage):
         parse_pdf(raw, current_binding, KEY, current_profile)
 
 
-def test_live_pdf_profiles_run_live_worker_and_report_fresh(tmp_path, monkeypatch):
+@pytest.mark.parametrize(('damage', 'error_code', 'job_state'), [
+    ('html', 'invalid_format', 'failed'),
+    ('oversize', 'response_too_large', 'failed'),
+    ('truncated-document', 'invalid_format', 'failed'),
+    ('truncated-download', 'incomplete_response', 'queued'),
+])
+def test_live_pdf_worker_preserves_publication_after_bad_response(tmp_path, monkeypatch, damage, error_code, job_state):
     monkeypatch.setenv('SOURCE_IDENTITY_KEY', KEY.hex())
     app = create_app(Settings(database_url=f'sqlite:///{tmp_path}/pdf-live.db'))
-    url = next(p.url for p in SCOPES)
-    sections = [p for p in SCOPES if p.url == url]
-    live = [replace(p, kind='live', proof=replace(p.proof, kind='live')) for p in sections]
-    registry = Registry((make_pdf_adapter(KEY, live, version=VERSION),))
+    dated = next(p for p in SCOPES if p.seats == 5 and not p.extra_priority)
+    live = [replace(p, kind='live', proof=replace(p.proof, kind='live')) for p in SCOPES if p.url == dated.url]
+    profile = next(p for p in live if p.source_id == dated.source_id)
+    registry = Registry((make_pdf_adapter(KEY, live),))
     store = RawStore(tmp_path / 'raw')
-    by_id = {p.source_id: p for p in live}
+    body = (ROOT / profile.proof.fixture).read_bytes()
+    headers = {'Content-Type': 'application/pdf', 'Content-Length': str(len(body))}
+    endpoint = f'/api/v1/competitions/{profile.group_id}'
+    later = NOW + timedelta(minutes=15)
+
     with TestClient(app) as client:
-        for profile in live:
-            register_profile(app.state.engine, profile, enable=True, registry=registry)
-            assert enqueue(app.state.engine, profile.source_id, now=NOW)
-        for _ in live:
-            result = run_once(app.state.engine, store, registry=registry, now=lambda: NOW,
-                              fetch=lambda binding, domains, **options: response(by_id[binding.source_id]))
-            assert result['state'] == 'success'
-        with Session(app.state.engine) as db:
-            for profile in live:
-                status = source_status(db, profile.source_id, now=NOW, registry=registry)
-                assert status['state'] == 'fresh' and status['dataKind'] == 'live'
-                assert status['workerState'] == 'idle'
-        rows = client.get(f'/api/v1/competitions/{live[0].group_id}/rows').raise_for_status().json()
-        assert rows['total'] == 8 and rows['items'][0]['officialRank'] == 1
+        engine = app.state.engine
+        register_profile(engine, profile, enable=True, registry=registry)
+        assert enqueue(engine, profile.source_id, now=NOW)
+        stub_worker_response(monkeypatch, headers, body, at=NOW)
+        assert run_once(engine, store, registry=registry, now=lambda: NOW)['state'] == 'success'
+
+        snapshot_id = client.get(endpoint).raise_for_status().json()['snapshot']['id']
+        rows = client.get(endpoint + '/rows').raise_for_status().json()
+        assert rows['total'] == profile.rows and rows['items'][0]['officialRank'] == 1
+        with Session(engine) as db:
+            status = source_status(db, profile.source_id, now=NOW, registry=registry)
+            assert status['state'] == 'fresh' and status['dataKind'] == 'live'
+            assert status['workerState'] == 'idle' and status['adapterVersion'] == VERSION
+            assert status['publishedSnapshotId'] == snapshot_id
+
+        if damage == 'html':
+            body = b'<html><title>Service unavailable</title></html>'
+            headers['Content-Length'] = str(len(body))
+        elif damage == 'oversize':
+            headers['Content-Length'] = str(8 * 1024 * 1024 + 1)
+        else:
+            body = body[:len(body) // 2]
+            if damage == 'truncated-document':
+                headers['Content-Length'] = str(len(body))
+
+        assert enqueue(engine, profile.source_id, now=later)
+        stub_worker_response(monkeypatch, headers, body, at=later)
+        assert run_once(engine, store, registry=registry, now=lambda: later)['state'] == 'failed'
+        with Session(engine) as db:
+            status = source_status(db, profile.source_id, now=later, registry=registry)
+            assert db.get(Source, profile.source_id).last_error_code == error_code
+            assert status['workerState'] == job_state
+            assert status['publishedSnapshotId'] == snapshot_id
+        current = client.get(endpoint).raise_for_status().json()
+        assert current['snapshot']['id'] == snapshot_id
+        assert [item['id'] for item in current['history']] == [snapshot_id]
+        assert client.get(endpoint + '/rows').raise_for_status().json() == rows
 
 
 def test_two_dated_sources_feed_one_group_history_on_sqlite(tmp_path, monkeypatch):
