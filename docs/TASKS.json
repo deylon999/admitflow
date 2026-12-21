@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-22",
   "owner": "maintainer",
   "statusLegend": {
     "todo": "Запланировано",
@@ -10986,7 +10986,11 @@
       "evidence": [
         {
           "path": "docs/KAN-227-229-ARCHIVE-REHEARSAL.md",
-          "note": "Реестр кандидатов, оригиналы по SHA-256, публикация и проверка KAN-229."
+          "note": "Два прогона PostgreSQL и API с оригинальными PDF и HTML от 21 декабря. Для повтора с HTML от 14 декабря нужны два указанных SHA-256."
+        },
+        {
+          "path": "backend/tests/test_kan227_replay.py",
+          "note": "Проверка недостающих и повреждённых оригиналов до публикации. Повтор обеих синтетических PDF-групп в PostgreSQL с проверкой дат, истории и ID."
         },
         {
           "path": "backend/app/sources/pdf_family.py",

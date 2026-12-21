@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-22",
   "currentTask": null,
   "nextTask": "T364",
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
   "lastSession": "S266",
-  "resumeAction": "Дождаться зелёного CI #78 и влить его; для #75 прогнать PostgreSQL replay датированной PDF-пары через --include-mosconsv и зелёный CI, затем провести внешнюю приёмку. Внешние условия: HTTPS/SMTP, приватный архив KAN-232, подтверждение ML-манифеста и решение по цели покрытия.",
+  "resumeAction": "T364 · Для точного повтора получить из приватного RawStore HTML БГУ и СГУ 4576 от 14 декабря по SHA-256 из docs/KAN-227-229-ARCHIVE-REHEARSAL.md. На отдельной чистой PostgreSQL дважды выполнить replay с --include-mosconsv. Оригинальные PDF уже проверены с HTML от 21 декабря. Далее провести внешнюю приёмку с учётом HTTPS/SMTP, приватного архива KAN-232, подтверждения ML-манифеста и решения по цели покрытия.",
   "externalConstraints": [
     "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
     "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
