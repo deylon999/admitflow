@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -33,7 +34,7 @@ RECEIPTS = (
          digest='23837c01a749a21fbec00340ab10a5a3357df3b0bdc39f8196f5fee22256923a',
          content_type='text/html', charset='utf-8'),
 )
-# A later response from either URL is a separate capture, never a fallback for missing bytes.
+# Keep each pair together. Never substitute one university's response from another capture.
 HTML_CAPTURES = {
     '2026-12-14': RECEIPTS,
     '2026-12-21': (
@@ -61,6 +62,20 @@ MOSCONSV_RECEIPTS = (
 
 def fixed(value):
     return utc(value).isoformat() if value is not None else None
+
+
+def select_html_date(originals, requested):
+    if requested is not None:
+        return requested
+    # Check names before validating bytes so a damaged or incomplete pair is never
+    # silently ignored in favour of another date. RawStore.read verifies each hash.
+    dates = [date for date, pair in HTML_CAPTURES.items()
+             if any(os.path.lexists(originals.root / item['digest']) for item in pair)]
+    if len(dates) > 1:
+        raise SystemExit('Multiple HTML capture dates present. Select --html-capture-date from: '
+                         + ', '.join(dates))
+    # Preserve the original missing-hash diagnostics for an empty store.
+    return dates[0] if dates else '2026-12-14'
 
 
 def check_originals(originals, receipts):
@@ -149,8 +164,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--originals', type=Path, required=True)
     parser.add_argument('--destination', type=Path, required=True)
-    parser.add_argument('--html-capture-date', choices=HTML_CAPTURES, default='2026-12-14',
-                        help='Pinned BGU and SGU capture pair (UTC, default: 2026-12-14)')
+    parser.add_argument('--html-capture-date', choices=HTML_CAPTURES,
+                        help='Require this exact BGU and SGU pair (UTC). Required for a store with multiple dates.')
     parser.add_argument('--include-mosconsv', action='store_true',
                         help='Also replay the dated 27 and 28 July Conservatory PDF pair')
     args = parser.parse_args()
@@ -161,9 +176,11 @@ def main():
         parser.error('DATABASE_URL must name a disposable local PostgreSQL admitflow_kan227_* database')
     if not args.originals.is_dir() or args.originals.resolve() == args.destination.resolve():
         parser.error('provide an existing private original store and a separate destination')
-    receipts = HTML_CAPTURES[args.html_capture_date] + (MOSCONSV_RECEIPTS if args.include_mosconsv else ())
     originals = RawStore(args.originals)
+    html_date = select_html_date(originals, args.html_capture_date)
+    receipts = HTML_CAPTURES[html_date] + (MOSCONSV_RECEIPTS if args.include_mosconsv else ())
     check_originals(originals, receipts)
+    print(f'Using verified BGU and SGU captures from {html_date} UTC', file=sys.stderr)
     engine = make_engine(settings.database_url)
     try:
         destination = RawStore(args.destination)
@@ -173,7 +190,8 @@ def main():
             summaries = verify_group_history(client, results)
             if args.include_mosconsv:
                 assert sorted(group['historyCount'] for group in summaries) == [1, 1, 2, 2]
-        print(json.dumps(dict(receipts=results, groups=summaries), indent=2, ensure_ascii=False))
+        print(json.dumps(dict(htmlCaptureDate=html_date, receipts=results, groups=summaries),
+                         indent=2, ensure_ascii=False))
     finally:
         engine.dispose()
 

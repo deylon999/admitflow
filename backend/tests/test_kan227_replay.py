@@ -21,6 +21,30 @@ def rehearsal(monkeypatch):
     return replay_kan227_captures
 
 
+@pytest.mark.parametrize('date', ['2026-12-14', '2026-12-21'])
+def test_selects_only_one_verified_pair(rehearsal, tmp_path, monkeypatch, date):
+    store = RawStore(tmp_path)
+    pair = tuple(dict(digest=store.put(body)) for body in (b'synthetic BGU', b'synthetic SGU'))
+    monkeypatch.setitem(rehearsal.HTML_CAPTURES, date, pair)
+    assert rehearsal.select_html_date(store, None) == date
+    rehearsal.check_originals(store, pair)
+    other = next(key for key in rehearsal.HTML_CAPTURES if key != date)
+    assert rehearsal.select_html_date(store, other) == other
+    with pytest.raises(SystemExit, match='raw_unavailable'):
+        rehearsal.check_originals(store, rehearsal.HTML_CAPTURES[other])
+
+
+def test_multiple_dates_require_explicit_selection_even_if_one_is_incomplete(rehearsal, tmp_path):
+    store = RawStore(tmp_path)
+    old = rehearsal.HTML_CAPTURES['2026-12-14']
+    new = rehearsal.HTML_CAPTURES['2026-12-21']
+    (tmp_path / old[0]['digest']).write_bytes(b'wrong body')
+    for item in (new[1], new[0], old[1]):
+        (tmp_path / item['digest']).write_bytes(b'wrong body')
+        with pytest.raises(SystemExit, match='--html-capture-date'):
+            rehearsal.select_html_date(store, None)
+
+
 @pytest.mark.parametrize('capture_date', [None, '2026-12-21'])
 def test_reports_all_missing_or_corrupt_originals_before_replay(rehearsal, monkeypatch, tmp_path, capture_date):
     originals = tmp_path / 'originals'
