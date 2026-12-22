@@ -26,22 +26,19 @@ from app.sources.registry import runtime_registry
 from app.sources.storage import RawStore, StorageError
 from app.sources.table_profiles import PROFILES
 
-RECEIPTS = (
-    dict(source_id='bgu-2026-080301-contract', captured_at='2026-12-14T11:01:35.672579+00:00',
-         digest='e444a52cbf6f718e290921479d22181dccb8f235a584728f237cc967fb9cc541',
-         content_type='text/html', charset='utf-8'),
-    dict(source_id='sgu-2026-4576', captured_at='2026-12-14T11:01:49.290242+00:00',
-         digest='23837c01a749a21fbec00340ab10a5a3357df3b0bdc39f8196f5fee22256923a',
-         content_type='text/html', charset='utf-8'),
-)
-# Keep each pair together. Never substitute one university's response from another capture.
+# Canonical verified official pair. The historical 14.12.2026 responses are not
+# available anywhere and cannot be reconstructed: BGU embeds a per-request
+# ASP.NET ViewState and SGU publishes mutable rows and a server timestamp.
+# A response from either official URL is a separate capture and is never
+# substituted for missing bytes of another capture.
 HTML_CAPTURES = {
-    '2026-12-14': RECEIPTS,
     '2026-12-21': (
-        dict(RECEIPTS[0], captured_at='2026-12-21T23:11:20.078543+00:00',
-             digest='d59d421b493a2f81107d5d7bffd2ce0818ac3772b21e95ccd8e7d7a2ad35a6a1'),
-        dict(RECEIPTS[1], captured_at='2026-12-21T23:11:28.592010+00:00',
-             digest='24e00b2ded586dbb72f94697a494b64b2ad16cea4bb331b51b1816c9ec7a91c1'),
+        dict(source_id='bgu-2026-080301-contract', captured_at='2026-12-21T23:11:20.078543+00:00',
+             digest='d59d421b493a2f81107d5d7bffd2ce0818ac3772b21e95ccd8e7d7a2ad35a6a1',
+             content_type='text/html', charset='utf-8'),
+        dict(source_id='sgu-2026-4576', captured_at='2026-12-21T23:11:28.592010+00:00',
+             digest='24e00b2ded586dbb72f94697a494b64b2ad16cea4bb331b51b1816c9ec7a91c1',
+             content_type='text/html', charset='utf-8'),
     ),
 }
 MOSCONSV_RECEIPTS = (
@@ -75,7 +72,7 @@ def select_html_date(originals, requested):
         raise SystemExit('Multiple HTML capture dates present. Select --html-capture-date from: '
                          + ', '.join(dates))
     # Preserve the original missing-hash diagnostics for an empty store.
-    return dates[0] if dates else '2026-12-14'
+    return dates[0] if dates else next(iter(HTML_CAPTURES))
 
 
 def check_originals(originals, receipts):
@@ -165,7 +162,7 @@ def main():
     parser.add_argument('--originals', type=Path, required=True)
     parser.add_argument('--destination', type=Path, required=True)
     parser.add_argument('--html-capture-date', choices=HTML_CAPTURES,
-                        help='Require this exact BGU and SGU pair (UTC). Required for a store with multiple dates.')
+                        help='Require this canonical BGU and SGU pair (UTC). Required when multiple dates are present.')
     parser.add_argument('--include-mosconsv', action='store_true',
                         help='Also replay the dated 27 and 28 July Conservatory PDF pair')
     args = parser.parse_args()

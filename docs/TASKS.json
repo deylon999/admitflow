@@ -10986,7 +10986,7 @@
       "evidence": [
         {
           "path": "docs/KAN-227-229-ARCHIVE-REHEARSAL.md",
-          "note": "Два прогона PostgreSQL и API с оригинальными PDF и HTML от 21 декабря. Для повтора с HTML от 14 декабря нужны два указанных SHA-256."
+          "note": "Два прогона PostgreSQL и API с оригинальными PDF и канонической парой официальных HTML от 21 декабря. Утраченные ответы от 14 декабря не требуются для повторной публикации."
         },
         {
           "path": "backend/tests/test_kan227_replay.py",
