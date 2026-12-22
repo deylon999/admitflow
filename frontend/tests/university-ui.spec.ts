@@ -14,8 +14,8 @@ for (const width of widths) test(`real university cards preserve sourced API dat
     await page.setViewportSize({ width, height: 900 });
     const data = await universities(page);
     const catalog = page.locator('.af-university-catalog');
-    await expect(catalog.getByRole('heading', { name: 'Университеты по твоему запросу', exact: true })).toBeVisible();
-    await expect(catalog.locator('.af-university-count')).toHaveText(`${data.total} вузов`);
+    await expect(catalog.getByRole('heading', { name: 'Вузы', exact: true })).toBeVisible();
+    await expect(catalog.locator('.af-university-count')).toHaveText(`${data.total.toLocaleString('ru-RU')} вузов`);
     await expect(catalog.getByRole('link', { name: /Посмотреть демо интерфейса|Реальный каталог/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const columns = await catalog.locator('.af-university-grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
@@ -129,11 +129,11 @@ for (const width of [390, 1440]) for (const [id, kind] of [
     await card.getByRole('link', { name: 'Университет ↗', exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/universities/${id}$`));
     await expect(page.locator('.af-profile-hero h1')).toHaveText(data.displayName!);
-    await expect(page.locator('.af-profile-hero p').first()).toHaveText(data.legalName);
+    const full = page.locator(data.displayName === data.legalName ? '.af-profile-hero h1' : '.af-profile-hero p').first();
+    await expect(full).toHaveText(data.legalName);
     const source = page.locator('.af-university-name-source a');
     await expect(source).toHaveAttribute('href', data.displayNameSource!.url);
     if (data.branchInfo) await expect(page.getByRole('link', { name: 'Сведения о филиале ↗' })).toHaveAttribute('href', data.branchInfo.url);
-    const full = page.locator('.af-profile-hero p').first();
     expect(await full.evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await info.attach(`${id}-${width}`, { body: await page.screenshot({ fullPage: true, animations: 'disabled' }), contentType: 'image/png' });

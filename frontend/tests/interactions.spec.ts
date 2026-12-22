@@ -3,10 +3,11 @@ import { test, expect } from '@playwright/test';
 test('live landing navigates to the real admissions requirements checker',async({page})=>{
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Найдите направление.*по своим баллам/ })).toBeVisible();
-  await expect(page.getByText('Пока недоступен', { exact: true })).toBeVisible();
+  await expect(page.getByText('Пока недоступен', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Разделы сервиса' }).getByRole('link')).toHaveCount(4);
   await expect(page.getByText('74%', { exact: true })).toHaveCount(0);
   await expect(page.locator('.calc-form, .competitors-card tbody')).toHaveCount(0);
-  await page.locator('.hero-actions').getByRole('link', { name: 'Перейти к подбору' }).click();
+  await page.locator('.af-intro').getByRole('link', { name: 'Перейти к подбору' }).click();
   await expect(page.getByRole('heading', { name: 'Какие направления подходят по твоим баллам?' })).toBeVisible();
 });
 
@@ -66,6 +67,36 @@ for(const mode of ['login','register','recovery'])test(`auth ${mode}: original f
 });
 
 test('SPA links, back/forward and source mobile navigation work',async({page})=>{
-  await page.goto('/');await page.locator('.header-actions .button-primary').click();await expect(page).toHaveURL(/\/app\/forecast$/);await page.goBack();await expect(page.locator('.hero h1')).toBeVisible();await page.goForward();await expect(page.getByRole('heading',{name:'Какие направления подходят по твоим баллам?'})).toBeVisible();
+  await page.goto('/');await page.locator('.header-actions .button-primary').click();await expect(page).toHaveURL(/\/app\/forecast$/);await page.goBack();await expect(page.locator('.af-intro h1')).toBeVisible();await page.goForward();await expect(page.getByRole('heading',{name:'Какие направления подходят по твоим баллам?'})).toBeVisible();
   await page.setViewportSize({width:390,height:844});await expect(page.locator('.af-mobile-nav')).toBeVisible();await page.locator('.af-mobile-nav a[href="/universities"]').click();await expect(page).toHaveURL(/\/universities$/);
+});
+
+for (const width of [390, 1440]) test('landing menu opens distinct pages at ' + width, async ({ page }) => {
+  await page.setViewportSize({ width, height: 1080 });
+  for (const [label, slug] of [['Возможности', 'features'], ['Как это работает', 'how-it-works'], ['Примеры', 'examples'], ['Вопросы', 'faq']]) {
+    await page.goto('/');
+    if (width === 390) await page.getByRole('button', { name: 'Меню' }).click();
+    const nav = page.getByRole('navigation', { name: width === 390 ? 'Меню' : 'Главное меню', exact: true });
+    await nav.getByRole('link', { name: label }).click();
+    await expect(page).toHaveURL(new RegExp('/' + slug + '$'));
+    await expect(page.locator('main h1')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('#hero-title')).toBeVisible();
+    await page.goto('/#' + slug);
+    await expect(page).toHaveURL(new RegExp('/' + slug + '$'));
+  }
+});
+
+test('retry and login have a gap on account failure', async ({ page }) => {
+  await page.route('**/api/v1/auth/session', route => route.fulfill({ status: 503, json: {} }));
+  await page.goto('/app/profile');
+  const alert = page.getByRole('alert');
+  const retry = alert.getByRole('button', { name: 'Повторить' });
+  await expect(retry).toBeVisible();
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const a = (await retry.boundingBox())!;
+    const b = (await alert.getByRole('link', { name: 'Войти' }).boundingBox())!;
+    expect(Math.max(b.x - a.x - a.width, b.y - a.y - a.height)).toBeGreaterThanOrEqual(10);
+  }
 });

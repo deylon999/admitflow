@@ -291,3 +291,46 @@ test('position history compares dated positions within one saved competition', a
   await expect(page.getByText('Место 16', { exact: true })).toBeVisible();
   await expect(page.getByText('Число мест: 16 → 17 · Баллы: 186 → 190')).toBeVisible();
 });
+
+test('contest score comparison covers the full snapshot, ties and participation filters', async ({ page }) => {
+  const snapshot = { ...competitionInfo.snapshot, seats: 2, rowCount: 120 };
+  await page.route('**/api/v1/competitions/g1', route => route.fulfill({ json: { ...competitionInfo, snapshot } }));
+  await page.route('**/api/v1/competitions/g1/summary', route => route.fulfill({ json: {
+    snapshotId: snapshot.id, total: 120, seats: 2, byConsent: { yes: 3, no: 117, unknown: 0 },
+    byParticipation: { active: 118, enrolled: 2, withdrawn: 0, unknown: 0 }, scoreKnown: 120, scoreBins: [],
+    priorityFirst: 0, priorityKnown: 0, myRank: null, aboveMe: null, warnings: [], activeConsent: 1,
+    enrolledMinimum: '260', scoreDistribution: [{ score: '300', count: 60, consent: 1 }, { score: '260', count: 60, consent: 2 }],
+  } }));
+  await page.route('**/api/v1/competitions/g1/rows?**', route =>
+    route.fulfill({ json: { items: [competitionRow(1)], total: 120, nextOffset: 50 } }));
+  await page.goto('/app/competitions/g1');
+  const input = page.getByLabel('Сумма баллов');
+  for (const [score, expected] of [['310', '1'], ['260', '61–121'], ['280,5', '61'], ['190', '121']]) {
+    await input.fill(score);
+    await page.getByRole('button', { name: 'Показать место' }).click();
+    await expect(page.locator('.af-score-result strong')).toHaveText('По баллам: ' + expected + ' место');
+  }
+  await expect(page.locator('.af-boundary b')).toHaveText(['300', '260']);
+  const filtered = page.waitForRequest(req => req.url().includes('/rows?') && req.url().includes('participation=enrolled'));
+  await page.getByLabel('Участие', { exact: true }).selectOption('enrolled');
+  await filtered;
+  await expect(page).toHaveURL(/participation=enrolled/);
+  await page.reload();
+  await expect(page.getByLabel('Участие', { exact: true })).toHaveValue('enrolled');
+});
+
+
+test('imported competition retains history while hiding its external provider', async ({ page }) => {
+  const imported = { ...competitionInfo, snapshot: {
+    ...competitionInfo.snapshot, sourceUrl: 'https://www.postupashkin.ru/catalog/rtu-mirea/priem-2026/list/75422',
+  } };
+  await page.route('**/api/v1/competitions/g1', route => route.fulfill({ json: imported }));
+  await page.route('**/api/v1/competitions/g1/rows?**', route =>
+    route.fulfill({ json: { items: [competitionRow(1)], total: 1, nextOffset: null } }));
+  await page.goto('/app/competitions/g1');
+  await expect(page.getByRole('heading', { name: 'Источник и обновления' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Таблица конкурсного списка' })).toBeVisible();
+  await expect(page.getByText('Снимок получен', { exact: false })).toBeVisible();
+  await expect(page.locator('a[href*="postupashkin.ru"]')).toHaveCount(0);
+  await expect(page.getByText(/поступашкин/i)).toHaveCount(0);
+});

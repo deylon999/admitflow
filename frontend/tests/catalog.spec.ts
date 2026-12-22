@@ -1,3 +1,4 @@
+import { compactTitle, displayText, seatText } from '../src/catalog/display';
 import { test, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -30,9 +31,10 @@ test('published admissions programme can be found and opened without a contest',
   await card.getByRole('link', { name: 'Мода', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/programs/${fashion.id}$`));
   await expect(page.getByRole('heading', { name: 'Мода', exact: true })).toBeVisible();
-  for (const label of ['Мест', 'Форма обучения', 'Конкурс']) {
+  for (const label of ['Мест', 'Форма обучения']) {
     await expect(page.locator('.af-info-row').filter({ hasText: new RegExp(`^${label}`) })).toContainText('Нет данных');
   }
+  await expect(page.locator('.af-info-row').filter({ hasText: /^Конкурс/ })).toHaveCount(0);
   await expect(page.locator('.af-info-row').filter({ hasText: 'Приёмная кампания' }).locator('b')).toHaveText('2027');
   await expect(page.locator('.af-catalog-source')).toContainText('Документ о приёме');
   await expect(page.getByRole('link', { name: 'Источник ↗' })).toHaveAttribute('href', fashion.provenance.url);
@@ -76,7 +78,7 @@ for (const width of [390, 1440]) {
     await expect(page.locator('.af-page-heading h1')).toContainText('Программная инженерия');
     await expect(page.locator('.af-info-row').filter({ hasText: 'Бюджетных мест' })).toContainText('16');
     await expect(page.locator('.af-info-row').filter({ hasText: 'Приёмная кампания' })).toContainText('2026');
-    await expect(page.locator('.af-spotlight')).toContainText('Нет данных');
+    await expect(page.getByText(/Нет данных об историческом проходном балле/)).toBeVisible();
     const listSource = page.locator('.af-catalog-source').filter({ hasText: 'Источник ↗' });
     await expect(listSource.locator('a')).toHaveAttribute('href', 'https://www.sgu.ru/svodka/4588');
     await expect(listSource).toContainText('03.11.2026');
@@ -296,4 +298,13 @@ test('national coverage dashboard keeps layers apart and exports the report', as
   await page.goto('/app/sources');
   await page.getByRole('link', { name: 'Покрытие вузов России ↗' }).click();
   await expect(page).toHaveURL(/\/app\/coverage$/);
+});
+
+test('catalog display preserves zero and removes import placeholders without losing codes or profiles', () => {
+  expect(displayText(' NULL ')).toBe('');
+  expect(displayText('Не указано')).toBe('');
+  expect(displayText('internal-id', 'internal-id')).toBe('');
+  expect(compactTitle('Авиастроение — 24.03.04 Авиастроение (Профиль)')).toBe('24.03.04 Авиастроение (Профиль)');
+  expect(compactTitle('01.03.02 Математика — 02.03.01 Математика и информатика')).toBe('01.03.02 Математика — 02.03.01 Математика и информатика');
+  expect([null, 0, 1, 24].map(seatText)).toEqual(['Нет данных', '0 мест', '1 место', '24 места']);
 });
