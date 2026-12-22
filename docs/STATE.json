@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-22",
   "currentTask": null,
   "nextTask": "T364",
   "cycleStartDate": "2026-11-01",
   "targetDays": 30,
   "completedGates": [],
   "lastSession": "S266",
-  "resumeAction": "Дождаться зелёного CI #78 и влить его; для #75 прогнать PostgreSQL replay датированной PDF-пары через --include-mosconsv и зелёный CI, затем провести внешнюю приёмку. Внешние условия: HTTPS/SMTP, приватный архив KAN-232, подтверждение ML-манифеста и решение по цели покрытия.",
+  "resumeAction": "Для T364 отдельно проверить PostgreSQL replay датированной PDF-пары с --include-mosconsv. Для R04 получить датированное решение владельца об этапе выпуска, правилах покрытия и обязательных функциях, затем доступы по docs/RUNBOOK.md#границы-выпуска-r04. T048 остаётся blocked, T052 deferred.",
   "externalConstraints": [
-    "HTTPS staging/production: сервер, домен, бюджет и регион не выбраны.",
-    "Оператор данных, сроки хранения, основание использования источников и настоящие данные в fixtures требуют решения владельца.",
-    "Нужны живые тестеры для T052.",
-    "Знаменатель вузов взят из выгрузки реестра аккредитации 2026-11-10; программы, правила ЕГЭ и живые списки по стране не собраны. Целевая кампания KAN-218 — 2026 (решение владельца 2026-12-02); 2027 не опубликована и учитывается отдельно. Суточное наблюдение не подтверждено.",
-    "KAN-214 PR6: no real SMTP provider/inbox delivery verified or owner exception; production HTTPS/Origin/cookies/trusted-proxy rate-limit policy/SMTP egress unverified. AUTH_ENABLED remains false. compose.prod auth/mail env and backend egress need reviewed deployment overlay. PR19/visual variance owner review pending.",
-    "2026-11-14 real SMTP setup: no provider host/credentials/verified sender/HTTPS staging/controlled inbox supplied; drafts21/22 and frontend stack prepared, live register/resend/recovery receipt pending."
+    "R04 (сверка 2026-12-22): домен, хостинг, регион и бюджет staging/production, оператор данных и ответственный за откат ожидают подтверждения владельца. HTTPS, алерты и откат на стенде ещё не проверены.",
+    "KAN-214/KAN-230: ждём проверенного отправителя, SMTP-провайдера и контролируемый ящик. Базовый production Compose запускается без auth overlay. Внешние HTTPS/Origin/cookies, доверенные прокси, SMTP egress и доставка ожидают проверки. Разбор визуального отклонения PR #19 ожидает решения владельца.",
+    "T052: нужны утверждённые сценарии, тестеры и окно пилота. Отдельно требуется решение об обязательных функциях для пилота и полного публичного выпуска.",
+    "Каталог KAN-218: целевая кампания 2026 (решение владельца 2026-12-02), порог 471/785 головных вузов по реестру от 2026-11-10. Кампания 2027 учитывается отдельно. Критерии полноты программ и ЕГЭ для KAN-242 требуют подтверждения владельца.",
+    "KAN-227: ориентир для живых списков 100% головных вузов. Кампания, окно свежести и допустимые исключения требуют датированного решения владельца. Суточное наблюдение ещё не подтверждено.",
+    "Требуются приватные оригиналы для повторной сверки каталога и архивов и архив мониторинга KAN-232 для строгого повторения ML-манифеста. Подтверждение контракта от 2026-12-14 покрывает передачу данных и временную границу. Продуктовая область и валидация двух прогнозов остаются открыты."
   ],
   "lastCompleted": [
     "KAN-227/KAN-229 dated PDF pair: added reviewed-pdf-list-v1 family and four Conservatory profiles for the 27 and 28 July 2026 official PDFs, shared per-PDF attestation (9 rows each date), split 53.05.06 into 5 main places (existing group id) and 1 second-higher place, expanded competition history to all sources of a group, replaced PDFium in the private pair check with pdfplumber+pypdf, and added synthetic PDF fixtures plus fail-closed and SQLite two-source history tests. Real originals were parsed locally and hashes rechecked, but native PostgreSQL replay of the new PDF pair remains to be run.",
