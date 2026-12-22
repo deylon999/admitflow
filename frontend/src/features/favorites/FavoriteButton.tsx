@@ -1,3 +1,5 @@
+import { Icon } from '../../components/Icons';
+import { programTitle } from '../../catalog/display';
 import { useEffect } from 'react';
 import { enableAccount } from '../../shared/account';
 import type { CatalogProgram } from '../../catalog/types';
@@ -16,9 +18,9 @@ export function FavoriteButton({ program }: { program: CatalogProgram }) {
   const saved = favorites.ids.includes(id);
   const label = saved ? 'В избранном' : 'В избранное';
   return <button type="button" className="af-action af-action--outline" aria-pressed={saved}
-    aria-label={`${label}: ${program.title}`} title={favorites.error?.message}
+    aria-label={`${label}: ${programTitle(program)}`} title={favorites.error?.message ?? label}
     disabled={favorites.loading || favorites.busy || !!favorites.error || !favorites.toggle}
-    onClick={() => favorites.toggle?.(program)}>{label}</button>;
+    onClick={() => favorites.toggle?.(program)}><Icon name="star" size={18} fill={saved ? 'currentColor' : 'none'} /><span>{label}</span></button>;
 }
 
 export function FavoriteFeedback() {

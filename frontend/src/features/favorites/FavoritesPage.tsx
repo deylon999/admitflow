@@ -1,3 +1,4 @@
+import { programTitle, displayText } from '../../catalog/display';
 import { useState } from 'react';
 import { RouteLink } from '../../app/RouteLink';
 import { program } from '../../catalog/decode';
@@ -12,12 +13,12 @@ import { useFavorites } from './FavoritesContext';
 function FavoriteRow({ item, remove, busy }: { item: CatalogProgram | null; remove: () => void; busy?: boolean }) {
   return <Surface className="af-favorite-row">
     <div>{item ? <>
-      <h3><RouteLink to={programPath(item.id)}>{item.title}</RouteLink></h3>
-      <p>{item.universityName} · {item.year}</p>
+      <h3><RouteLink to={programPath(item.id)}>{programTitle(item)}</RouteLink></h3>
+      <p>{displayText(item.universityName, item.universityId) || 'Вуз'} · {item.year}</p>
       <SourceNote source={item.provenance} />
     </> : <h3>Программа недоступна</h3>}</div>
     <button type="button" className="af-action af-action--outline" disabled={busy} onClick={remove}
-      aria-label={item ? `Удалить из избранного: ${item.title}` : 'Удалить недоступную программу'}>Удалить</button>
+      aria-label={item ? `Удалить из избранного: ${programTitle(item)}` : 'Удалить недоступную программу'}>Удалить</button>
   </Surface>;
 }
 

@@ -17,11 +17,11 @@ export function UniversityCatalog() {
   const requestKey = useDebounced(query.toString());
   const resource = useCatalog(`universities?${requestKey}`, universityResults);
   return <section className="af-university-catalog">
-    <PageTitle kicker="КАТАЛОГ ВУЗОВ" title="Университеты по твоему запросу" description="Вузы и подтверждённые конкурсные программы — на одном экране."
-      action={resource.data && <span className="af-university-count" aria-live="polite"><Pill tone="lime">{resource.data.total} вузов</Pill></span>} />
+    <PageTitle title="Вузы"
+      action={resource.data && <span className="af-university-count" aria-live="polite"><Pill tone="blue">{resource.data.total.toLocaleString('ru-RU')} вузов</Pill></span>} />
     <div className="af-search-panel af-catalog-controls">
-      <label className="af-field af-field--grow"><span>НАЙТИ ВУЗ ИЛИ НАПРАВЛЕНИЕ</span>
-        <input value={search} maxLength={120} onChange={e => update('q', e.target.value)} placeholder="Например, программная инженерия" />
+      <label className="af-field af-field--grow"><span>Вуз или направление</span>
+        <input aria-label="НАЙТИ ВУЗ ИЛИ НАПРАВЛЕНИЕ" type="search" value={search} maxLength={120} onChange={e => update('q', e.target.value)} placeholder="Название вуза или программы" />
       </label>
       <label className="af-field"><span>РЕГИОН</span><select aria-label="РЕГИОН" value={region} onChange={e => update('region', e.target.value)}>
         <option value="">Все регионы</option>
@@ -31,6 +31,7 @@ export function UniversityCatalog() {
     </div>
     <ResourceState {...resource} loading={resource.loading || requestKey !== query.toString()}>
       {resource.data && <>
+        <h2 className="visually-hidden">Результаты поиска университетов</h2>
         {resource.data.items.length ? <div className="af-program-grid af-university-grid">{resource.data.items.map(item => <CatalogCard key={item.id} university={item} />)}</div>
           : <EmptyMessage title="Ничего не нашлось" description="Измени поисковый запрос или выбери другой регион." />}
         <Pagination page={resource.data} offset={offset} onOffset={value => update('offset', String(value))} />
