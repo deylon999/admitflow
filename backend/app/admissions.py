@@ -32,7 +32,7 @@ class Campaign(Base):
         UniqueConstraint('university_id', 'year', 'level', name='uq_campaign_identity'),
         UniqueConstraint('id', 'university_id', 'level', name='uq_campaign_program_scope'),
         CheckConstraint('year >= 2000 AND year <= 2100', name='campaign_year'),
-        CheckConstraint("level IN ('bachelor', 'specialist', 'master')", name='campaign_level'),
+        CheckConstraint("level IN ('bachelor', 'specialist', 'master', 'aspirantura', 'basic_higher', 'specialized_higher', 'unknown')", name='campaign_level'),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     university_id: Mapped[str] = mapped_column(ForeignKey('universities.id', ondelete='RESTRICT'))
@@ -53,7 +53,7 @@ class Program(Base):
         ForeignKeyConstraint(['origin_campaign_id', 'university_id', 'level'],
                              ['campaigns.id', 'campaigns.university_id', 'campaigns.level'],
                              name='fk_program_origin_scope', ondelete='RESTRICT'),
-        CheckConstraint("level IN ('bachelor', 'specialist')", name='program_level'),
+        CheckConstraint("level IN ('bachelor', 'specialist', 'master', 'aspirantura', 'basic_higher', 'specialized_higher', 'unknown')", name='program_level'),
         CheckConstraint('length(trim(source_namespace)) > 0 AND length(trim(source_key)) > 0', name='program_source_identity'),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
@@ -101,6 +101,7 @@ class CompetitionGroup(Base):
     seats: Mapped[int | None] = mapped_column(Integer)
     coverage: Mapped[str] = mapped_column(String(24), default='candidate')
     rules_version: Mapped[str | None] = mapped_column(String(80))
+    stats: Mapped[dict | None] = mapped_column(JSON)
 
 
 class CompetitionGroupProgram(Base):
@@ -176,7 +177,7 @@ class CandidateEntry(Base):
     snapshot_id: Mapped[str] = mapped_column(ForeignKey('source_snapshots.id', ondelete='CASCADE'), primary_key=True)
     candidate_key: Mapped[str] = mapped_column(String(100), primary_key=True)
     official_rank: Mapped[int] = mapped_column(Integer)
-    score: Mapped[Decimal | None] = mapped_column(Numeric(8, 2))
+    score: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
     consent: Mapped[bool | None] = mapped_column(Boolean)
     priority: Mapped[int | None] = mapped_column(Integer)
     participation: Mapped[str] = mapped_column(String(24), default='unknown')
