@@ -67,6 +67,18 @@ class PostupashkinCaptureTest(unittest.TestCase):
         self.assertTrue(row['enrolled'])
         self.assertEqual(row['consent'], '1')
 
+    def test_nested_exam_labels_do_not_corrupt_score(self):
+        payload = {
+            'list_source': 'ratings', 'gate_locked': False,
+            'html': '''<table><tr id="app-777" data-consent="1">
+                <td>1 🟢</td><td>777</td>
+                <td>301<div>ДВИ 1: 100</div><div>ДВИ 2: 100</div></td>
+                <td>10</td><td></td><td>2</td><td>✓ЕПГУ</td>
+                </tr></table>''',
+        }
+        result = parse_list(payload, META, {'listGid': 42})
+        self.assertEqual(result['rows'][0]['score'], 301)
+
 
 if __name__ == '__main__':
     unittest.main()

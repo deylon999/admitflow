@@ -53,6 +53,11 @@ def number(value):
     return int(digits) if digits else None
 
 
+def leading_number(value):
+    match = re.match(r'^([\d\s]+)', clean(value or ''))
+    return number(match.group(1)) if match else None
+
+
 def clean(value):
     return ' '.join((value or '').split())
 
@@ -275,7 +280,7 @@ def parse_list(payload, meta, group, secret=None):
         row = {
             'publicId': app_no,
             'officialRank': number(re.match(r'(\d[\d\s]*)', rank_text).group(1)) if re.match(r'(\d[\d\s]*)', rank_text) else None,
-            'score': number(cells[2]) if cells[2] != '—' else None,
+            'score': leading_number(cells[2]),
             'individualAchievements': cells[3],
             'bviVpp': cells[4],
             'priority': number(cells[5]) if cells[5] != '—' else None,
