@@ -148,26 +148,24 @@ def test_replacement_and_rejected_source_keep_history_and_public_ids(client, pos
     assert client.get('/api/v1/coverage/national?targetYear=2027').json()['programCoverage']['targetCampaign']['sourceErrors'] == 0
 
 
-@pytest.mark.parametrize('query', ['', '?q=Example'])
+@pytest.mark.parametrize('query', ['', '?q=Example', '?offset=1&limit=1'])
 def test_one_response_uses_one_postgresql_publication_snapshot(client, postgres_engine, store, monkeypatch, query):
     import app.product_catalog as facade
     body, review, _ = publish(postgres_engine, store)
     before = client.get(BASE+'/programs'+query).json()
-    # The combined first page reads the archive and then selects its canonical
-    # page in one statement. Ordinary literal search still hydrates separately.
-    boundary = 'hydrate_programs' if query else 'legacy_programs'
-    original = getattr(facade, boundary)
+    # Publish after a current-snapshot read and before the next page statement.
+    original = facade.legacy_programs
     new_body, changed = changed_source(body, review)
     fired = False
     def concurrent_publish(db, *args, **kwargs):
         nonlocal fired
-        outcome = original(db, *args, **kwargs) if not query else None
+        outcome = original(db, *args, **kwargs)
         if not fired:
             fired = True
             assert db.connection().get_isolation_level() == 'REPEATABLE READ'
             assert import_document(postgres_engine, changed, new_body, store)['outcome'] == 'published'
-        return original(db, *args, **kwargs) if query else outcome
-    monkeypatch.setattr(facade, boundary, concurrent_publish)
+        return outcome
+    monkeypatch.setattr(facade, 'legacy_programs', concurrent_publish)
     assert client.get(BASE+'/programs'+query).json() == before
     assert fired
     assert client.get(BASE+'/programs?q=Reviewed').json()['total'] == 1
