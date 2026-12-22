@@ -1,3 +1,4 @@
+import { GuidePage } from '../features/public/GuidePage';
 import { ProgramsCatalog, UniversityCatalog } from '../catalog/CatalogPages';
 import { ProgramDetail, UniversityPage } from '../catalog/DetailPages';
 import { Unsupported } from '../features/demo/Unsupported';
@@ -19,6 +20,8 @@ export function PublicRoute({ path }: { path: string }) {
     case '/programs': return <ProgramsCatalog />;
     case '/ege-analytics': return <Unsupported unavailable="Для этой страницы пока нет подтверждённых распределений баллов ЕГЭ и публичного API аналитики."><ExamAnalytics /></Unsupported>;
     case '/how-it-works': return <HowItWorks />;
+    case '/features': return <GuidePage />;
+    case '/examples': return <GuidePage examples />;
     case '/faq': return <FaqPage />;
     default: return <NotFound />;
   }
