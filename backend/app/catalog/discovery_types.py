@@ -19,11 +19,15 @@ Sort = Literal['relevance', 'name', 'name-desc']
 
 @lru_cache(maxsize=1)
 def universities_by_region():
+    from .read_projection import postupashkin_regions
     result = {}
     for school in (*load_catalog().institutions, *load_registry().registry_only):
         if school.region:
             result.setdefault(school.region, []).append(school.id)
-    return {region: tuple(ids) for region, ids in result.items()}
+    for region, ids in postupashkin_regions().items():
+        if region and ids:
+            result.setdefault(region, []).extend(ids)
+    return {region: tuple(dict.fromkeys(ids)) for region, ids in result.items()}
 
 
 def known_subject(value: str) -> str:

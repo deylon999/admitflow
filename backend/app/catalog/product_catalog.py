@@ -93,7 +93,7 @@ def source_program_index(db):
     Queries materialize only requested pages; no applicant/raw data is selected.
     """
     legacy = {row.id: row for row in legacy_programs(db)}
-    known = [r.id for r in load_catalog().institutions] + [r.id for r in load_registry().registry_only]
+    known = read_projection.policy()['known_ids']
     current = (select(Fact.public_id.label('id'), Fact.program_id.label('pid'), Fact.revision_id.label('rid'),
         Fact.campaign_id.label('cid'), Campaign.university_id, Campaign.year, Fact.sort_text, Fact.search_text)
         .join(Revision, Revision.id == Fact.revision_id)
@@ -138,11 +138,19 @@ def program_index(db):
     return archive_index(prepared,legacy),legacy
 
 
-def published_program(fact, revision, campaign, groups, institutions, registry_only):
+def published_program(fact, revision, campaign, groups, institutions, registry_only, db_universities=None):
     source = Provenance(url=revision.original_url, verified_at=revision.checked_at,
                         kind='admissions', original_sha256=revision.original_sha256)
     institution = institutions.get(campaign.university_id)
-    region = institution.region if institution else registry_only[campaign.university_id].region or 'Регион не указан'
+    if institution is not None:
+        region = institution.region
+    else:
+        registry_org = registry_only.get(campaign.university_id)
+        if registry_org is not None:
+            region = registry_org.region or 'Регион не указан'
+        else:
+            local = (db_universities or {}).get(campaign.university_id)
+            region = (local.region if local is not None and local.region else 'Регион не указан')
     return CatalogProgram(id=fact.public_id, program_id=fact.program_id,
         university_id=campaign.university_id, university_name=revision.university_name,
         region=region, campaign_id=campaign.id, year=campaign.year, level=campaign.level,
@@ -163,11 +171,17 @@ def hydrate_programs(db, keys, legacy):
             groups.setdefault((value.revision_id, value.program_id), []).append(value.facts)
         institutions = load_catalog().by_id
         registry_only = load_registry().registry_only_by_id
-        for fact, revision, campaign in db.execute(select(Fact, Revision, Campaign)
+        rows = db.execute(select(Fact, Revision, Campaign)
                 .join(Revision, Revision.id == Fact.revision_id).join(Campaign, Campaign.id == Fact.campaign_id)
-                .where(tuple_(Fact.revision_id, Fact.program_id).in_(selected))):
+                .where(tuple_(Fact.revision_id, Fact.program_id).in_(selected))).all()
+        missing = {campaign.university_id for _, _, campaign in rows
+                   if campaign.university_id not in institutions and campaign.university_id not in registry_only}
+        db_universities = ({university.id: university for university in db.scalars(
+            select(University).where(University.id.in_(missing)))}
+            if missing else {})
+        for fact, revision, campaign in rows:
             result[fact.public_id] = published_program(fact, revision, campaign,
-                groups.get((fact.revision_id, fact.program_id), []), institutions, registry_only)
+                groups.get((fact.revision_id, fact.program_id), []), institutions, registry_only, db_universities)
     return [result[r.id] for r in keys]
 
 
@@ -301,7 +315,12 @@ def first_prepared_page(db, *, university_id, year, code, limit, sort):
         return None
     institutions = load_catalog().by_id
     registry_only = load_registry().registry_only_by_id
-    items = [published_program(fact, rev, campaign, group_facts or [], institutions, registry_only) if fact else legacy[identifier]
+    missing = {campaign.university_id for *_, fact, _rev, campaign, _groups in rows
+               if campaign is not None and campaign.university_id not in institutions
+               and campaign.university_id not in registry_only}
+    db_universities = ({university.id: university for university in db.scalars(
+        select(University).where(University.id.in_(missing)))} if missing else {})
+    items = [published_program(fact, rev, campaign, group_facts or [], institutions, registry_only, db_universities) if fact else legacy[identifier]
              for _, _, _, identifier, fact, rev, campaign, group_facts in rows if identifier is not None]
     total = source_count + len(archive)
     return ProgramPage(items=items, total=total, next_offset=limit if limit < total else None,
@@ -498,7 +517,7 @@ def universities(db, projection=None, *, course_tokens=(), course_matches=None):
                 if found:
                     course_matches.setdefault(token, set()).add(uid)
     legacy_names = {p.university_id:p.university_name for p in legacy.values()}
-    rows = [CatalogUniversity(
+    rows = with_display_names([CatalogUniversity(
         id=row.id, name=legacy_names.get(row.id, row.name),
         legal_name=row.name, region=row.region, is_branch=row.is_branch,
         official_url=row.official_url,
@@ -507,12 +526,23 @@ def universities(db, projection=None, *, course_tokens=(), course_matches=None):
         known_program_count=0, years=[],
         accreditation=accreditation(matched[row.registry_id], registry, matched[row.registry_id].match_method)
         if row.registry_id in matched and not row.is_branch else None,
-    ) for row in snapshot.institutions] + registry_only(snapshot, registry)
+    ) for row in snapshot.institutions] + registry_only(snapshot, registry), snapshot, registry)
+    snapshot_ids = {row.id for row in rows}
+    for university in db.scalars(select(University).where(University.id.like('psh-%')).order_by(University.id)):
+        if university.id in snapshot_ids:
+            continue
+        rows.append(CatalogUniversity(
+            id=university.id, name=university.name, legal_name=university.name,
+            region=university.region or 'Регион не указан', is_branch=university.parent_id is not None,
+            official_url=university.official_url,
+            provenance=Provenance(url=university.provenance_url, verified_at=university.verified_at, kind='admissions'),
+            known_program_count=0, years=[],
+        ))
     for row in rows:
         if row.id in by_university:
             row.known_program_count = by_university[row.id]['count']
             row.years = sorted(by_university[row.id]['years'], reverse=True)
-    return with_display_names(rows, snapshot, registry)
+    return rows
 
 
 def paginate(rows, offset, limit):
