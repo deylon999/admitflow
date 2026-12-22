@@ -1,7 +1,7 @@
 import { Surface } from '../../shared/UI';
 
 const warningText: Record<string, string> = {
-  archive: 'Архивный список прошлой кампании, не текущая ситуация.',
+  archive: 'Архивный список. Данные относятся к указанной кампании.',
   incomplete_list: 'Список неполный: позиции могут быть неточными.',
   priorities_not_published: 'Источник не публикует приоритеты, поэтому они не показаны и не учитываются.',
   consent_unknown_rows: 'У части строк неизвестно согласие на зачисление.',
@@ -15,6 +15,6 @@ const warningText: Record<string, string> = {
 export function Warnings({ codes }: { codes: string[] }) {
   if (!codes.length) return null;
   return <Surface tone="soft" title="Что важно знать об этом списке" className="af-competition-warnings">
-    <ul>{codes.map(code => <li key={code}>{warningText[code] ?? code}</li>)}</ul>
+    <ul>{codes.map(code => <li key={code}>{warningText[code] ?? 'Уточните актуальность списка на сайте вуза.'}</li>)}</ul>
   </Surface>;
 }

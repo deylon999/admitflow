@@ -9,12 +9,17 @@ export function competition(value: unknown) {
     };
 }
 export type CompetitionInfo = ReturnType<typeof competition>;
+function readScore(value: unknown) {
+    const score = text(value);
+    if (!/^\d+(\.\d+)?$/.test(score) || !Number.isFinite(Number(score))) invalid();
+    return score;
+}
+
 export function competitionRows(value: unknown) {
     const p = object(value);
     const items = array(p.items, v => {
         const r = object(v);
-        const score = nullable(r.score, text);
-        if (score !== null && (!/^\d+(\.\d+)?$/.test(score) || !Number.isFinite(Number(score)))) invalid();
+        const score = nullable(r.score, readScore);
         for (const k of Object.keys(r)) if (!['officialRank', 'score', 'consent', 'priority', 'participation', 'mine'].includes(k)) invalid();
         return { officialRank: positive(r.officialRank), score, consent: nullable(r.consent, bool), priority: nullable(r.priority, positive), participation: oneOf(r.participation, ['unknown', 'active', 'withdrawn', 'enrolled']), mine: bool(r.mine) };
     });
@@ -29,7 +34,22 @@ export function competitionSummary(value: unknown) {
     const byConsent = { yes: count(c.yes), no: count(c.no), unknown: count(c.unknown) };
     const byParticipation = { unknown: count(part.unknown), active: count(part.active), withdrawn: count(part.withdrawn), enrolled: count(part.enrolled) };
     if (Object.values(byConsent).reduce((a, b) => a + b, 0) !== total || Object.values(byParticipation).reduce((a, b) => a + b, 0) !== total) invalid();
-    return { ...p, total, seats: nullable(p.seats, count), byConsent, byParticipation, priorityKnown: count(p.priorityKnown), priorityFirst: count(p.priorityFirst), scoreKnown: count(p.scoreKnown),
+    const scoreKnown = count(p.scoreKnown);
+    const distribution = p.scoreDistribution === undefined ? null : array(p.scoreDistribution, raw => {
+        const entry = object(raw);
+        const size = positive(entry.count), consent = count(entry.consent);
+        if (consent > size) invalid();
+        return { score: Number(readScore(entry.score)), count: size, consent };
+    });
+    if (scoreKnown > total || (distribution && (
+        distribution.reduce((n, item) => n + item.count, 0) !== scoreKnown ||
+        distribution.some((item, index) => index > 0 && item.score >= distribution[index - 1].score) ||
+        distribution.reduce((n, item) => n + item.consent, 0) > byConsent.yes
+    ))) invalid();
+    const enrolledMinimum = nullable(p.enrolledMinimum ?? null, readScore);
+    const activeConsent = nullable(p.activeConsent ?? null, count);
+    if (activeConsent !== null && (activeConsent > byConsent.yes || activeConsent > byParticipation.active)) invalid();
+    return { ...p, distribution, enrolledMinimum, activeConsent, snapshotId: nullable(p.snapshotId ?? null, identifier), total, seats: nullable(p.seats, count), byConsent, byParticipation, priorityKnown: count(p.priorityKnown), priorityFirst: count(p.priorityFirst), scoreKnown,
         scoreBins: array(p.scoreBins, v => { const b = object(v), lower = count(b.lower), upper = count(b.upper); if (upper <= lower) invalid(); return { lower, upper, count: count(b.count) }; }),
         myRank: nullable(p.myRank, positive), aboveMe: nullable(p.aboveMe, v => { const a = object(v); return { ...a, total: count(a.total), consentYes: count(a.consentYes), consentNo: count(a.consentNo), consentUnknown: count(a.consentUnknown), withdrawn: count(a.withdrawn), priorityFirst: count(a.priorityFirst) }; }), warnings: array(p.warnings, text),
     };
