@@ -10970,7 +10970,7 @@
       "phase": "E7",
       "priority": "P1",
       "size": "L",
-      "status": "review",
+      "status": "done",
       "dependsOn": [],
       "deliverables": [
         "docs/KAN-227-229-ARCHIVE-REHEARSAL.md",
