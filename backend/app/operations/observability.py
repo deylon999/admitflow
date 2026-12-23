@@ -64,15 +64,16 @@ def worker_status(db,*,now,stale_seconds=WORKER_STALE_SECONDS):
     return dict(state='alive' if age<=stale_seconds else 'stale',lastSeenAt=utc(last).isoformat(),ageSeconds=age)
 
 
-def system_status(db,*,now=None,registry=None):
+def system_status(db,*,now=None,registry=None,source_states=None):
     """Separate from HTTP health: a dead worker or stale source must not look like a dead API."""
     now=now or datetime.now(timezone.utc)
-    options={'registry':registry} if registry is not None else {}
-    states=Counter()
-    for source_id in db.scalars(select(Source.id)).all():
-        status=source_status(db,source_id,now=now,**options)
-        if status:
-            states[status['state']]+=1
+    states=Counter(source_states)
+    if source_states is None:
+        options={'registry':registry} if registry is not None else {}
+        for source_id in db.scalars(select(Source.id)).all():
+            status=source_status(db,source_id,now=now,**options)
+            if status:
+                states[status['state']]+=1
     jobs=Counter(db.scalars(select(SourceJob.state)).all())
     overdue=db.scalar(select(func.count()).select_from(SourceJob).where(SourceJob.state.in_(('queued','idle')),SourceJob.next_run_at<now-timedelta(minutes=10)))
     worker=worker_status(db,now=now)

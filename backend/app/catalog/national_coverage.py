@@ -12,17 +12,17 @@ from datetime import datetime, timezone
 import hashlib
 import json
 
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.catalog.accreditation_registry import SOURCE_URL as REGISTRY_URL, load_registry
-from app.admissions import Campaign, CompetitionGroup, PublishedSnapshot, Source, SourceSnapshot, University
+from app.admissions import Campaign, CompetitionGroup, Source, University
 from app.catalog.national_catalog import load_catalog
 from app.catalog.program_coverage import DEFAULT_TARGET_YEAR, program_counts, programme_coverage
 from app.operations.observability import system_status
 from app.catalog.product_catalog import region_key
+from app.sources.publishing import binding_for_year, utc
 from app.sources.registry import PRODUCTION_REGISTRY
-from app.sources.status import source_status
+from app.sources.status import adapter_available, snapshot_status, source_status_query
 
 TARGET = 0.6
 PROBLEM_STATES = ('source_error', 'quarantined', 'stale')
@@ -49,20 +49,23 @@ def head_ogrn_by_university(registry, catalog):
     return result
 
 
-def imported_lists(db, registry, *, now):
-    """Complete published snapshots with competition and campaign identity."""
-    records = []
-    for source in db.scalars(select(Source).where(Source.enabled.is_(True)).order_by(Source.id)).all():
-        pointer = db.get(PublishedSnapshot, source.id)
-        snapshot = db.get(SourceSnapshot, pointer.snapshot_id) if pointer else None
-        if not snapshot or not snapshot.complete:
-            continue
-        group = db.get(CompetitionGroup, source.group_id)
-        campaign = db.get(Campaign, group.campaign_id)
-        status = source_status(db, source.id, now=now, registry=registry)
-        records.append((campaign.year, campaign.university_id, group.id, snapshot.kind,
-                        status['state'] if status else 'unknown'))
-    return records
+def source_coverage(db, registry, *, now):
+    sources = source_status_query(
+        Campaign.year, Campaign.university_id, CompetitionGroup.title, University.name,
+    ).join(University, University.id == Campaign.university_id).order_by(Source.id)
+    records, problems = [], []
+    counts = Counter()
+    for source, snapshot, job, year, university_id, group_title, university_name in db.execute(sources):
+        binding = binding_for_year(source, year)
+        available = adapter_available(registry, binding)
+        state, _, _ = snapshot_status(source, snapshot, job, binding=binding, available=available, now=now)
+        counts[state] += 1
+        if source.enabled and snapshot is not None and snapshot.complete:
+            records.append((year, university_id, source.group_id, snapshot.kind, state))
+        if state in PROBLEM_STATES:
+            problems.append(dict(sourceId=source.id, university=university_name, group=group_title, state=state,
+                                 domain=source.domain, lastCheckedAt=utc(source.last_checked_at) if source.last_checked_at else None))
+    return records, dict(total=sum(counts.values()), byState=dict(sorted(counts.items())), problems=problems)
 
 
 def list_coverage(records, to_ogrn):
@@ -80,20 +83,6 @@ def list_coverage(records, to_ogrn):
         by_year.setdefault(entry[0], []).append(entry)
     return metrics(records) | dict(byYear=[dict(year=year, **metrics(entries))
                                            for year, entries in sorted(by_year.items(), reverse=True)])
-
-
-def sources_report(db, registry, now):
-    counts, problems = Counter(), []
-    for source in db.scalars(select(Source).order_by(Source.id)).all():
-        status = source_status(db, source.id, now=now, registry=registry)
-        state = status['state'] if status else 'unknown'
-        counts[state] += 1
-        if state in PROBLEM_STATES:
-            group = db.get(CompetitionGroup, source.group_id)
-            university = db.get(University, db.get(Campaign, group.campaign_id).university_id)
-            problems.append(dict(sourceId=source.id, university=university.name, group=group.title, state=state,
-                                 domain=source.domain, lastCheckedAt=status.get('lastCheckedAt')))
-    return dict(total=sum(counts.values()), byState=dict(sorted(counts.items())), problems=problems)
 
 
 def national_coverage(db, *, now=None, registry_rules=PRODUCTION_REGISTRY, target_year=DEFAULT_TARGET_YEAR):
@@ -118,7 +107,7 @@ def national_coverage(db, *, now=None, registry_rules=PRODUCTION_REGISTRY, targe
             by_year[year]['exams'].add(ogrn)
     exam_heads = set().union(*(v['exams'] for v in by_year.values())) if by_year else set()
 
-    list_records = imported_lists(db, registry_rules, now=now)
+    list_records, sources = source_coverage(db, registry_rules, now=now)
     list_heads = {to_ogrn[uid] for _, uid, _, _, _ in list_records if uid in to_ogrn}
 
     total = registry.denominator
@@ -159,8 +148,8 @@ def national_coverage(db, *, now=None, registry_rules=PRODUCTION_REGISTRY, targe
                   headsWithoutPrograms=total - len(program_heads)),
         lists=list_coverage(list_records, to_ogrn),
         regions=sorted(regions.values(), key=lambda r: (-r['total'], r['region'])),
-        sources=sources_report(db, registry_rules, now),
-        operations=system_status(db, now=now, registry=registry_rules),
+        sources=sources,
+        operations=system_status(db, now=now, source_states=sources['byState']),
         programCoverage=programme_coverage(db, counts, archive, target_year=target_year, heads=heads, to_ogrn=to_ogrn,
             branch_ids=branch_ids, head_regions=head_regions, known_ids=set(catalog.institution_ids) | set(registry.registry_only_ids)),
         inputs=dict(registrySha256=registry.sha256, catalogSha256=catalog.sha256, catalogEdition=catalog.edition,
