@@ -23,6 +23,8 @@ jobs:
       - name: Prepare disposable Linux benchmark
         run: |
           python -m pip install -r backend/requirements-dev.txt -c backend/constraints.txt
+          docker build -f backend/Dockerfile -t admitflow-r08-linux .
+          docker pull node:24-slim
           docker pull postgres:17.12-alpine
           docker tag postgres:17.12-alpine postgres:17-alpine
           mkdir -p test-results/r08-linux
@@ -32,13 +34,15 @@ jobs:
             free -m
             python -V
             node -v
-            docker image inspect --format '{{.Id}}' postgres:17-alpine
+            docker image inspect --format '{{.Id}}' postgres:17-alpine admitflow-r08-linux node:24-slim
             git rev-parse HEAD
             git log -1 --format=%H -- backend
           } | tee test-results/r08-linux/runner.txt
       - name: Run three warmed catalog series
         run: |
           dir="$PWD/test-results/r08-linux"
+          export ADMITFLOW_BENCH_NETWORK="r08-${GITHUB_RUN_ID}"
+          docker network create "$ADMITFLOW_BENCH_NETWORK"
           python -u scripts/qa/profile_catalog_http.py --initialize --fixture "$dir/fixture.json" > "$dir/fixture.log" 2>&1 &
           fixture_pid=$!
           cleanup() {
@@ -48,6 +52,7 @@ jobs:
             fi
             touch "$dir/fixture.stop"
             wait "$fixture_pid"
+            docker network rm "$ADMITFLOW_BENCH_NETWORK"
           }
           trap cleanup EXIT
           for attempt in {1..300}; do
@@ -59,19 +64,11 @@ jobs:
             sleep 1
           done
           test -s "$dir/fixture.json"
-          for series in 1; do
+          for series in 1 2 3; do
             python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
               --output "$dir/run-$series.json" --cases first university code deep --client node \
-              --warm-concurrency
+              --warm-concurrency --docker-image admitflow-r08-linux --docker-client-image node:24-slim
           done
-          python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
-            --output "$dir/profile.json" --cases first university --profile --warm-concurrency
-          for threads in 4 8; do
-            R08_TRIAL_THREADS="$threads" python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
-              --output "$dir/run-threads-$threads.json" --cases first university --client node --warm-concurrency
-          done
-          R08_TRIAL_SKIP_PING=1 python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
-            --output "$dir/run-skip-ping.json" --cases first university --client node --warm-concurrency
           python - "$dir" <<'PY'
           import json, pathlib, sys
           root = pathlib.Path(sys.argv[1])

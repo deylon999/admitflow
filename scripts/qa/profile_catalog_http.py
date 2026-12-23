@@ -145,12 +145,15 @@ def fixture_engine(meta):
 @contextmanager
 def linux_server(engine, runtime, image, log_path, *, name):
     """Bridge only the disposable PG and Uvicorn containers for a Linux run."""
-    network = name + '-net'
-    subprocess.run(['docker','network','create',network], check=True, capture_output=True)
+    existing_network = os.environ.get('ADMITFLOW_BENCH_NETWORK')
+    network = existing_network or name + '-net'
+    if not existing_network:
+        subprocess.run(['docker','network','create',network], check=True, capture_output=True)
     attached = started = False
     try:
-        subprocess.run(['docker','network','connect',network,runtime.name], check=True, capture_output=True)
-        attached = True
+        if not existing_network:
+            subprocess.run(['docker','network','connect',network,runtime.name], check=True, capture_output=True)
+            attached = True
         url = engine.url.set(host=runtime.name, port=5432).render_as_string(hide_password=False)
         subprocess.run(['docker','run','-d','--pull','never','--name',name,'--network',network,
             '-p','127.0.0.1::8000','--mount',f'type=bind,source={ROOT},target=/bench,readonly',
@@ -182,7 +185,8 @@ def linux_server(engine, runtime, image, log_path, *, name):
             subprocess.run(['docker','rm','--force',name], check=True, capture_output=True)
         if attached:
             subprocess.run(['docker','network','disconnect',network,runtime.name], check=True, capture_output=True)
-        subprocess.run(['docker','network','rm',network], check=True, capture_output=True)
+        if not existing_network:
+            subprocess.run(['docker','network','rm',network], check=True, capture_output=True)
 
 
 def cases(meta):
@@ -204,7 +208,7 @@ def initialize_fixture(path, *, small=False):
     if path.exists() or stop.exists():
         raise ValueError('choose an unused fixture path')
     path.parent.mkdir(parents=True, exist_ok=True)
-    with disposable_postgres(shm_size='1g') as runtime, isolated_postgres(runtime.url()) as engine:
+    with disposable_postgres(shm_size='1g', network=os.environ.get('ADMITFLOW_BENCH_NETWORK')) as runtime, isolated_postgres(runtime.url()) as engine:
         upgrade_schema(engine)
         import_reviewed(engine)
         start = perf_counter()
