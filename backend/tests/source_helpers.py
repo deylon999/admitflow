@@ -1,6 +1,9 @@
 """Synthetic source only; never registered in the production registry."""
 import hashlib
 from datetime import datetime, timezone
+from functools import partial
+from io import BytesIO
+from unittest.mock import Mock, patch
 
 from sqlalchemy.orm import Session
 
@@ -8,6 +11,7 @@ from app.admissions import Campaign, CompetitionGroup, Source, University
 from app.sources.contracts import CandidateRow, ParsedList, SourceBinding
 from app.sources.fetcher import FetchResult
 from app.sources.registry import Adapter, Attestation, Registry
+from app.worker import _fetch_child
 
 NOW = datetime(2026,11,1,tzinfo=timezone.utc)
 BINDING = SourceBinding('source-1','group-1',2026,'https://example.org/list','example.org','synthetic-v1','archive',True)
@@ -31,6 +35,25 @@ def parsed(count=3, version='synthetic-v1'):
 
 def raw(body=b'synthetic sample', at=NOW):
     return FetchResult(BINDING.url,body,'text/plain',hashlib.sha256(body).hexdigest(),at,'utf-8')
+
+
+def _fetch_child_with_response(headers, body, at, folder, binding, domains, max_bytes):
+    response = Mock(status=200)
+    response.getheaders.return_value = list(headers.items())
+    response.read.side_effect = BytesIO(body).read
+    connection = Mock(sock=None)
+    connection.getresponse.return_value = response
+    addresses = [(None, None, None, '', ('93.184.216.34', 443))]
+    # Install network doubles inside the spawned child, before running the real fetch path.
+    with (patch('socket.getaddrinfo', return_value=addresses),
+          patch('app.sources.fetcher.PinnedHTTPSConnection', return_value=connection),
+          patch('app.sources.fetcher.datetime') as fetch_clock):
+        fetch_clock.now.return_value = at
+        _fetch_child(folder, binding, domains, max_bytes)
+
+
+def stub_worker_response(monkeypatch, headers, body, *, at=NOW):
+    monkeypatch.setattr('app.worker._fetch_child', partial(_fetch_child_with_response, headers, body, at))
 
 
 def registry(*versions):
