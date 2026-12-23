@@ -153,8 +153,9 @@ def test_one_response_uses_one_postgresql_publication_snapshot(client, postgres_
     import app.product_catalog as facade
     body, review, _ = publish(postgres_engine, store)
     before = client.get(BASE+'/programs'+query).json()
-    # Publish after a current-snapshot read and before the next page statement.
-    original = facade.legacy_programs
+    # Publish after the cached-page stamp or after a non-cached archive read.
+    hook = 'legacy_programs' if query else 'first_page_snapshot_key'
+    original = getattr(facade, hook)
     new_body, changed = changed_source(body, review)
     fired = False
     def concurrent_publish(db, *args, **kwargs):
@@ -162,13 +163,47 @@ def test_one_response_uses_one_postgresql_publication_snapshot(client, postgres_
         outcome = original(db, *args, **kwargs)
         if not fired:
             fired = True
-            assert db.connection().get_isolation_level() == 'REPEATABLE READ'
+            expected = 'REPEATABLE READ' if query else 'AUTOCOMMIT'
+            assert db.connection().get_execution_options()['isolation_level'] == expected
             assert import_document(postgres_engine, changed, new_body, store)['outcome'] == 'published'
         return outcome
-    monkeypatch.setattr(facade, 'legacy_programs', concurrent_publish)
+    monkeypatch.setattr(facade, hook, concurrent_publish)
     assert client.get(BASE+'/programs'+query).json() == before
     assert fired
     assert client.get(BASE+'/programs?q=Reviewed').json()['total'] == 1
+    if not query:
+        assert client.get(BASE+'/programs').json() != before
+
+
+def test_first_page_cache_checks_mutable_archive_before_serving(client, postgres_engine, monkeypatch):
+    import app.product_catalog as facade
+
+    import_reviewed(postgres_engine)
+    original = facade.first_prepared_page
+    computed = []
+
+    def compute(db, **parameters):
+        computed.append(parameters)
+        return original(db, **parameters)
+
+    monkeypatch.setattr(facade, 'first_prepared_page', compute)
+    url = BASE+'/programs'
+    before = client.get(url).json()
+    assert before['total'] == 2
+    assert client.get(url).json() == before
+    assert len(computed) == 1
+
+    with Session(postgres_engine) as db:
+        db.get(CompetitionGroup, 'sgu-2026-4588').seats = 999
+        db.flush()
+        assert client.get(url).json() == before
+        db.commit()
+
+    after = client.get(url).json()
+    assert after['total'] == 1
+    assert after['items'][0]['id'] == 'sgu-2026-4576'
+    assert client.get(url).json() == after
+    assert len(computed) == 2
 
 
 def test_national_report_uses_one_publication_snapshot(client, postgres_engine, store, monkeypatch):

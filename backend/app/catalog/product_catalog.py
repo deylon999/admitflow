@@ -1,13 +1,15 @@
 """Read facade for v3. Old catalog and tracker contracts remain independent."""
+from collections import OrderedDict
 from contextlib import contextmanager
 from datetime import datetime, time, timezone
 from functools import lru_cache
 import re
+from threading import Lock
 from typing import Annotated, Literal
 
 from anyio import CapacityLimiter, to_thread
 from fastapi import Depends, HTTPException, Query, Response
-from sqlalchemy import BigInteger, Integer, String, bindparam, case, cast, exists, func, inspect, literal, null, select, true, tuple_, union_all
+from sqlalchemy import BigInteger, Integer, String, Text, bindparam, case, cast, exists, func, inspect, literal, null, select, true, tuple_, union_all
 from sqlalchemy.orm import Session, load_only
 
 from ..admissions import Campaign, CompetitionGroup, CompetitionGroupProgram, University
@@ -543,11 +545,41 @@ def paginate(rows, offset, limit):
     return rows[offset:end], end if end < len(rows) else None
 
 
+@lru_cache(maxsize=2)
+def first_page_snapshot_statement(with_archive):
+    statement = select(ReadScope.epoch, ReadScope.scope_hash, func.pg_postmaster_start_time(),
+                       func.pg_relation_filenode(func.to_regclass(literal(ReadScope.__tablename__))))
+    if with_archive:
+        # A reviewed archive row can change independently of the publication pointer.
+        links = select(func.array_agg(CompetitionGroupProgram.program_id)).where(
+            CompetitionGroupProgram.group_id == CompetitionGroup.id).scalar_subquery()
+        archive = (select(func.jsonb_agg(func.jsonb_build_array(
+            func.to_jsonb(CompetitionGroup.__table__.table_valued()),
+            func.to_jsonb(Campaign.__table__.table_valued()),
+            func.to_jsonb(University.__table__.table_valued()), links)))
+            .select_from(CompetitionGroup).join(Campaign, Campaign.id == CompetitionGroup.campaign_id)
+            .join(University, University.id == Campaign.university_id)
+            .where(CompetitionGroup.id.in_(bindparam('archive_ids', expanding=True))))
+        statement = statement.add_columns(cast(archive.scalar_subquery(), Text))
+    return statement.where(ReadScope.id == 1)
+
+
+def first_page_snapshot_key(db, query):
+    archive_ids = tuple(p.group_id for p in reviewed_profiles()
+                        if not query.university_id or dict(p.catalog)['university_id'] == query.university_id)
+    snapshot = db.execute(first_page_snapshot_statement(bool(archive_ids)), {'archive_ids': archive_ids}).first()
+    if snapshot is None or not read_projection.matches_policy(snapshot.scope_hash):
+        return None
+    return (*snapshot, query.university_id, query.year, query.limit, query.sort)
+
+
 def install(app, database, *, auth_enabled=False):
     database_session = contextmanager(database)
     # Keep ordinary page reads within the per-worker pool's retained connections.
     # Bursts above the retained pool size make PostgreSQL reopen overflow connections.
     catalog_reads = CapacityLimiter(6)
+    first_page_bodies = OrderedDict()
+    first_page_lock = Lock()
 
     def catalog_database(db: Session = Depends(database)):
         catalogue_snapshot(db)
@@ -582,7 +614,22 @@ def install(app, database, *, auth_enabled=False):
 
     def program_response(query, extended):
         with database_session() as db:
+            cache_key = None
+            cacheable = not extended and not query.q and not query.offset and db.get_bind().dialect.name == 'postgresql'
+            if cacheable:
+                # A hit only reads the version and archive stamp in one statement.
+                db.connection(execution_options={'isolation_level': 'AUTOCOMMIT'})
+                lookup = first_page_snapshot_key(db, query)
+                if lookup is not None:
+                    with first_page_lock:
+                        if lookup in first_page_bodies:
+                            first_page_bodies.move_to_end(lookup)
+                            return Response(first_page_bodies[lookup], media_type='application/json')
+                db.rollback()
             catalogue_snapshot(db)
+            if cacheable:
+                # A miss stamps and constructs the payload in the same repeatable-read snapshot.
+                cache_key = first_page_snapshot_key(db, query)
             if extended:
                 from .discovery import discovery_page
                 page = discovery_page(db, query)
@@ -590,7 +637,15 @@ def install(app, database, *, auth_enabled=False):
             else:
                 page = program_page(db, q=query.q, university_id=query.university_id, year=query.year,
                                     offset=query.offset, limit=query.limit, sort=query.sort)
-        return Response(page.model_dump_json(by_alias=True), media_type='application/json')
+        body = page.model_dump_json(by_alias=True).encode()
+        # Cache the immutable payload keyed by exactly the snapshot that built it.
+        if cache_key is not None and len(body) <= 64 * 1024:
+            with first_page_lock:
+                first_page_bodies[cache_key] = body
+                first_page_bodies.move_to_end(cache_key)
+                if len(first_page_bodies) > 128:
+                    first_page_bodies.popitem(last=False)
+        return Response(body, media_type='application/json')
 
     @app.get('/api/v1/catalog/programs', response_model=DiscoveryPage | ProgramPage)
     async def program_list(query: Annotated[DiscoveryQuery, Query()]):
