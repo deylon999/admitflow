@@ -66,6 +66,12 @@ jobs:
           done
           python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
             --output "$dir/profile.json" --cases first university --profile --warm-concurrency
+          for threads in 4 8; do
+            R08_TRIAL_THREADS="$threads" python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
+              --output "$dir/run-threads-$threads.json" --cases first university --client node --warm-concurrency
+          done
+          R08_TRIAL_SKIP_PING=1 python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
+            --output "$dir/run-skip-ping.json" --cases first university --client node --warm-concurrency
           python - "$dir" <<'PY'
           import json, pathlib, sys
           root = pathlib.Path(sys.argv[1])

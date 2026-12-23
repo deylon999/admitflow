@@ -303,7 +303,10 @@ def main():
                 ['docker', 'image', 'inspect', '--format', '{{.Id}}', args.docker_image], text=True).strip()
             instance = linux_server(engine, runtime, args.docker_image, worker_log, name=serving_container)
         else:
-            instance = server(engine, 4, worker_log, factory='scripts.qa.profile_catalog_http:application',
+            factory = ('scripts.qa.r08_worker_trial:limited_application'
+                       if os.environ.get('R08_TRIAL_THREADS') or os.environ.get('R08_TRIAL_SKIP_PING')
+                       else 'scripts.qa.profile_catalog_http:application')
+            instance = server(engine, 4, worker_log, factory=factory,
                               environment={'ADMITFLOW_BENCH_PROFILE': str(int(args.profile))})
         loader = load_test if args.client == 'threaded' else partial(
             node_load_test, image=args.docker_client_image, serving_container=serving_container, warm=args.warm_concurrency)
