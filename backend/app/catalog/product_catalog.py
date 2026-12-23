@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from datetime import datetime, time, timezone
 from functools import lru_cache
+import os
 import re
 from typing import Annotated, Literal
 
@@ -9,6 +10,8 @@ from anyio import CapacityLimiter, to_thread
 from fastapi import Depends, HTTPException, Query, Response
 from sqlalchemy import BigInteger, Integer, String, bindparam, case, cast, exists, func, inspect, literal, null, select, true, tuple_, union_all
 from sqlalchemy.orm import Session, load_only
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+from contextlib import asynccontextmanager
 
 from ..admissions import Campaign, CompetitionGroup, CompetitionGroupProgram, University
 from .catalog_import import REVIEWED_IDS, expected_fields, reviewed_profiles
@@ -546,8 +549,24 @@ def paginate(rows, offset, limit):
 def install(app, database, *, auth_enabled=False):
     database_session = contextmanager(database)
     # Keep ordinary page reads within the per-worker pool's retained connections.
-    # Bursts above the retained pool size make PostgreSQL reopen overflow connections.
+    # An unbounded burst makes PostgreSQL repeatedly open overflow connections.
     catalog_reads = CapacityLimiter(6)
+    trial_pool = int(os.environ.get('R08_TRIAL_ASYNC', '0'))
+    async_engine = None
+    if trial_pool and app.state.engine.dialect.name == 'postgresql':
+        async_engine = create_async_engine(app.state.engine.url, pool_size=trial_pool,
+                                           max_overflow=0, pool_pre_ping=True, pool_timeout=5)
+        original_lifespan = app.router.lifespan_context
+
+        @asynccontextmanager
+        async def lifespan(app):
+            try:
+                async with original_lifespan(app) as state:
+                    yield state
+            finally:
+                await async_engine.dispose()
+
+        app.router.lifespan_context = lifespan
 
     def catalog_database(db: Session = Depends(database)):
         catalogue_snapshot(db)
@@ -595,6 +614,15 @@ def install(app, database, *, auth_enabled=False):
     @app.get('/api/v1/catalog/programs', response_model=DiscoveryPage | ProgramPage)
     async def program_list(query: Annotated[DiscoveryQuery, Query()]):
         extended = query.extended()
+        if async_engine is not None and not extended:
+            def read(db):
+                catalogue_snapshot(db)
+                return program_page(db, q=query.q, university_id=query.university_id, year=query.year,
+                                    offset=query.offset, limit=query.limit, sort=query.sort)
+
+            async with AsyncSession(async_engine) as session:
+                page = await session.run_sync(read)
+            return Response(page.model_dump_json(by_alias=True), media_type='application/json')
         return await to_thread.run_sync(program_response, query, extended,
                                         limiter=None if extended else catalog_reads)
 
