@@ -17,20 +17,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Prepare disposable Linux benchmark
         run: |
           python -m pip install -r backend/requirements-dev.txt -c backend/constraints.txt
-          docker build -f backend/Dockerfile -t admitflow-r08-linux .
           docker pull postgres:17.12-alpine
           docker tag postgres:17.12-alpine postgres:17-alpine
-          docker pull node:24-slim
           mkdir -p test-results/r08-linux
           {
             uname -srmo
             lscpu | awk -F: '/^CPU\(s\)|^Model name|^Hypervisor vendor/ {print}'
             free -m
-            docker image inspect --format '{{.Id}}' admitflow-r08-linux postgres:17-alpine node:24-slim
-            git rev-parse HEAD HEAD^
+            python -V
+            node -v
+            docker image inspect --format '{{.Id}}' postgres:17-alpine
+            git rev-parse HEAD
+            git log -1 --format=%H -- backend
           } | tee test-results/r08-linux/runner.txt
       - name: Run three warmed catalog series
         run: |
@@ -38,6 +42,10 @@ jobs:
           python -u scripts/qa/profile_catalog_http.py --initialize --fixture "$dir/fixture.json" > "$dir/fixture.log" 2>&1 &
           fixture_pid=$!
           cleanup() {
+            outcome=$?
+            if (( outcome )); then
+              cat "$dir/fixture.log"
+            fi
             touch "$dir/fixture.stop"
             wait "$fixture_pid"
           }
@@ -54,7 +62,7 @@ jobs:
           for series in 1 2 3; do
             python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
               --output "$dir/run-$series.json" --cases first university code deep --client node \
-              --warm-concurrency --docker-image admitflow-r08-linux --docker-client-image node:24-slim
+              --warm-concurrency
           done
           python - "$dir" <<'PY'
           import json, pathlib, sys
