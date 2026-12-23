@@ -254,6 +254,8 @@ def node_load_test(client, params, workers, engine, runtime, seconds, *, image=N
         totals=sorted({row['total'] for row in rows if row.get('total') is not None}),
         transportFailures=sum('transportError' in row for row in rows), samples=rows,
         postgresStatsDelta={key: after[key]-before[key] for key in before},postgresContainerSamples=monitor.samples)
+    if 'loopP95Ms' in payload:
+        report['clientEventLoopP95Ms'] = payload['loopP95Ms']
     if warm_rows := payload.get('concurrentWarmup'):
         report['concurrentWarmup'] = dict(requests=len(warm_rows), failures=sum(r['status'] != 200 for r in warm_rows),
             totals=sorted({r['total'] for r in warm_rows if r.get('total') is not None}),

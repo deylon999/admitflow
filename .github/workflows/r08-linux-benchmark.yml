@@ -64,10 +64,13 @@ jobs:
             sleep 1
           done
           test -s "$dir/fixture.json"
-          for series in 1 2 3; do
+          for series in 1; do
             python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
-              --output "$dir/run-$series.json" --cases first university code deep --client node \
-              --warm-concurrency --docker-image admitflow-r08-linux --docker-client-image node:24-slim
+              --output "$dir/run-$series.json" --cases first university --client node --warm-concurrency
+          done
+          for threads in 6 10 8; do
+            R08_TRIAL_THREADS="$threads" python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
+              --output "$dir/run-threads-$threads.json" --cases first university --client node --warm-concurrency
           done
           python - "$dir" <<'PY'
           import json, pathlib, sys
@@ -80,11 +83,24 @@ jobs:
           out = {}
           for path in sorted(root.glob('run-*.json')):
               report = json.loads(path.read_text())
+              workers = path.with_suffix('.workers.log')
+              server_ms = {}
+              for line in workers.read_text().splitlines():
+                  if line.startswith('{"event":"http_request"'):
+                      entry = json.loads(line)
+                      server_ms[entry['requestId']] = entry['durationMs']
+              def p95(values):
+                  return round(sorted(values)[int(.95 * (len(values)-1))], 2) if values else None
               out[path.stem] = {key: report[key] for key in ('commit', 'postgresVersion', 'postgresSettings', 'workers', 'concurrency', 'fixture')}
               out[path.stem]['cases'] = {
                   name: {key: row[key] for key in ('p95', 'requests', 'failures', 'totals', 'concurrentWarmup', 'responseSha256', 'postgresContainerSamples')}
                   for name, row in report['cases'].items()
               }
+              for name, row in report['cases'].items():
+                  measurements = [(sample['ms'], server_ms[sample['requestId']])
+                                  for sample in row['samples'] if sample.get('requestId') in server_ms]
+                  print(path.stem, name, 'matched', len(measurements), 'ASGI p95', p95([s for c, s in measurements]),
+                        'client-minus-ASGI p95', p95([c-s for c, s in measurements]), 'client event loop p95', row.get('clientEventLoopP95Ms'))
           summary = json.dumps(out, indent=2)
           (root / 'summary.json').write_text(summary + '\n')
           for series, run in out.items():
