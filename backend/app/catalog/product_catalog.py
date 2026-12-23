@@ -5,6 +5,7 @@ from functools import lru_cache
 import re
 from typing import Annotated, Literal
 
+from anyio import CapacityLimiter, to_thread
 from fastapi import Depends, HTTPException, Query, Response
 from sqlalchemy import BigInteger, Integer, String, bindparam, case, cast, exists, func, inspect, literal, null, select, true, tuple_, union_all
 from sqlalchemy.orm import Session, load_only
@@ -544,6 +545,9 @@ def paginate(rows, offset, limit):
 
 def install(app, database, *, auth_enabled=False):
     database_session = contextmanager(database)
+    # Keep ordinary page reads within the per-worker pool's retained connections.
+    # Bursts above the retained pool size make PostgreSQL reopen overflow connections.
+    catalog_reads = CapacityLimiter(6)
 
     def catalog_database(db: Session = Depends(database)):
         catalogue_snapshot(db)
@@ -576,12 +580,10 @@ def install(app, database, *, auth_enabled=False):
             raise HTTPException(404, 'Университет не найден.')
         return row
 
-    @app.get('/api/v1/catalog/programs', response_model=DiscoveryPage | ProgramPage)
-    def program_list(query: Annotated[DiscoveryQuery, Query()]):
-        # Keep the existing optimized path for ordinary catalogue clients.
+    def program_response(query, extended):
         with database_session() as db:
             catalogue_snapshot(db)
-            if query.extended():
+            if extended:
                 from .discovery import discovery_page
                 page = discovery_page(db, query)
                 page.personalization_available = auth_enabled
@@ -589,6 +591,12 @@ def install(app, database, *, auth_enabled=False):
                 page = program_page(db, q=query.q, university_id=query.university_id, year=query.year,
                                     offset=query.offset, limit=query.limit, sort=query.sort)
         return Response(page.model_dump_json(by_alias=True), media_type='application/json')
+
+    @app.get('/api/v1/catalog/programs', response_model=DiscoveryPage | ProgramPage)
+    async def program_list(query: Annotated[DiscoveryQuery, Query()]):
+        extended = query.extended()
+        return await to_thread.run_sync(program_response, query, extended,
+                                        limiter=None if extended else catalog_reads)
 
     @app.get('/api/v1/catalog/programs/{program_id}', response_model=CatalogProgram)
     def program_detail(program_id: str, db: Session = Depends(catalog_database)):
