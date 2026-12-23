@@ -129,8 +129,9 @@ def main():
             config.attributes['connection'] = connection
             command.downgrade(config, '0014')
             started = time.perf_counter()
-            command.upgrade(config, '0015')
+            command.upgrade(config, 'head')
             report['populatedUpgradeSeconds'] = time.perf_counter() - started
+            command.check(config)
             assert connection.scalar(text('SELECT sum(program_count) FROM program_catalog_read_totals')) == report['fixture']['currentPrograms']
             connection.rollback()
         save()
