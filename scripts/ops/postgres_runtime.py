@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from dataclasses import dataclass
 import json
+import os
 import subprocess
 import time
 from uuid import uuid4
@@ -20,7 +21,7 @@ class PostgresRuntime:
 
 
 @contextmanager
-def disposable_postgres(*, shm_size=None):
+def disposable_postgres(*, shm_size=None, network=None):
     if shm_size not in (None, '64m', '1g'):
         raise ValueError('unsupported disposable shared-memory profile')
     name = f'admitflow-test-{uuid4().hex}'
@@ -28,6 +29,8 @@ def disposable_postgres(*, shm_size=None):
     try:
         subprocess.run([
             'docker', 'run', '--detach', '--rm', '--name', name,
+            *(['--network', network] if network else []),
+            *(['--cpuset-cpus', os.environ['R08_PG_CPUS']] if 'R08_PG_CPUS' in os.environ else []),
             *(['--shm-size', shm_size] if shm_size else []),
             '--publish', '127.0.0.1::5432',
             '--env', 'POSTGRES_USER=admitflow', '--env', 'POSTGRES_PASSWORD=admitflow',
