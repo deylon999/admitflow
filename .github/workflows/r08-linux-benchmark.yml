@@ -62,16 +62,9 @@ jobs:
             sleep 1
           done
           test -s "$dir/fixture.json"
-          base="$RUNNER_TEMP/r08-base"
-          git worktree add --detach "$base" 4fe19b23368074f5a92b88f4a24a4131946e7574
-          for series in base-1 candidate-1 candidate-2 base-2; do
-            checkout="$PWD"
-            if [[ "$series" == base-* ]]; then checkout="$base"; fi
-            (
-              cd "$checkout"
-              python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
-                --output "$dir/run-$series.json" --cases first university code deep --client node --warm-concurrency
-            )
+          for pool in 0 8 12; do
+            R08_TRIAL_ASYNC="$pool" python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
+              --output "$dir/run-async-$pool.json" --cases first university --client node --warm-concurrency
           done
           python - "$dir" <<'PY'
           import json, pathlib, sys
