@@ -16,7 +16,7 @@ SOURCES = (
     ('2026-07-28', '0f822f7b8a0afeeea0d0b0f045d962407c18984d48d052fbbd1e6a0e771a5715',
      53, 'https://www.mosconsv.ru/upload/images/Documents/Priem/2026/Spiski_2807.pdf', (26, 27)),
 )
-SECTIONS = (('Композиция', 5), ('Композиция (2 высшее бюджет)', 1))
+SECTIONS = (('Композиция', 5, 8), ('Композиция (2 высшее бюджет)', 1, 1))
 
 
 def require(condition, label):
@@ -35,7 +35,7 @@ def verify(path, receipt):
     with pdfplumber.open(path) as document:
         reader = PdfReader(path)
         require(len(document.pages) == len(reader.pages) == pages, f'{date}: page count mismatch')
-        for page_number, (label, seats) in zip(section_pages, SECTIONS, strict=True):
+        for page_number, (label, seats, rows) in zip(section_pages, SECTIONS, strict=True):
             page = document.pages[page_number - 1]
             for extracted in (page.extract_text(), reader.pages[page_number - 1].extract_text()):
                 value = normalized(extracted or '')
@@ -54,8 +54,8 @@ def verify(path, receipt):
                 if not re.fullmatch(r'\d+', rank):
                     continue
                 ranks.append(int(rank))
-            require(ranks and ranks == list(range(1, len(ranks) + 1)),
-                    f'{date} page {page_number}: nonconsecutive ranks')
+            require(ranks == list(range(1, rows + 1)),
+                    f'{date} page {page_number}: unexpected row count or ranks')
             sections.append(dict(page=page_number, title=label, seats=seats, rows=len(ranks)))
     return dict(date=date, url=url, sha256=expected_hash, sections=sections)
 
