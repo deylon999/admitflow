@@ -237,4 +237,5 @@ def install(app, database, guest_owner, clock, config):
         return Response(status_code=204)
 
     app.include_router(router)
-    app.include_router(guest)
+    if not config.local_demo:
+        app.include_router(guest)

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { localDemo } from './localDemo';
 import { RouteLink } from './RouteLink';
 import { MobileMenu } from '../shared/MobileMenu';
 import { Icon } from '../components/Icons';
@@ -14,7 +15,7 @@ const navigation = [
   { to: '/app/compare', icon: 'compare', label: 'Сравнение' },
   { to: '/ege-analytics', icon: 'chart', label: 'Аналитика ЕГЭ' },
   { to: '/app/history', icon: 'clock', label: 'История' },
-  { to: '/app/notifications', icon: 'bell', label: 'Уведомления' },
+  ...(localDemo ? [] : [{ to: '/app/notifications', icon: 'bell' as const, label: 'Уведомления' }]),
   { to: '/app/settings', icon: 'settings', label: 'Настройки' },
 ] as const;
 
@@ -37,7 +38,7 @@ function AppHeader({ path }: { path: string }) {
         <RouteLink to="/how-it-works">Как это работает</RouteLink>
       </div>
       <div className="af-app-header__right">
-        <RouteLink to="/app/notifications" aria-label="Уведомления" className="af-header-icon"><Icon name="bell" size={18} /></RouteLink>
+        {!localDemo && <RouteLink to="/app/notifications" aria-label="Уведомления" className="af-header-icon"><Icon name="bell" size={18} /></RouteLink>}
         <RouteLink to="/app/profile" aria-label="Профиль" className="af-avatar"><Icon name="profile" size={19} /></RouteLink>
         <MobileMenu key={path}>
           {navigation.map(item => (

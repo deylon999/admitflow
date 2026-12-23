@@ -2,6 +2,7 @@ import { publicSourceUrl } from '../../shared/sourceLinks';
 import { displayText } from '../../catalog/display';
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { navigate } from '../../app/navigation';
+import { localDemo } from '../../app/localDemo';
 import { RouteLink } from '../../app/RouteLink';
 import { programPath } from '../../catalog/parts';
 import { useSubmission } from '../auth/useSubmission';
@@ -282,6 +283,7 @@ function Summary({ owner }: { owner: Owner }) {
 }
 
 export function NotificationSummary() {
+    if (localDemo) return null;
     return <Surface title="Уведомления" className="af-notice-summary">
         <NotificationOwner summary>{owner => <Summary key={owner.kind + ':' + owner.key} owner={owner} />}</NotificationOwner>
         <Action to="/app/notifications" variant="outline">Центр уведомлений ↗</Action>
