@@ -23,8 +23,6 @@ jobs:
       - name: Prepare disposable Linux benchmark
         run: |
           python -m pip install -r backend/requirements-dev.txt -c backend/constraints.txt
-          docker build -f backend/Dockerfile -t admitflow-r08-linux .
-          docker pull node:24-slim
           docker pull postgres:17.12-alpine
           docker tag postgres:17.12-alpine postgres:17-alpine
           mkdir -p test-results/r08-linux
@@ -34,7 +32,7 @@ jobs:
             free -m
             python -V
             node -v
-            docker image inspect --format '{{.Id}}' postgres:17-alpine admitflow-r08-linux node:24-slim
+            docker image inspect --format '{{.Id}}' postgres:17-alpine
             git rev-parse HEAD
             git log -1 --format=%H -- backend
           } | tee test-results/r08-linux/runner.txt
@@ -64,13 +62,16 @@ jobs:
             sleep 1
           done
           test -s "$dir/fixture.json"
-          for series in 1; do
-            python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
-              --output "$dir/run-$series.json" --cases first university --client node --warm-concurrency
-          done
-          for threads in 6 10 8; do
-            R08_TRIAL_THREADS="$threads" python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
-              --output "$dir/run-threads-$threads.json" --cases first university --client node --warm-concurrency
+          base="$RUNNER_TEMP/r08-base"
+          git worktree add --detach "$base" 4fe19b23368074f5a92b88f4a24a4131946e7574
+          for series in base-1 candidate-1 candidate-2 base-2; do
+            checkout="$PWD"
+            if [[ "$series" == base-* ]]; then checkout="$base"; fi
+            (
+              cd "$checkout"
+              python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
+                --output "$dir/run-$series.json" --cases first university code deep --client node --warm-concurrency
+            )
           done
           python - "$dir" <<'PY'
           import json, pathlib, sys
