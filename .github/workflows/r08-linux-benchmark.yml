@@ -1,0 +1,84 @@
+name: R08 isolated Linux benchmark
+on:
+  push:
+    branches:
+      - 'bench/kan-218-r08-linux-*'
+permissions:
+  contents: read
+jobs:
+  r08:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disposable Linux benchmark
+        run: |
+          python -m pip install -r backend/requirements-dev.txt -c backend/constraints.txt
+          docker build -f backend/Dockerfile -t admitflow-r08-linux .
+          docker pull postgres:17.12-alpine
+          docker tag postgres:17.12-alpine postgres:17-alpine
+          docker pull node:24-slim
+          mkdir -p test-results/r08-linux
+          {
+            uname -srmo
+            lscpu | awk -F: '/^CPU\(s\)|^Model name|^Hypervisor vendor/ {print}'
+            free -m
+            docker image inspect --format '{{.Id}}' admitflow-r08-linux postgres:17-alpine node:24-slim
+            git rev-parse HEAD HEAD^
+          } | tee test-results/r08-linux/runner.txt
+      - name: Run three warmed catalog series
+        run: |
+          dir="$PWD/test-results/r08-linux"
+          python -u scripts/qa/profile_catalog_http.py --initialize --fixture "$dir/fixture.json" > "$dir/fixture.log" 2>&1 &
+          fixture_pid=$!
+          cleanup() {
+            touch "$dir/fixture.stop"
+            wait "$fixture_pid"
+          }
+          trap cleanup EXIT
+          for attempt in {1..300}; do
+            test ! -s "$dir/fixture.json" || break
+            if ! kill -0 "$fixture_pid" 2>/dev/null; then
+              cat "$dir/fixture.log"
+              exit 1
+            fi
+            sleep 1
+          done
+          test -s "$dir/fixture.json"
+          for series in 1 2 3; do
+            python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
+              --output "$dir/run-$series.json" --cases first university code deep --client node \
+              --warm-concurrency --docker-image admitflow-r08-linux --docker-client-image node:24-slim
+          done
+          python - "$dir" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          out = {}
+          for path in sorted(root.glob('run-*.json')):
+              report = json.loads(path.read_text())
+              out[path.stem] = {key: report[key] for key in ('commit', 'postgresVersion', 'postgresSettings', 'workers', 'concurrency', 'fixture')}
+              out[path.stem]['cases'] = {
+                  name: {key: row[key] for key in ('p95', 'requests', 'failures', 'totals', 'concurrentWarmup', 'responseSha256', 'postgresContainerSamples')}
+                  for name, row in report['cases'].items()
+              }
+          summary = json.dumps(out, indent=2)
+          (root / 'summary.json').write_text(summary + '\n')
+          for series, run in out.items():
+              for name, case in run['cases'].items():
+                  print(series, name, round(case['p95'], 2), 'ms', case['requests'], 'requests', case['failures'], 'errors', 'total', case['totals'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r08-linux-summary
+          path: |
+            test-results/r08-linux/runner.txt
+            test-results/r08-linux/summary.json
+          if-no-files-found: ignore
+          retention-days: 7
