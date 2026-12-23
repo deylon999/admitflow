@@ -38,7 +38,7 @@ test('coverage shows the live values and recovers after a network failure', asyn
   await coverage.getByRole('button', { name: 'Повторить' }).click();
   await expect(coverage.locator('.stat strong')).toHaveText([
     expected.catalogUniversities, expected.registeredSources, expected.freshGroups, expected.archiveImportedGroups,
-  ].map(String));
+  ].map(value => Number(value).toLocaleString('ru-RU')));
 });
 
 test('key routes render at mobile, tablet and desktop breakpoints', async ({ page }, info) => {
