@@ -59,14 +59,21 @@ jobs:
             sleep 1
           done
           test -s "$dir/fixture.json"
-          for series in 1 2 3; do
+          for series in 1; do
             python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
               --output "$dir/run-$series.json" --cases first university code deep --client node \
               --warm-concurrency
           done
+          python -u scripts/qa/profile_catalog_http.py --fixture "$dir/fixture.json" \
+            --output "$dir/profile.json" --cases first university --profile --warm-concurrency
           python - "$dir" <<'PY'
           import json, pathlib, sys
           root = pathlib.Path(sys.argv[1])
+          import statistics
+          for path in sorted(root.glob('*.workers.log')):
+              values = [json.loads(line)['durationMs'] for line in path.read_text().splitlines() if line.startswith('{"event":"http_request"') or line.startswith('{"event": "http_request"')]
+              if len(values) >= 100:
+                  print(path.name, 'ASGI p50/p95/max', statistics.median(values), sorted(values)[int(len(values)*.95)], max(values))
           out = {}
           for path in sorted(root.glob('run-*.json')):
               report = json.loads(path.read_text())
