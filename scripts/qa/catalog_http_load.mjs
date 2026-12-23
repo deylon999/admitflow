@@ -1,6 +1,6 @@
 // A loopback-only HTTP driver for the disposable catalogue benchmark.
 import http from 'node:http';
-import { performance } from 'node:perf_hooks';
+import { monitorEventLoopDelay, performance } from 'node:perf_hooks';
 
 const [origin, search, count, duration, warm] = process.argv.slice(2);
 const url = new URL('/api/v1/catalog/programs', origin);
@@ -26,7 +26,7 @@ function request() {
         const ms = performance.now() - start;
         try {
           const total = res.statusCode === 200 ? JSON.parse(Buffer.concat(parts)).total : null;
-          resolve({ ms, status: res.statusCode, total });
+          resolve({ ms, status: res.statusCode, total, requestId: res.headers['x-request-id'] });
         } catch {
           resolve({ ms, status: null, transportError: 'invalid_json' });
         }
@@ -38,6 +38,8 @@ function request() {
 }
 
 async function phase(seconds) {
+  const loopDelay = monitorEventLoopDelay({ resolution: 5 });
+  loopDelay.enable();
   const started = performance.now();
   const deadline = started + seconds * 1000;
   const minSamples = Math.max(2, Math.ceil(50 / concurrency));
@@ -47,7 +49,8 @@ async function phase(seconds) {
     return samples;
   });
   const samples = (await Promise.all(workers)).flat();
-  return { seconds: (performance.now() - started) / 1000, samples };
+  loopDelay.disable();
+  return { seconds: (performance.now() - started) / 1000, samples, loopP95Ms: loopDelay.percentile(95) / 1e6 };
 }
 
 try {

@@ -1,0 +1,117 @@
+name: R08 native Ubuntu paired benchmark
+on:
+  push:
+    branches: ['bench/kan-218-r08-linux-native-matrix']
+permissions:
+  contents: read
+jobs:
+  paired:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare native runner
+        run: |
+          set -euo pipefail
+          python -m pip install -r backend/requirements-dev.txt -c backend/constraints.txt
+          docker build -f backend/Dockerfile -t r08-native-api .
+          docker pull postgres:17.12-alpine
+          docker tag postgres:17.12-alpine postgres:17-alpine
+          docker pull node:24-slim
+          mkdir -p test-results/r08-native
+          {
+            uname -srmo
+            nproc
+            lscpu | awk -F: '/^Architecture|^Model name|^Hypervisor vendor/ {print}'
+            free -m
+            docker image inspect --format '{{.Id}} {{.Architecture}}' postgres:17-alpine r08-native-api node:24-slim
+          } | tee test-results/r08-native/runner.txt
+      - name: Compare exact revisions on one disposable database
+        run: |
+          set -euo pipefail
+          dir="$PWD/test-results/r08-native"
+          base="$RUNNER_TEMP/r08-base"
+          capacity="$RUNNER_TEMP/r08-capacity"
+          git worktree add --detach "$base" d43030d58ed65b0a3e476b29f291ee3628042818
+          git worktree add --detach "$capacity" 6b82fa07dafcec0cdca715e0a4c680b81677f894
+          export ADMITFLOW_BENCH_NETWORK="r08-${GITHUB_RUN_ID}"
+          docker network create "$ADMITFLOW_BENCH_NETWORK"
+          python -u scripts/qa/profile_catalog_http.py --initialize --fixture "$dir/fixture.json" > "$dir/fixture.log" 2>&1 &
+          fixture_pid=$!
+          cleanup() {
+            outcome=$?
+            if (( outcome )); then cat "$dir/fixture.log"; fi
+            touch "$dir/fixture.stop"
+            wait "$fixture_pid"
+            docker network rm "$ADMITFLOW_BENCH_NETWORK"
+          }
+          trap cleanup EXIT
+          for attempt in {1..480}; do
+            if test -s "$dir/fixture.json"; then break; fi
+            kill -0 "$fixture_pid"
+            sleep 1
+          done
+          test -s "$dir/fixture.json"
+          for run in base-1 capacity-1 capacity-2 base-2 base-3 capacity-3; do
+            checkout="$base"
+            if [[ "$run" = capacity-* ]]; then checkout="$capacity"; fi
+            echo "$run $(git -C "$checkout" rev-parse HEAD)"
+            R08_APP_CHECKOUT="$checkout" python -u scripts/qa/profile_catalog_http.py \
+              --fixture "$dir/fixture.json" --output "$dir/$run.json" --cases first university \
+              --client node --warm-concurrency --docker-image r08-native-api --docker-client-image node:24-slim
+          done
+          python - "$dir" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          directory = Path(sys.argv[1])
+          shas = {
+              'base': 'd43030d58ed65b0a3e476b29f291ee3628042818',
+              'capacity': '6b82fa07dafcec0cdca715e0a4c680b81677f894',
+          }
+          limits = {'first': 200, 'university': 150}
+          expected = {}
+          common = {}
+          summary = {}
+          for prefix, sha in shas.items():
+              for n in (1, 2, 3):
+                  name = f'{prefix}-{n}'
+                  report = json.loads((directory / f'{name}.json').read_text())
+                  assert report['commit'] == sha and not report['dirty']
+                  assert report['workers'] == 4 and report['concurrency'] == 50
+                  for key in ('postgresVersion', 'postgresSettings', 'fixture', 'servingImage', 'clientImage'):
+                      assert common.setdefault(key, report[key]) == report[key]
+                  result = {}
+                  for case, limit in limits.items():
+                      data = report['cases'][case]
+                      signature = (data['totals'], data['responseSha256'])
+                      assert expected.setdefault(case, signature) == signature
+                      assert data['requests'] >= 50
+                      result[case] = {
+                          key: data[key] for key in ('p95', 'requests', 'failures', 'totals', 'responseSha256', 'concurrentWarmup')
+                      }
+                      result[case]['passes'] = data['p95'] < limit and data['failures'] == 0 and data['concurrentWarmup']['failures'] == 0
+                      print('R08_RESULT', name, case, round(data['p95'], 2), data['requests'],
+                            data['failures'], data['concurrentWarmup']['failures'], data['totals'][0])
+                  summary[name] = {'sha': sha, 'cases': result}
+          (directory / 'summary.json').write_text(json.dumps({'fixture': common, 'series': summary}, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r08-native-${{ matrix.runner }}
+          path: |
+            test-results/r08-native/runner.txt
+            test-results/r08-native/summary.json
+          retention-days: 7

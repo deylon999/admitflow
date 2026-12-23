@@ -145,15 +145,20 @@ def fixture_engine(meta):
 @contextmanager
 def linux_server(engine, runtime, image, log_path, *, name):
     """Bridge only the disposable PG and Uvicorn containers for a Linux run."""
-    network = name + '-net'
-    subprocess.run(['docker','network','create',network], check=True, capture_output=True)
+    existing_network = os.environ.get('ADMITFLOW_BENCH_NETWORK')
+    network = existing_network or name + '-net'
+    if not existing_network:
+        subprocess.run(['docker','network','create',network], check=True, capture_output=True)
     attached = started = False
     try:
-        subprocess.run(['docker','network','connect',network,runtime.name], check=True, capture_output=True)
-        attached = True
+        if not existing_network:
+            subprocess.run(['docker','network','connect',network,runtime.name], check=True, capture_output=True)
+            attached = True
         url = engine.url.set(host=runtime.name, port=5432).render_as_string(hide_password=False)
+        checkout = Path(os.environ.get('R08_APP_CHECKOUT', ROOT)).resolve(strict=True)
+        cpu_args = ['--cpuset-cpus', os.environ['R08_APP_CPUS']] if 'R08_APP_CPUS' in os.environ else []
         subprocess.run(['docker','run','-d','--pull','never','--name',name,'--network',network,
-            '-p','127.0.0.1::8000','--mount',f'type=bind,source={ROOT},target=/bench,readonly',
+            *cpu_args, '-p','127.0.0.1::8000','--mount',f'type=bind,source={checkout},target=/bench,readonly',
             '--workdir','/bench/backend','--env','PYTHONPATH=/bench/backend',
             '--env',f'DATABASE_URL={url}','--env','ENVIRONMENT=development','--env','AUTO_CREATE_SCHEMA=false',
             '--entrypoint','python',image,'-m','uvicorn','app.main:create_app','--factory',
@@ -182,7 +187,8 @@ def linux_server(engine, runtime, image, log_path, *, name):
             subprocess.run(['docker','rm','--force',name], check=True, capture_output=True)
         if attached:
             subprocess.run(['docker','network','disconnect',network,runtime.name], check=True, capture_output=True)
-        subprocess.run(['docker','network','rm',network], check=True, capture_output=True)
+        if not existing_network:
+            subprocess.run(['docker','network','rm',network], check=True, capture_output=True)
 
 
 def cases(meta):
@@ -204,7 +210,7 @@ def initialize_fixture(path, *, small=False):
     if path.exists() or stop.exists():
         raise ValueError('choose an unused fixture path')
     path.parent.mkdir(parents=True, exist_ok=True)
-    with disposable_postgres(shm_size='1g') as runtime, isolated_postgres(runtime.url()) as engine:
+    with disposable_postgres(shm_size='1g', network=os.environ.get('ADMITFLOW_BENCH_NETWORK')) as runtime, isolated_postgres(runtime.url()) as engine:
         upgrade_schema(engine)
         import_reviewed(engine)
         start = perf_counter()
@@ -233,6 +239,7 @@ def node_load_test(client, params, workers, engine, runtime, seconds, *, image=N
         if image:
             origin = 'http://127.0.0.1:8000'
             command = ['docker', 'run', '--rm', '--pull', 'never', '--read-only',
+                *(['--cpuset-cpus', os.environ['R08_CLIENT_CPUS']] if 'R08_CLIENT_CPUS' in os.environ else []),
                 '--network', f'container:{serving_container}', '--mount',
                 f'type=bind,source={script},target=/load.mjs,readonly', '--entrypoint', 'node', image, '/load.mjs']
         result = subprocess.check_output(command + [origin, json.dumps(params), str(workers), str(seconds), str(int(warm))],
@@ -250,6 +257,8 @@ def node_load_test(client, params, workers, engine, runtime, seconds, *, image=N
         totals=sorted({row['total'] for row in rows if row.get('total') is not None}),
         transportFailures=sum('transportError' in row for row in rows), samples=rows,
         postgresStatsDelta={key: after[key]-before[key] for key in before},postgresContainerSamples=monitor.samples)
+    if 'loopP95Ms' in payload:
+        report['clientEventLoopP95Ms'] = payload['loopP95Ms']
     if warm_rows := payload.get('concurrentWarmup'):
         report['concurrentWarmup'] = dict(requests=len(warm_rows), failures=sum(r['status'] != 200 for r in warm_rows),
             totals=sorted({r['total'] for r in warm_rows if r.get('total') is not None}),
@@ -284,8 +293,10 @@ def main():
     meta = json.loads(args.fixture.read_text(encoding='utf-8'))
     runtime, engine = fixture_engine(meta)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    report = dict(commit=subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
-                  dirty=bool(subprocess.check_output(['git','status','--porcelain'], text=True)),
+    checkout = Path(os.environ.get('R08_APP_CHECKOUT', ROOT)).resolve(strict=True)
+    report = dict(commit=subprocess.check_output(['git','rev-parse','HEAD'], cwd=checkout, text=True).strip(),
+                  dirty=bool(subprocess.check_output(['git','status','--porcelain'], cwd=checkout, text=True)),
+                  cpus={role: os.environ.get(f'R08_{role.upper()}_CPUS') for role in ('app','pg','client')},
                   fixture=meta['fixture'], workers=4, concurrency=50, instrumented=args.profile,
                   servingRuntime='linux-docker' if args.docker_image else sys.platform, loadClient=args.client,
                   warmConcurrency=args.warm_concurrency, cases={})
@@ -303,7 +314,10 @@ def main():
                 ['docker', 'image', 'inspect', '--format', '{{.Id}}', args.docker_image], text=True).strip()
             instance = linux_server(engine, runtime, args.docker_image, worker_log, name=serving_container)
         else:
-            instance = server(engine, 4, worker_log, factory='scripts.qa.profile_catalog_http:application',
+            factory = ('scripts.qa.r08_worker_trial:limited_application'
+                       if os.environ.get('R08_TRIAL_THREADS') or os.environ.get('R08_TRIAL_SKIP_PING')
+                       else 'scripts.qa.profile_catalog_http:application')
+            instance = server(engine, 4, worker_log, factory=factory,
                               environment={'ADMITFLOW_BENCH_PROFILE': str(int(args.profile))})
         loader = load_test if args.client == 'threaded' else partial(
             node_load_test, image=args.docker_client_image, serving_container=serving_container, warm=args.warm_concurrency)
