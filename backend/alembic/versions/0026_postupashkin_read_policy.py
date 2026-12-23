@@ -23,10 +23,14 @@ def _scope_data():
 def _update(known_ids, reserved_ids):
     signature = 'known:\n' + '\n'.join(sorted(known_ids)) + '\nreserved:\n' + '\n'.join(sorted(reserved_ids))
     scope_hash = hashlib.sha256(signature.encode('utf-8')).hexdigest()
-    scope = sa.table('program_catalog_read_scope', sa.column('id'), sa.column('known_ids', sa.JSON),
-                     sa.column('scope_hash'), sa.column('reserved_ids', sa.JSON))
+    # Bind serialized text so Alembic can also render PostgreSQL's offline SQL.
+    scope = sa.table('program_catalog_read_scope', sa.column('id', sa.Integer), sa.column('known_ids', sa.JSON),
+                     sa.column('scope_hash', sa.String), sa.column('reserved_ids', sa.JSON))
     op.execute(scope.update().where(scope.c.id == 1).values(
-        known_ids=sorted(set(known_ids)), scope_hash=scope_hash, reserved_ids=sorted(set(reserved_ids))))
+        known_ids=sa.cast(sa.literal(json.dumps(sorted(set(known_ids)))), sa.JSON),
+        scope_hash=scope_hash,
+        reserved_ids=sa.cast(sa.literal(json.dumps(sorted(set(reserved_ids)))), sa.JSON),
+    ))
 
 
 def upgrade():

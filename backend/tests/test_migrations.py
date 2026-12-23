@@ -10,6 +10,7 @@ from sqlalchemy import CheckConstraint, inspect, text
 from pg_support import isolated_postgres
 
 from app.database import Base, make_engine
+from app.migrations import schema_heads
 
 BACKEND = Path(__file__).resolve().parents[1]
 
@@ -41,7 +42,7 @@ def test_empty_database_upgrade_repeat_and_model_alignment(migration_db):
     command.check(config())
     assert len(inspect(migration_db).get_table_names()) == 50  # 49 domain + revision.
     with migration_db.connect() as db:
-        assert db.scalar(text('SELECT version_num FROM alembic_version')) == '0023'
+        assert set(db.scalars(text('SELECT version_num FROM alembic_version'))) == schema_heads()
 
 
 def seed_legacy(engine):
@@ -185,7 +186,7 @@ def test_postgres_adopts_legacy_schema_and_keeps_history(postgres_legacy_db,full
     command.upgrade(config(),'head')
     command.check(config())
     with postgres_legacy_db.connect() as db:
-        assert db.scalar(text('SELECT version_num FROM alembic_version'))=='0023'
+        assert set(db.scalars(text('SELECT version_num FROM alembic_version'))) == schema_heads()
         assert db.scalar(text('SELECT title FROM watches'))=='Test direction'
         assert db.execute(text('SELECT id, watch_id, rank - excluded - no_consent FROM snapshots')).one()==('snapshot-1','watch-1',74)
         assert not db.scalar(text("SELECT count(*) FROM pg_class WHERE relname LIKE '_admitflow_check_%' AND relnamespace=pg_my_temp_schema()"))
@@ -224,6 +225,7 @@ def test_postgres_offline_sql_compiles_without_a_server(monkeypatch):
     assert 'CREATE TABLE source_snapshots' in sql
     assert 'fk_assessment_snapshot_group' in sql
     assert "INSERT INTO alembic_version" in sql
+    assert 'UPDATE program_catalog_read_scope SET known_ids=CAST(' in sql
 
 
 @pytest.mark.postgres

@@ -101,7 +101,7 @@ class CompetitionGroup(Base):
     seats: Mapped[int | None] = mapped_column(Integer)
     coverage: Mapped[str] = mapped_column(String(24), default='candidate')
     rules_version: Mapped[str | None] = mapped_column(String(80))
-    stats: Mapped[dict | None] = mapped_column(JSON)
+    stats: Mapped[dict | None] = mapped_column(JSON, deferred=True)
 
 
 class CompetitionGroupProgram(Base):

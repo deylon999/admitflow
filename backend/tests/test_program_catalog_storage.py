@@ -10,10 +10,11 @@ from sqlalchemy.orm import Session
 from app.admissions import Campaign, CampaignProgram, CompetitionGroup, CompetitionGroupProgram, Program, Subscription, University
 from app.catalog.kan227_handoff import handoff_report
 from app.database import BrowserSession
+from app.migrations import schema_heads
 from app.program_catalog_models import (ProgramCatalogDocument as Document, ProgramCatalogRevision as Revision,
     ProgramCatalogFact as Fact, ProgramCatalogGroupFact as GroupFact, ProgramCatalogPublication as Publication,
     ProgramCatalogImportAttempt as Attempt)
-from native_support import postgres_engine  # noqa: F401
+from native_support import postgres_engine, reflect_tables  # noqa: F401
 from test_program_identity_storage import seed, pid, alembic_config
 
 pytestmark = pytest.mark.postgres
@@ -124,11 +125,14 @@ def test_upgrade_populated0013_keeps_program_and_group_identity(postgres_engine)
         db.execute(insert(BrowserSession).values(token_hash='e'*64, expires_at=NOW))
         db.execute(insert(Subscription).values(id='migration-subscription', owner_hash='e'*64,
             group_id='g1', candidate_key='synthetic', created_at=NOW))
+    models = (University, Campaign, CompetitionGroup, Program, CampaignProgram,
+              CompetitionGroupProgram, BrowserSession, Subscription)
+    with engine.connect() as db:
+        tables = reflect_tables(db, (model.__tablename__ for model in models))
+
     def identities():
         with engine.connect() as db:
-            models = (University, Campaign, CompetitionGroup, Program, CampaignProgram,
-                      CompetitionGroupProgram, BrowserSession, Subscription)
-            return {m.__tablename__:db.execute(select(m.__table__).order_by(*m.__table__.primary_key)).all() for m in models}
+            return {table.name: db.execute(select(table).order_by(*table.primary_key)).all() for table in tables}
     before = identities()
     with engine.connect() as connection:
         command.upgrade(alembic_config(connection),'head')
@@ -136,5 +140,5 @@ def test_upgrade_populated0013_keeps_program_and_group_identity(postgres_engine)
         command.check(alembic_config(connection))
     assert identities() == before
     with engine.connect() as db:
-        assert db.scalar(text('SELECT version_num FROM alembic_version')) == '0023'
+        assert set(db.scalars(text('SELECT version_num FROM alembic_version'))) == schema_heads()
         assert db.scalar(select(func.count()).select_from(Publication)) == 0
