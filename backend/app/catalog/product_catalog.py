@@ -1,12 +1,15 @@
 """Read facade for v3. Old catalog and tracker contracts remain independent."""
+from collections import OrderedDict
 from contextlib import contextmanager
 from datetime import datetime, time, timezone
 from functools import lru_cache
 import re
+from threading import Lock
 from typing import Annotated, Literal
 
+from anyio import CapacityLimiter, to_thread
 from fastapi import Depends, HTTPException, Query, Response
-from sqlalchemy import BigInteger, Integer, String, bindparam, case, cast, exists, func, inspect, literal, null, select, true, tuple_, union_all
+from sqlalchemy import BigInteger, Integer, String, Text, bindparam, case, cast, exists, func, inspect, literal, null, select, true, tuple_, union_all
 from sqlalchemy.orm import Session, load_only
 
 from ..admissions import Campaign, CompetitionGroup, CompetitionGroupProgram, University
@@ -231,6 +234,14 @@ def published_count(university_id, year, code):
     return query
 
 
+def published_cohorts(university_id):
+    """Aggregate the small year set once for both the total and the facets."""
+    cohorts = select(ReadTotal.year, func.sum(ReadTotal.program_count).label('total')).group_by(ReadTotal.year)
+    if university_id is not None:
+        cohorts = cohorts.where(ReadTotal.university_id == university_id)
+    return cohorts.subquery()
+
+
 @lru_cache(maxsize=64)
 def first_page_statement(by_university, by_year, by_code, sort, archive_size):
     """Reuse parameterized SQL shapes, never request data or a page result."""
@@ -239,6 +250,7 @@ def first_page_statement(by_university, by_year, by_code, sort, archive_size):
     code = bindparam('catalog_code', type_=String) if by_code else None
     limit = bindparam('catalog_limit', type_=Integer)
     scope = select(ReadScope.scope_hash).where(ReadScope.id == 1).scalar_subquery()
+    cohorts = published_cohorts(university_id)
     if by_code:
         counts = select(func.coalesce(func.sum(CodeTotal.program_count), 0)).where(CodeTotal.code == code)
         if by_year:
@@ -247,14 +259,12 @@ def first_page_statement(by_university, by_year, by_code, sort, archive_size):
             counts = counts.where(CodeTotal.university_id == university_id)
         total = counts.scalar_subquery()
     else:
-        amount = func.sum(ReadTotal.program_count)
+        amount = func.sum(cohorts.c.total)
         if by_year:
-            amount = amount.filter(ReadTotal.year == year)
+            amount = amount.filter(cohorts.c.year == year)
         total = func.coalesce(amount, 0)
     metadata = select(scope.label('policy_hash'), total.label('total'),
-                      func.array_agg(ReadTotal.year.distinct()).label('years')).select_from(ReadTotal)
-    if by_university:
-        metadata = metadata.where(ReadTotal.university_id == university_id)
+                      func.array_agg(cohorts.c.year).label('years')).select_from(cohorts)
     meta = metadata.cte('catalog_meta')
 
     def ordered(columns):
@@ -282,20 +292,37 @@ def first_page_statement(by_university, by_year, by_code, sort, archive_size):
         merged = union_all(source_page, *parts).subquery()
         source_page = select(merged).order_by(*ordered(merged.c)).limit(limit)
     page = source_page.cte('catalog_first_page')
+    statement = select(meta.c.policy_hash, meta.c.total, meta.c.years, page.c.id).select_from(meta.outerjoin(page, true()))
+    return with_page_payload(statement, page).order_by(*ordered(page.c))
+
+
+def with_page_payload(statement, page):
+    """Join immutable facts and group DTO data after selecting the page keys."""
     groups = (select(func.json_agg(GroupFact.facts))
         .where(GroupFact.revision_id == page.c.rid, GroupFact.program_id == page.c.pid).scalar_subquery())
-    return (select(meta.c.policy_hash, meta.c.total, meta.c.years, page.c.id,
-        Fact, Revision, Campaign, groups)
+    return (statement.add_columns(Fact, Revision, Campaign, groups)
         .options(load_only(Fact.public_id, Fact.program_id, Fact.title, Fact.code, Fact.study_form,
                            Fact.funding, Fact.category, Fact.seats, raiseload=True),
                  load_only(Revision.original_url, Revision.checked_at, Revision.original_sha256,
                            Revision.university_name, raiseload=True),
                  load_only(Campaign.university_id, Campaign.year, Campaign.level, raiseload=True))
-        .select_from(meta.outerjoin(page, true()))
         .outerjoin(Fact, (Fact.revision_id == page.c.rid) & (Fact.program_id == page.c.pid))
         .outerjoin(Revision, Revision.id == page.c.rid)
-        .outerjoin(Campaign, Campaign.id == Fact.campaign_id)
-        .order_by(*ordered(page.c)))
+        .outerjoin(Campaign, Campaign.id == Fact.campaign_id))
+
+
+def page_payload(db, rows, legacy):
+    rows = list(rows)
+    institutions = load_catalog().by_id
+    registry_only = load_registry().registry_only_by_id
+    missing = {campaign.university_id for _, _, _, campaign, _ in rows
+               if campaign is not None and campaign.university_id not in institutions
+               and campaign.university_id not in registry_only}
+    db_universities = ({university.id: university for university in db.scalars(
+        select(University).where(University.id.in_(missing)))} if missing else {})
+    return [published_program(fact, revision, campaign, groups or [], institutions, registry_only, db_universities)
+            if fact else legacy[identifier]
+            for identifier, fact, revision, campaign, groups in rows if identifier is not None]
 
 
 def first_prepared_page(db, *, university_id, year, code, limit, sort):
@@ -313,15 +340,7 @@ def first_prepared_page(db, *, university_id, year, code, limit, sort):
     policy_hash, source_count, available_years = rows[0][:3]
     if not read_projection.matches_policy(policy_hash):
         return None
-    institutions = load_catalog().by_id
-    registry_only = load_registry().registry_only_by_id
-    missing = {campaign.university_id for *_, fact, _rev, campaign, _groups in rows
-               if campaign is not None and campaign.university_id not in institutions
-               and campaign.university_id not in registry_only}
-    db_universities = ({university.id: university for university in db.scalars(
-        select(University).where(University.id.in_(missing)))} if missing else {})
-    items = [published_program(fact, rev, campaign, group_facts or [], institutions, registry_only, db_universities) if fact else legacy[identifier]
-             for _, _, _, identifier, fact, rev, campaign, group_facts in rows if identifier is not None]
+    items = page_payload(db, (row[3:] for row in rows), legacy)
     total = source_count + len(archive)
     return ProgramPage(items=items, total=total, next_offset=limit if limit < total else None,
                        years=sorted(set(available_years or ()) | {p.year for p in legacy.values()}, reverse=True), subjects=[])
@@ -335,18 +354,22 @@ def program_page(db, *, q='', university_id='', year=None, subject='', offset=0,
         if first is not None:
             return first
         return source_program_page(db,q=q,university_id=university_id,year=year,subject=subject,offset=offset,limit=limit,sort=sort)
-    prepared=read_projection.statement(db)
-    if prepared is None:
+    if db.get_bind().dialect.name != 'postgresql':
         return source_program_page(db,q=q,university_id=university_id,year=year,subject=subject,offset=offset,limit=limit,sort=sort)
+
+    cohorts = published_cohorts(university_id or None)
+    metadata = (select(ReadScope.scope_hash, cohorts.c.year, cohorts.c.total)
+                .select_from(ReadScope).outerjoin(cohorts, true()).where(ReadScope.id == 1))
+    scope_counts = db.execute(metadata).all()
+    if not scope_counts or not read_projection.matches_policy(scope_counts[0].scope_hash):
+        return source_program_page(db,q=q,university_id=university_id,year=year,subject=subject,offset=offset,limit=limit,sort=sort)
+    prepared = read_projection.fact_statement()
     legacy={p.id:p for p in legacy_programs(db, university_id=university_id, joined_links=True)}
     index=archive_index(prepared,legacy)
     base=select(index)
     if university_id:
         base=base.where(index.c.university_id==university_id)
-    cohorts=select(ReadTotal.year,func.sum(ReadTotal.program_count)).group_by(ReadTotal.year)
-    if university_id:
-        cohorts=cohorts.where(ReadTotal.university_id==university_id)
-    counts={y:int(n) for y,n in db.execute(cohorts)}
+    counts = {y: int(n) for _, y, n in scope_counts if y is not None}
     for p in legacy.values():
         if not university_id or p.university_id==university_id:
             counts[p.year]=counts.get(p.year,0)+1
@@ -374,7 +397,7 @@ def program_page(db, *, q='', university_id='', year=None, subject='', offset=0,
     if take and total-offset-take < offset:
         skip=total-offset-take
         reverse=True
-    keys=[]
+    items = []
     if take:
         descending=(sort=='name-desc') != reverse
         def filtered(query,columns):
@@ -390,10 +413,13 @@ def program_page(db, *, q='', university_id='', year=None, subject='', offset=0,
         published=prepared.subquery()
         prefix=filtered(select(published),published.c).order_by(*ordered(published.c)).limit(skip+take).subquery()
         bounded=archive_index(select(prefix),legacy)
-        page_query=filtered(select(bounded.c.id,bounded.c.pid,bounded.c.rid),bounded.c)
-        keys=db.execute(page_query.order_by(*ordered(bounded.c)).offset(skip).limit(take)).all()
-        if reverse:keys.reverse()
-    return ProgramPage(items=hydrate_programs(db,keys,legacy),total=total,
+        page_query = filtered(select(bounded.c.id, bounded.c.pid, bounded.c.rid, bounded.c.sort_text), bounded.c)
+        page = page_query.order_by(*ordered(bounded.c)).offset(skip).limit(take).cte('catalog_page')
+        query = with_page_payload(select(page.c.id).select_from(page), page).order_by(*ordered(page.c))
+        items = page_payload(db, db.execute(query), legacy)
+        if reverse:
+            items.reverse()
+    return ProgramPage(items=items,total=total,
         next_offset=offset+limit if offset+limit<total else None,years=years,subjects=[])
 
 
@@ -550,8 +576,41 @@ def paginate(rows, offset, limit):
     return rows[offset:end], end if end < len(rows) else None
 
 
+@lru_cache(maxsize=2)
+def first_page_snapshot_statement(with_archive):
+    statement = select(ReadScope.epoch, ReadScope.scope_hash, func.pg_postmaster_start_time(),
+                       func.pg_relation_filenode(func.to_regclass(literal(ReadScope.__tablename__))))
+    if with_archive:
+        # A reviewed archive row can change independently of the publication pointer.
+        links = select(func.array_agg(CompetitionGroupProgram.program_id)).where(
+            CompetitionGroupProgram.group_id == CompetitionGroup.id).scalar_subquery()
+        archive = (select(func.jsonb_agg(func.jsonb_build_array(
+            func.to_jsonb(CompetitionGroup.__table__.table_valued()),
+            func.to_jsonb(Campaign.__table__.table_valued()),
+            func.to_jsonb(University.__table__.table_valued()), links)))
+            .select_from(CompetitionGroup).join(Campaign, Campaign.id == CompetitionGroup.campaign_id)
+            .join(University, University.id == Campaign.university_id)
+            .where(CompetitionGroup.id.in_(bindparam('archive_ids', expanding=True))))
+        statement = statement.add_columns(cast(archive.scalar_subquery(), Text))
+    return statement.where(ReadScope.id == 1)
+
+
+def first_page_snapshot_key(db, query):
+    archive_ids = tuple(p.group_id for p in reviewed_profiles()
+                        if not query.university_id or dict(p.catalog)['university_id'] == query.university_id)
+    snapshot = db.execute(first_page_snapshot_statement(bool(archive_ids)), {'archive_ids': archive_ids}).first()
+    if snapshot is None or not read_projection.matches_policy(snapshot.scope_hash):
+        return None
+    return (*snapshot, query.university_id, query.year, query.limit, query.sort)
+
+
 def install(app, database, *, auth_enabled=False):
     database_session = contextmanager(database)
+    # Keep ordinary page reads within the per-worker pool's retained connections.
+    # Bursts above the retained pool size make PostgreSQL reopen overflow connections.
+    catalog_reads = CapacityLimiter(6)
+    first_page_bodies = OrderedDict()
+    first_page_lock = Lock()
 
     def catalog_database(db: Session = Depends(database)):
         catalogue_snapshot(db)
@@ -584,19 +643,46 @@ def install(app, database, *, auth_enabled=False):
             raise HTTPException(404, 'Университет не найден.')
         return row
 
-    @app.get('/api/v1/catalog/programs', response_model=DiscoveryPage | ProgramPage)
-    def program_list(query: Annotated[DiscoveryQuery, Query()]):
-        # Keep the existing optimized path for ordinary catalogue clients.
+    def program_response(query, extended):
         with database_session() as db:
+            cache_key = None
+            cacheable = not extended and not query.q and not query.offset and db.get_bind().dialect.name == 'postgresql'
+            if cacheable:
+                # A hit only reads the version and archive stamp in one statement.
+                db.connection(execution_options={'isolation_level': 'AUTOCOMMIT'})
+                lookup = first_page_snapshot_key(db, query)
+                if lookup is not None:
+                    with first_page_lock:
+                        if lookup in first_page_bodies:
+                            first_page_bodies.move_to_end(lookup)
+                            return Response(first_page_bodies[lookup], media_type='application/json')
+                db.rollback()
             catalogue_snapshot(db)
-            if query.extended():
+            if cacheable:
+                # A miss stamps and constructs the payload in the same repeatable-read snapshot.
+                cache_key = first_page_snapshot_key(db, query)
+            if extended:
                 from .discovery import discovery_page
                 page = discovery_page(db, query)
                 page.personalization_available = auth_enabled
             else:
                 page = program_page(db, q=query.q, university_id=query.university_id, year=query.year,
                                     offset=query.offset, limit=query.limit, sort=query.sort)
-        return Response(page.model_dump_json(by_alias=True), media_type='application/json')
+        body = page.model_dump_json(by_alias=True).encode()
+        # Cache the immutable payload keyed by exactly the snapshot that built it.
+        if cache_key is not None and len(body) <= 64 * 1024:
+            with first_page_lock:
+                first_page_bodies[cache_key] = body
+                first_page_bodies.move_to_end(cache_key)
+                if len(first_page_bodies) > 128:
+                    first_page_bodies.popitem(last=False)
+        return Response(body, media_type='application/json')
+
+    @app.get('/api/v1/catalog/programs', response_model=DiscoveryPage | ProgramPage)
+    async def program_list(query: Annotated[DiscoveryQuery, Query()]):
+        extended = query.extended()
+        return await to_thread.run_sync(program_response, query, extended,
+                                        limiter=None if extended else catalog_reads)
 
     @app.get('/api/v1/catalog/programs/{program_id}', response_model=CatalogProgram)
     def program_detail(program_id: str, db: Session = Depends(catalog_database)):

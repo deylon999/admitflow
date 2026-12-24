@@ -13,7 +13,7 @@ from app.sources.fetcher import FetchError
 from app.sources.registry import Adapter, Registry
 from app.sources.storage import RawStore
 from app.worker import bounded_fetch, main as worker_main, run_once
-from source_helpers import BINDING, NOW, parsed, raw, registry, seed_source
+from source_helpers import BINDING, NOW, parsed, raw, registry, seed_source, stub_worker_response
 
 
 def test_synthetic_worker_success_then_quarantine_preserves_latest(source_engine,tmp_path):
@@ -79,6 +79,16 @@ def test_transient_fetch_retries_and_production_registry_never_fetches_unknown(s
 
 def stall_child(*_):
     time.sleep(5)
+
+
+@pytest.mark.parametrize(('content_type', 'body'), [
+    ('text/html', b'<table><tr><td>synthetic</td></tr></table>'),
+    ('text/csv', b'rank,score\r\n1,90\r\n'),
+])
+def test_bounded_fetch_preserves_html_and_csv(monkeypatch, content_type, body):
+    stub_worker_response(monkeypatch, {'Content-Type': f'{content_type}; charset=utf-8'}, body)
+    result = bounded_fetch(BINDING, frozenset({BINDING.domain}))
+    assert (result.content_type, result.charset, result.body) == (content_type, 'utf-8', body)
 
 
 def test_fetch_subprocess_has_global_deadline_and_safe_error(monkeypatch):
