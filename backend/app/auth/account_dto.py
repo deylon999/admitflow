@@ -21,6 +21,10 @@ class RegistrationRequest(CamelModel):
     password: Annotated[Password, AfterValidator(registration_password)]
 
 
+class AccountDeletionRequest(CamelModel):
+    password: Password
+
+
 class LoginRequest(CamelModel):
     email: Email
     password: Password

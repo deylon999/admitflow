@@ -17,16 +17,22 @@ sys.path[:0] = [str(ROOT / 'backend'), str(ROOT / 'backend/tests'), str(ROOT)]
 from scripts.ops.postgres_runtime import disposable_postgres
 
 from fastapi.testclient import TestClient
-from sqlalchemy import inspect, select, text
+from sqlalchemy import delete, func, inspect, select, text
+from sqlalchemy.orm import Session
 
 from app.admissions import SourceSnapshot
+from app.auth.accounts import AccountSession, AccountUser
+from app.auth.account_profile_models import AccountExamScore, AccountProfile
 from app.config import Settings
 from app.core.database import make_engine
 from app.operations.jobs import enqueue
+from app.operations.maintenance import cleanup_expired_accounts, cleanup_expired_sessions
 from app.main import create_app
 from app.operations.migrations import upgrade_schema
 from app.sources.publishing import publish
 from app.sources.storage import RawStore, StorageError
+from app.watchlist.api import COOKIE, token_hash
+from app.watchlist.models import BrowserSession, Watch
 from source_helpers import NOW, parsed, raw, registry, seed_source
 from test_api import HEADERS, VALUES, WATCH
 
@@ -188,14 +194,119 @@ def rehearse(runtime, folder, *, archive_sgu=False):
         restored.dispose()
 
 
+def replay_owner_deletions(engine, *, account_ids, guest_hashes, cutoff):
+    """Apply the post-backup deletions recorded by this isolated rehearsal."""
+    with Session(engine) as db, db.begin():
+        db.execute(delete(AccountUser).where(AccountUser.id.in_(account_ids)))
+        db.execute(delete(BrowserSession).where(BrowserSession.token_hash.in_(guest_hashes)))
+    cleanup_expired_sessions(engine, now=cutoff)
+    cleanup_expired_accounts(engine, now=cutoff)
+
+
+def rehearse_deletions(runtime):
+    from account_support import KEY, PASSWORD, RecordingMailer, csrf
+    from test_account_profile import authenticated, full_profile, put
+
+    source_url = runtime.url()
+    restored_name = 'admitflow_test_deletions'
+    config = Settings(database_url=source_url, auto_create_schema=False, auth_enabled=True,
+                      auth_rate_key=KEY, public_origin='http://testserver')
+    source_app = create_app(config, registration_mailer=RecordingMailer())
+    source = source_app.state.engine
+    cutoff = datetime.now(timezone.utc)
+    try:
+        upgrade_schema(source)
+        with (TestClient(source_app) as removed, TestClient(source_app) as retained,
+              TestClient(source_app) as expired):
+            removed_id = authenticated(removed, source_app, 'removed@example.org')
+            authenticated(retained, source_app, 'retained@example.org')
+            require(put(removed, full_profile()).status_code == 200, 'Profile setup failed')
+            retained_profile = put(retained, full_profile())
+            require(retained_profile.status_code == 200, 'Retained profile setup failed')
+            for client in (removed, expired):
+                require(client.post('/api/v1/session', headers=HEADERS).status_code == 204, 'Guest setup failed')
+                response = client.post('/api/v1/watches', json=WATCH,
+                                       headers=HEADERS | {'Idempotency-Key': 'restore-retention-watch'})
+                require(response.status_code == 201, 'Guest data setup failed')
+            delete_headers = csrf(removed)
+            old_cookies = dict(removed.cookies)
+            expired_cookies = dict(expired.cookies)
+            retained_cookies = dict(retained.cookies)
+            guest_hash = token_hash(old_cookies[COOKIE])
+            expired_hash = token_hash(expired_cookies[COOKIE])
+            # Set the deadline at the cleanup boundary while the synthetic writers are quiescent.
+            with Session(source) as db, db.begin():
+                db.get(BrowserSession, expired_hash).expires_at = cutoff
+
+            dump = runtime.command('pg_dump', '-U', 'admitflow', '-d', 'admitflow_test_native',
+                                   '-Fc', check=True, capture_output=True).stdout
+            wrong_password = removed.request('DELETE', '/api/v1/auth/account',
+                                             json={'password': 'wrong'}, headers=delete_headers)
+            require(wrong_password.status_code == 401, 'Invalid password accepted')
+            missing_csrf = removed.request('DELETE', '/api/v1/auth/account',
+                                           json={'password': PASSWORD}, headers=HEADERS)
+            require(missing_csrf.status_code == 403, 'Missing CSRF accepted')
+            require(removed.request('DELETE', '/api/v1/auth/account', json={'password': PASSWORD},
+                                    headers=delete_headers).status_code == 204, 'Account deletion failed')
+            require(removed.get('/api/v1/auth/session').status_code == 401, 'Account still authenticated')
+            require(removed.get('/api/v1/watches').status_code == 200, 'Account deletion affected guest scope')
+            require(removed.delete('/api/v1/session', headers=HEADERS).status_code == 204, 'Guest reset failed')
+            require(cleanup_expired_sessions(source, now=cutoff) == 1, 'Guest expiry cleanup differs')
+
+        runtime.command('createdb', '-U', 'admitflow', restored_name, check=True, capture_output=True)
+        runtime.command('pg_restore', '-U', 'admitflow', '-d', restored_name, '--single-transaction',
+                        '--exit-on-error', '--no-owner', input=dump, check=True, capture_output=True)
+        restored_app = create_app(replace(config, database_url=runtime.url(restored_name)),
+                                  registration_mailer=RecordingMailer())
+        restored = restored_app.state.engine
+        try:
+            with Session(restored) as db:
+                require(db.get(AccountUser, removed_id) is not None, 'Backup lacks deleted account')
+                require(all(db.get(BrowserSession, key) is not None for key in (guest_hash, expired_hash)),
+                        'Backup lacks guest sessions')
+            for _ in range(2):
+                replay_owner_deletions(restored, account_ids=[removed_id], guest_hashes=[guest_hash], cutoff=cutoff)
+            for engine in (source, restored):
+                with Session(engine) as db:
+                    require(db.get(AccountUser, removed_id) is None, 'Deleted account exists')
+                    require(db.get(AccountProfile, removed_id) is None, 'Deleted profile exists')
+                    require(db.scalar(select(AccountSession.id).where(AccountSession.user_id == removed_id))
+                            is None, 'Deleted account sessions exist')
+                    require(db.scalar(select(func.count()).select_from(AccountExamScore)
+                                      .where(AccountExamScore.user_id == removed_id)) == 0, 'Deleted scores exist')
+                    require(db.scalar(select(func.count()).select_from(Watch)
+                                      .where(Watch.owner_hash.in_([guest_hash, expired_hash]))) == 0,
+                            'Deleted or expired watches exist')
+            for app in (source_app, restored_app):
+                with TestClient(app, cookies=old_cookies) as removed:
+                    require(removed.get('/api/v1/account/profile').status_code == 401, 'Deleted profile is visible')
+                    require(removed.get('/api/v1/watches').status_code == 401, 'Reset guest data is visible')
+                with TestClient(app, cookies=expired_cookies) as expired:
+                    require(expired.get('/api/v1/watches').status_code == 401, 'Expired guest data is visible')
+                with TestClient(app, cookies=retained_cookies) as retained:
+                    response = retained.get('/api/v1/account/profile')
+                    require(response.status_code == 200 and response.json() == retained_profile.json(),
+                            'Retained profile changed')
+            return {'success': True, 'accountDeletion': True, 'guestReset': True, 'guestExpiry': True,
+                    'repeatedReplay': True, 'retainedAccount': True}
+        finally:
+            restored.dispose()
+    finally:
+        source.dispose()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--archive-sgu',action='store_true',help='Use anonymized real SGU DOM, never fetch external websites')
+    parser.add_argument('--deletions', action='store_true', help='Rehearse post-backup owner deletions and guest expiry')
     args = parser.parse_args()
+    if args.deletions and args.archive_sgu:
+        parser.error('--deletions and --archive-sgu are separate rehearsals')
     with tempfile.TemporaryDirectory(prefix='admitflow-restore-') as folder:
         with disposable_postgres() as runtime:
-            report = rehearse(runtime, Path(folder),archive_sgu=args.archive_sgu)
+            report = (rehearse_deletions(runtime) if args.deletions
+                      else rehearse(runtime, Path(folder), archive_sgu=args.archive_sgu))
     report.update(recordedAt=datetime.now(timezone.utc).isoformat(), cleanup=True,
                   scope=('anonymized SGU573-row archive+synthetic consent change/scenarios/events/seen' if args.archive_sgu else 'synthetic')+';disposable PostgreSQL17/quiesced rehearsal,no production backup guarantee')
     args.output.write_text(json.dumps(report, indent=2) + '\n')

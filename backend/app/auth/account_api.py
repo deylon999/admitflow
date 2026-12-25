@@ -14,7 +14,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import DBAPIError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.auth.account_dto import AccountRead, AccountSessionRead, CsrfRead, EmailActionRead, EmailActionRequest, EmptyAuthRequest, LoginRequest, PasswordResetRequest, RegistrationRead, RegistrationRequest, TokenConfirmation
+from app.auth.account_dto import AccountDeletionRequest, AccountRead, AccountSessionRead, CsrfRead, EmailActionRead, EmailActionRequest, EmptyAuthRequest, LoginRequest, PasswordResetRequest, RegistrationRead, RegistrationRequest, TokenConfirmation
 from app.auth.account_actions import InvalidActionToken, action_identity, confirm_reset, confirm_verification, issue_action
 from app.auth.account_limits import AuthRateExceeded, Budget, consume_budgets, consume_mail_cooldown
 from .account_mail import configured_mailer
@@ -214,6 +214,11 @@ def revoke_family(db, session, now):
     db.execute(update(AccountCsrfContext).where(AccountCsrfContext.session_id == session.id,
                AccountCsrfContext.expires_at > deadline).values(expires_at=deadline)
                .execution_options(synchronize_session=False))
+
+
+def clear_credentials(response, config):
+    for name, path in ((ACCESS_COOKIE, ACCESS_PATH), (REFRESH_COOKIE, REFRESH_PATH), (CSRF_COOKIE, ACCESS_PATH)):
+        response.delete_cookie(name, path=path, httponly=True, secure=config.secure_cookie, samesite='lax')
 
 
 def set_credentials(response, access, refresh, session, config, now):
@@ -478,6 +483,36 @@ def install(app, database, config, engine, *, mailer=None, clock=None):
         account_session, user = current_account(db, request, clock())
         return session_read(account_session, user)
 
+    @router.delete('/account', status_code=204, response_class=Response,
+                   dependencies=[Depends(guard('delete-account', 10, 900))])
+    def delete_account(body: AccountDeletionRequest, request: Request, response: Response,
+                       db: Session = Depends(database)):
+        now = clock()
+        session, user = current_account(db, request, now)
+        if read_csrf_context(db, request, now).session_id != session.id:
+            raise csrf_invalid()
+        ids = user.id, session.id
+        encoded = user.password_hash
+        db.rollback()  # Verify the password without holding a database connection.
+        if not verify_password(body.password.get_secret_value(), encoded).valid:
+            raise unauthenticated()
+
+        with account_write_lock_timeout(db, config):
+            session, user = lock_family(db, ids)
+            now = clock()
+            if (user.password_hash != encoded or not active_family(session, user, now)
+                    or utc(session.access_expires_at) <= now
+                    or session.access_hash != digest_or_none('access', request.cookies.get(ACCESS_COOKIE))):
+                raise unauthenticated()
+            if read_csrf_context(db, request, now, lock=True).session_id != session.id:
+                raise csrf_invalid()
+            db.delete(user)
+            db.flush()  # Cascades execute while the owner lock and timeout are in force.
+        db.commit()
+        clear_credentials(response, config)
+        response.status_code = 204
+        return response
+
     @router.post('/logout', status_code=204, response_class=Response,
                  dependencies=[Depends(guard('logout', 60, 900))])
     def logout(body: EmptyAuthRequest, request: Request, response: Response, db: Session = Depends(database)):
@@ -505,8 +540,7 @@ def install(app, database, config, engine, *, mailer=None, clock=None):
                 raise csrf_invalid()
             db.rollback()  # Anonymous logout has no account/guest data to mutate.
         # Do not emit deletion cookies until server revocation has committed.
-        for name, path in ((ACCESS_COOKIE, ACCESS_PATH), (REFRESH_COOKIE, REFRESH_PATH), (CSRF_COOKIE, ACCESS_PATH)):
-            response.delete_cookie(name, path=path, httponly=True, secure=config.secure_cookie, samesite='lax')
+        clear_credentials(response, config)
         response.status_code = 204
         return response
 
