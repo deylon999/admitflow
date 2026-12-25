@@ -1,3 +1,4 @@
+import { programTitle, displayText } from '../../catalog/display';
 import { useMemo, useState, type ReactNode } from 'react';
 import { navigate } from '../../app/navigation';
 import { RouteLink } from '../../app/RouteLink';
@@ -13,10 +14,10 @@ import { comparisonHref, comparisonLimit, readComparison } from './selection';
 type Row = ReturnType<typeof comparison>[number];
 
 const fields: [string, (item: Row) => ReactNode][] = [
-  ['Университет', item => item.universityName],
-  ['Регион', item => item.region ?? unknown],
+  ['Университет', item => displayText(item.universityName) || unknown],
+  ['Регион', item => displayText(item.region) || unknown],
   ['Кампания', item => item.year],
-  ['Код направления', item => item.code ?? unknown],
+  ['Код направления', item => displayText(item.code) || unknown],
   ['Форма обучения', item => formName(item.studyForm)],
   ['Финансирование', item => fundingName(item.funding)],
   ['Количество мест', item => item.seats ?? unknown],
@@ -62,7 +63,7 @@ function ComparisonResult({ ids, share }: { ids: string[]; share: boolean }) {
         <table className="af-comparison-table">
           <caption>Сравнение программ</caption>
           <thead><tr><th scope="col">Параметр</th>{items.map(item =>
-            <th key={item.id} scope="col"><RouteLink to={programPath(item.id)}>{item.title}</RouteLink></th>)}</tr></thead>
+            <th key={item.id} scope="col"><RouteLink to={programPath(item.id)}>{programTitle(item)}</RouteLink></th>)}</tr></thead>
           <tbody>{fields.map(([label, render]) => <tr key={label}><th scope="row">{label}</th>
             {items.map(item => <td key={item.id}>{render(item)}</td>)}</tr>)}</tbody>
         </table>
@@ -85,7 +86,7 @@ export function ComparisonPage({ search }: { search: string }) {
   };
   return <section className="af-favorites-page">
     <PageTitle title="Сравнение программ" />
-    {invalid && <div role="alert"><p>В ссылке есть некорректные или повторяющиеся ID либо выбрано больше четырёх программ.</p>
+    {invalid && <div role="alert"><p>Проверь ссылку. Для сравнения можно выбрать до четырёх разных программ.</p>
       <button type="button" className="af-action af-action--outline" onClick={() => change(ids)}>Исправить ссылку</button>
     </div>}
     <Surface title="Выбор программ">
@@ -104,7 +105,7 @@ export function ComparisonPage({ search }: { search: string }) {
             <legend>Опубликованные программы</legend>
             {candidates.map(item => <label key={item.id}><input type="checkbox" value={item.id} checked={ids.includes(item.id)}
               disabled={ids.length === comparisonLimit && !ids.includes(item.id)} onChange={() => toggle(item.id)} />
-              <span>{item.title} · {item.year}<small>{item.universityName}</small></span></label>)}
+              <span>{programTitle(item)} · {item.year}<small>{displayText(item.universityName, item.universityId) || 'Вуз'}</small></span></label>)}
           </fieldset> : <p>На этой странице нет опубликованных программ.</p>}
           <Pagination page={catalog.data} offset={offset} onOffset={setOffset} />
         </>}

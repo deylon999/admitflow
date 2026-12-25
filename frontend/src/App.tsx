@@ -16,6 +16,7 @@ import { accountSessionEnabled } from './app/access';
 import './catalog/catalog.css';
 import './styles.css';
 import './internal.css';
+import './interface.css';
 
 export default function App() {
   const route = usePathname();

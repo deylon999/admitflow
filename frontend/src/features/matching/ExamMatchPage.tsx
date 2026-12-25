@@ -1,3 +1,4 @@
+import { displayText, programTitle } from '../../catalog/display';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { RouteLink } from '../../app/RouteLink';
 import { program, programResults } from '../../catalog/decode';
@@ -52,8 +53,8 @@ function MatchCard({ item }: { item: MatchItem }) {
     <div className="af-match-card__head">
       <div>
         <span className="af-eyebrow">{program.code ?? 'КОД НЕ УКАЗАН'} · {program.year} · {formName(program.studyForm)}</span>
-        <h2><RouteLink to={programPath(program.id)}>{program.title}</RouteLink></h2>
-        <p>{program.universityName} · {program.region} · {fundingName(program.funding)} · {seatText(program.seats)}</p>
+        <h2><RouteLink to={programPath(program.id)}>{programTitle(program)}</RouteLink></h2>
+        <p>{displayText(program.universityName) || 'Вуз'} · {displayText(program.region)} · {fundingName(program.funding)} · {seatText(program.seats)}</p>
       </div>
       <Pill tone={STATUS_TONE[item.status]}>{STATUS_LABEL[item.status]}</Pill>
     </div>
@@ -234,11 +235,11 @@ function ExamMatchForm({ linkedProgram }: { linkedProgram?: ReturnType<typeof pr
                       <span>ПРОГРАММА</span>
                       <select value={selectedValue} onChange={event => changeProgram(event.target.value)}>
                         <option value="all">Вся выборка ({Math.min(programsForYear.length, 50)})</option>
-                        {programsForYear.map(program => <option key={program.id} value={program.id}>{program.universityName} — {program.title}</option>)}
+                        {programsForYear.map(program => <option key={program.id} value={program.id}>{displayText(program.universityName) || 'Вуз'} — {programTitle(program)}</option>)}
                       </select>
                     </label>
                     {selectedProgram && <p className="af-caption af-match-program__name" aria-hidden="true">
-                      {selectedProgram.universityName} — {selectedProgram.title}
+                      {selectedProgram.universityName} — {programTitle(selectedProgram)}
                     </p>}
                   </div>
                   <label className="af-field">

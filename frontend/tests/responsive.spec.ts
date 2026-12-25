@@ -6,6 +6,7 @@ const viewports = [
   { width: 320, height: 800 },
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
+  { width: 1024, height: 900 },
   { width: 1440, height: 900 },
 ];
 
@@ -22,7 +23,7 @@ const routeControls: Record<string, (main: Locator) => Locator> = {
   '/auth/reset': main => main.getByRole('link', { name: 'Запросить новую ссылку' }),
   '/app/forecast': main => main.getByRole('button', { name: 'Проверить допуск' }),
   '/app/watchlist/add': main => main.getByRole('textbox', { name: 'Поиск конкурса' }),
-  '/app/competitions': main => main.getByRole('navigation', { name: 'Страницы конкурсов' }),
+  '/app/competitions': main => main.getByRole('heading', { name: 'Конкурсные списки', exact: true }),
   '/app/coverage': main => main.getByRole('region', { name: 'Таблица покрытия по регионам' }),
   '/app/sources': main => main.getByRole('link', { name: 'Покрытие вузов России ↗' }),
   '/not-found': main => main.getByRole('link', { name: 'Каталог ↗' }),
@@ -48,8 +49,8 @@ test('small landing and mobile navigation labels meet normal-text contrast', asy
     return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
   }
   await page.goto('/');
-  expect(await page.locator('.feature-red p').evaluate(contrast, '.feature-red')).toBeGreaterThanOrEqual(4.5);
-  expect(await page.locator('.final-cta p').evaluate(contrast, '.final-cta')).toBeGreaterThanOrEqual(4.5);
+  expect(await page.locator('.af-intro nav span').first().evaluate(contrast, '.af-intro nav')).toBeGreaterThanOrEqual(4.5);
+  expect(await page.locator('.stats-strip .stat span').first().evaluate(contrast, '.stats-strip')).toBeGreaterThanOrEqual(4.5);
   await page.goto('/programs');
   expect(await page.locator('.af-mobile-nav a:not(.is-active) small').first().evaluate(contrast, '.af-mobile-nav')).toBeGreaterThanOrEqual(4.5);
 });
@@ -107,7 +108,7 @@ for (const viewport of viewports) {
               const { width: size, left, right } = element.getBoundingClientRect();
               return size > 1 && (left < -1 || right > width + 1) && !element.closest('.af-table-scroll');
             }).map(element => element.getAttribute('aria-label') ?? element.textContent?.trim() ?? element.tagName);
-            const clippedLandingTitles = [...document.querySelectorAll('.feature-card h3')].filter(heading => {
+            const clippedLandingTitles = [...document.querySelectorAll('.af-intro nav strong')].filter(heading => {
               const range = document.createRange();
               range.selectNodeContents(heading);
               return [...range.getClientRects()].some(rect => rect.right > heading.getBoundingClientRect().right + 1);
@@ -237,4 +238,25 @@ test('opt-in demo and unavailable states fit the narrow viewport', async ({ page
     expect.soft(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(320);
     await page.screenshot({ path: info.outputPath(`demo-${slug(route)}.png`), fullPage: true });
   }
+});
+
+for (const width of [390, 768, 1024, 1440]) test('compact program filters and results at ' + width, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto('/programs');
+  const first = page.locator('.af-discovery-result').first();
+  await expect(first).toBeVisible();
+  expect((await first.boundingBox())!.y).toBeLessThan(560);
+  const toggle = page.getByRole('button', { name: 'Все фильтры' });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await page.getByLabel('ФОРМА ОБУЧЕНИЯ').selectOption('full-time');
+  await page.getByRole('button', { name: 'Свернуть' }).click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('button', { name: 'Убрать фильтр Очная' })).toBeVisible();
+  await expect(page).toHaveURL(/studyForm=full-time/);
+  await page.getByRole('button', { name: 'Сбросить фильтры' }).click();
+  await expect(page).toHaveURL(/\/programs$/);
+  await first.locator('summary').click();
+  await expect(first.locator('details')).toHaveAttribute('open', '');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

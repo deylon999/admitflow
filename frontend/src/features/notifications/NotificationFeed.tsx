@@ -1,5 +1,8 @@
+import { publicSourceUrl } from '../../shared/sourceLinks';
+import { displayText } from '../../catalog/display';
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { navigate } from '../../app/navigation';
+import { localDemo } from '../../app/localDemo';
 import { RouteLink } from '../../app/RouteLink';
 import { programPath } from '../../catalog/parts';
 import { useSubmission } from '../auth/useSubmission';
@@ -96,11 +99,12 @@ function useGuestRead(owner: Owner) {
 const stamp = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
 function NoticeObject({ notice }: { notice: Notice }) {
     const isProgram = notice.objectType === 'program';
-    if (notice.objectTitle) {
+    const title = displayText(notice.objectTitle, notice.objectId);
+    if (title) {
         const path = isProgram ? programPath(notice.objectId) : '/app/competitions/' + encodeURIComponent(notice.objectId);
-        return <RouteLink to={path}>{notice.objectTitle}</RouteLink>;
+        return <RouteLink to={path}>{title}</RouteLink>;
     }
-    return <span>{isProgram ? 'Программа' : 'Конкурсная группа'} · {notice.objectId} · сейчас недоступна</span>;
+    return <span>{isProgram ? 'Программа' : 'Конкурсная группа'} сейчас недоступна</span>;
 }
 
 const facts = [
@@ -111,13 +115,12 @@ const display = (value: string | number | boolean) => typeof value === 'boolean'
 const sourceKinds = { archive: 'Архив', live: 'Опубликованный список', admissions: 'Документ о приёме' };
 
 function NoticeCard({ notice, read, busy, onRead }: { notice: Notice; read: boolean; busy?: boolean; onRead?: () => void }) {
+    const sourceUrl = publicSourceUrl(notice.provenance.url);
     return <Surface className="af-notice-card" title={eventLabels[notice.eventType]}>
         <div className="af-notice-meta"><time dateTime={notice.createdAt}>{stamp.format(new Date(notice.createdAt))}</time>
             {!read && <Pill>Непрочитано</Pill>}</div>
         <p><NoticeObject notice={notice} /></p>
-        <p>{sourceKinds[notice.provenance.kind]} · {notice.provenance.url
-            ? <a href={notice.provenance.url} target="_blank" rel="noreferrer">Источник {notice.source} ↗</a>
-            : <>Источник {notice.source}</>}</p>
+        <p>{sourceKinds[notice.provenance.kind]}{sourceUrl && <> · <a href={sourceUrl} target="_blank" rel="noreferrer">Источник ↗</a></>}</p>
         {notice.after.title && <p>{notice.after.title}</p>}
         {notice.after.errorCode && <p>Код проверки <code>{notice.after.errorCode}</code></p>}
         {facts.map(([key, label]) => {
@@ -137,8 +140,8 @@ function FilterForm({ owner, filters }: { owner: Owner; filters: Filters }) {
     const guestObjects = useResource('subscriptions', guestSubscriptions, owner.kind === 'guest' ? owner.key : null);
     const [error, setError] = useState('');
     const known = new Map<string, string>();
-    for (const sub of accountObjects.data ?? []) known.set(sub.objectType + ':' + sub.objectId, sub.displayTitle ?? (sub.objectType === 'program' ? 'Программа недоступна' : 'Конкурсная группа недоступна'));
-    for (const sub of guestObjects.data ?? []) known.set('competition_group:' + sub.group.id, sub.group.title);
+    for (const sub of accountObjects.data ?? []) known.set(sub.objectType + ':' + sub.objectId, displayText(sub.displayTitle, sub.objectId) || (sub.objectType === 'program' ? 'Программа недоступна' : 'Конкурсная группа недоступна'));
+    for (const sub of guestObjects.data ?? []) known.set('competition_group:' + sub.group.id, displayText(sub.group.title, sub.group.id) || 'Конкурсная группа');
     const selected = filters.objectId ? filters.objectType + ':' + filters.objectId : '';
     if (selected && !known.has(selected)) known.set(selected, 'Выбранный объект недоступен');
     function apply(event: FormEvent<HTMLFormElement>) {
@@ -280,6 +283,7 @@ function Summary({ owner }: { owner: Owner }) {
 }
 
 export function NotificationSummary() {
+    if (localDemo) return null;
     return <Surface title="Уведомления" className="af-notice-summary">
         <NotificationOwner summary>{owner => <Summary key={owner.kind + ':' + owner.key} owner={owner} />}</NotificationOwner>
         <Action to="/app/notifications" variant="outline">Центр уведомлений ↗</Action>

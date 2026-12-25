@@ -19,8 +19,9 @@ from app.catalog_identity import program_id
 from app.catalog_import import import_reviewed
 from app.config import Settings
 from app.main import create_app
+from app.migrations import schema_heads
 from app.product_catalog import programs
-from native_support import postgres_engine  # noqa: F401
+from native_support import postgres_engine, reflect_tables  # noqa: F401
 from test_migrations import postgres_legacy_db  # noqa: F401
 from test_product_catalog import assert_catalog_path
 
@@ -148,16 +149,21 @@ def alembic_config(connection):
     return config
 
 
-def legacy_rows(engine):
+def legacy_rows(engine, tables):
     with engine.connect() as db:
-        return {model.__tablename__: db.execute(select(model.__table__).order_by(*model.__table__.primary_key)).all()
-                for model in [University, Campaign, CompetitionGroup, Source, SourceSnapshot, CandidateEntry, PublishedSnapshot]}
+        return {table.name: db.execute(select(table).order_by(*table.primary_key)).all() for table in tables}
+
+
+def legacy_tables(connection):
+    models = (University, Campaign, CompetitionGroup, Source, SourceSnapshot, CandidateEntry, PublishedSnapshot)
+    return reflect_tables(connection, (model.__tablename__ for model in models))
 
 
 def test_upgrade_populated_0012_preserves_sources_snapshots_ids_and_public_api(postgres_legacy_db):
     engine = postgres_legacy_db
     with engine.connect() as connection:
         command.upgrade(alembic_config(connection), '0012')
+        tables = legacy_tables(connection)
     import_reviewed(engine)
     with engine.begin() as db:
         db.execute(insert(Source).values(id='synthetic-source', group_id='sgu-2026-4588', url='https://example.org/',
@@ -167,21 +173,21 @@ def test_upgrade_populated_0012_preserves_sources_snapshots_ids_and_public_api(p
         db.execute(insert(CandidateEntry).values(snapshot_id='synthetic-snapshot', candidate_key='synthetic',
             official_rank=1, score=None, consent=None, priority=None, participation='unknown'))
         db.execute(insert(PublishedSnapshot).values(source_id='synthetic-source', snapshot_id='synthetic-snapshot'))
-    before = legacy_rows(engine)
+    before = legacy_rows(engine, tables)
     with Session(engine) as db:
         public_before = {p.id: p for p in programs(db)}
     with engine.connect() as connection:
         command.upgrade(alembic_config(connection), 'head')
         command.upgrade(alembic_config(connection), 'head')
         command.check(alembic_config(connection))
-    assert legacy_rows(engine) == before
+    assert legacy_rows(engine, tables) == before
     with engine.connect() as db:
-        assert db.scalar(text('SELECT version_num FROM alembic_version')) == '0023'
+        assert set(db.scalars(text('SELECT version_num FROM alembic_version'))) == schema_heads()
         assert db.scalar(select(func.count()).select_from(Program)) == 0  # No inferred 1:1 backfill.
     with Session(engine) as db:
         assert {p.id: p for p in programs(db)} == public_before
     import_reviewed(engine)
-    assert legacy_rows(engine) == before
+    assert legacy_rows(engine, tables) == before
     # HTTP lifespan also seeds the pre-existing reference universities. Check
     # migration/import preservation before that independent startup operation.
     app = create_app(Settings(database_url=engine.url.render_as_string(hide_password=False), auto_create_schema=False))
@@ -193,10 +199,11 @@ def test_downgrade_on_disposable_schema_preserves_legacy_rows(postgres_legacy_db
     engine = postgres_legacy_db
     with engine.connect() as connection:
         command.upgrade(alembic_config(connection), 'head')
+        tables = legacy_tables(connection)
     import_reviewed(engine)
-    before = legacy_rows(engine)
+    before = legacy_rows(engine, tables)
     with engine.connect() as connection:
         command.downgrade(alembic_config(connection), '0012')
         command.upgrade(alembic_config(connection), 'head')
         command.check(alembic_config(connection))
-    assert legacy_rows(engine) == before
+    assert legacy_rows(engine, tables) == before

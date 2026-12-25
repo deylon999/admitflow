@@ -55,6 +55,21 @@ sources, если они сгенерированы. При их отсутст�
 
 ## Репетиция демонстрации
 
+Для гостевой демонстрации R04 запустите отдельный локальный Compose-проект с
+`LOCAL_DEMO=true` и обязательной пересборкой frontend. Например, в PowerShell:
+
+```powershell
+$env:LOCAL_DEMO = 'true'
+$env:WEB_PORT = '8081'
+docker compose -p admitflow-r04 up --build -d --wait db backend frontend
+```
+
+Откройте `http://127.0.0.1:8081`. Для этого проекта используйте только
+разрешённые в [R04](RUNBOOK.md#границы-выпуска-r04) данные. Гостевые уведомления
+скрыты в меню и обзоре, а оба гостевых маршрута API недоступны.
+
+Для отдельной проверки аккаунтов с тестовым транспортом:
+
 Из `frontend/` подготовьте `npm ci` и `npx playwright install chromium`.
 В чистой локальной PostgreSQL задайте `TEST_DATABASE_URL` для одноразовой базы
 `admitflow_test*`. Запустите:

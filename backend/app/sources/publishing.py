@@ -32,7 +32,12 @@ def binding_from_db(db, source):
     campaign = db.get(Campaign,group.campaign_id) if group else None
     if campaign is None:
         raise AdapterError('invalid_binding')
-    return SourceBinding(source.id,source.group_id,campaign.year,source.url,source.domain,source.adapter_version or '',source.snapshot_kind,source.enabled)
+    return binding_for_year(source, campaign.year)
+
+
+def binding_for_year(source, year):
+    return SourceBinding(source.id, source.group_id, year, source.url, source.domain,
+                         source.adapter_version or '', source.snapshot_kind, source.enabled)
 
 
 def stored_list(db, snapshot, year):

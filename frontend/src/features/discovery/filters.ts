@@ -48,7 +48,7 @@ export function publicFilters(raw: URLSearchParams) {
   const region = raw.get('region') ?? '';
   if (/^[\p{L} .()—-]{1,120}$/u.test(region)) result.set('region', region);
   const university = raw.get('universityId') ?? '';
-  if (/^(?:miccedu-\d{1,12}|raoo-\d{13}|sgu-saratov|sgups-novosibirsk|guap-spb)$/.test(university)) result.set('universityId', university);
+  if (/^(?:miccedu-\d{1,12}|raoo-\d{13}|sgu-saratov|sgups-novosibirsk|guap-spb|psh-[A-Za-z0-9_-]{1,76})$/.test(university)) result.set('universityId', university);
   for (const [name, min, max] of [['year', 2000, 2100], ['minBudgetSeats', 1, 100000], ['offset', 1, 100000]] as const) {
     const value = raw.get(name);
     if (value && integer(value, min, max)) result.set(name, String(Number(value)));

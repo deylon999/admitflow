@@ -93,7 +93,17 @@ class Above(CamelModel):
     priority_first: int
 
 
+class ScoreFrequency(CamelModel):
+    score: str
+    count: int = Field(gt=0)
+    consent: int = Field(ge=0)
+
+
 class CompetitionSummary(CamelModel):
+    snapshot_id: str
+    score_distribution: list[ScoreFrequency]
+    enrolled_minimum: str | None
+    active_consent: int
     total: int
     seats: int | None
     by_consent: dict[str, int]
@@ -241,6 +251,12 @@ def install(app, database, owner, *, registry=PRODUCTION_REGISTRY):
         by_participation = Counter(r.participation for r in rows)
         scores = [Decimal(r.score) for r in rows if r.score is not None]
         bins = Counter(int(s // 10) * 10 for s in scores)
+        frequencies = Counter(scores)
+        with_consent = Counter(Decimal(r.score) for r in rows if r.consent is True and r.score is not None)
+        enrolled = [Decimal(r.score) for r in rows if r.participation == 'enrolled' and r.score is not None]
+        minimum = None
+        if snapshot.complete and enrolled and len(enrolled) == by_participation['enrolled']:
+            minimum = format(min(enrolled).normalize(), 'f')
         rank = my_rank(db, owner_hash, group, snapshot)
         above = None
         if rank is not None:
@@ -251,6 +267,12 @@ def install(app, database, owner, *, registry=PRODUCTION_REGISTRY):
         status = source_status(db, source.id, registry=registry)
         rows_known = dict(priority=sum(r.priority is not None for r in rows), consent_unknown=by_consent['unknown'])
         return CompetitionSummary(
+            snapshot_id=snapshot.id, enrolled_minimum=minimum,
+            active_consent=sum(r.participation == 'active' and r.consent is True for r in rows),
+            score_distribution=[
+                ScoreFrequency(score=format(score.normalize(), 'f'), count=frequencies[score], consent=with_consent[score])
+                for score in sorted(frequencies, reverse=True)
+            ],
             total=len(rows), seats=snapshot.seats, by_consent={k: by_consent[k] for k in ('yes', 'no', 'unknown')},
             by_participation={k: by_participation[k] for k in PARTICIPATION}, priority_known=rows_known['priority'],
             priority_first=sum(r.priority == 1 for r in rows), score_known=len(scores),

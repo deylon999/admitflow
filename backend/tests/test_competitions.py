@@ -70,6 +70,14 @@ def test_filters_match_database_counts(lookup_context):
     summary = client.get(f'/api/v1/competitions/{GROUP}/summary').json()
     assert summary['byConsent'] == expected and summary['total'] == 573
     assert sum(b['count'] for b in summary['scoreBins']) == summary['scoreKnown']
+    distribution = summary['scoreDistribution']
+    assert summary['snapshotId'] == client.get(f'/api/v1/competitions/{GROUP}').json()['snapshot']['id']
+    assert sum(row['count'] for row in distribution) == summary['scoreKnown']
+    assert all(0 <= row['consent'] <= row['count'] for row in distribution)
+    assert all(set(row) == {'score', 'count', 'consent'} for row in distribution)
+    assert 0 <= summary['activeConsent'] <= expected['yes']
+    scores = [float(row['score']) for row in distribution]
+    assert scores == sorted(set(scores), reverse=True)
     lowers = [b['lower'] for b in summary['scoreBins']]
     assert lowers == list(range(lowers[0], lowers[-1] + 10, 10))
     assert summary['myRank'] is None and summary['aboveMe'] is None

@@ -1719,7 +1719,7 @@
         "Статический frontend без работающего API не считается staging MVP"
       ],
       "evidence": [],
-      "blockedReason": "2026-11-05: не выбраны сервер, домен, бюджет и регион; без них нельзя получить URL и TLS. Готовы compose.prod.yaml, Caddyfile и инструкция в RELEASE_GATES.md. Условие снятия: решение владельца и доступ к серверу."
+      "blockedReason": "R04 от 22.12.2026, docs/RUNBOOK.md#доступы-и-ответственные. Разрешено только локальное демо. Для снятия блокировки нужны подтверждённые домен, площадка, регион, условия расходов, оператор данных и доступ к отдельному стенду с ответственным за откат по R04-07–11 и R04-16. Приёмка требует реального HTTPS URL и smoke UI/API."
     },
     {
       "id": "T049",
@@ -1830,7 +1830,7 @@
         "Нет придуманных отзывов и смешения сценария с гарантией"
       ],
       "evidence": [],
-      "blockedReason": "Deferred by S201 product cleanup: previous automated/manual MVP release scope or future prediction/expansion work is not the current v3 cleanup. Resume only after v3 acceptance criteria and dependencies are reviewed in a separately authorized phase; ML additionally requires verified outcomes/data and predefined metrics. Historical status and evidence remain in Git."
+      "blockedReason": "По делегированному решению R04-05 и R04-15 от 22.12.2026 сценарии и критерии утверждены в docs/RUNBOOK.md#границы-выпуска-r04. Возобновить после T051, допуска HTTPS-стенда и подтверждения пяти совершеннолетних добровольцев. Семь суток с первого допуска. Нужны фактические наблюдения, минимум четыре самостоятельных успеха из пяти по каждому заданию."
     },
     {
       "id": "T053",

@@ -1,4 +1,5 @@
 import { NotificationCenter } from '../features/notifications/NotificationFeed';
+import { localDemo } from './localDemo';
 import { LiveDirections, LiveSources, LiveAdd, Unsupported } from '../pages/LivePages';
 import { PositionHistory } from '../features/watchlist/PositionHistory';
 import { CoveragePage } from '../pages/CoveragePage';
@@ -51,7 +52,7 @@ export function PrivateRoute({ path, search, tracked, onToggle }: {
     case '/app/favorites': return <FavoritesPage />;
     case '/app/compare': return <ComparisonPage search={search} />;
     case '/app/history': return <PositionHistory />;
-    case '/app/notifications': return <NotificationCenter search={search} />;
+    case '/app/notifications': return localDemo ? <NotFound /> : <NotificationCenter search={search} />;
     case '/app/settings': return <RequireAccount path={path}><LiveSettingsPage /></RequireAccount>;
     case '/app/sources': return <LiveSources />;
     case '/app/coverage': return <CoveragePage />;

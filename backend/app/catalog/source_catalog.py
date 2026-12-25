@@ -3,9 +3,9 @@ from datetime import datetime
 from typing import Literal
 
 from pydantic import Field
-from sqlalchemy import select,func,or_,and_
+from sqlalchemy import select,func,or_,and_,exists
 
-from app.admissions import Campaign,CompetitionGroup,Source,University
+from app.admissions import Campaign,CompetitionGroup,PublishedSnapshot,Source,University
 from app.core.schema_base import CamelModel
 from app.sources.registry import PRODUCTION_REGISTRY
 from app.sources.status import source_status
@@ -59,11 +59,14 @@ class GroupCatalog(CamelModel):
 def group_read(db,group,campaign,university,source,*,registry=PRODUCTION_REGISTRY):
     status=source_status(db,source.id,registry=registry) if source else None
     available=bool(status and status['adapterAvailable'])
-    mode='manual' if group.coverage=='manual' else 'unsupported'
-    if available:
-        mode='archive' if status['dataKind']=='archive' else 'automatic' if group.coverage=='automatic' and group.rules_version else 'unsupported'
     from app.admissions import SourceSnapshot
     snapshot=db.get(SourceSnapshot,status['publishedSnapshotId']) if status and status['publishedSnapshotId'] else None
+    if snapshot is not None and status and status['dataKind']=='archive':
+        mode='archive'
+    else:
+        mode='manual' if group.coverage=='manual' else 'unsupported'
+        if available:
+            mode='archive' if status['dataKind']=='archive' else 'automatic' if group.coverage=='automatic' and group.rules_version else 'unsupported'
     lookup=bool(available and snapshot and snapshot.complete and snapshot.normalized_hash and snapshot.adapter_version==source.adapter_version)
     hint=None
     if source and available:
@@ -82,7 +85,7 @@ def group_read(db,group,campaign,university,source,*,registry=PRODUCTION_REGISTR
                      scenario_available=bool(lookup and group.rules_version=='listed-consent-v1' and group.funding=='budget' and group.category=='general' and snapshot.seats and snapshot.seats>0))
 
 
-def groups(db,*,q='',university_id='',branch_id='',year=None,after=None,limit=20,registry=PRODUCTION_REGISTRY):
+def groups(db,*,q='',university_id='',branch_id='',year=None,after=None,limit=20,registry=PRODUCTION_REGISTRY,published=False):
     if type(limit) is not int or not 1<=limit<=50:raise ValueError('invalid_group_page_limit')
     def joined(statement):
         return statement.select_from(CompetitionGroup).join(Campaign,Campaign.id==CompetitionGroup.campaign_id).join(University,University.id==Campaign.university_id)
@@ -93,6 +96,7 @@ def groups(db,*,q='',university_id='',branch_id='',year=None,after=None,limit=20
     if university_id:predicates.append(or_(University.id==university_id,University.parent_id==university_id))
     if branch_id:predicates.append(University.parent_id.is_(None) if branch_id=='main' else and_(University.id==branch_id,University.parent_id.is_not(None)))
     if year is not None:predicates.append(Campaign.year==year)
+    if published:predicates.append(exists(select(1).select_from(Source).join(PublishedSnapshot,PublishedSnapshot.source_id==Source.id).where(Source.group_id==CompetitionGroup.id,Source.enabled.is_(True))))
     if needle:predicates.append((CompetitionGroup.search_text+' '+University.search_name).contains(needle,autoescape=True))
     total=db.scalar(joined(select(func.count(CompetitionGroup.id))).where(*predicates))
     # Match Python's original string order regardless of the database locale.

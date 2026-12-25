@@ -24,6 +24,7 @@ class Settings:
     smtp_security: str = 'starttls'
     smtp_timeout_seconds: int = 5
     notification_lock_timeout_ms: int = 1000
+    local_demo: bool = False
 
     @property
     def notification_smtp_configured(self) -> bool:
@@ -119,5 +120,6 @@ class Settings:
             smtp_security=os.getenv('SMTP_SECURITY', 'starttls'),
             smtp_timeout_seconds=integer('SMTP_TIMEOUT_SECONDS', 5),
             notification_lock_timeout_ms=integer('NOTIFICATION_LOCK_TIMEOUT_MS', 1000),
+            local_demo=boolean('LOCAL_DEMO', 'false'),
         )
         return config

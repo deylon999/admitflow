@@ -1,3 +1,5 @@
+import { Icon } from '../../components/Icons';
+import { displayText, compactTitle } from '../../catalog/display';
 import { useEffect, useState } from 'react';
 import { loginHref } from '../../app/access';
 import { navigate } from '../../app/navigation';
@@ -86,9 +88,9 @@ function RankNote({ rank }: { rank: DiscoveryRank }) {
     rank.sourceCompleteness === 'complete' && 'Опубликованы полные данные источника',
     rank.sourceCompleteness === null && 'Полнота источника не подтверждена',
   ].filter(Boolean);
-  return <>
-    <Pill tone={rank.status === 'eligible' ? 'lime' : rank.status === 'ineligible' ? 'red' : 'gray'}>{statusLabel[rank.status]}</Pill>
-    {rank.matchedGroupTitle && <p className="af-caption"><strong>Конкурсная группа · {rank.matchedGroupTitle}</strong></p>}
+  return <details>
+    <summary><Pill tone={rank.status === 'eligible' ? 'lime' : rank.status === 'ineligible' ? 'red' : 'gray'}>{statusLabel[rank.status]}</Pill></summary>
+    {rank.matchedGroupTitle && <p className="af-caption"><strong>Конкурсная группа · {compactTitle(rank.matchedGroupTitle)}</strong></p>}
     {rank.matchedGroupReason && <p className="af-caption">{groupReasons[rank.matchedGroupReason]}</p>}
     {rank.requirementsSource && <p className="af-caption">
       <a href={rank.requirementsSource.url} target="_blank" rel="noreferrer">Требования ЕГЭ ↗</a>
@@ -97,13 +99,14 @@ function RankNote({ rank }: { rank: DiscoveryRank }) {
       </time>
     </p>}
     {reasons.length > 0 && <p className="af-caption">{reasons.join(' · ')}</p>}
-  </>;
+  </details>;
 }
 
-function chipLabel(key: string, value: string) {
+function chipLabel(key: string, value: string, universityName?: string) {
   if (key === 'subjects') return subjectTitle(value);
   if (key === 'includeUnverified') return 'Показать программы с неподтверждёнными требованиями';
   if (key === 'excludeIneligible') return 'Исключить заведомо неподходящие';
+  if (key === 'universityId') return displayText(universityName, value) ? 'Вуз · ' + universityName : 'Выбранный вуз';
   const options = choices[key as keyof typeof choices];
   return (options && [...options].find(([id]) => id === value)?.[1]) || (labels[key] + ' · ' + value);
 }
@@ -145,12 +148,25 @@ export function ProgramDiscovery() {
   const hidden = request === currentQuery && subjects.size > 0 ? resource.data?.hiddenWithoutRequirements ?? 0 : 0;
   const offset = Number(filters.get('offset') ?? 0);
   const chips = [...filters].filter(([key]) => key !== 'offset');
+  const [expanded, setExpanded] = useState(false);
+  const extra = ['studyForm', 'level', 'hasBudgetSeats', 'sourceKind'] as const;
+  const count = [...extra, 'minBudgetSeats'].filter(key => filters.has(key)).length;
   const [share, setShare] = useState(false);
   const shareable = !region || resource.data?.regions.includes(region) === true;
+  const selectedUniversityName = filters.has('universityId') ? resource.data?.items.find(item => item.universityId === filters.get('universityId'))?.universityName : undefined;
+
+  function selectField(key: keyof typeof choices) {
+    return <label key={key} className="af-field"><span>{optionLabels[key]}</span>
+      <select aria-label={optionLabels[key]} value={filters.get(key) ?? (key === 'sort' ? 'relevance' : '')} onChange={e => update(key, e.target.value)}>
+        {key !== 'sort' && <option value="">Любой вариант</option>}
+        {choices[key].map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+      </select>
+    </label>;
+  }
 
   return <section className="af-program-discovery">
-    <PageTitle kicker="ПОДБОР ПРОГРАММ" title="Направление сначала. Вуз — следом."
-      description="Выбери параметры приёма и сравни опубликованные программы." />
+    <PageTitle title="Направления" action={<button type="button" className="af-action af-action--outline" disabled={!shareable}
+      onClick={() => setShare(!share)} aria-expanded={share}>Ссылка на подборку</button>} />
     {resource.data?.items.some(item => item.provenance.kind === 'admissions') && <FavoriteFeedback />}
     <div className="af-search-panel af-catalog-controls">
       <SearchField q={filters.get('q') ?? ''} onChange={value => update('q', value)} />
@@ -163,17 +179,19 @@ export function ProgramDiscovery() {
         <option value="">Добавить предмет</option>
         {EXAM_SUBJECTS.map(([id, label]) => <option key={id} value={id} disabled={subjects.has(id)}>{label}{subjectCounts.has(id) && ' · ' + subjectCounts.get(id)}</option>)}
       </select></label>
-      {(Object.keys(choices) as (keyof typeof choices)[]).map(key =>
-        <label key={key} className="af-field"><span>{optionLabels[key]}</span>
-          <select aria-label={optionLabels[key]} value={filters.get(key) ?? (key === 'sort' ? 'relevance' : '')} onChange={e => update(key, e.target.value)}>
-            {key !== 'sort' && <option value="">Любой вариант</option>}
-            {choices[key].map(([value, name]) => <option key={value} value={value}>{name}</option>)}
-          </select>
-        </label>)}
-      <label className="af-field"><span>МИНИМУМ БЮДЖЕТНЫХ МЕСТ</span>
-        <input type="number" min={1} max={100000} value={filters.get('minBudgetSeats') ?? ''}
-          onChange={e => { if (e.target.validity.valid) update('minBudgetSeats', e.target.value); }} />
-      </label>
+      {selectField('funding')}
+      {selectField('sort')}
+      <button type="button" className="af-action af-action--outline af-filter-toggle"
+        aria-controls="more-filters" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        <Icon name="filters" size={17} />{expanded ? 'Свернуть' : 'Все фильтры'}{count > 0 && ' (' + count + ')'}
+      </button>
+      <div id="more-filters" className="af-filter-options" hidden={!expanded}>
+        {extra.map(selectField)}
+        <label className="af-field"><span>МИНИМУМ БЮДЖЕТНЫХ МЕСТ</span>
+          <input type="number" min={1} max={100000} value={filters.get('minBudgetSeats') ?? ''}
+            onChange={e => { if (e.target.validity.valid) update('minBudgetSeats', e.target.value); }} />
+        </label>
+      </div>
       {subjects.size > 0 && <label className="af-discovery-toggle"><input type="checkbox" checked={filters.has('includeUnverified')}
         onChange={e => update('includeUnverified', e.target.checked ? 'true' : '')} /> Показать программы с неподтверждёнными требованиями</label>}
       {owner && <label className="af-discovery-toggle"><input type="checkbox" checked={filters.has('excludeIneligible')}
@@ -181,10 +199,8 @@ export function ProgramDiscovery() {
     </div>
     <div className="af-favorites-actions" aria-label="Выбранные фильтры">
       {chips.map(([key, value]) => <button key={key + value} type="button" className="af-action af-action--outline"
-        aria-label={'Убрать фильтр ' + chipLabel(key, value)} onClick={() => remove(key, value)}>{chipLabel(key, value)} ×</button>)}
+        aria-label={'Убрать фильтр ' + chipLabel(key, value, selectedUniversityName)} onClick={() => remove(key, value)}>{chipLabel(key, value, selectedUniversityName)} ×</button>)}
       {chips.length > 0 && <button type="button" className="af-action af-action--outline" onClick={() => apply(new URLSearchParams())}>Сбросить фильтры</button>}
-      <button type="button" className="af-action af-action--outline" disabled={!shareable}
-        onClick={() => setShare(!share)} aria-expanded={share}>Ссылка на подборку</button>
     </div>
     {share && shareable && <label className="af-field"><span>ПУБЛИЧНАЯ ССЫЛКА</span>
       <input readOnly value={new URL(canonical, window.location.origin).href} onFocus={e => e.target.select()} />
@@ -194,19 +210,20 @@ export function ProgramDiscovery() {
         <Action to={loginHref('/programs', new URL(canonical, window.location.origin).search)} variant="outline">Войти, чтобы сохранить фильтры ↗</Action>}
     <ResourceState {...resource} loading={resource.loading || request !== currentQuery}>
       {resource.data && <>
-        <div className="af-favorites-actions">
-          <p aria-live="polite">Найдено программ · <strong>{resource.data.total}</strong></p>
+        <h2 className="visually-hidden">Результаты подбора программ</h2>
+        <div className="af-favorites-actions af-results-count">
+          <p aria-live="polite">Найдено программ · <strong>{resource.data.total.toLocaleString('ru-RU')}</strong></p>
           <button type="button" className="af-action af-action--outline" onClick={resource.retry}
-            disabled={resource.loading || request !== currentQuery}>Обновить результаты</button>
+            disabled={resource.loading || request !== currentQuery} aria-label="Обновить результаты" title="Обновить результаты"><Icon name="refresh" size={16} /></button>
         </div>
-        {hidden > 0 && <p role="status">{hidden} программ скрыто: требования не подтверждены.</p>}
+        {hidden > 0 && <p role="status">{hidden.toLocaleString('ru-RU')} программ скрыто: требования не подтверждены.</p>}
         <div className="af-program-grid">{resource.data.items.map((item, index) => {
           const rank = resource.data!.ranking[index];
           return <div key={item.id} className="af-discovery-result">
             <CatalogCard program={item} favorites />
             <div className="af-discovery-meta">
               {rank && <RankNote rank={rank} />}
-              <SourceNote source={item.provenance} />
+              <SourceNote source={item.provenance} compact />
             </div>
           </div>;
         })}</div>

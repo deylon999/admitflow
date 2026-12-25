@@ -82,7 +82,7 @@ export function EmptyMessage({ title, description, action }: { title: string; de
       <span className="af-empty__symbol" aria-hidden="true">◎</span>
       <h2>{title}</h2>
       <p>{description}</p>
-      {action}
+      {action && <div className="af-empty__actions">{action}</div>}
     </Surface>
   );
 }

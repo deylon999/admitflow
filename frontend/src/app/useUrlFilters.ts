@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { navigate } from './navigation';
 
-export function useUrlFilters() {
+export function useUrlFilters(scroll = true) {
     const [search, setSearch] = useState(() => window.location.search);
     useEffect(() => {
         const update = () => setSearch(window.location.search);
@@ -18,7 +18,7 @@ export function useUrlFilters() {
         if (name !== 'offset')
             next.delete('offset');
         const query = next.toString();
-        navigate(window.location.pathname + (query ? `?${query}` : ''));
+        navigate(window.location.pathname + (query ? `?${query}` : ''), { scroll: name === 'offset' || scroll });
     }
     return { params, update };
 }

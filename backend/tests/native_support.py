@@ -2,9 +2,16 @@
 import os
 
 import pytest
+from sqlalchemy import MetaData, Table
 
 from app.migrations import upgrade_schema
 from pg_support import isolated_postgres
+
+
+def reflect_tables(connection, names):
+    """Capture the columns of the revision under test before comparing its rows after an upgrade."""
+    metadata = MetaData()
+    return tuple(Table(name, metadata, autoload_with=connection, resolve_fks=False) for name in names)
 
 
 @pytest.fixture

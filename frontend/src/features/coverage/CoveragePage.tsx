@@ -1,3 +1,5 @@
+import { isInternalSourceHost } from '../../shared/sourceLinks';
+import { universityPath } from '../../catalog/parts';
 import { useState } from 'react';
 import { nationalCoverage, type CoverageLayer, type NationalCoverage, type ProgrammeCoverage } from './decode';
 import { useResource } from '../../shared/resource';
@@ -98,7 +100,7 @@ function ProgrammeCampaignSection({ coverage, target }: { coverage: ProgrammeCov
       <div className="af-table-scroll"><table className="af-table af-coverage-programmes__sources">
         <thead><tr><th>Вуз</th><th>Год</th><th>Источник</th><th>Проверено</th><th>SHA-256</th><th>Статус</th></tr></thead>
         <tbody>{documents.map(document => <tr key={document.documentId}>
-          <td>{document.universityId}</td><td>{document.year}</td>
+          <td><RouteLink to={universityPath(document.universityId)}>Карточка вуза</RouteLink></td><td>{document.year}</td>
           <td><a href={document.url} target="_blank" rel="noreferrer">{document.namespace} ↗</a></td>
           <td><time dateTime={document.checkedAt}>{day(document.checkedAt)}</time></td>
           <td><code>{document.originalSha256.slice(0, 12)}</code></td>
@@ -109,7 +111,7 @@ function ProgrammeCampaignSection({ coverage, target }: { coverage: ProgrammeCov
     {coverage.sources.failedSources.length > 0 && <div className="af-coverage-problems" role="alert">
       <b>Источники с ошибкой</b>
       {coverage.sources.failedSources.map(source => <p key={`${source.documentId}-${source.stage}`}>
-        {source.universityId ?? 'Вуз неизвестен'} · {source.error ?? source.stage} · {source.diagnostic}
+        {source.universityId && <><RouteLink to={universityPath(source.universityId)}>Карточка вуза</RouteLink> · </>}{source.error ?? source.stage} · {source.diagnostic}
         {source.url && <> · <a href={source.url} target="_blank" rel="noreferrer">оригинал ↗</a></>}
       </p>)}
     </div>}
@@ -163,7 +165,7 @@ export function CoveragePage() {
             {Object.entries(report.sources.byState).map(([state, n]) => <div className="af-info-row" key={state}><span>{stateName[state] ?? state}</span><b>{n}</b></div>)}
             {report.sources.problems.length > 0 && <div className="af-coverage-problems" role="alert">
               <b>Требуют внимания</b>
-              {report.sources.problems.map(p => <p key={p.sourceId}>{p.university} · {p.group} — {stateName[p.state] ?? p.state} ({p.domain})</p>)}
+              {report.sources.problems.map(p => <p key={p.sourceId}>{p.university} · {p.group} — {stateName[p.state] ?? p.state}{!isInternalSourceHost(p.domain) && ' (' + p.domain + ')'}</p>)}
             </div>}
           </Surface>
           <Surface title="Очередь обновления">

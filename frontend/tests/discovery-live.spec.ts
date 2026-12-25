@@ -210,6 +210,7 @@ test('published subjects expose facets and unverified counts in a shareable gues
   await subject.selectOption('informatics');
   await expect(cards(page)).toHaveCount(1);
   await expect(cards(page).first()).toContainText('Group Discovery alpha');
+  await cards(page).first().locator('summary').click();
   await expect(cards(page).first()).toContainText(/Конкурсная группа · (?:Low|High) minima/);
   await expect(cards(page).first().getByRole('link', { name: 'Требования ЕГЭ ↗' })).toHaveAttribute('href', 'https://example.org/entrance-rules');
   await expect(hidden(page)).toBeVisible();
@@ -234,7 +235,10 @@ test('published subjects expose facets and unverified counts in a shareable gues
     const other = await session.newPage();
     await other.goto(link.href);
     await expect(cards(other)).toHaveCount(5);
-    await expect(other.getByText('Требования конкурса не подтверждены').first()).toBeVisible();
+    const unverifiedDetails = cards(other).locator('details')
+      .filter({ hasText: 'Требования конкурса не подтверждены' }).first();
+    await unverifiedDetails.locator('summary').click();
+    await expect(unverifiedDetails.getByText('Требования конкурса не подтверждены')).toBeVisible();
     await expect(other.getByText('Соответствует требованиям ЕГЭ')).toHaveCount(0);
   } finally { await session.close(); }
 

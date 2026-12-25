@@ -23,6 +23,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://admitflow:admitflow@db:5432/admitflow
       ENVIRONMENT: development
+      LOCAL_DEMO: "${LOCAL_DEMO:-false}"
       SECURE_COOKIE: "false"
       AUTO_CREATE_SCHEMA: "false"
       RAW_STORE_PATH: /app/var/raw
@@ -63,6 +64,8 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
+      args:
+        VITE_LOCAL_DEMO: "${LOCAL_DEMO:-false}"
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:8080"
     depends_on:

@@ -15,6 +15,7 @@ from app.sources.pilots import register_sgu
 from app.sources.publishing import publish
 from app.sources.storage import RawStore
 from account_support import HEADERS, KEY, PASSWORD, RecordingMailer, auth_app, auth_client, csrf, postgres_engine, register  # noqa: F401
+from native_support import reflect_tables
 from test_account_login import login
 from test_api import create
 from test_changes import setup_change
@@ -88,7 +89,8 @@ def test_additive_migration_preserves_populated_subscription_and_change_history(
     with engine.connect() as connection:
         cfg.attributes['connection'] = connection
         command.downgrade(cfg, '0011')  # Only the newly created disposable test schema.
-        tables = [table for table in BrowserSession.metadata.sorted_tables if table.name in inspect(connection).get_table_names()]
+        present = set(inspect(connection).get_table_names())
+        tables = reflect_tables(connection, (table.name for table in BrowserSession.metadata.sorted_tables if table.name in present))
     before = rows(engine, tables)
     assert before['subscriptions'] and before['assessments'] and before['change_events'] and before['snapshots']
     with engine.connect() as connection:

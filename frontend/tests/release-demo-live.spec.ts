@@ -41,7 +41,7 @@ for (const width of [390, 1440]) {
     await page.goto('/app/competitions/sgu-2026-4588');
     await expect(page.getByRole('region', { name: 'Таблица конкурсного списка' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Официальный список ↗' })).toHaveAttribute('href', 'https://www.sgu.ru/svodka/4588');
-    await expect(page.getByText('архив', { exact: true })).toBeVisible();
+    await expect(page.getByText('Архив 2026', { exact: true })).toBeVisible();
 
     const response = await page.request.get('/api/v1/coverage/national');
     expect(response.ok()).toBe(true);
